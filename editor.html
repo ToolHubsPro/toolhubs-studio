@@ -513,7 +513,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;
   padding:4px 10px;margin-bottom:12px}
 /* #info static copy (styles stripped; runtime info() output keeps its own) */
-#info h1{font-size:clamp(28px,4vw,40px)}
+#info .info-h1{font-size:clamp(28px,4vw,40px)}
 #info ol,#info ul{padding-left:22px}
 /* Converters subsection heading inside #tp (all-tools view) */
 #tp h3{margin:36px 0 12px}
@@ -974,7 +974,7 @@ bg:["Remove Image Background Free – AI, No Upload | ToolHubs","Remove backgrou
 convert:["Convert Image Format: PNG to WebP, JPG to PNG | ToolHubs","Convert images between WebP, JPG and PNG with quality control and a real file-size preview. Free, private, no signup. Works in your browser.","Convert PNG to WebP, WebP to JPG and more, with adjustable quality and a live file size preview. No upload.",["Upload your image.","Choose JPEG, PNG or WebP as the export format.","Set the quality and press Download."],[["How do I convert WebP to JPG?","Upload the WebP file, set Export format to JPEG and press Download."],["Which format is best for websites?","WebP usually gives the smallest files at similar quality. Use PNG for lossless graphics or when you need transparency in older software."]]]
 };
 function metaSet(title,desc,path){document.title=title;$('meta[name=description]').content=desc;const u=location.origin+path;$('link[rel=canonical]').href=u;$('meta[property="og:url"]').content=u;$('meta[property="og:title"]').content=title;$('meta[property="og:description"]').content=desc}
-function info(t){const d=T[t];let h='<h1 style="font-size:clamp(28px,4vw,40px)">'+d[0].replace(' | ToolHubs','')+'</h1><p class="sub" style="margin-top:10px">'+d[2]+'</p><div class="info-cols"><div><h2 style="font-size:32px;margin:24px 0 10px">How it works</h2><ol class="sub" style="padding-left:22px">'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ol>';if(d[5])h+=d[5];if(d[6])h+=d[6];if(d[7])h+=d[7];h+='</div><div><h2 style="font-size:32px;margin:24px 0 12px">Frequently asked questions</h2>'+d[4].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');if(d[8])h+=d[8];h+='</div></div>';$('#info').innerHTML=h}
+function info(t){const d=T[t];let h='<div class="info-h1" style="font-size:clamp(28px,4vw,40px)">'+d[0].replace(' | ToolHubs','')+'</div><p class="sub" style="margin-top:10px">'+d[2]+'</p><div class="info-cols"><div><h2 style="font-size:32px;margin:24px 0 10px">How it works</h2><ol class="sub" style="padding-left:22px">'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ol>';if(d[5])h+=d[5];if(d[6])h+=d[6];if(d[7])h+=d[7];h+='</div><div><h2 style="font-size:32px;margin:24px 0 12px">Frequently asked questions</h2>'+d[4].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');if(d[8])h+=d[8];h+='</div></div>';$('#info').innerHTML=h}
 function goPath(t){}
 function route(){}
 addEventListener('popstate',route);
