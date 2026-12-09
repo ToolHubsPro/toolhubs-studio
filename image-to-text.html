@@ -26,29 +26,29 @@
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "ToolHubs", "url": "https://toolhubs.pro/", "logo": "https://toolhubs.pro/logo.png"}, {"@type": "WebSite", "name": "ToolHubs", "url": "https://toolhubs.pro/"}, {"@type": "WebApplication", "name": "ToolHubs Image to Text Converter (OCR)", "url": "https://toolhubs.pro/image-to-text", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolhubs.pro/"}, {"@type": "ListItem", "position": 2, "name": "ToolHubs Image to Text Converter (OCR)", "item": "https://toolhubs.pro/image-to-text"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my image uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image is read by the OCR engine in your browser. It never leaves your device — close the tab and it is gone."}}, {"@type": "Question", "name": "Which languages can it read?", "acceptedAnswer": {"@type": "Answer", "text": "English, Urdu, Spanish, French and German. Pick the language before you press Extract text — the wrong language gives gibberish, not a translation."}}, {"@type": "Question", "name": "Can it read handwriting?", "acceptedAnswer": {"@type": "Answer", "text": "Not reliably. This OCR is trained on printed text. Clear printed pages, signs, receipts and screenshots work well; handwriting usually comes out garbled."}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "On a clear, straight photo of printed text, usually very good — the tool shows a confidence percentage after each run. Always check the result once: look out for 0/O, 1/l and rn/m mix-ups before you paste it anywhere."}}, {"@type": "Question", "name": "Why does the first run take a while?", "acceptedAnswer": {"@type": "Answer", "text": "The first run downloads the OCR engine and the language data (a few MB) from a CDN. After that your browser caches them, so later runs start much faster."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap">
 <style>:root{--bg:#080B12;--p:#111827;--p2:#0D1220;--bd:#253148;--t:#F8FAFC;--m:#94A3B8;--c:#22D3EE;--b:#3B82F6;--pu:#8B5CF6;--hh:130px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--t);overflow-x:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.w{max-width:1120px;margin:auto;padding:0 20px}
+.w{max-width:1200px;margin:auto;padding:0 20px}
 .grad{background:linear-gradient(90deg,var(--c),var(--b),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{background:linear-gradient(90deg,var(--b),var(--pu));border:0;font-weight:600;color:#fff;border-radius:10px;padding:12px 22px;display:inline-block}
 .ghost{background:transparent;border:1px solid var(--bd);color:var(--t)}
 header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hh);background:#080B12e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px}
-.logo{font-weight:800;font-size:23px;display:flex;gap:8px;align-items:center;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+.logo{font-weight:800;font-size:23px;display:flex;gap:8px;align-items:center;font-family:"Sora",system-ui,sans-serif}
 .logo img{width:200px;height:auto}
 nav{display:flex;gap:4px;font-size:13px}nav a{padding:6px 12px;border-radius:99px;color:var(--m)}nav a:hover{color:var(--t);background:var(--p)}
 @media(max-width:1024px){nav a:not(.keep){display:none}}
 main{padding-top:var(--hh)}
-h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.15;letter-spacing:.01em}
-h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;margin-bottom:18px}
-h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:10px}
+h1,h2,h3,h4{font-family:"Sora",system-ui,sans-serif;font-weight:700;line-height:1.15;letter-spacing:.02em;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.05;margin-bottom:18px}
+h2{font-size:clamp(32px,4.5vw,55px);line-height:1.05;margin-bottom:10px}
 h3{font-size:21px}
 section{padding:52px 0}
-.hero{padding:72px 0 48px;background:radial-gradient(600px 300px at 50% 0,#3B82F626,transparent)}
+.hero{padding:28px 0 24px;background:radial-gradient(600px 300px at 50% 0,#3B82F626,transparent)}
 .hero p.lede{color:var(--m);max-width:720px;font-size:16px;line-height:1.7;margin-bottom:12px}
 .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--p);font-size:13px;color:var(--c);margin-bottom:20px}
 .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
@@ -95,7 +95,7 @@ html{color-scheme:dark}
 body{font-size:16px}
 h1{font-size:clamp(44px,5vw,48px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 @media(max-width:599px){h1{font-size:30px}}
-h2{font-size:clamp(30px,3.5vw,34px);line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,55px);line-height:1.05;text-wrap:balance}
 @media(max-width:599px){h2{font-size:24px}}
 h3{font-size:18px;line-height:1.3}
 @media(max-width:599px){h3{font-size:17px}}
@@ -149,7 +149,7 @@ table{display:block;overflow-x:auto;max-width:100%}
   </nav>
   <a class="btn" href="/convert-image-format" style="padding:9px 18px">Open converter</a>
 </div></header>
-<nav aria-label="Breadcrumb" style="max-width:1120px;margin:0 auto;padding:140px 20px 0;font-size:13px;color:#94A3B8"><a href="/" style="color:#22D3EE;text-decoration:none">Home</a> <span aria-hidden="true">›</span> <a href="/tools" style="color:#22D3EE;text-decoration:none">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Image to Text Converter</span></nav>
+<nav aria-label="Breadcrumb" style="max-width:1200px;margin:0 auto;padding:140px 20px 0;font-size:13px;color:#94A3B8"><a href="/" style="color:#22D3EE;text-decoration:none">Home</a> <span aria-hidden="true">›</span> <a href="/tools" style="color:#22D3EE;text-decoration:none">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Image to Text Converter</span></nav>
 <main id="main"><section class="hero"><div class="w">
   <div class="crumb"><a href="/">Home</a> &rsaquo; Image to Text Converter</div>
   <span class="pill">Free &middot; No upload &middot; No signup</span>
