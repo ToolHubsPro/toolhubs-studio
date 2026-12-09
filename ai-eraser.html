@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ===== SEO ===== -->
 <title>AI Eraser: Remove Objects from Photos Free | ToolHubs</title>
 <meta name="description" content="Erase unwanted objects from a photo free in your browser — brush over it and the area is filled from the pixels around it. No upload, no signup.">
 <meta name="robots" content="index,follow">
@@ -19,14 +20,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ToolHubs &ndash; Free Online Image Tools">
 <meta name="twitter:image" content="https://toolhubs.pro/og-image.png">
+<!-- ===== FAVICON ===== -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<!-- ===== STRUCTURED DATA ===== -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "ToolHubs", "url": "https://toolhubs.pro/", "logo": "https://toolhubs.pro/logo.png"}, {"@type": "WebSite", "name": "ToolHubs", "url": "https://toolhubs.pro/"}, {"@type": "WebApplication", "name": "ToolHubs AI Eraser", "url": "https://toolhubs.pro/ai-eraser", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolhubs.pro/"}, {"@type": "ListItem", "position": 2, "name": "ToolHubs AI Eraser", "item": "https://toolhubs.pro/ai-eraser"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The photo is read and edited in your browser. It never leaves your device — close the tab and it is gone."}}, {"@type": "Question", "name": "Is this a real AI model?", "acceptedAnswer": {"@type": "Answer", "text": "No, and we say so plainly. The eraser fills the brushed area by sampling the colours of the surrounding pixels and blending them in. No neural network is downloaded, which is why it is instant and free — but it cannot rebuild a complex scene the way a server AI can."}}, {"@type": "Question", "name": "What backgrounds work best?", "acceptedAnswer": {"@type": "Answer", "text": "Simple, even ones: sky, a plain wall, grass, sand, a road or a blurred background. Busy patterns, faces and text behind the object will show a smudge."}}, {"@type": "Question", "name": "Can I undo an erase?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Undo to step back through your erases (up to 8 steps), or Clear marks to remove the red brush marks before erasing."}}, {"@type": "Question", "name": "What can I download?", "acceptedAnswer": {"@type": "Answer", "text": "WebP, JPEG, PNG or a one-page PDF. WebP at quality 90 is a good default: small file, sharp result."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap">
 <style>
 /* ==========================================================================
    ToolHubs — SHELL.css (canonical design system, new design)
@@ -45,26 +48,26 @@
   --surface:#FFFFFF;       /* cards */
   --surface-2:#F1EEE7;     /* soft beige panels */
   --ink:#14161C;           /* main text */
-  --mut:#5B5F6B;           /* muted text */
+  --mut:#5B6270;           /* muted text */
   --line:#E7E2D9;          /* hairline borders */
   --navy:#0B0E1A;          /* dark sections / header / hero */
   --navy-2:#080A14;        /* footer */
   --navy-ink:#FFFFFF;
   --navy-mut:#B9C0D6;
   --navy-line:rgba(255,255,255,.14);
-  --accent:#4F46E5;        /* primary accent (indigo) */
-  --accent-2:#3B82F6;
-  --accent-soft:#EDEBFB;
-  --grad:linear-gradient(90deg,#3B82F6,#8B5CF6);
+  --accent:#3B3FDB;        /* primary accent */
+  --accent-2:#3B3FDB;
+  --accent-soft:#F1EEE7;
+  --grad:#14161C;
   --hh:76px;               /* fixed header height */
   --r:16px;                /* card radius */
   --r-lg:24px;
   --shadow:0 10px 30px rgba(20,22,28,.08);
   --shadow-lg:0 30px 80px rgba(0,0,0,.45);
   /* Editor-compat aliases (the verbatim editor HTML/JS uses these vars) */
-  --p:#FFFFFF; --p2:#F1EEE7; --bd:#E7E2D9; --t:#14161C; --m:#5B5F6B;
-  --c:#4F46E5; --b:#3B82F6; --pu:#8B5CF6;
-  --accent:#4F46E5; --muted:#5B5F6B; --surface-2:#F1EEE7;
+  --p:#FFFFFF; --p2:#F1EEE7; --bd:#E7E2D9; --t:#14161C; --m:#5B6270;
+  --c:#3B3FDB; --b:#3B3FDB; --pu:#3B3FDB;
+  --accent:#3B3FDB; --muted:#5B6270; --surface-2:#F1EEE7;
 }
 
 /* ---------- BASE ---------- */
@@ -124,7 +127,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 .main-nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .nav-cta{background:#fff;color:var(--navy);border:1px solid #fff;font-weight:600;
   font-size:15px;padding:0 26px;min-height:48px;border-radius:12px;white-space:nowrap}
-.nav-cta:hover{background:#EDEBFB}
+.nav-cta:hover{background:#F1EEE7}
 .ham{display:none;flex-direction:column;gap:5px;background:transparent;
   border:1px solid var(--navy-line);border-radius:10px;padding:12px;min-height:44px}
 .ham span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
@@ -166,7 +169,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 .hero-shot figcaption b{color:#fff}
 
 /* ---------- HERO DROPZONE ---------- */
-.drop{border:2px dashed rgba(59,130,246,.4);border-radius:20px;padding:44px 24px;
+.drop{border:2px dashed rgba(59,63,219,.4);border-radius:20px;padding:44px 24px;
   text-align:center;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:.2s}
 .drop:hover,.drop.on{border-color:#fff;background:rgba(255,255,255,.12)}
 .drop b{display:block;font-size:19px;margin:8px 0 4px}
@@ -188,7 +191,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
   border-bottom:1px solid var(--line);align-items:center}
 .tabs button{white-space:nowrap;font-size:13px;padding:8px 14px;background:var(--surface-2);
   border:1px solid var(--line);border-radius:10px}
-.tabs button.on{border-color:var(--accent-2);color:var(--accent);background:#3B82F633}
+.tabs button.on{border-color:var(--accent-2);color:var(--accent);background:#3B3FDB33}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;
   overflow:auto;min-height:340px;min-width:0;
   background:repeating-conic-gradient(#E9E6DE 0 25%,#FAF8F4 0 50%) 0 0/20px 20px}
@@ -212,7 +215,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
   padding:7px 10px;font-size:16px;min-height:48px}
 .side .row{flex-wrap:wrap}
 .side .row button{padding:12px 14px}
-.side button.on{border-color:var(--accent-2);color:var(--accent);background:#3B82F633}
+.side button.on{border-color:var(--accent-2);color:var(--accent);background:#3B3FDB33}
 .row{display:flex;gap:8px}
 .row>*{flex:1;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
@@ -222,7 +225,7 @@ input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
 #empty::before{content:"";position:absolute;inset:0;
   background:url(/editor-bg.webp) center/cover no-repeat;opacity:.12;pointer-events:none}
 #empty>*{position:relative;z-index:1}
-.empty-card{max-width:440px;width:100%;border:2px dashed rgba(59,130,246,.4);
+.empty-card{max-width:440px;width:100%;border:2px dashed rgba(59,63,219,.4);
   border-radius:20px;padding:40px 28px;display:flex;flex-direction:column;
   align-items:center;gap:12px;background:var(--surface);text-align:center}
 .empty-card .fmt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -294,20 +297,6 @@ input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
 
 /* ---------- SOCIAL SIZES ---------- */
 .social-sizes .sec-head{margin-bottom:28px}
-.size-grid{grid-template-columns:repeat(4,1fr)}
-.sz{position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  gap:3px;text-align:left;padding:18px;border-radius:var(--r)}
-.sz:hover{transform:translateY(-3px)}
-.sz .ic{width:42px;height:42px;border-radius:12px;display:block;margin-bottom:8px}
-.sz .ic svg{width:42px;height:42px;display:block;border-radius:11px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.sz .rt{position:absolute;top:18px;right:18px;height:34px;border:2px solid var(--mut);
-  border-radius:4px;opacity:.55}
-.sz b{font-size:15px}
-.sz small{color:var(--mut);font-size:13px}
-/* ratio preview widths (height fixed 34px) */
-.rt-1-1{width:34px}.rt-9-16{width:19px}.rt-16-9{width:60px}.rt-1-91-1{width:65px}
-.rt-2-3{width:23px}.rt-1200-627{width:65px}
 .sizes-details{background:var(--surface);border:1px solid var(--line);
   border-radius:12px;padding:14px 18px;margin-top:16px}
 .size-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;table-layout:fixed}
@@ -336,7 +325,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh) + 16px)}
   grid-template-columns:1fr 1fr;gap:12px 32px}
 .privacy-points li{display:flex;gap:10px;align-items:flex-start;color:#E6E9F5;font-size:15px}
 .privacy-points li::before{content:"";flex:0 0 auto;width:20px;height:20px;margin-top:2px;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")}
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9AEFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")}
 .privacy-grid{margin-top:28px}
 .privacy-grid .grid{grid-template-columns:repeat(4,1fr)}
 .privacy-grid .card{background:rgba(255,255,255,.06);border-color:var(--navy-line)}
@@ -384,7 +373,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 /* ---------- CTA ---------- */
 .cta{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:0}
 .cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cta-overlay{position:absolute;inset:0;background:rgba(11,14,26,.72)}
+.cta-overlay{position:absolute;inset:0;background:rgba(11,14,26,.25)}
 .cta-inner{position:relative;padding:72px 40px;color:#fff;display:flex;flex-direction:column;
   gap:24px;align-items:flex-start}
 .cta-inner h2{font-size:clamp(36px,4.5vw,56px);max-width:760px}
@@ -407,21 +396,17 @@ details[open ] summary::after{transform:rotate(225deg)}
 .info-cols li{margin-bottom:8px}
 
 /* ---------- FOOTER ---------- */
-.site-footer{background:var(--navy-2);color:#fff;border-top:1px solid var(--navy-line);
-  padding:64px 0 40px}
-.footer-grid{display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+.site-footer{background:#080A14;color:#fff;border-top:1px solid rgba(255,255,255,.1);padding:64px 32px 40px}
+.footer-grid{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
 .footer-brand{max-width:320px}
-.footer-brand p{color:#AEB5CC;font-size:15px;line-height:1.6;margin-top:14px}
+.footer-brand p{color:#AEB5CC;font-size:15px;line-height:1.6;margin:14px 0 0}
 .footer-brand .logo img{width:200px}
-.footer-col h2,.footer-col h4{margin:0 0 10px;font:600 14px 'Inter',system-ui,sans-serif;
-  color:#fff;letter-spacing:.02em}
-.footer-col ul{list-style:none;padding:0}
+.footer-mail{color:#A9AEFF}
+.footer-col h2{margin:0 0 10px;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;color:#fff}
+.footer-col ul{list-style:none;padding:0;margin:0}
 .footer-col a{display:inline-block;padding:7px 0;color:#AEB5CC;font-size:15px}
 .footer-col a:hover{color:#fff}
-.footer-mail{color:#22D3EE!important}
-.footer-bottom{max-width:1200px;margin:32px auto 0;padding:32px 32px 0;
-  border-top:1px solid var(--navy-line);display:flex;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;color:#AEB5CC;font-size:14px}
+.footer-bottom{max-width:1200px;margin:32px auto 0;color:#AEB5CC;font-size:14px}
 
 /* ---------- COOKIE BANNER ---------- */
 .cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;
@@ -430,7 +415,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   font:14px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .cookie-banner p{margin:0 0 4px;color:#CBD5E1}
-.cookie-banner a{color:#22D3EE}
+.cookie-banner a{color:#A9AEFF}
 .cookie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .cookie-accept{background:var(--grad);border:0;color:#fff;font-weight:600;
   border-radius:10px;padding:9px 18px}
@@ -440,7 +425,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 /* ---------- RESPONSIVE ---------- */
 /* Tablet 768–1030px: hamburger nav, 2-col grids */
 @media (min-width:768px) and (max-width:1030px){
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(2,1fr)}
+  .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(2,1fr)}
   .guide-grid{grid-template-columns:repeat(2,1fr)}
   .guide-featured{grid-column:span 2}
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -477,7 +462,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   .side{width:100%;border-left:0;border-top:1px solid var(--line)}
   .stage{min-height:280px;padding:12px}
   #cv{max-height:50vh}
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid,
+  .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid,
   .guide-grid,.steps,.compare-grid .grid{grid-template-columns:1fr}
   .guide-featured{grid-column:span 1}
   .privacy-points{grid-template-columns:1fr}
@@ -486,6 +471,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   .cta-inner{padding:48px 24px}
   .ba{grid-template-columns:1fr}
   .info-cols{grid-template-columns:1fr}
+  .site-footer{padding:48px 20px 32px}
   .footer-grid{gap:32px}
   #ed:not(.hidden)~#th-actions{display:flex;position:fixed;left:0;right:0;bottom:0;
     z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -496,7 +482,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 }
 /* Desktop 1031px+: 4-col grids (defaults above); hero side-by-side */
 @media (min-width:1031px){
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(4,1fr)}
+  .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(4,1fr)}
   .guide-grid{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
 }
@@ -538,9 +524,9 @@ details[open ] summary::after{transform:rotate(225deg)}
 .tool-panel h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
 .tool-panel>.sub{margin-bottom:20px}
 /* Dropzone (light version of .drop) */
-.tool-drop{border:2px dashed rgba(59,130,246,.45);border-radius:16px;padding:32px 16px;
+.tool-drop{border:2px dashed rgba(59,63,219,.45);border-radius:16px;padding:32px 16px;
   text-align:center;cursor:pointer;background:var(--surface-2);transition:border-color .2s,background .2s}
-.tool-drop:hover,.tool-drop.on{border-color:var(--accent-2);background:#EDEBFB}
+.tool-drop:hover,.tool-drop.on{border-color:var(--accent-2);background:#F1EEE7}
 .tool-drop b{display:block;margin-top:8px}
 .tool-ic{margin:0 auto 10px;width:64px;height:64px;border-radius:18px}
 .tool-ic svg{width:36px;height:36px}
@@ -645,7 +631,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 .note h2{font-size:24px;margin:0 0 12px}
 .note p{color:var(--mut);font-size:15px;line-height:1.65;margin:0 0 12px}
 .note p:last-child{margin-bottom:0}
-.tip{background:var(--accent-soft);border:1px solid #D9D4F7;border-radius:var(--r);padding:20px 24px;margin:24px 0}
+.tip{background:var(--accent-soft);border:1px solid #E7E2D9;border-radius:var(--r);padding:20px 24px;margin:24px 0}
 .tip p{margin:0;color:var(--mut);font-size:15px}
 .mailbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:25px;margin:0 0 24px}
 .mailbox a{font-size:19px;font-weight:600;color:var(--accent)}
@@ -665,41 +651,154 @@ section.cta:last-of-type{padding-bottom:0}
   .cols-3{grid-template-columns:1fr}
 }
 </style>
+<style>
+/* ===== REFERENCE OVERRIDES — Final_web.html (exact tokens) ===== */
+:root{--accent:#3B3FDB;--accent-2:#3B3FDB;--grad:#14161C;--mut:#5B6270}
+html{scroll-behavior:smooth}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3B3FDB;outline-offset:2px}
+/* SPA sinks: the editor JS writes into #info and toggles #home/#tp; they stay hidden on tool pages */
+#info,#home,#tp{display:none!important}
+/* header: static like the reference (no fixed bar, no border) */
+.site-header{position:relative;border-bottom:0}
+/* hero */
+.hero{padding:56px 0 104px}
+.hero-inner{align-items:center}
+.hero-copy{gap:26px}
+.hero .rf-h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:56px;line-height:1.06;letter-spacing:-.01em}
+/* sections */
+.rf-sec{padding:104px 0 0}
+.rf-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:680px}
+.rf-eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3B3FDB;font-weight:600}
+.rf-h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1}
+.rf-steps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:32px}
+.rf-steps li{flex:1 1 300px;display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:2px solid #14161C}
+.rf-steps .rf-st{color:#3B3FDB;font-weight:600;font-size:14px}
+.rf-steps h3{margin:0;font-size:22px}
+.rf-steps p{margin:0;color:#5B6270;font-size:16px;line-height:1.6}
+.rf-feat-sec{padding:104px 0;background:#F1EEE7;margin-top:104px}
+.rf-feat{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px}
+.rf-feat li{flex:1 1 250px;padding:26px;border-radius:18px;background:#FFFFFF;border:1px solid #E7E2D9}
+.rf-feat .rf-n{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;color:#3B3FDB}
+.rf-feat h3{margin:10px 0 8px;font-size:19px}
+.rf-feat p{margin:0;color:#5B6270;font-size:15px;line-height:1.6}
+.rf-uses-sec{position:relative;overflow:hidden;padding:104px 0;background:#0B0E1A;color:#fff}
+.rf-uses{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px}
+.rf-uses li{flex:1 1 250px;padding:26px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.rf-uses h3{margin:0 0 8px;font-size:19px}
+.rf-uses p{margin:0;color:#B9C0D6;font-size:15px;line-height:1.6}
+.rf-uses-sec .rf-eyebrow{color:#A9AEFF}
+.rf-rel{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px}
+.rf-rel li{flex:1 1 220px;display:flex}
+.rf-rel a{flex:1;padding:22px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E2D9;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.rf-rel strong{font-size:17px}
+.rf-rel .rf-d{font-size:14px;color:#5B6270}
+.rf-rel .rf-go{font-size:14px;font-weight:600;color:#3B3FDB}
+.rf-faq-in{max-width:820px;border-top:1px solid #E7E2D9}
+.rf-faq-in details{background:none;border:0;border-bottom:1px solid #E7E2D9;border-radius:0;padding:12px 0;margin-bottom:0}
+.rf-faq-in summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:600}
+.rf-faq-in summary::after{display:none}
+.rf-faq-in details p{margin:8px 0 12px;color:#5B6270;font-size:16px;line-height:1.65}
+.rf-cta-sec{position:relative;overflow:hidden;padding:120px 0;background:#0B0E1A;color:#fff;margin-top:104px}
+.rf-cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rf-cta-ov{position:absolute;inset:0;background:#0B0E1A;opacity:.25}
+.rf-cta-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+.rf-cta-h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:52px;line-height:1.05;max-width:760px}
+.rf-cta-in p{margin:0;color:#E3E6F6;font-size:18px}
+.rf-btn-w{background:#fff;color:#0B0E1A;border:1px solid #fff;font-weight:600;font-size:16px;min-height:48px;padding:0 26px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+/* footer bottom line */
+.rf-foot-p{max-width:1200px;margin:32px auto 0;padding:0 32px;color:#AEB5CC;font-size:14px}
+.rf-foot-p a{color:#AEB5CC}
+/* editor card */
+#ed{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:20px;gap:16px}
+#ed .tabs{padding:0;border-bottom:0;background:transparent;overflow:visible;flex-wrap:wrap}
+#ed .tabs button{min-height:44px;padding:0 14px;border-radius:10px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;border:0}
+#ed .tabs button.on{background:#14161C;color:#fff}
+#ed .stage{min-height:0;padding:0}
+#ed #empty{position:static;background:transparent}
+#ed #empty::before{display:none}
+#ed .empty-card{width:100%;max-width:none;min-height:200px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;padding:24px;gap:10px}
+#ed .empty-card .ic-t{width:auto;height:auto;background:transparent;color:#3B3FDB;margin-bottom:0}
+#ed .empty-card .ic-t svg{width:36px;height:36px}
+#ed .empty-card b{font-size:18px}
+#ed .empty-card .sub{font-size:14px;color:#5B6270}
+.rf-controls{display:flex;flex-direction:column;gap:14px}
+.rf-undo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rf-undo button{min-height:40px;padding:0 14px;border-radius:10px;background:#F1EEE7;border:0;font-weight:600;font-size:14px;color:#14161C}
+.rf-panel{display:flex;flex-direction:column;gap:14px}
+.rf-panel label{display:block;font-size:13px;color:#5B6270;font-weight:600}
+.rf-panel label.rf-check{display:flex;align-items:center;gap:8px;font-size:14px;color:#14161C;font-weight:400}
+.rf-panel .row button{min-height:44px;padding:0 14px;font-size:14px;border-radius:10px;background:#F1EEE7;border:0;font-weight:600;color:#14161C}
+.rf-panel input[type=text],.rf-panel select{width:100%;background:#F1EEE7;border:1px solid #E7E2D9;border-radius:10px;padding:0 14px;font-size:14px;min-height:44px}
+.rf-field{display:flex;flex-direction:column;gap:6px}
+.rf-lab{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#5B6270;font-weight:600}
+.rf-seg{display:flex;gap:4px;flex-wrap:wrap;background:#F1EEE7;border-radius:10px;padding:4px}
+.rf-seg button{flex:1 1 auto;min-height:40px;padding:0 12px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;white-space:nowrap;border:0;color:#14161C}
+.rf-seg button.on{background:#FFFFFF}
+.rf-box{min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid #E7E2D9;border-radius:10px;font-size:14px;color:#14161C;background:#fff}
+.rf-box input{border:0;background:transparent;padding:0;font-size:14px;width:100%;min-height:42px}
+.rf-box .rf-px{color:#5B6270;flex:none}
+.rf-whrow{display:flex;gap:14px;flex-wrap:wrap}
+.rf-whrow .rf-field{flex:1 1 200px}
+.rf-act{width:100%;min-height:48px;border-radius:12px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:16px;border:0;display:flex;align-items:center;justify-content:center;gap:8px}
+#ed #dl{width:100%}
+#ed input[type=range]{width:100%;min-height:44px}
+.rf-export{display:flex;flex-direction:column;gap:14px}
+.rf-export .stat{font-size:14px;color:#5B6270}
+/* cookie banner: reference tokens, no gradient, no cyan */
+.cookie-banner{background:#0B0E1A;border:1px solid rgba(255,255,255,.14);color:#F8FAFC}
+.cookie-banner p{color:#B9C0D6}
+.cookie-banner a{color:#A9AEFF}
+.cookie-accept{background:#fff;border:0;color:#0B0E1A;font-weight:600}
+.cookie-decline{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+#ld .bar{background:#3B3FDB}
+.nav-cta:hover{background:#F1EEE7}
+/* responsive: reference breakpoints */
+@media (min-width:768px) and (max-width:1030px){
+  .rf-sec{padding:80px 0 0}
+  .rf-feat-sec,.rf-uses-sec{padding:80px 0}
+  .rf-cta-sec{padding:96px 0}
+}
+@media (max-width:767px){
+  .hero{padding:32px 0 64px}
+  .hero-inner{gap:32px}
+  .hero .rf-h1{font-size:40px}
+  .rf-sec{padding:64px 0 0}
+  .rf-feat-sec,.rf-uses-sec{padding:64px 0}
+  .rf-cta-sec{padding:64px 0}
+  .rf-h2{font-size:34px}
+  .rf-cta-h2{font-size:40px}
+  .rf-foot-p{padding:0 20px}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhubs.pro/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolhubs.pro/tools"},{"@type":"ListItem","position":3,"name":"AI Eraser"}]}</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
-<!-- ToolHubs new-design header snippet (copy into each page).
-     Requires SHELL.css + the verbatim editor scripts (hamburger + cookie JS).
-     Nav uses data-home/data-go so the SPA view-switcher handles clicks:
-     data-go="tools-grid" scrolls to the homepage tools grid,
-     data-go="tools" opens the All Tools view (#tp). -->
 <header class="site-header"><div class="w">
-  <a href="/" class="logo" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
-    <a href="/#tools-grid" data-home data-go="tools-grid">Tools</a>
-    <a href="/#social-sizes" data-home data-go="social-sizes">Social sizes</a>
-    <a href="/#how-it-works" data-home data-go="how-it-works">How it works</a>
-    <a href="/#guides" data-home data-go="guides">Guides</a>
-    <a href="/#faq" data-home data-go="faq">FAQ</a>
+    <a href="/compress-image">Compress</a>
+    <a href="/resize-image">Resize</a>
+    <a href="/crop-image">Crop</a>
+    <a href="/remove-background">Remove BG</a>
+    <a href="/tools">All tools</a>
   </nav>
-  <button class="nav-cta" id="up" type="button">Upload image</button>
+  <button class="nav-cta" id="up" type="button">Open editor</button>
 </div></header>
-
+<main id="main">
 <section class="hero">
+  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="ai-eraser-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#1B1F52"/><stop offset=".75" stop-color="#5B50C8"/><stop offset="1" stop-color="#E9967A"/></linearGradient><radialGradient id="ai-eraser-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></radialGradient><linearGradient id="ai-eraser-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".92"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".35"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#ai-eraser-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#ai-eraser-hg)"/><circle cx="1040" cy="470" r="70" fill="#FFE3C7"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#ai-eraser-hv)"/></svg>
   <div class="w hero-inner">
     <div class="hero-copy">
-      <div class="crumb"><a href="/">Home</a> &rsaquo; AI Eraser</div>
-      <span class="hero-pill">Free &middot; No upload &middot; No signup</span>
-      <h1>AI Eraser: Remove Objects from Photos Free</h1>
-      
-      <p class="hero-sub">A stranger in the background, a bin in the corner, a power line across the sky — small things that spoil an otherwise good photo. Brush over the object and this tool fills the gap with colour sampled from the pixels around it, right in your browser.</p><p class="hero-sub">It is honest content-aware fill, not a generative AI model: it works beautifully on simple backgrounds and roughly on busy ones. No upload, no account, no watermark.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">AI Eraser</span></nav>
+      <h1 class="rf-h1">AI Eraser: Remove Objects from Photos Free</h1>
+      <p class="hero-sub">A stranger in the background, a bin in the corner, a power line across the sky — small things that spoil an otherwise good photo. Brush over the object and this tool fills the gap with colour sampled from the pixels around it, right in your browser.</p>      <p class="hero-sub">It is honest content-aware fill, not a generative AI model: it works beautifully on simple backgrounds and roughly on busy ones. No upload, no account, no watermark.</p>
       <div class="hero-actions">
-        <a class="btn" href="#erdrop">Erase an object now</a>
-        <a class="btn-ghost" href="/tools">Browse all tools</a>
+        <button class="btn" type="button" onclick="document.getElementById('erfile').click()">Erase an object now</button>
+        <a class="btn-ghost" href="/tools">All 11 tools</a>
       </div>
-      <ul class="trust-list"><li>No upload to any server</li><li>Free, no signup</li><li>Works on phone &amp; desktop</li></ul>
+      <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
     <div class="hero-side">
       <div class="card tool-panel">
@@ -712,38 +811,99 @@ section.cta:last-of-type{padding-bottom:0}
     </div>
   </div>
 </section>
-<main id="main">
-
-<section class="how-it-works"><div class="w">
-  <div class="sec-head"><span class="eyebrow">How it works</span><h2>How to erase an object</h2><p class="lead">Brush, erase, download — in your browser.</p></div>
-  <div class="grid steps four"><div class="card step"><span class="step-num">Step 1</span><h3>Upload your photo</h3><p>Drop the image on the box above, or click it to browse. JPG, PNG, WebP, AVIF and GIF all work.</p></div><div class="card step"><span class="step-num">Step 2</span><h3>Brush over the object</h3><p>Paint over the thing you want gone. The red marks show exactly what will be erased — use a bigger brush for large areas.</p></div><div class="card step"><span class="step-num">Step 3</span><h3>Press Erase</h3><p>The marked area is filled from the surrounding pixels and gently blended. Brush again and erase more if a trace is left.</p></div><div class="card step"><span class="step-num">Step 4</span><h3>Download it</h3><p>Save as WebP, JPEG, PNG or PDF. Use Undo if you do not like a result.</p></div></div>
+<section class="rf-sec" id="how-it-works"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to erase an object</h2></div>
+  <ol class="rf-steps">
+    <li><span class="rf-st">STEP 1</span><h3>Upload your photo</h3><p>Drop the image on the box above, or click it to browse. JPG, PNG, WebP, AVIF and GIF all work.</p></li>
+    <li><span class="rf-st">STEP 2</span><h3>Brush over the object</h3><p>Paint over the thing you want gone. The red marks show exactly what will be erased — use a bigger brush for large areas.</p></li>
+    <li><span class="rf-st">STEP 3</span><h3>Press Erase</h3><p>The marked area is filled from the surrounding pixels and gently blended. Brush again and erase more if a trace is left.</p></li>
+    <li><span class="rf-st">STEP 4</span><h3>Download it</h3><p>Save as WebP, JPEG, PNG or PDF. Use Undo if you do not like a result.</p></li>
+  </ol>
 </div></section>
-
-<section><div class="w prose"><h2>How the eraser fills the gap</h2><p>When you press Erase, the tool works from the edges of your brush mark inwards: each empty pixel takes the average colour of the filled pixels next to it, then the result is blended a little so no hard edge is left. That is why a mark on a blue sky becomes blue sky, and a mark on grass becomes grass — the fill is built from what is actually around it.</p><h2>Where it works best</h2><p>Simple, even backgrounds: sky, a plain wall, grass, sand, a road, a blurred background. Small objects — a sign, a wire, a speck of dirt — disappear almost invisibly. The bigger and busier the area, the rougher the result: the tool can only repeat nearby colour, it cannot guess what was hidden behind the object.</p><h2>What it cannot do</h2><p>It cannot rebuild a face, a hand or text that was covered up, and it cannot invent a pattern that is not next to the mark. If the object sits on a complex pattern, expect a soft smudge rather than a perfect repair. For those cases a server-side generative fill is the right tool — this one is the free, private, instant option for everyday clean-ups.</p></div></section>
-
-<section class="related"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Related tools</span><h2>Related tools</h2><p class="lead">More free tools that pair well with this one.</p></div>
-  <div class="grid tools-grid"><a class="card tool-card" href="/ai-enhance"><span class="ic-t" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>AI Enhance</h3><p>Sharpen and clean up the photo.</p></a><a class="card tool-card" href="/remove-background"><span class="ic-t" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Remove Background</h3><p>Cut the whole subject out.</p></a><a class="card tool-card" href="/image-to-text"><span class="ic-t" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Image to Text (OCR)</h3><p>Pull the text out of a photo.</p></a></div>
-  
+<section class="rf-feat-sec" id="features"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">Why ToolHubs</span><h2 class="rf-h2" id="features-h">A free, private way to erase an object</h2></div>
+  <ul class="rf-feat">
+    <li><span class="rf-n" aria-hidden="true">01</span><h3>Brush to mark</h3><p>Paint over the thing you want gone. The red marks show exactly what will be erased — use a bigger brush for large areas.</p></li>
+    <li><span class="rf-n" aria-hidden="true">02</span><h3>Neighbour-fill</h3><p>The tool works from the edges of your brush mark inwards: each empty pixel takes the average colour of the filled pixels next to it, then blends so no hard edge is left.</p></li>
+    <li><span class="rf-n" aria-hidden="true">03</span><h3>Undo up to 8 steps</h3><p>Press Undo to step back through your erases, or Clear marks to remove the red brush marks before erasing.</p></li>
+    <li><span class="rf-n" aria-hidden="true">04</span><h3>Private and free</h3><p>The whole job happens in your browser — no upload, no signup.</p></li>
+  </ul>
 </div></section>
-
-<section class="faq"><div class="w">
-  <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2><p class="lead">Straight answers about this exact job.</p></div>
-  <div class="faq-list"><details><summary>Is my photo uploaded to a server?</summary><p>No. The photo is read and edited in your browser. It never leaves your device — close the tab and it is gone.</p></details><details><summary>Is this a real AI model?</summary><p>No, and we say so plainly. The eraser fills the brushed area by sampling the colours of the surrounding pixels and blending them in. No neural network is downloaded, which is why it is instant and free — but it cannot rebuild a complex scene the way a server AI can.</p></details><details><summary>What backgrounds work best?</summary><p>Simple, even ones: sky, a plain wall, grass, sand, a road or a blurred background. Busy patterns, faces and text behind the object will show a smudge.</p></details><details><summary>Can I undo an erase?</summary><p>Yes. Press Undo to step back through your erases (up to 8 steps), or Clear marks to remove the red brush marks before erasing.</p></details><details><summary>What can I download?</summary><p>WebP, JPEG, PNG or a one-page PDF. WebP at quality 90 is a good default: small file, sharp result.</p></details></div>
+<section class="rf-uses-sec" id="use-cases">
+  <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1440 760"><defs><radialGradient id="ai-eraser-zg" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#3B3FDB" stop-opacity=".45"/><stop offset="1" stop-color="#3B3FDB" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="760" fill="url(#ai-eraser-zg)"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"><rect x="1010" y="70" width="220" height="220" rx="10"/><rect x="1270" y="40" width="120" height="213" rx="10" stroke-dasharray="8 7"/><rect x="1030" y="340" width="320" height="180" rx="10"/><rect x="1300" y="300" width="100" height="150" rx="10" stroke-dasharray="8 7"/><rect x="1040" y="560" width="200" height="160" rx="10" stroke-dasharray="8 7"/></g></svg>
+  <div class="w" style="position:relative">
+  <div class="rf-head"><span class="rf-eyebrow">Best for</span><h2 class="rf-h2" id="uses-h">What people use AI Eraser for</h2></div>
+  <ul class="rf-uses">
+    <li><h3>Signs and wires</h3><p>A sign, a wire or a speck of dirt disappears almost invisibly.</p></li>
+    <li><h3>Plain backgrounds</h3><p>Simple, even backgrounds: sky, a plain wall, grass, sand, a road or a blurred background.</p></li>
+    <li><h3>Small objects</h3><p>Small objects on plain backgrounds — the bigger and busier the area, the rougher the result.</p></li>
+    <li><h3>Everyday clean-ups</h3><p>The free, private, instant option for everyday clean-ups.</p></li>
+  </ul>
+  </div>
+</section>
+<section class="rf-sec" id="related"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">More tools</span><h2 class="rf-h2" id="related-h">Other free image tools</h2></div>
+  <ul class="rf-rel">
+    <li><a href="/ai-enhance"><strong>AI Enhance</strong><span class="rf-d">Sharpen and clean up the photo.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/remove-background"><strong>Remove background</strong><span class="rf-d">Cut out people, products and pets and save a transparent PNG.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/image-to-text"><strong>Image to Text (OCR)</strong><span class="rf-d">Pull the text out of a photo.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/compress-image"><strong>Compress image</strong><span class="rf-d">Reduce image file size right in your browser.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/resize-image"><strong>Resize image</strong><span class="rf-d">Set the width and height you need, or scale by percentage.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/crop-image"><strong>Crop image</strong><span class="rf-d">Drag a box over your photo, choose a ratio such as 1:1 or 16:9 and crop.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/convert-image-format"><strong>Convert image format</strong><span class="rf-d">Turn PNG into WebP or WebP into JPG with adjustable quality and a live size preview.</span><span class="rf-go">Open tool →</span></a></li>
+  </ul>
 </div></section>
-
-<section><div class="w">
-  <div class="cta">
-    <img class="cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach photo" loading="lazy">
-    <div class="cta-overlay" aria-hidden="true"></div>
-    <div class="cta-inner">
-      <span class="hero-pill">Free &middot; Private &middot; No signup</span>
-      <h2>Clean up that photo</h2>
-      <p>Brush, erase, download — no upload, no account.</p>
-      <div class="hero-actions"><a class="btn" href="#erdrop">Erase an object now</a></div>
-    </div>
+<section class="rf-sec" id="faq"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">AI Eraser: frequently asked questions</h2></div>
+  <div class="rf-faq-in">
+    <details><summary>Is my photo uploaded to a server?</summary><p>No. The photo is read and edited in your browser. It never leaves your device — close the tab and it is gone.</p></details>
+    <details><summary>Is this a real AI model?</summary><p>No, and we say so plainly. The eraser fills the brushed area by sampling the colours of the surrounding pixels and blending them in. No neural network is downloaded, which is why it is instant and free — but it cannot rebuild a complex scene the way a server AI can.</p></details>
+    <details><summary>What backgrounds work best?</summary><p>Simple, even ones: sky, a plain wall, grass, sand, a road or a blurred background. Busy patterns, faces and text behind the object will show a smudge.</p></details>
+    <details><summary>Can I undo an erase?</summary><p>Yes. Press Undo to step back through your erases (up to 8 steps), or Clear marks to remove the red brush marks before erasing.</p></details>
+    <details><summary>What can I download?</summary><p>WebP, JPEG, PNG or a one-page PDF. WebP at quality 90 is a good default: small file, sharp result.</p></details>
   </div>
 </div></section>
+<section class="rf-cta-sec" id="start">
+  <img class="rf-cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="" aria-hidden="true" loading="lazy">
+  <div class="rf-cta-ov" aria-hidden="true"></div>
+  <div class="w rf-cta-in">
+    <h2 class="rf-cta-h2" id="cta-h">Clean up that photo</h2>
+    <p>Brush, erase, download — no upload, no account.</p>
+    <button class="rf-btn-w" type="button" onclick="document.getElementById('erfile').click()">Erase an object now</button>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+  <div class="footer-brand">
+    <a class="logo" href="/" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+    <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a file.</p>
+    <p><a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></p>
+  </div>
+  <div class="footer-col"><h2>Tools</h2><ul>
+    <li><a href="/resize-image" data-t="resize">Resize image</a></li>
+    <li><a href="/compress-image" data-t="compress">Compress image</a></li>
+    <li><a href="/crop-image" data-t="crop">Crop image</a></li>
+    <li><a href="/remove-background" data-t="bg">Remove background</a></li>
+    <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
+  </ul></div>
+  <div class="footer-col"><h2>Company</h2><ul>
+    <li><a href="/guides">Guides</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/privacy-policy">Privacy Policy</a></li>
+    <li><a href="/terms">Terms</a></li>
+    <li><a href="/cookie-policy">Cookie Policy</a></li>
+  </ul></div>
+</div>
+<p class="footer-bottom">© 2026 ToolHubs. Built for fast, private image editing.</p></footer>
+<div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
+  <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
+  <div class="cookie-actions">
+    <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
+    <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
+  </div>
+</div>
 <script>
 
 (function(){var $=function(s){return document.querySelector(s)};
@@ -828,58 +988,6 @@ setTimeout(function(){URL.revokeObjectURL(a.href)},1000)},fmt,q)});
 })();
 
 </script>
-</main>
-<!-- ToolHubs new-design footer snippet (copy into each page).
-     Requires SHELL.css. Contact email is hello@toolhubs.pro — never a placeholder.
-     Tool links keep data-t so the SPA editor opens on that tool. -->
-<footer class="site-footer"><div class="w"><div class="footer-grid">
-  <div class="footer-brand">
-    <a class="logo" href="/" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
-    <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p>
-  </div>
-  <div class="footer-col"><h4>Tools</h4><ul>
-    <li><a href="/resize-image" data-t="resize">Resize image</a></li>
-    <li><a href="/compress-image" data-t="compress">Compress image</a></li>
-    <li><a href="/crop-image" data-t="crop">Crop image</a></li>
-    <li><a href="/remove-background" data-t="bg">Remove background</a></li>
-    <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
-    <li><a href="/ai-enhance">AI enhance</a></li>
-    <li><a href="/tools">All 11 tools &rarr;</a></li>
-  </ul></div>
-  <div class="footer-col"><h4>Explore</h4><ul>
-    <li><a href="/" data-home>Home</a></li>
-    <li><a href="/tools" data-home data-go="tools">All tools</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/contact">Contact</a></li>
-    <li><a href="/privacy-policy">Privacy Policy</a></li>
-    <li><a href="/terms">Terms</a></li>
-    <li><a href="/cookie-policy">Cookie Policy</a></li>
-  </ul></div>
-  <div class="footer-col"><h4>Guides</h4><ul>
-    <li><a href="/guides/compress-image-without-losing-quality">Compress without losing quality</a></li>
-    <li><a href="/guides/social-media-image-sizes-2026">Social media image sizes 2026</a></li>
-    <li><a href="/guides/webp-vs-jpeg-vs-png">WebP vs JPEG vs PNG</a></li>
-    <li><a href="/guides/remove-background-from-image-free">Remove background for free</a></li>
-  </ul></div>
-</div></div>
-<div class="footer-bottom">
-  <span>© 2026 ToolHubs. All rights reserved.</span>
-  <span>Contact: <a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></span>
-  <span>Built for fast, private image editing.</span>
-</div></footer>
-<!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
-     Place just before </body>. Shown only if localStorage has no
-     "toolhubs-cookie-choice" entry. -->
-<div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
-  <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
-  <div class="cookie-actions">
-    <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
-    <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
-  </div>
-</div>
-
-
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
 try{if(localStorage.getItem(KEY))return;}catch(e){return;}
@@ -889,7 +997,7 @@ document.getElementById('th-cookie-accept').addEventListener('click',function(){
 document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
 })();
 </script>
-<script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.classList.toggle('open',o);});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.classList.remove('open');}});})();</script>
+<script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.classList.toggle('open',o);});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();</script>
 <script>
 /* TH design: FAQ single-open + hamburger Escape + sticky actions */
 (function(){
@@ -900,10 +1008,8 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
 </script>
-
-
 <script>
-/* Header "Upload image" opens this page's file picker */
+/* Header "Open editor" opens this page's file picker */
 (function(){var b=document.getElementById('up'),d=document.getElementById('erdrop');
 if(!b||!d)return;b.addEventListener('click',function(){d.scrollIntoView({block:'center'});d.click();});})();
 </script>
