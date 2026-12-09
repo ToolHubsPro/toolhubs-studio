@@ -40,7 +40,7 @@ button:hover{border-color:var(--b)}
 /* ===== HEADER ===== */
 header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hh);background:#080B12e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px}
-.logo{font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center}.logo img{height:36px;width:36px;flex:none}
+.logo{font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center}.logo img{height:40px;width:auto;max-width:200px;flex:none}
 nav{display:flex;gap:4px;font-size:13px}nav a{padding:6px 12px;border-radius:99px;color:var(--m)}nav a:hover{color:var(--t);background:var(--p)}
 @media(max-width:800px){nav a:not(.keep){display:none}}
 /* ===== HERO (full viewport) ===== */
@@ -202,7 +202,7 @@ table{max-width:100%}
 <body>
 <a href="#main" class="skip">Skip to main content</a>
 <header><div class="w">
-  <a href="/" class="logo"><img src="/logo-icon.png" alt="ToolHubs" width="36" height="36" onerror="this.remove()">Tool<span class="grad">Hubs</span></a>
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" style="height:40px;width:auto;max-width:200px" onerror="this.remove()"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav aria-label="Main" id="mainNav">
     <a href="/" class="keep">Home</a>
@@ -223,7 +223,7 @@ table{max-width:100%}
 <div class="cat"><h2>Privacy</h2><p>Understand what happens to your images online.</p><div class="grid"><a class="card" href="/guides/are-online-image-editors-safe"><h3>Are Online Image Editors Safe? Why Browser-Only Processing Matters</h3><p>What upload-based editors do with your photos, and how to check.</p><span class="go">Read guide →</span></a></div></div>
 </div></main>
 <footer><div class="w"><div class="fg">
-  <div><a class="logo" href="/"><img src="/logo-icon.png" alt="ToolHubs" width="36" height="36" onerror="this.remove()">Tool<span class="grad">Hubs</span></a><p style="margin-top:10px;max-width:300px">Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p></div>
+  <div><a class="logo" href="/"><img src="/logo.png" alt="ToolHubs" style="height:40px;width:auto;max-width:200px" onerror="this.remove()"></a><p style="margin-top:10px;max-width:300px">Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p></div>
   <div><h4>Tools</h4><a href="/resize-image">Resize image</a><a href="/compress-image">Compress image</a><a href="/crop-image">Crop image</a><a href="/remove-background">Remove background</a><a href="/convert-image-format">Convert format</a><a href="/rotate-flip-image">Rotate &amp; flip</a><a href="/image-filters">Filters</a><a href="/add-watermark-to-image">Add watermark</a></div>
   <div><h4>Explore</h4><a href="/">Home</a><a href="/tools">All tools</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/cookie-policy">Cookie Policy</a></div>
   <div><h4>Good to know</h4><p>✓ Files stay on your device<br>✓ No account needed<br>✓ Works on phone and desktop<br>✓ Free to use</p></div>
