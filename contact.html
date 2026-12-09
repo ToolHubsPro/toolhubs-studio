@@ -82,7 +82,7 @@ header .w{min-height:var(--hh);padding-block:8px}
 .ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 details summary{list-style:none}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;float:right;margin-top:6px}
+details summary{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}details summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;margin-top:7px}
 details[open ] summary::after{transform:rotate(225deg)}
 table{display:block;overflow-x:auto;max-width:100%}
 .sticky-actions{display:none}
