@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- ===== SEO ===== -->
+<!-- ===== SEO (live values — do not change) ===== -->
 <title>ToolHubs: Free Online Image Tools (No Upload)</title>
 <meta name="description" content="Resize, compress, crop, convert and remove backgrounds from images free. Everything runs in your browser — your photos never leave your device.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0B0E1A">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ToolHubs: Free Online Image Tools (No Upload)">
@@ -26,646 +26,365 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!-- ===== STRUCTURED DATA ===== -->
+<!-- ===== STRUCTURED DATA (live values — do not change) ===== -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"ToolHubs","url":"https://toolhubs.pro/","logo":"https://toolhubs.pro/logo.png"},{"@type":"WebSite","name":"ToolHubs","url":"https://toolhubs.pro/"},{"@type":"WebApplication","name":"ToolHubs","url":"https://toolhubs.pro/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your images are processed on your device and are not uploaded to our servers. The AI background remover downloads its model to your device, but your image itself is not uploaded."}},{"@type":"Question","name":"How do I compress an image without losing quality?","acceptedAnswer":{"@type":"Answer","text":"Export as WebP or JPEG and lower the quality slider a little. Around 75–85% usually looks the same while the file gets much smaller."}},{"@type":"Question","name":"Which formats can I export?","acceptedAnswer":{"@type":"Answer","text":"WebP, JPEG and PNG. You can upload JPG, PNG, WebP, AVIF and GIF. Use PNG or WebP to keep a transparent background."}},{"@type":"Question","name":"Does the background remover work on real photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. The AI mode handles people, products and animals. It works best on clear subjects; fine hair, glass and similar colours may need manual cleanup."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no upload limit, because ToolHubs is private by design. Very large images depend on your device memory and may be slow on older phones or computers."}},{"@type":"Question","name":"Is ToolHubs free?","acceptedAnswer":{"@type":"Answer","text":"Yes, every tool is free to use with no signup and no account needed."}},{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. ToolHubs runs entirely in your browser on phones and desktops, so there is nothing to download and no software to update."}},{"@type":"Question","name":"What image sizes should I use for social media?","acceptedAnswer":{"@type":"Answer","text":"The presets built into ToolHubs cover the common sizes for Instagram, YouTube, Facebook, X, LinkedIn, Pinterest and WhatsApp. See the full list in the social media image sizes guide for 2026 (https://toolhubs.pro/guides/social-media-image-sizes-2026)."}},{"@type":"Question","name":"Can I edit the same image with more than one tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload once, then switch between the eight tools in the editor — resize, compress, crop, rotate, filters, watermark, background removal and format conversion."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap">
 <style>
 /* ==========================================================================
-   ToolHubs — SHELL.css (canonical design system, new design)
-   Light theme #FAF8F4 · dark navy #0B0E1A sections · Inter body,
-   Instrument Serif headings. Named classes only — no inline styles.
-   Breakpoints: mobile max-width 767px · tablet 768–1030px · desktop 1031px+
-   Hamburger menu on mobile + tablet (<=1030px).
-   This file is the single source of truth for the redesign. Other agents:
-   copy these classes; do not invent new layout class names without adding
-   them here first.
+   ToolHubs homepage — reference design tokens.
+   bg #FAF8F4 · ink #14161C · muted #5B6270 · navy #0B0E1A · footer #080A14
+   beige #F1EEE7 · hairline #E7E2D9 · accent #3B3FDB · navy muted #B9C0D6
+   navy secondary #E6E9F5 · footer grey #AEB5CC · light accent #A9AEFF
+   dashed #BDB6A8. Inter 400/600/700 + Instrument Serif 400 only.
+   Breakpoints: mobile max-width 767px · tablet 768-1030px · desktop 1031px+
    ========================================================================== */
-
-/* ---------- TOKENS ---------- */
 :root{
-  --bg:#FAF8F4;            /* page background (light warm off-white) */
-  --surface:#FFFFFF;       /* cards */
-  --surface-2:#F1EEE7;     /* soft beige panels */
-  --ink:#14161C;           /* main text */
-  --mut:#5B5F6B;           /* muted text */
-  --line:#E7E2D9;          /* hairline borders */
-  --navy:#0B0E1A;          /* dark sections / header / hero */
-  --navy-2:#080A14;        /* footer */
-  --navy-ink:#FFFFFF;
-  --navy-mut:#B9C0D6;
-  --navy-line:rgba(255,255,255,.14);
-  --accent:#4F46E5;        /* primary accent (indigo) */
-  --accent-2:#3B82F6;
-  --accent-soft:#EDEBFB;
-  --grad:linear-gradient(90deg,#3B82F6,#8B5CF6);
-  --hh:76px;               /* fixed header height */
-  --r:16px;                /* card radius */
-  --r-lg:24px;
-  --shadow:0 10px 30px rgba(20,22,28,.08);
-  --shadow-lg:0 30px 80px rgba(0,0,0,.45);
-  /* Editor-compat aliases (the verbatim editor HTML/JS uses these vars) */
-  --p:#FFFFFF; --p2:#F1EEE7; --bd:#E7E2D9; --t:#14161C; --m:#5B5F6B;
-  --c:#4F46E5; --b:#3B82F6; --pu:#8B5CF6;
-  --accent:#4F46E5; --muted:#5B5F6B; --surface-2:#F1EEE7;
+  --bg:#FAF8F4; --surface:#FFFFFF; --surface-2:#F1EEE7; --ink:#14161C; --mut:#5B6270;
+  --line:#E7E2D9; --navy:#0B0E1A; --navy-2:#080A14; --navy-mut:#B9C0D6; --navy-2nd:#E6E9F5;
+  --accent:#3B3FDB; --accent-light:#A9AEFF; --foot-grey:#AEB5CC; --dash:#BDB6A8;
+  --hh:76px; --r:16px; --r-lg:24px; --shadow-lg:0 30px 80px rgba(0,0,0,.45);
+  /* Editor aliases (the verbatim editor markup uses these vars) */
+  --p:#FFFFFF; --p2:#F1EEE7; --bd:#E7E2D9; --t:#14161C; --m:#5B6270; --c:#3B3FDB; --b:#3B3FDB;
 }
-
-/* ---------- BASE ---------- */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);overflow-x:hidden;
-  font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden;font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--surface);
-  border-radius:12px;padding:15px 30px}
-button:hover{border-color:var(--accent-2)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3B3FDB;outline-offset:2px}
 img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto}
 .w{max-width:1200px;margin:0 auto;padding:0 32px}
 .hidden{display:none!important}
-.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;
-  padding:10px 16px;border-radius:0 0 10px 0;z-index:200}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:200}
 .skip:focus{left:0}
-h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;
-  line-height:1.05;letter-spacing:-.01em}
-h2{font-size:clamp(34px,4.5vw,52px)}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:46px;line-height:1.1}
 h3{font-size:21px;line-height:1.3}
-.eyebrow{display:block;font:700 12px/1 'Inter',system-ui,sans-serif;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.sec-head{max-width:640px;margin-bottom:32px}
-.lead{color:var(--mut);font-size:18px;line-height:1.65;margin-top:14px}
-section{padding:104px 0 0}
-section:last-of-type{padding-bottom:104px}
-.btn{background:var(--grad);border:0;color:#fff;font-weight:600;padding:15px 30px;
-  border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{border-color:transparent;filter:brightness(1.08)}
-.btn-ghost{background:transparent;border:1px solid var(--line);font-weight:600;
-  padding:15px 30px;border-radius:12px;display:inline-flex;align-items:center;gap:8px}
-.go{color:var(--accent);font-weight:600;font-size:16px;text-transform:uppercase;
-  letter-spacing:.02em}
-.grid{display:grid;gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-  padding:25px;transition:transform .2s,border-color .2s}
-a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY(-2px)}
-.card h3{margin-bottom:10px}
-.card p{color:var(--mut);font-size:15px;line-height:1.6}
-.ic-t{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
-  background:var(--accent-soft);color:var(--accent);flex:none;margin-bottom:20px}
-.ic-t svg{width:24px;height:24px}
-.sub{color:var(--mut)}
+section[id],main[id]{scroll-margin-top:16px}
 
-/* ---------- HEADER ---------- */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hh);
-  background:var(--navy);color:var(--navy-ink);border-bottom:1px solid var(--navy-line)}
-.site-header .w{display:flex;align-items:center;justify-content:space-between;
-  height:100%;gap:16px}
+/* ---------- BUTTONS (solid only, no gradients) ---------- */
+.btn-light{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;background:#fff;color:#0B0E1A;border:1px solid #fff;font-weight:600;font-size:16px}
+.btn-ghost-light{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);font-weight:600;font-size:16px}
+.btn-dark{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;background:#14161C;color:#fff;border:1px solid #14161C;font-weight:600;font-size:16px}
+.btn{background:#14161C;border:1px solid #14161C;color:#fff;font-weight:600;padding:15px 30px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.3)}
+.btn-ghost{background:transparent;border:1px solid var(--line);font-weight:600;padding:15px 30px;border-radius:12px;display:inline-flex;align-items:center;gap:8px}
+
+/* ---------- SECTION SHELL ---------- */
+.sec{padding:104px 32px 0}
+.sec-band{padding:104px 32px;margin-top:104px}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:680px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3B3FDB;font-weight:600}
+.sec-head h2{margin:0}
+.sec-head p{font-size:17px;line-height:1.65;color:#5B6270;margin:0}
+.sec-head.light .eyebrow{color:#A9AEFF}
+.sec-head.light h2{color:#fff}
+.sec-head.light p{color:#B9C0D6}
+
+/* ---------- HEADER (static, not fixed) ---------- */
+.site-header{position:relative;z-index:50;background:var(--navy);color:#fff}
+.header-inner{max-width:1200px;margin:0 auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 32px}
 .logo{display:flex;align-items:center;flex:none}
 .logo img{width:200px;height:auto}
-.main-nav{display:flex;gap:4px;align-items:center}
-.main-nav a{padding:12px 14px;border-radius:99px;color:#E6E9F5;font-size:15px;white-space:nowrap}
-.main-nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.nav-cta{background:#fff;color:var(--navy);border:1px solid #fff;font-weight:600;
-  font-size:15px;padding:0 26px;min-height:48px;border-radius:12px;white-space:nowrap}
-.nav-cta:hover{background:#EDEBFB}
-.ham{display:none;flex-direction:column;gap:5px;background:transparent;
-  border:1px solid var(--navy-line);border-radius:10px;padding:12px;min-height:44px}
-.ham span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
-  transition:transform .2s,opacity .2s}
+.main-nav{display:flex;flex-wrap:wrap}
+.main-nav a{padding:12px 14px;color:#E6E9F5;font-size:15px;white-space:nowrap}
+.main-nav a:hover{color:#fff}
+.nav-cta{background:#fff;color:var(--navy);border:1px solid #fff;font-weight:600;font-size:16px;padding:0 26px;min-height:48px;border-radius:12px;white-space:nowrap}
+.ham{display:none;flex-direction:column;gap:5px;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px;min-height:44px}
+.ham span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
 .ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .ham.open span:nth-child(2){opacity:0}
 .ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;
-  padding:calc(var(--hh) + 56px) 0 112px}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:72px 32px 112px}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-inner{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.hero-inner{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:28px}
-.hero-pill{align-self:flex-start;padding:8px 14px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
-  color:#E6E9F5;font-size:14px}
-.hero h1{font-size:clamp(40px,5.2vw,64px)}
+.hero h1{font-size:64px;line-height:1.04}
 .hero-sub{font-size:19px;line-height:1.65;color:var(--navy-mut);max-width:520px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-actions .btn{background:#fff;color:var(--navy);border:1px solid #fff}
-.hero-actions .btn-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
-.hero-actions .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .trust-list{list-style:none;padding:0;display:flex;gap:10px;flex-wrap:wrap}
-.trust-list li{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.08);color:#E6E9F5;font-size:14px}
+.trust-list li{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#E6E9F5;font-size:14px}
 .hero-side{flex:1 1 520px;min-width:0}
-.hero-shot{position:relative}
-.hero-shot img{width:100%;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
-.crop-frame{position:absolute;inset:24px;border:2px dashed rgba(255,255,255,.75);
-  border-radius:8px;pointer-events:none}
-.crop-frame i{position:absolute;width:18px;height:18px;border:3px solid #fff}
-.crop-frame i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0}
-.crop-frame i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0}
-.crop-frame i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0}
-.crop-frame i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0}
-.hero-shot figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-size:14px;color:var(--navy-mut);margin-top:12px}
-.hero-shot figcaption b{color:#fff}
 
-/* ---------- HERO DROPZONE ---------- */
-.drop{border:2px dashed rgba(59,130,246,.4);border-radius:20px;padding:44px 24px;
-  text-align:center;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:.2s}
-.drop:hover,.drop.on{border-color:#fff;background:rgba(255,255,255,.12)}
-.drop b{display:block;font-size:19px;margin:8px 0 4px}
-.drop small{color:var(--navy-mut)}
-.drop.slim{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 20px;
-  margin-top:22px;border-radius:16px}
-.drop.slim b{margin:0;font-size:15px}
-.drop.slim .drop-ic{font-size:30px;display:inline-flex;flex:none}
-
-/* ---------- HERO EDITOR (live #ed SPA, reskinned light) ---------- */
-.hero-editor{background:var(--surface);color:var(--ink);border:1px solid var(--line);
-  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
-/* Hide the hero photo + dropzone while the editor is open (pure CSS, JS untouched) */
-#ed:not(.hidden) ~ .hero-shot,
-#ed:not(.hidden) ~ .drop{display:none}
-#ed{min-height:0;display:flex;flex-direction:column}
+/* ---------- HERO EDITOR (live #ed SPA, styled as the reference editor card) ---------- */
+.hero-editor{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:16px}
+#ed{min-height:0}
 #ed .main{display:flex;flex:1;min-height:0}
-.tabs{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;background:var(--surface);
-  border-bottom:1px solid var(--line);align-items:center}
-.tabs button{white-space:nowrap;font-size:13px;padding:8px 14px;background:var(--surface-2);
-  border:1px solid var(--line);border-radius:10px}
-.tabs button.on{border-color:var(--accent-2);color:var(--accent);background:#3B82F633}
-.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;
-  overflow:auto;min-height:340px;min-width:0;
-  background:repeating-conic-gradient(#E9E6DE 0 25%,#FAF8F4 0 50%) 0 0/20px 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1 1 auto;white-space:nowrap;font-size:14px;font-weight:600;padding:0 16px;min-height:44px;background:var(--surface-2);border:1px solid transparent;border-radius:10px;color:var(--ink)}
+.tabs button.on{background:#14161C;color:#fff}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;min-height:340px;min-width:0;background:repeating-conic-gradient(#E9E6DE 0 25%,#FAF8F4 0 50%) 0 0/20px 20px}
+/* Empty state: sidebar hidden, stage is the reference dashed dropzone */
+#ed:has(#empty:not(.hidden)) .stage{min-height:240px}
+#ed:has(#empty:not(.hidden)) .side{display:none}
 #box{position:relative;line-height:0;touch-action:none}
 #cv{max-width:100%;max-height:62vh;display:block;border:1px solid var(--line);background:#fff}
-#sel{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(11,14,26,.55);
-  pointer-events:auto;cursor:move;touch-action:none}
-#sel i{position:absolute;width:18px;height:18px;background:var(--accent);
-  border:2px solid #fff;border-radius:4px}
+#sel{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(11,14,26,.55);pointer-events:auto;cursor:move;touch-action:none}
+#sel i{position:absolute;width:18px;height:18px;background:var(--accent);border:2px solid #fff;border-radius:4px}
 #sel [data-h=nw]{left:-10px;top:-10px;cursor:nwse-resize}
 #sel [data-h=ne]{right:-10px;top:-10px;cursor:nesw-resize}
 #sel [data-h=sw]{left:-10px;bottom:-10px;cursor:nesw-resize}
 #sel [data-h=se]{right:-10px;bottom:-10px;cursor:nwse-resize}
-#pk{position:absolute;width:22px;height:22px;border:2px solid #fff;border-radius:50%;
-  box-shadow:0 0 0 2px #000,0 0 12px #000;transform:translate(-50%,-50%);pointer-events:none}
-.side{width:340px;background:var(--surface);border-left:1px solid var(--line);
-  padding:18px;display:flex;flex-direction:column;gap:16px}
+#pk{position:absolute;width:22px;height:22px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000,0 0 12px #000;transform:translate(-50%,-50%);pointer-events:none}
+.side{width:340px;background:var(--surface);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}
 .side label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
-.side input[type=number],.side input[type=text],.side select{width:100%;
-  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
-  padding:7px 10px;font-size:16px;min-height:48px}
+.side input[type=number],.side input[type=text],.side select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:16px;min-height:48px}
 .side .row{flex-wrap:wrap}
 .side .row button{padding:12px 14px}
-.side button.on{border-color:var(--accent-2);color:var(--accent);background:#3B82F633}
+.side button:not(.btn){background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.side button.on{border-color:#14161C;color:#fff;background:#14161C}
 .row{display:flex;gap:8px}
 .row>*{flex:1;white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
+input[type=range]{width:100%;accent-color:#3B3FDB;min-height:0}
 .hint{font-size:13px;color:var(--mut)}
-#empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:12px;background:var(--bg);z-index:5;line-height:1.6}
-#empty::before{content:"";position:absolute;inset:0;
-  background:url(/editor-bg.webp) center/cover no-repeat;opacity:.12;pointer-events:none}
-#empty>*{position:relative;z-index:1}
-.empty-card{max-width:440px;width:100%;border:2px dashed rgba(59,130,246,.4);
-  border-radius:20px;padding:40px 28px;display:flex;flex-direction:column;
-  align-items:center;gap:12px;background:var(--surface);text-align:center}
-.empty-card .fmt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.empty-card .fmt span{font-size:12px;font-weight:600;color:var(--mut);
-  border:1px solid var(--line);border-radius:99px;padding:4px 10px}
-.fmts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.fmts span{font-size:11px;padding:3px 10px;border-radius:99px;background:var(--bg);
-  border:1px solid var(--line);color:var(--mut)}
+#empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);z-index:5;line-height:1.6;border:1.5px dashed #BDB6A8;border-radius:16px;padding:24px;text-align:center;cursor:pointer}
+#empty strong{font-size:18px}
+#empty .empty-sub{color:#5B6270;font-size:14px}
+#empty.on{border-color:#3B3FDB;background:#fff}
+.cs{font-size:15px}
 .csn{display:flex;justify-content:center;gap:10px;align-items:baseline;font-size:15px;margin-bottom:8px}
 .csn b{font-size:22px}
 .csn i{font-style:normal}
+.csb{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:8px 0}
+.csb em{display:block;height:8px;border-radius:99px}
 .stat{font-size:14px;color:var(--mut)}
-.sticky-actions{display:none}
+/* Reference bottom row: format segmented control + quality slider */
+.ed-foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.fmt-seg{flex:1 1 200px;display:flex;gap:4px;background:#F1EEE7;border-radius:10px;padding:4px}
+.fmt-seg button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C}
+.fmt-seg button.on{background:#fff}
+.ed-q{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5B6270}
+.ed-q input[type=range]{width:100%;min-height:44px}
 
 /* ---------- LOADER ---------- */
-#ld{position:fixed;inset:0;z-index:100;background:rgba(11,14,26,.85);
-  backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:14px;color:var(--navy-mut)}
-#ld .bar{position:absolute;top:0;left:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--pu));animation:ldbar .5s ease-out forwards}
+#ld{position:fixed;inset:0;z-index:100;background:rgba(11,14,26,.85);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--navy-mut)}
+#ld .bar{position:absolute;top:0;left:0;height:3px;background:#3B3FDB;animation:ldbar .5s ease-out forwards}
 @keyframes ldbar{from{width:0}to{width:100%}}
-.spin{width:44px;height:44px;border:3px solid var(--line);border-top-color:var(--accent);
-  border-radius:50%;animation:spin .8s linear infinite}
+.spin{width:44px;height:44px;border:3px solid var(--line);border-top-color:#3B3FDB;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- COMPARE / BEFORE-AFTER ---------- */
-.compare .sec-head{margin-bottom:28px}
-.compare-slider{position:relative;border-radius:var(--r-lg);overflow:hidden;
-  border:1px solid var(--line);background:#fff;touch-action:none;user-select:none}
-.compare-slider img{display:block;width:100%;height:auto;pointer-events:none}
+/* ---------- COMPARE ---------- */
+.compare-flex{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.compare-copy{flex:1 1 380px;display:flex;flex-direction:column;gap:24px}
+.compare-media{flex:1 1 480px;min-width:0}
+.compare-slider{position:relative;border-radius:22px;overflow:hidden;background:#fff;touch-action:none;user-select:none;box-shadow:0 24px 60px rgba(20,22,28,.14);aspect-ratio:8/5}
+.compare-slider img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .compare-after{width:100%}
-.compare-before{position:absolute;inset:0;overflow:hidden;
-  clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.compare-before{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
 .compare-before img{width:100%;height:100%;object-fit:cover}
-.compare-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);
-  width:2px;background:#fff;transform:translateX(-50%);pointer-events:none}
-.compare-handle::after{content:"";position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
-  background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314161C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18-6-6 6-6'/%3E%3Cpath d='m15 6 6 6-6 6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:center;background-size:24px}
-.compare-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;
-  margin:0;appearance:none;-webkit-appearance:none}
-.compare-tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;
-  background:rgba(11,14,26,.75);color:#fff;font-size:13px;font-weight:600;pointer-events:none}
-.tag-before{left:14px}
-.tag-after{right:14px}
-.compare-caption{margin-top:20px}
-.compare-caption h3{margin-bottom:8px}
-.compare-caption p{color:var(--mut);margin-bottom:12px}
-.compare-grid{margin-top:28px}
-.compare-grid .grid{grid-template-columns:1fr 1fr}
-.compare-card figure{margin:0}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ba figure{margin:0}
-.ba img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
-.ba figcaption{font-size:13px;color:var(--mut);margin-top:10px}
-.ba figcaption b{color:var(--ink)}
-.checker{background:repeating-conic-gradient(#E9E6DE 0 25%,#fff 0 50%) 0 0/16px 16px;
-  border-radius:12px}
+.compare-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.compare-handle::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314161C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18-6-6 6-6'/%3E%3Cpath d='m15 6 6 6-6 6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:24px}
+.compare-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;appearance:none;-webkit-appearance:none}
+.compare-tag{position:absolute;bottom:16px;padding:8px 12px;border-radius:999px;background:#0B0E1A;color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.tag-before{left:16px}
+.tag-after{right:16px}
+.compare-note{margin:12px 4px 0;color:#5B6270;font-size:13px}
 
 /* ---------- TOOLS GRID ---------- */
-.tools-grid{grid-template-columns:repeat(4,1fr)}
-.tool-card{position:relative}
-.tool-num{position:absolute;top:20px;right:22px;font-family:'Instrument Serif',Georgia,serif;
-  font-size:28px;color:var(--line)}
-.tool-card .go{display:inline-block;margin-top:14px}
-.tools-more{margin-top:26px;text-align:center}
+.tools-list{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:0;padding:0}
+.tools-list li{flex:1 1 260px;display:flex}
+.tools-list .tool-card{flex:1;box-sizing:border-box;min-height:200px;padding:26px;border-radius:18px;background:#fff;border:1px solid #E7E2D9;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.tools-list .tool-num{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;color:#3B3FDB}
+.tools-list .tool-card h3{margin:0 0 8px;font-size:19px}
+.tools-list .tool-desc{display:block;font-size:15px;line-height:1.55;color:#5B6270}
+.tool-link{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:#3B3FDB}
 
-/* ---------- SOCIAL SIZES ---------- */
-.social-sizes .sec-head{margin-bottom:28px}
-.size-grid{grid-template-columns:repeat(4,1fr)}
-.sz{position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  gap:3px;text-align:left;padding:18px;border-radius:var(--r)}
-.sz:hover{transform:translateY(-3px)}
+/* ---------- SOCIAL SIZES (navy band) ---------- */
+.social-sec{position:relative;overflow:hidden;background:#0B0E1A;color:#fff}
+.social-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.size-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sz{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff}
+.sz:hover{background:rgba(255,255,255,.1)}
 .sz .ic{width:42px;height:42px;border-radius:12px;display:block;margin-bottom:8px}
-.sz .ic svg{width:42px;height:42px;display:block;border-radius:11px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.sz .rt{position:absolute;top:18px;right:18px;height:34px;border:2px solid var(--mut);
-  border-radius:4px;opacity:.55}
+.sz .ic svg{width:42px;height:42px;display:block;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.sz .rt{position:absolute;top:18px;right:18px;height:34px;border:2px solid rgba(255,255,255,.55);border-radius:4px}
 .sz b{font-size:15px}
-.sz small{color:var(--mut);font-size:13px}
-/* ratio preview widths (height fixed 34px) */
-.rt-1-1{width:34px}.rt-9-16{width:19px}.rt-16-9{width:60px}.rt-1-91-1{width:65px}
-.rt-2-3{width:23px}.rt-1200-627{width:65px}
-.sizes-details{background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:14px 18px;margin-top:16px}
-.size-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;table-layout:fixed}
-.size-table th,.size-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-.size-table th{font-weight:600}
-.table-scroll{overflow-x:auto}
-.sizes-note{margin-top:14px;color:var(--mut);font-size:15px}
+.sz small{color:#B9C0D6;font-size:13px}
+.rt-1-1{width:34px}.rt-9-16{width:19px}.rt-16-9{width:60px}.rt-1-91-1{width:65px}.rt-2-3{width:23px}.rt-1200-627{width:65px}
+.size-panel{overflow-x:auto;max-width:800px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;margin-top:16px}
+.size-table{width:100%;min-width:560px;border-collapse:collapse;font-size:16px}
+.size-table caption{text-align:left;padding:18px 20px;color:#B9C0D6;font-size:14px}
+.size-table th,.size-table td{text-align:left;padding:18px 20px;border-top:1px solid rgba(255,255,255,.12)}
+.size-table thead th{padding:12px 20px;font-size:13px;color:#B9C0D6;border-top:0}
+.size-table tbody th{font-weight:600}
+.size-table td.size{font-weight:600;white-space:nowrap}
+.size-table tbody tr{cursor:pointer}
+.size-table tbody tr:hover{background:rgba(255,255,255,.05)}
 
 /* ---------- HOW IT WORKS ---------- */
-.how-it-works .sec-head{margin-bottom:32px}
-.steps{grid-template-columns:repeat(3,1fr)}
-.step-num{font-family:'Instrument Serif',Georgia,serif;font-size:15px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:12px}
-.step h3{margin-bottom:8px}
-.step p{color:var(--mut);font-size:15px}
-.step .step-img{border-radius:12px;margin-bottom:16px;width:100%}
-.step-note{display:block;font-size:13px;color:var(--mut);margin-top:10px}
-section[id],main[id]{scroll-margin-top:calc(var(--hh) + 16px)}
+.steps-list{display:flex;flex-wrap:wrap;gap:32px;list-style:none;margin:0;padding:0}
+.steps-list li{flex:1 1 300px;display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:2px solid #14161C}
+.step-kicker{color:#3B3FDB;font-weight:600;font-size:14px}
+.steps-list h3{margin:0;font-size:22px}
+.steps-list p{margin:0;color:#5B6270;font-size:16px;line-height:1.6}
 
 /* ---------- PRIVACY ---------- */
-.privacy-card{background:var(--navy);color:#fff;border-radius:var(--r-lg);
-  padding:56px}
-.privacy-card h2{margin-bottom:14px}
-.privacy-card .lead{color:var(--navy-mut)}
-.privacy-points{list-style:none;padding:0;margin-top:28px;display:grid;
-  grid-template-columns:1fr 1fr;gap:12px 32px}
-.privacy-points li{display:flex;gap:10px;align-items:flex-start;color:#E6E9F5;font-size:15px}
-.privacy-points li::before{content:"";flex:0 0 auto;width:20px;height:20px;margin-top:2px;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")}
-.privacy-grid{margin-top:28px}
-.privacy-grid .grid{grid-template-columns:repeat(4,1fr)}
-.privacy-grid .card{background:rgba(255,255,255,.06);border-color:var(--navy-line)}
-.privacy-grid .card h3{color:#fff;font-size:18px}
-.privacy-grid .card p{color:var(--navy-mut)}
+.privacy-panel{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:48px;align-items:center;background:#0B0E1A;color:#fff;border-radius:28px;padding:56px}
+.privacy-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.privacy-copy{position:relative;flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
+.privacy-copy .eyebrow{color:#A9AEFF}
+.privacy-copy h2{margin:0;color:#fff}
+.privacy-copy p{margin:0;font-size:17px;line-height:1.65;color:#B9C0D6}
+.privacy-list{position:relative;flex:1 1 300px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:17px}
 
 /* ---------- USE CASES ---------- */
-.use-cases .sec-head{margin-bottom:32px}
-.use-grid{grid-template-columns:repeat(4,1fr)}
-.use-case-card{padding:0;overflow:hidden}
-.use-case-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.use-case-card .use-body{padding:22px 25px 25px}
-.use-case-card h3{font-size:20px;margin-bottom:8px}
-.use-case-card p{color:var(--mut);font-size:15px}
+.use-list{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:0;padding:0}
+.use-list li{flex:1 1 260px;padding:26px;border-radius:18px;background:#F1EEE7}
+.use-list h3{margin:0 0 8px;font-size:18px}
+.use-list p{margin:0;color:#5B6270;font-size:15px;line-height:1.6}
 
-/* ---------- GUIDES ---------- */
-.guides{background:var(--surface-2);padding:104px 0}
-.guides .sec-head{margin-bottom:32px}
-.guide-grid{grid-template-columns:repeat(3,1fr)}
-.guide-card{padding:0;overflow:hidden;display:block}
-.guide-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.guide-card .guide-body{padding:22px 25px 25px}
-.g-tag{font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-.g-time{font-size:13px;color:var(--mut)}
-.guide-meta{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.guide-card h3{font-size:21px;margin-bottom:8px}
-.guide-card p{color:var(--mut);font-size:15px;margin-bottom:14px}
-.guide-featured{grid-column:span 2}
-.guide-featured .guide-body{padding:28px}
+/* ---------- GUIDES (beige band) ---------- */
+.guides-sec{background:#F1EEE7}
+.guides-top{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:20px}
+.g-feat{flex:2 1 520px;display:flex}
+.g-feat-card{flex:1;background:#0B0E1A;color:#fff;border-radius:22px;overflow:hidden}
+.g-feat-card a{color:inherit;display:flex;flex-direction:column;height:100%}
+.g-feat-img{aspect-ratio:16/9;overflow:hidden}
+.g-feat-img img{width:100%;height:100%;object-fit:cover}
+.g-feat-body{padding:32px;display:flex;flex-direction:column;gap:14px}
+.g-feat-body h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:38px;line-height:1.1}
+.g-feat-body p{margin:0;color:#B9C0D6;font-size:17px;line-height:1.6}
+.g-tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#3B3FDB;font-weight:600}
+.g-tag.light{color:#A9AEFF}
+.g-more{font-weight:600;color:#fff}
+.g-side{flex:1 1 320px;display:flex;flex-direction:column;gap:20px}
+.g-horiz{flex:1;background:#fff;border:1px solid #E7E2D9;border-radius:18px;overflow:hidden}
+.g-horiz a{color:inherit;display:flex;height:100%;min-height:150px}
+.g-thumb{flex:0 0 140px;overflow:hidden}
+.g-thumb img{width:100%;height:100%;object-fit:cover}
+.g-horiz-body{padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.g-horiz-body h3{margin:0;font-size:18px;line-height:1.3}
+.g-horiz-body .g-more{font-size:14px;color:#3B3FDB}
+.g-row{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:0;padding:0}
+.g-row li{flex:1 1 300px;display:flex}
+.g-card{flex:1;background:#fff;border:1px solid #E7E2D9;border-radius:18px;overflow:hidden}
+.g-card a{color:inherit;display:flex;flex-direction:column;height:100%}
+.g-img{aspect-ratio:16/9;overflow:hidden}
+.g-img img{width:100%;height:100%;object-fit:cover}
+.g-body{padding:22px;display:flex;flex-direction:column;gap:10px}
+.g-body h3{margin:0;font-size:20px;line-height:1.3}
+.g-body p{margin:0;color:#5B6270;font-size:15px;line-height:1.55}
+.g-body .g-more{font-size:14px;color:#3B3FDB}
 
-/* ---------- FAQ ---------- */
-.faq .sec-head{margin-bottom:28px}
-.faq-list{max-width:860px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:14px 18px;margin-bottom:10px}
-details p{color:var(--mut);margin-top:8px}
-details p a{color:var(--accent);text-decoration:underline}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;
-  justify-content:space-between;align-items:flex-start;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--accent);
-  border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;margin-top:7px}
-details[open ] summary::after{transform:rotate(225deg)}
+/* ---------- FAQ (hairline rows, no boxed cards, no chevron) ---------- */
+.faq-list{max-width:820px;border-top:1px solid #E7E2D9}
+.faq-list details{background:transparent;border:0;border-bottom:1px solid #E7E2D9;border-radius:0;padding:12px 0;margin-bottom:0}
+.faq-list summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:600;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{display:none}
+.faq-list p{margin:8px 0 12px;color:#5B6270;font-size:16px;line-height:1.65}
 
 /* ---------- CTA ---------- */
-.cta{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:0}
+.cta-sec{position:relative;overflow:hidden;padding:120px 32px;background:#0B0E1A;color:#fff;margin-top:104px}
 .cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cta-overlay{position:absolute;inset:0;background:rgba(11,14,26,.72)}
-.cta-inner{position:relative;padding:72px 40px;color:#fff;display:flex;flex-direction:column;
-  gap:24px;align-items:flex-start}
-.cta-inner h2{font-size:clamp(36px,4.5vw,56px);max-width:760px}
-.cta-inner p{color:#E3E6F6;font-size:18px}
-.cta-inner .btn{background:#fff;color:var(--navy);border:1px solid #fff}
+.cta-overlay{position:absolute;inset:0;background:rgba(11,14,26,.25)}
+.cta-inner{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+.cta-inner h2{margin:0;font-size:56px;line-height:1.05;max-width:760px}
+.cta-inner p{margin:0;color:#E3E6F6;font-size:18px}
 
-/* ---------- ALL TOOLS VIEW (#tp) ---------- */
-#tp{padding:calc(var(--hh) + 48px) 0 104px;min-height:70vh}
+/* ---------- FOOTER ---------- */
+.site-footer{background:#080A14;color:#fff;border-top:1px solid rgba(255,255,255,.1);padding:64px 32px 40px}
+.footer-grid{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+.footer-brand{max-width:320px}
+.footer-brand p{color:#AEB5CC;font-size:15px;line-height:1.6;margin:14px 0 0}
+.footer-brand .logo img{width:200px}
+.footer-mail{color:#A9AEFF}
+.footer-col h2{margin:0 0 10px;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;color:#fff}
+.footer-col ul{list-style:none;padding:0;margin:0}
+.footer-col a{display:inline-block;padding:7px 0;color:#AEB5CC;font-size:15px}
+.footer-col a:hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:32px auto 0;color:#AEB5CC;font-size:14px}
+
+/* ---------- COOKIE BANNER ---------- */
+.cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#0B0E1A;color:#F8FAFC;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;font:14px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.cookie-banner p{margin:0 0 4px;color:#B9C0D6}
+.cookie-banner a{color:#A9AEFF}
+.cookie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cookie-accept{background:#fff;border:1px solid #fff;color:#0B0E1A;font-weight:600;border-radius:10px;padding:9px 18px}
+.cookie-decline{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:9px 18px}
+
+/* ---------- ALL-TOOLS VIEW (#tp) + TOOL INFO (#info) — hidden SPA views ---------- */
+#tp{padding:48px 0 104px;min-height:70vh}
 #tp h2{margin-bottom:12px}
-#tp .lead{margin-bottom:32px}
-#tp .grid{grid-template-columns:repeat(4,1fr)}
-
-/* ---------- TOOL INFO (#info, filled by editor JS) ---------- */
+#tp .lead{margin-bottom:32px;color:var(--mut);font-size:18px;line-height:1.65}
+#tp .grid{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+#tp h3{margin:36px 0 12px}
+.grid{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:25px;transition:transform .2s,border-color .2s}
+a.card:hover{border-color:#3B3FDB;transform:translateY(-2px)}
+.card h3{margin-bottom:10px}
+.card p{color:var(--mut);font-size:15px;line-height:1.6}
+.ic-t{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#F1EEE7;color:#3B3FDB;flex:none;margin-bottom:20px}
+.ic-t svg{width:24px;height:24px}
 #info{max-width:860px;padding:40px 20px 56px}
-#info h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:12px}
-#info .sub{margin-bottom:20px}
+#info h1{font-size:clamp(28px,4vw,40px)}
+#info .sub{color:var(--mut);margin-bottom:20px}
 .info-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
 .info-cols h3{font-size:18px;margin-bottom:10px}
 .info-cols ol,.info-cols ul{padding-left:20px;color:var(--mut)}
 .info-cols li{margin-bottom:8px}
-
-/* ---------- FOOTER ---------- */
-.site-footer{background:var(--navy-2);color:#fff;border-top:1px solid var(--navy-line);
-  padding:64px 0 40px}
-.footer-grid{display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
-.footer-brand{max-width:320px}
-.footer-brand p{color:#AEB5CC;font-size:15px;line-height:1.6;margin-top:14px}
-.footer-brand .logo img{width:200px}
-.footer-col h2,.footer-col h4{margin:0 0 10px;font:600 14px 'Inter',system-ui,sans-serif;
-  color:#fff;letter-spacing:.02em}
-.footer-col ul{list-style:none;padding:0}
-.footer-col a{display:inline-block;padding:7px 0;color:#AEB5CC;font-size:15px}
-.footer-col a:hover{color:#fff}
-.footer-mail{color:#22D3EE!important}
-.footer-bottom{max-width:1200px;margin:32px auto 0;padding:32px 32px 0;
-  border-top:1px solid var(--navy-line);display:flex;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;color:#AEB5CC;font-size:14px}
-
-/* ---------- COOKIE BANNER ---------- */
-.cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;
-  max-width:560px;margin:0 auto;background:#0D1220;color:#F8FAFC;
-  border:1px solid #253148;border-radius:14px;padding:16px 18px;
-  font:14px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.cookie-banner p{margin:0 0 4px;color:#CBD5E1}
-.cookie-banner a{color:#22D3EE}
-.cookie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.cookie-accept{background:var(--grad);border:0;color:#fff;font-weight:600;
-  border-radius:10px;padding:9px 18px}
-.cookie-decline{background:#111827;border:1px solid #253148;color:#F8FAFC;
-  border-radius:10px;padding:9px 18px}
+#info details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+#info details p{color:var(--mut);margin-top:8px}
+#info summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#info summary::-webkit-details-marker{display:none}
+#info summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;margin-top:7px}
+#info details[open ] summary::after{transform:rotate(225deg)}
 
 /* ---------- RESPONSIVE ---------- */
-/* Tablet 768–1030px: hamburger nav, 2-col grids */
 @media (min-width:768px) and (max-width:1030px){
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(2,1fr)}
-  .guide-grid{grid-template-columns:repeat(2,1fr)}
-  .guide-featured{grid-column:span 2}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .compare-grid .grid{grid-template-columns:1fr 1fr}
-  .main-nav{position:absolute;top:var(--hh);left:0;right:0;background:var(--navy);
-    flex-direction:column;align-items:stretch;padding:12px 32px 20px;gap:2px;
-    border-bottom:1px solid var(--navy-line);display:none}
+  .size-grid{grid-template-columns:repeat(2,1fr)}
+  #tp .grid{grid-template-columns:repeat(2,1fr)}
+  .g-feat{flex:1 1 100%}
+  .main-nav{position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:12px 32px 20px;gap:2px;border-bottom:1px solid rgba(255,255,255,.14);display:none}
   .main-nav.open{display:flex}
   .main-nav a{padding:12px 14px}
   .ham{display:flex}
   .nav-cta{display:none}
 }
-/* Mobile <=767px */
 @media (max-width:767px){
-  :root{--hh:64px}
-  .w{padding:0 20px}
-  section{padding:64px 0 0}
-  section:last-of-type{padding-bottom:64px}
+  .header-inner{min-height:64px;padding:0 20px}
   .logo img{width:150px}
   .footer-brand .logo img{width:150px}
-  .main-nav{position:absolute;top:var(--hh);left:0;right:0;background:var(--navy);
-    flex-direction:column;align-items:stretch;padding:12px 20px 20px;gap:2px;
-    border-bottom:1px solid var(--navy-line);display:none}
+  .main-nav{position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:12px 20px 20px;gap:2px;border-bottom:1px solid rgba(255,255,255,.14);display:none}
   .main-nav.open{display:flex}
   .main-nav a{padding:12px 14px}
   .ham{display:flex}
   .nav-cta{display:none}
-  .hero{padding:calc(var(--hh) + 32px) 0 64px}
+  .hero{padding:48px 20px 64px}
   .hero-inner{gap:32px}
   .hero h1{font-size:40px}
   .hero-sub{font-size:17px}
-  .hero-actions .btn,.hero-actions .btn-ghost{padding:12px 20px}
+  .hero-actions .btn-light,.hero-actions .btn-ghost-light{padding:0 20px}
+  .sec{padding:64px 20px 0}
+  .sec-band{padding:64px 20px;margin-top:64px}
+  .sec-head h2,.privacy-copy h2{font-size:34px}
+  .cta-sec{padding:64px 20px;margin-top:64px}
+  .cta-inner h2{font-size:36px}
+  .g-feat-body{padding:24px}
+  .g-feat-body h3{font-size:30px}
+  .privacy-panel{padding:32px 24px}
+  .size-grid{grid-template-columns:1fr}
   #ed .main{flex-direction:column}
   .side{width:100%;border-left:0;border-top:1px solid var(--line)}
-  .stage{min-height:280px;padding:12px}
+  .stage{min-height:280px}
   #cv{max-height:50vh}
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid,
-  .guide-grid,.steps,.compare-grid .grid{grid-template-columns:1fr}
-  .guide-featured{grid-column:span 1}
-  .privacy-points{grid-template-columns:1fr}
-  .privacy-card{padding:32px 24px}
-  .guides{padding:64px 0}
-  .cta-inner{padding:48px 24px}
-  .ba{grid-template-columns:1fr}
   .info-cols{grid-template-columns:1fr}
+  #tp .grid{grid-template-columns:1fr}
+  .site-footer{padding:48px 20px 32px}
   .footer-grid{gap:32px}
-  #ed:not(.hidden)~#th-actions{display:flex;position:fixed;left:0;right:0;bottom:0;
-    z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(11,14,26,.95);border-top:1px solid var(--navy-line);
-    backdrop-filter:blur(10px)}
-  #ed:not(.hidden)~#th-actions button{flex:1;min-height:48px;white-space:nowrap}
-  #ed:not(.hidden)~#th-actions .btn{padding:10px 8px}
+  .ed-foot{flex-direction:column;align-items:stretch}
 }
-/* Desktop 1031px+: 4-col grids (defaults above); hero side-by-side */
 @media (min-width:1031px){
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(4,1fr)}
-  .guide-grid{grid-template-columns:repeat(3,1fr)}
-  .steps{grid-template-columns:repeat(3,1fr)}
+  .size-grid{grid-template-columns:repeat(4,1fr)}
+  #tp .grid{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
-}
-
-/* ---------- AGENT C ADDITIONS (tool pages + all-tools, 2026-12-09) ---------- */
-/* .h1like — hero display heading on tool pages. The page's single real
-   H1 lives in #info (rendered by the verbatim SPA info()); the hero heading
-   keeps the live h1like text at H1 size without adding a second H1. */
-.h1like{font-family:'Instrument Serif',Georgia,serif;font-weight:400;
-  font-size:clamp(40px,5.2vw,64px);line-height:1.05;letter-spacing:-.01em}
-/* .crumbs — breadcrumb inside the dark hero (Final_web tool views). */
-.crumbs{font-size:14px;color:var(--navy-mut)}
-.crumbs a{color:var(--navy-mut)}
-.crumbs a:hover{color:#fff}
-.crumbs [aria-current="page"]{color:#fff}
-/* .tag — small pill on Popular tool cards (live "Most used" etc.). */
-.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);
-  background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;
-  padding:4px 10px;margin-bottom:12px}
-/* #info static copy (styles stripped; runtime info() output keeps its own) */
-#info h1{font-size:clamp(28px,4vw,40px)}
-#info ol,#info ul{padding-left:22px}
-/* Converters subsection heading inside #tp (all-tools view) */
-#tp h3{margin:36px 0 12px}
-
-/* ---------- TOOL PAGES (Agent D: AI tools + document converters) ---------- */
-/* Breadcrumb on the dark hero (merged: Agent D base + Agent E margin-bottom;
-   link colour is navy-mut to match .crumbs; hover goes white) */
-.crumb{font-size:14px;color:var(--navy-mut);margin-bottom:14px}
-.crumb a{color:var(--navy-mut);text-decoration:underline;text-underline-offset:2px}
-/* Honest-limit callout card inside the dark hero (e.g. PDF to Word) */
-.hero-note{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
-  border-radius:16px;padding:20px;color:#E6E9F5;line-height:1.6}
-/* White tool panel sitting in the hero-side column */
-.tool-panel{padding:28px}
-.tool-panel h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
-.tool-panel>.sub{margin-bottom:20px}
-/* Dropzone (light version of .drop) */
-.tool-drop{border:2px dashed rgba(59,130,246,.45);border-radius:16px;padding:32px 16px;
-  text-align:center;cursor:pointer;background:var(--surface-2);transition:border-color .2s,background .2s}
-.tool-drop:hover,.tool-drop.on{border-color:var(--accent-2);background:#EDEBFB}
-.tool-drop b{display:block;margin-top:8px}
-.tool-ic{margin:0 auto 10px;width:64px;height:64px;border-radius:18px}
-.tool-ic svg{width:36px;height:36px}
-.tool-doc-ic{font-size:30px;line-height:1}
-.tool-status{margin-top:16px;color:var(--mut)}
-.tool-media{display:none;max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:12px}
-.tool-media-brush{touch-action:none;cursor:crosshair}
-/* Controls row — hidden until the tool JS shows it (inline style.display) */
-.tool-controls{display:none;margin-top:16px;flex-wrap:wrap;gap:14px;align-items:center}
-.tool-block{display:none;margin-top:16px}
-.tool-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.tool-ctl{display:flex;gap:8px;align-items:center;font-size:15px}
-.tool-ctl b{font-weight:600}
-.tool-range{width:120px}
-.tool-select{background:var(--surface);color:var(--ink);border:1px solid var(--line);
-  border-radius:8px;padding:8px}
-.tool-note{margin-top:12px;margin-bottom:0}
-.tool-preview{display:none;margin-top:16px;background:#fff;color:#111;border-radius:8px;
-  padding:32px 28px;overflow-x:auto;font-size:15px;line-height:1.6}
-.tool-preview table{border-collapse:collapse;max-width:100%}
-.tool-preview th,.tool-preview td{border:1px solid #ddd;padding:6px 10px;text-align:left}
-.tool-preview-text{display:none;margin-top:16px;background:#fff;color:#111;border-radius:8px;
-  padding:24px 20px;max-height:320px;overflow:auto;font-size:14px;line-height:1.6;white-space:pre-wrap}
-.tool-progress{background:var(--surface-2);border-radius:99px;height:8px;margin-top:16px;overflow:hidden}
-.tool-progress-fill{width:0%;height:8px;border-radius:99px;
-  background:linear-gradient(90deg,var(--accent-2),var(--pu));transition:width .2s}
-.tool-label{font-weight:600}
-.tool-textarea{display:block;width:100%;margin-top:8px;background:var(--surface);color:var(--ink);
-  border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.4 'Inter',system-ui,sans-serif}
-.tool-conf{margin-top:8px;color:var(--mut);font-size:13px}
-.tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.tool-page{font-weight:600}
-/* Prose sections (old .band/.prose copy, reskinned light) */
-.prose{max-width:820px}
-.prose h2{margin:32px 0 12px}
-.prose h2:first-child{margin-top:0}
-.prose p{color:var(--mut);margin-bottom:14px;line-height:1.7}
-.prose p b{color:var(--ink)}
-.prose a{color:var(--accent);text-decoration:underline}
-/* Related-guides link list inside the related-tools section */
-.guide-list{margin-top:8px}
-.guide-list a{display:block;padding:12px 0;border-bottom:1px solid var(--line);
-  color:var(--accent);font-weight:600}
-.guide-list a:hover{color:var(--ink);text-decoration:underline}
-.guide-list a svg{vertical-align:-3px}
-.related-guides-h{margin-top:36px}
-/* 4-step how-to grids (AI pages + PDF to JPG) */
-.steps.four{grid-template-columns:repeat(4,1fr)}
-@media (min-width:768px) and (max-width:1030px){
-  .steps.four{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:767px){
-  .steps.four{grid-template-columns:1fr}
-  .tool-panel{padding:22px 18px}
-  .tool-preview{padding:20px 16px}
-}
-
-/* ---------- ARTICLE / GUIDE / LEGAL / LANDING ADDITIONS (Agent E) ---------- */
-.hero .eyebrow{color:#A9AEFF}
-.crumb a:hover{color:#fff}
-.article{padding:88px 0 0}
-.article-layout{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
-.article-body{flex:2 1 560px;max-width:760px;min-width:0}
-.article-narrow{max-width:760px}
-.article-body>h2{font-size:clamp(28px,3.5vw,34px);margin:44px 0 12px}
-.article-body>h2:first-child{margin-top:0}
-.article-body>h3{font-size:21px;margin:32px 0 10px}
-.article-body>p{font-size:17px;line-height:1.75;color:var(--mut);margin:0 0 16px}
-.article-body>p b,.article-body>ul b,.article-body>ol b{color:var(--ink)}
-.article-body>p a,.article-body>ul a,.article-body>ol a,.article-body li a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-.article-body a.btn,.article-body a.btn-ghost{text-decoration:none}
-.article-body>ul,.article-body>ol{padding-left:22px;color:var(--mut);margin:0 0 16px}
-.article-body>ul li,.article-body>ol li{margin-bottom:8px;font-size:17px;line-height:1.7}
-.article-body>ul li::marker{color:var(--accent)}
-.article-body code{font:14px/1.5 ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.article-body table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
-.article-body th,.article-body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.article-body th{font-weight:600}
-.article-body .table-scroll{overflow-x:auto;margin:0 0 16px}
-.article-body .table-scroll table{margin:0}
-.article-body img{border-radius:12px}
-.article-body .muted{color:var(--mut);font-size:14px}
-.article-meta{color:var(--navy-mut);font-size:14px;margin-top:18px}
-.article-aside{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:20px;align-self:flex-start;position:sticky;top:calc(var(--hh) + 16px)}
-.toc-card{padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
-.toc-card strong{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.toc-card ul{margin:10px 0 0;padding:0;list-style:none}
-.toc-card a{display:block;padding:8px 0;color:var(--ink);font-size:15px}
-.toc-card a:hover{color:var(--accent)}
-.tool-cta-card{padding:24px;border-radius:18px;background:var(--navy);color:#fff}
-.tool-cta-card h2{font-family:'Inter',system-ui,sans-serif;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 8px;color:#fff;letter-spacing:0}
-.tool-cta-card p{margin:0 0 16px;color:var(--navy-mut);font-size:15px;line-height:1.55}
-.tool-cta-card .btn{background:#fff;color:var(--navy);border:1px solid #fff}
-.article-body .author{display:flex;gap:16px;align-items:flex-start;margin-top:44px}
-.article-body .author .av{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:19px}
-.article-body .author p{color:var(--mut);font-size:15px;margin:4px 0 0}
-.article-body .cta-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:25px;margin:32px 0}
-.article-body .cta-box p{margin:0 0 16px}
-.related-guides{padding-top:104px}
-.band{background:var(--surface-2);padding-bottom:104px}
-.note{background:#FFF7E6;border:1px solid #F0D9A0;border-radius:var(--r);padding:24px;margin:24px 0}
-.note h2{font-size:24px;margin:0 0 12px}
-.note p{color:var(--mut);font-size:15px;line-height:1.65;margin:0 0 12px}
-.note p:last-child{margin-bottom:0}
-.tip{background:var(--accent-soft);border:1px solid #D9D4F7;border-radius:var(--r);padding:20px 24px;margin:24px 0}
-.tip p{margin:0;color:var(--mut);font-size:15px}
-.mailbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:25px;margin:0 0 24px}
-.mailbox a{font-size:19px;font-weight:600;color:var(--accent)}
-.mailbox p{margin:0 0 4px}
-.about-logo{max-width:420px;width:100%;height:auto;margin-bottom:8px}
-.cols-3{grid-template-columns:repeat(3,1fr)}
-section.cta:last-of-type{padding-bottom:0}
-@media (min-width:768px) and (max-width:1030px){
-  .cols-3{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:767px){
-  .article{padding:64px 0 0}
-  .article-layout{gap:32px}
-  .article-aside{position:static}
-  .related-guides{padding-top:64px}
-  .band{padding-bottom:64px}
-  .cols-3{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -673,12 +392,7 @@ section.cta:last-of-type{padding-bottom:0}
 <a href="#home" class="skip">Skip to main content</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
-<!-- ToolHubs new-design header snippet (copy into each page).
-     Requires SHELL.css + the verbatim editor scripts (hamburger + cookie JS).
-     Nav uses data-home/data-go so the SPA view-switcher handles clicks:
-     data-go="tools-grid" scrolls to the homepage tools grid,
-     data-go="tools" opens the All Tools view (#tp). -->
-<header class="site-header"><div class="w">
+<header class="site-header"><div class="header-inner">
   <a href="/" class="logo" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
@@ -688,28 +402,27 @@ section.cta:last-of-type{padding-bottom:0}
     <a href="#guides" data-home data-go="guides">Guides</a>
     <a href="#faq" data-home data-go="faq">FAQ</a>
   </nav>
-  <button class="nav-cta" id="up" type="button">Upload image</button>
+  <button class="nav-cta" id="up" type="button">Open editor</button>
 </div></header>
 
 <section class="hero">
-  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="hero-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#1B1F52"/><stop offset=".75" stop-color="#5B50C8"/><stop offset="1" stop-color="#E9967A"/></linearGradient><radialGradient id="hero-glow" cx=".72" cy=".58" r=".5"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="800" fill="url(#hero-g)"/><circle cx="1040" cy="470" r="220" fill="url(#hero-glow)"/><circle cx="1040" cy="470" r="70" fill="#FFE3C7"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/></svg>
-  <div class="w hero-inner">
+  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#1B1F52"/><stop offset=".75" stop-color="#5B50C8"/><stop offset="1" stop-color="#E9967A"/></linearGradient><radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></radialGradient><linearGradient id="hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".92"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".35"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#hs)"/><circle cx="1040" cy="470" r="220" fill="url(#hg)"/><circle cx="1040" cy="470" r="70" fill="#FFE3C7"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#hv)"/></svg>
+  <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="hero-pill">No signup &middot; nothing uploaded &middot; free</span>
-      <h1>Free Online Image Tools: Resize, Compress, Crop and Remove Backgrounds</h1>
-      <p class="hero-sub">ToolHubs is a free online image editor that runs in your browser. Shrink photos for faster websites, cut out backgrounds with AI, resize for Instagram or YouTube, and convert between WebP, JPG and PNG. Your files never leave your device. The lake photo on the right is a real example: 118 KB as a JPG, 63 KB as WebP at 80% quality — the same photo, 47% smaller.</p>
+      <h1>Free online image tools: resize, compress, crop and remove backgrounds</h1>
+      <p class="hero-sub">ToolHubs is a free image editor that runs in your browser. Shrink photos for faster websites, cut out backgrounds with AI and convert between WebP, JPG and PNG. Your files never leave your device.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="file.click()">Upload an image</button>
-        <button class="btn-ghost" type="button" data-home data-go="tools">Explore all 11 tools</button>
+        <button class="btn-light" type="button" onclick="file.click()">Upload an image</button>
+        <a class="btn-ghost-light" href="#tools-grid" data-home data-go="tools-grid">Explore all 11 tools</a>
       </div>
-      <ul class="trust-list"><li>Processed on your device &mdash; not uploaded</li><li>Real file-size preview</li><li>Works on phone &amp; desktop</li><li>Free to use, no signup</li></ul>
+      <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
-    <div class="hero-side">
-      <div id="ed" class="hero-editor hidden">
+    <div class="hero-side" id="editor">
+      <div id="ed" class="hero-editor">
   <div class="tabs" id="tabs"></div>
   <div class="main">
     <div class="stage" style="position:relative">
-      <div id="empty"><div class="empty-card"><span class="ic-t" style="width:72px;height:72px;border-radius:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b style="font-size:20px">Upload an image to use <span id="et" style="color:var(--c)"></span></b><p class="sub" style="margin:0">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" style="padding:15px 30px" onclick="file.click()">Upload an image</button></div></div>
+      <div id="empty" tabindex="0" role="button" aria-label="Upload image"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3B3FDB" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><strong>Drop an image or paste with Ctrl+V</strong><span class="empty-sub">JPG, PNG, WebP, AVIF, GIF</span><span id="et" hidden></span></div>
       <div id="box"><canvas id="cv"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
     </div>
     <aside class="side">
@@ -742,119 +455,146 @@ section.cta:last-of-type{padding-bottom:0}
         <button class="btn" id="dl" style="width:100%;padding:12px">Download</button></div>
     </aside>
   </div>
-</div>
-      <div class="sticky-actions" id="th-actions"><button id="th-a-undo" type="button">Undo</button><button id="th-a-reset" type="button">Reset</button><button id="th-a-dl" class="btn" type="button">Download</button></div>
-      <figure class="hero-shot"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Sample image of a mountain lake at sunset, used to show what the tools do" fetchpriority="high"><span class="crop-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><figcaption><span><b>1,080 × 720 px · 118 KB</b> sample image</span><span>As WebP at 80%: <b>63 KB · 47% smaller</b></span></figcaption></figure>
-      <div class="drop slim" id="drop" tabindex="0" role="button" aria-label="Upload image"><span class="drop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="30" height="30" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span><b>Drop an image or click to browse</b><small>JPG &middot; PNG &middot; WebP &middot; AVIF &middot; GIF &middot; paste with Ctrl+V</small></span></div>
+        <div class="ed-foot">
+          <div class="fmt-seg" role="group" aria-label="Export format"><button type="button" data-fmt="image/webp" class="on">WebP</button><button type="button" data-fmt="image/jpeg">JPG</button><button type="button" data-fmt="image/png">PNG</button></div>
+          <label class="ed-q">Quality: <b id="qv3">80</b>%<input type="range" id="q3" min="5" max="100" value="80"></label>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 <main id="home">
 
-<section class="tools" id="tools-grid"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Popular image tools</span><h2>Eleven free image tools in one editor</h2><p class="lead">Whether you need a smaller file, the right dimensions or a clean cutout, start with one of these.</p></div>
-  <div class="grid tools-grid"><a class="card tool-card" href="/resize-image" data-t="resize"><span class="tool-num">01</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><h3>Resize image</h3><p>Exact pixels or percentage, with aspect lock.</p></a><a class="card tool-card" href="/compress-image" data-t="compress"><span class="tool-num">02</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><h3>Compress image</h3><p>Shrink JPG, PNG and WebP. See the real saved size.</p></a><a class="card tool-card" href="/crop-image" data-t="crop"><span class="tool-num">03</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><h3>Crop image</h3><p>Drag on the image to select. Free, 1:1, 16:9, 4:3.</p></a><a class="card tool-card" href="/rotate-flip-image" data-t="rotate"><span class="tool-num">04</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Rotate &amp; flip</h3><p>Turn 90° or mirror horizontally and vertically.</p></a><a class="card tool-card" href="/image-filters" data-t="filters"><span class="tool-num">05</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg></span><h3>Filters</h3><p>Brightness, contrast, saturation, blur, grayscale.</p></a><a class="card tool-card" href="/add-watermark-to-image" data-t="watermark"><span class="tool-num">06</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><h3>Add watermark</h3><p>Stamp your text with custom size and opacity.</p></a><a class="card tool-card" href="/ai-enhance"><span class="tool-num">07</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>AI enhance</h3><p>Sharpen, brighten and upscale your photo in the browser.</p></a><a class="card tool-card" href="/ai-eraser"><span class="tool-num">08</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span><h3>AI eraser</h3><p>Brush over any object and fill it from the background.</p></a><a class="card tool-card" href="/image-to-text"><span class="tool-num">09</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h8"/><path d="M7 16h5"/></svg></span><h3>Image to text</h3><p>Extract text from any image with free OCR.</p></a><a class="card tool-card" href="/remove-background" data-t="bg"><span class="tool-num">10</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>Remove background</h3><p>AI cutout for real photos, plus a quick mode for plain backgrounds.</p></a><a class="card tool-card" href="/convert-image-format" data-t="convert"><span class="tool-num">11</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Convert format</h3><p>WebP, JPG and PNG conversion.</p></a></div>
-  <div class="tools-more"><button class="btn-ghost" type="button" data-home data-go="tools">Browse all 11 tools &rarr;</button></div>
-</div></section>
-
-<section class="social-sizes" id="social-sizes"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Social media sizes</span><h2>Social media image sizes, one click away</h2><p class="lead">Choose a platform, upload your photo, and it opens ready to resize at the recommended dimensions. Use “Fill &amp; crop” to avoid stretching.</p></div>
-  <div class="grid size-grid"><button class="sz" data-p="1080,1080"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig1)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.4" fill="#fff"/></svg></span><span class="rt rt-1-1" ></span><b>Instagram Post</b><small>1080 × 1080 px</small></button><button class="sz" data-p="1080,1920"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig2)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.4" fill="#fff"/></svg></span><span class="rt rt-9-16" ></span><b>Instagram Story</b><small>1080 × 1920 px</small></button><button class="sz" data-p="1280,720"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><rect x="5" y="10" width="30" height="20" rx="6" fill="#F00"/><path d="M17 14.5v11l9-5.5z" fill="#fff"/></svg></span><span class="rt rt-16-9" ></span><b>YouTube Thumbnail</b><small>1280 × 720 px</small></button><button class="sz" data-p="1200,630"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1877F2"/><path d="M22.5 33V21.5h3.6l.6-4.2h-4.2v-2.6c0-1.2.4-2 2.1-2h2.2V9.1c-.4 0-1.7-.2-3.2-.2-3.2 0-5.3 1.9-5.3 5.4v3H14v4.2h3.3V33z" fill="#fff"/></svg></span><span class="rt rt-1-91-1" ></span><b>Facebook Post</b><small>1200 × 630 px</small></button><button class="sz" data-p="1600,900"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#000"/><path d="M11 10h5l13 20h-5z" fill="#fff"/><path d="M28.5 10 11.5 30" stroke="#fff" stroke-width="1.8"/></svg></span><span class="rt rt-16-9" ></span><b>X (Twitter) Post</b><small>1600 × 900 px</small></button><button class="sz" data-p="1200,627"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A66C2"/><rect x="9" y="16" width="4.6" height="14" fill="#fff"/><circle cx="11.3" cy="11.6" r="2.7" fill="#fff"/><path d="M17.5 16h4.4v2c.7-1.3 2.3-2.3 4.5-2.3 4 0 4.8 2.5 4.8 5.8V30h-4.6v-7.4c0-1.6-.1-3-2-3s-2.5 1.4-2.5 3V30h-4.6z" fill="#fff"/></svg></span><span class="rt rt-1200-627" ></span><b>LinkedIn Post</b><small>1200 × 627 px</small></button><button class="sz" data-p="1000,1500"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E60023"/><path d="M20.4 9C14.6 9 11.5 12.9 11.5 17.1c0 2 1.1 4.4 2.8 5.2.3.1.4 0 .5-.3l.4-1.6c0-.2 0-.3-.1-.5-.6-.7-1-1.7-1-2.8 0-2.7 2-5.300 5.500-5.300 3 0 5 2 5 4.800 0 3.200-1.600 5.400-3.700 5.400-1.200 0-2-.9-1.700-2.100.3-1.400 1-2.900 1-3.900 0-.9-.5-1.700-1.500-1.700-1.200 0-2.100 1.200-2.100 2.800 0 1 .3 1.700.3 1.700l-1.400 5.900c-.4 1.800 0 4.100 0 4.300 0 .1.2.2.3.1.1-.2 1.800-2.200 2.400-4.200l.9-3.500c.5.900 1.800 1.600 3.200 1.600 4.200 0 7-3.800 7-8.700C29.300 12 25.900 9 20.400 9z" fill="#fff"/></svg></span><span class="rt rt-2-3" ></span><b>Pinterest Pin</b><small>1000 × 1500 px</small></button><button class="sz" data-p="500,500"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#25D366"/><path d="M20 9.500a10.500 10.500 0 0 0-9 15.800L9.500 30.500l5.400-1.400A10.500 10.500 0 1 0 20 9.500z" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><path d="M16.200 15.200c.3-.6.7-.5 1-.5.3 0 .5.4.7 1 .1.5-.4.9-.6 1.200.8 1.500 1.900 2.400 3.200 3 .3-.3.7-1 1.100-1 .4 0 1.600.7 1.700 1 .1.300-.4 1.700-1.800 1.900-3.200.4-7-3.400-6.100-7z" fill="#fff"/></svg></span><span class="rt rt-1-1" ></span><b>WhatsApp Profile</b><small>500 × 500 px</small></button></div>
-  <details class="sizes-details"><summary>See all sizes</summary><div class="table-scroll"><table class="size-table"><colgroup><col><col><col></colgroup><thead><tr><th>Platform</th><th>Size (px)</th><th>Best for</th></tr></thead><tbody>
-  <tr><td>Instagram Post</td><td>1080 &times; 1080</td><td>Square feed posts</td></tr>
-  <tr><td>Instagram Story</td><td>1080 &times; 1920</td><td>Full-screen vertical stories</td></tr>
-  <tr><td>YouTube Thumbnail</td><td>1280 &times; 720</td><td>Video thumbnails</td></tr>
-  <tr><td>Facebook Post</td><td>1200 &times; 630</td><td>Shared links and feed posts</td></tr>
-  <tr><td>X Post</td><td>1600 &times; 900</td><td>Images in posts</td></tr>
-  <tr><td>LinkedIn Post</td><td>1200 &times; 627</td><td>Feed posts and shared links</td></tr>
-  <tr><td>Pinterest Pin</td><td>1000 &times; 1500</td><td>Tall pins that stand out in the feed</td></tr>
-  <tr><td>WhatsApp Profile</td><td>500 &times; 500</td><td>Square profile pictures</td></tr>
-  </tbody></table></div></details>
-  <p class="sizes-note">These are the presets built into ToolHubs: tap one above and the editor opens at that size. You can also type any width and height by hand in the Resize tool.</p>
-</div></section>
-
-<section class="compare" id="examples"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Real examples</span><h2>See what it actually does</h2><p class="lead">Three sample images, run through the real tools. The file sizes below are the actual sizes of the files — measured, not estimated.</p></div>
-  <div class="compare-slider" data-compare>
-    <img class="compare-after" src="/sample-landscape.webp" width="1080" height="720" alt="Same mountain lake photo compressed to WebP" loading="lazy">
-    <div class="compare-before"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Sample mountain lake photo, original JPG" loading="lazy"></div>
-    <div class="compare-handle" aria-hidden="true"></div>
-    <span class="compare-tag tag-before">Original &middot; JPG &middot; 118 KB</span>
-    <span class="compare-tag tag-after">Compressed &middot; WebP, quality 80 &middot; 63 KB &middot; 47% smaller</span>
-    <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the original JPG with the compressed WebP">
+<section class="sec" id="compare"><div class="wrap"><div class="compare-flex">
+  <div class="compare-copy">
+    <div class="sec-head"><span class="eyebrow">See the difference</span><h2>Smaller files that still look sharp</h2><p>Compress images in your browser and check the real file size before you download. Export as WebP or JPEG and the file gets much smaller with no visible loss.</p></div>
+    <div><a class="btn-dark" href="/compress-image" data-t="compress">Try the image compressor</a></div>
   </div>
-  <div class="compare-caption">
-    <h3>Compress: the same photo, almost half the size</h3>
-    <p>Exporting the 1,080 × 720 sample as WebP at 80% quality cuts it from 118 KB to 63 KB. Open the two files side by side and you will struggle to tell them apart.</p>
-    <a class="go" href="/compress-image" data-t="compress">Try it on your photo →</a>
-  </div>
-  <div class="compare-grid"><div class="grid">
-    <div class="card compare-card">
-      <div class="ba">
-        <figure><img src="/sample-oranges.jpg" width="900" height="900" alt="Two oranges with leaves on a white background" loading="lazy"><figcaption><b>Before</b> &middot; JPG &middot; 74 KB</figcaption></figure>
-        <figure class="checker"><img src="/sample-oranges-cutout.webp" width="900" height="900" alt="Same oranges with the white background removed, as a transparent WebP" loading="lazy"><figcaption><b>After</b> &middot; transparent WebP &middot; 49 KB</figcaption></figure>
-      </div>
-      <h3>Remove background: white gone, oranges kept</h3>
-      <p>The colour mode removes the white backdrop and saves a transparent PNG, ready to drop onto any design.</p>
-      <a class="go" href="/remove-background" data-t="bg">Try background removal →</a>
+  <div class="compare-media">
+    <div class="compare-slider" data-compare>
+      <img class="compare-after" src="/sample-landscape.webp" width="1080" height="720" alt="Same mountain lake photo compressed to WebP" loading="lazy">
+      <div class="compare-before"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Sample mountain lake photo, original JPG" loading="lazy"></div>
+      <div class="compare-handle" aria-hidden="true"></div>
+      <span class="compare-tag tag-before">Original · 118 KB</span>
+      <span class="compare-tag tag-after">Compressed · 67.9 KB</span>
+      <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the original JPG with the compressed WebP">
     </div>
-    <div class="card compare-card">
-      <div class="ba">
-        <figure><img src="/sample-architecture.jpg" width="1080" height="720" alt="Modern building before filters" loading="lazy"><figcaption><b>Before</b> &middot; as made</figcaption></figure>
-        <figure><img src="/sample-architecture-vivid.jpg" width="1080" height="720" alt="Same building with stronger colour and contrast" loading="lazy"><figcaption><b>After</b> &middot; saturation +45%, contrast +12%</figcaption></figure>
-      </div>
-      <h3>Filters: same scene, more colour</h3>
-      <p>A nudge to saturation and contrast — the same sliders the Filters tool gives you, with a live preview.</p>
-      <a class="go" href="/image-filters" data-t="filters">Try filters →</a>
-    </div>
-  </div></div>
-</div></section>
-
-<section class="how-it-works" id="how-it-works"><div class="w">
-  <div class="sec-head"><span class="eyebrow">How it works</span><h2>Edit an image in 3 easy steps</h2><p class="lead">No account, no software to install, no waiting in a queue.</p></div>
-  <div class="grid steps"><div class="card step"><img class="step-img" src="/sample-city.jpg" width="1080" height="720" alt="City skyline photo, before any edit" loading="lazy"><span class="step-num">Step 1</span><h3>Add your image</h3><p>Drag and drop, browse for a file, or paste a screenshot with Ctrl+V. JPG, PNG, WebP, AVIF and GIF all work.</p><small class="step-note">1,080 × 720 px · 169 KB</small></div><div class="card step"><img class="step-img" src="/sample-dog-square.jpg" width="720" height="720" alt="Dog photo cropped to a square" loading="lazy"><span class="step-num">Step 2</span><h3>Choose a tool</h3><p>Resize, crop, rotate, add filters or a watermark, or remove the background. Every step can be undone.</p><small class="step-note">Cropped to 720 × 720 px</small></div><div class="card step"><img class="step-img" src="/sample-forest.webp" width="1080" height="720" alt="Forest photo compressed to WebP" loading="lazy"><span class="step-num">Step 3</span><h3>Download the result</h3><p>Pick WebP, JPG, PNG or PDF, set the quality, check the real file size, then save it to your device.</p><small class="step-note">WebP · 146 KB · 12% smaller</small></div></div>
-</div></section>
-
-<section class="privacy" id="privacy"><div class="w">
-  <div class="privacy-card">
-    <span class="eyebrow">Privacy</span>
-    <h2>A private image editor that works on your device</h2>
-    <p class="lead">Most online tools upload your photos to a server. ToolHubs does the work on your own device, so it is faster and safer. Your images are processed on your device and are not uploaded to our servers.</p>
-    <ul class="privacy-points"><li>No account or email needed</li><li>No upload, no waiting for a server</li><li>Undo any edit with Ctrl+Z</li><li>Free to use, no signup</li></ul>
-    <div class="privacy-grid"><div class="grid"><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Private by design</h3><p>Editing runs on your device with the browser Canvas API. IDs, receipts and client work never reach a server.</p></div><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><h3>Honest size numbers</h3><p>See your original file size next to the real output size, so you know exactly what you saved. The lake photo on this page: 118 KB in, 63 KB out.</p></div><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>AI background removal</h3><p>Cut out people, products and pets from real photos. The model loads only when you use it.</p></div><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><h3>Works on any device</h3><p>Fast on phones, tablets and desktops, with nothing to install.</p></div></div></div>
+    <p class="compare-note">Real example: the same lake photo is 118 KB as a JPG and 67.9 KB as WebP at 80% quality — 42% smaller.</p>
   </div>
+</div></div></section>
+
+<section class="sec" id="tools-grid"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Image tools</span><h2>Eleven free image tools in one editor</h2><p>Upload once, switch between tools and undo any step. No account and no watermark.</p></div>
+  <ul class="tools-list">
+    <li><a class="tool-card" href="/compress-image" data-t="compress"><span class="tool-num" aria-hidden="true">01</span><span><h3>Compress image</h3><span class="tool-desc">Shrink JPG, PNG and WebP and preview the exact size saved.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/resize-image" data-t="resize"><span class="tool-num" aria-hidden="true">02</span><span><h3>Resize image</h3><span class="tool-desc">Set exact pixels or scale by percentage with aspect lock.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/remove-background" data-t="bg"><span class="tool-num" aria-hidden="true">03</span><span><h3>Remove background</h3><span class="tool-desc">AI cutout for people, products and pets as a transparent PNG.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/convert-image-format" data-t="convert"><span class="tool-num" aria-hidden="true">04</span><span><h3>Convert image format</h3><span class="tool-desc">Turn PNG into WebP or WebP into JPG with a live size preview.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/crop-image" data-t="crop"><span class="tool-num" aria-hidden="true">05</span><span><h3>Crop image</h3><span class="tool-desc">Free crop or 1:1, 4:3 and 16:9 ratios.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/rotate-flip-image" data-t="rotate"><span class="tool-num" aria-hidden="true">06</span><span><h3>Rotate and flip</h3><span class="tool-desc">Turn 90 degrees or mirror horizontally and vertically.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/image-filters" data-t="filters"><span class="tool-num" aria-hidden="true">07</span><span><h3>Image filters</h3><span class="tool-desc">Brightness, contrast, saturation, blur and grayscale.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/add-watermark-to-image" data-t="watermark"><span class="tool-num" aria-hidden="true">08</span><span><h3>Add watermark</h3><span class="tool-desc">Stamp your text with custom size and opacity.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/ai-enhance"><span class="tool-num" aria-hidden="true">09</span><span><h3>AI enhance</h3><span class="tool-desc">Sharpen, brighten and upscale your photo in the browser.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/ai-eraser"><span class="tool-num" aria-hidden="true">10</span><span><h3>AI eraser</h3><span class="tool-desc">Brush over any object and fill it from the background.</span><span class="tool-link">Open tool →</span></span></a></li>
+    <li><a class="tool-card" href="/image-to-text"><span class="tool-num" aria-hidden="true">11</span><span><h3>Image to text</h3><span class="tool-desc">Extract text from any image with free OCR.</span><span class="tool-link">Open tool →</span></span></a></li>
+  </ul>
 </div></section>
 
-<section class="use-cases" id="use-cases"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Made for everyday jobs</span><h2>Image tools for bloggers, sellers and creators</h2><p class="lead">From blog posts to product listings, ToolHubs covers the small tasks that eat your time.</p></div>
-  <div class="grid use-grid"><div class="card use-case-card"><img src="/sample-mountains.webp" width="1080" height="720" alt="Mountain photo compressed to WebP for a faster page" loading="lazy"><div class="use-body"><h3>Bloggers &amp; website owners</h3><p>Compress images and convert them to WebP to improve page speed and Core Web Vitals without visible quality loss. The mountain photo above is a real example: 134 KB as a JPG, 111 KB as WebP. Resize each image to your content column first, and files get smaller still.</p></div></div><div class="card use-case-card"><img src="/sample-product-cutout.webp" width="900" height="900" alt="Apple with its white background removed" loading="lazy"><div class="use-body"><h3>Online sellers</h3><p>Remove backgrounds from product photos, crop to a square and add a watermark before you list them. The apple above had its white background removed the same way.</p></div></div><div class="card use-case-card"><img src="/sample-flowers-square.jpg" width="720" height="720" alt="Yellow poppies cropped square for social media" loading="lazy"><div class="use-body"><h3>Social media creators</h3><p>Resize to Instagram, YouTube and Facebook sizes with one click, then export at the right quality.</p></div></div><div class="card use-case-card"><img src="/sample-desert-vivid.jpg" width="1080" height="720" alt="Desert dunes with stronger colour from the Filters tool" loading="lazy"><div class="use-body"><h3>Developers &amp; designers</h3><p>Convert PNG to WebP, flip or rotate assets and compress images before you ship them. Everything runs in the browser, so no uploads are needed.</p></div></div></div>
+<section class="sec sec-band social-sec" id="social-sizes"><svg class="social-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 760"><defs><radialGradient id="zg" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#3B3FDB" stop-opacity=".45"/><stop offset="1" stop-color="#3B3FDB" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="760" fill="url(#zg)"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"><rect x="1010" y="70" width="220" height="220" rx="10"/><rect x="1270" y="40" width="120" height="213" rx="10" stroke-dasharray="8 7"/><rect x="1030" y="340" width="320" height="180" rx="10"/><rect x="1300" y="300" width="100" height="150" rx="10" stroke-dasharray="8 7"/><rect x="1040" y="560" width="200" height="160" rx="10" stroke-dasharray="8 7"/></g></svg><div class="wrap" style="position:relative">
+  <div class="sec-head light"><span class="eyebrow">Social media image sizes</span><h2>Social media image sizes for 2026, one click away</h2><p>Choose a platform and the editor opens at the recommended dimensions. Use Fill and crop to avoid stretching.</p></div>
+  <div class="size-grid"><button class="sz" data-p="1080,1080"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig1)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.4" fill="#fff"/></svg></span><span class="rt rt-1-1"></span><b>Instagram Post</b><small>1080 × 1080 px</small></button><button class="sz" data-p="1080,1920"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig2)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.4" fill="#fff"/></svg></span><span class="rt rt-9-16"></span><b>Instagram Story</b><small>1080 × 1920 px</small></button><button class="sz" data-p="1280,720"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><rect x="5" y="10" width="30" height="20" rx="6" fill="#F00"/><path d="M17 14.5v11l9-5.5z" fill="#fff"/></svg></span><span class="rt rt-16-9"></span><b>YouTube Thumbnail</b><small>1280 × 720 px</small></button><button class="sz" data-p="1200,630"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1877F2"/><path d="M22.5 33V21.5h3.6l.6-4.2h-4.2v-2.6c0-1.2.4-2 2.1-2h2.2V9.1c-.4 0-1.7-.2-3.2-.2-3.2 0-5.3 1.9-5.3 5.4v3H14v4.2h3.3V33z" fill="#fff"/></svg></span><span class="rt rt-1-91-1"></span><b>Facebook Post</b><small>1200 × 630 px</small></button><button class="sz" data-p="1600,900"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#000"/><path d="M11 10h5l13 20h-5z" fill="#fff"/><path d="M28.5 10 11.5 30" stroke="#fff" stroke-width="1.8"/></svg></span><span class="rt rt-16-9"></span><b>X (Twitter) Post</b><small>1600 × 900 px</small></button><button class="sz" data-p="1200,627"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A66C2"/><rect x="9" y="16" width="4.6" height="14" fill="#fff"/><circle cx="11.3" cy="11.6" r="2.7" fill="#fff"/><path d="M17.5 16h4.4v2c.7-1.3 2.3-2.3 4.5-2.3 4 0 4.8 2.5 4.8 5.8V30h-4.6v-7.4c0-1.6-.1-3-2-3s-2.5 1.4-2.5 3V30h-4.6z" fill="#fff"/></svg></span><span class="rt rt-1200-627"></span><b>LinkedIn Post</b><small>1200 × 627 px</small></button><button class="sz" data-p="1000,1500"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E60023"/><path d="M20.4 9C14.6 9 11.5 12.9 11.5 17.1c0 2 1.1 4.4 2.8 5.2.3.1.4 0 .5-.3l.4-1.6c0-.2 0-.3-.1-.5-.6-.7-1-1.7-1-2.8 0-2.7 2-5.300 5.500-5.300 3 0 5 2 5 4.800 0 3.200-1.600 5.400-3.700 5.400-1.200 0-2-.9-1.700-2.100.3-1.400 1-2.900 1-3.900 0-.9-.5-1.700-1.500-1.700-1.200 0-2.100 1.200-2.100 2.800 0 1 .3 1.700.3 1.700l-1.400 5.900c-.4 1.800 0 4.100 0 4.300 0 .1.2.2.3.1.1-.2 1.800-2.200 2.400-4.200l.9-3.500c.5.900 1.800 1.600 3.200 1.600 4.200 0 7-3.800 7-8.700C29.300 12 25.900 9 20.400 9z" fill="#fff"/></svg></span><span class="rt rt-2-3"></span><b>Pinterest Pin</b><small>1000 × 1500 px</small></button><button class="sz" data-p="500,500"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#25D366"/><path d="M20 9.500a10.500 10.500 0 0 0-9 15.800L9.500 30.500l5.400-1.400A10.500 10.500 0 1 0 20 9.500z" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><path d="M16.200 15.200c.3-.6.7-.5 1-.5.3 0 .5.4.7 1 .1.5-.4.9-.6 1.200.8 1.500 1.900 2.400 3.200 3 .3-.3.7-1 1.100-1 .4 0 1.600.7 1.700 1 .1.300-.4 1.700-1.800 1.900-3.200.4-7-3.400-6.100-7z" fill="#fff"/></svg></span><span class="rt rt-1-1"></span><b>WhatsApp Profile</b><small>500 × 500 px</small></button></div>
+  <div class="size-panel"><table class="size-table"><caption>Recommended image sizes by platform</caption><thead><tr><th scope="col">Platform</th><th scope="col">Best for</th><th scope="col">Size</th></tr></thead><tbody>
+  <tr data-p="1080,1080"><th scope="row">Instagram Post</th><td>Square feed posts</td><td class="size">1080 × 1080 px</td></tr>
+  <tr data-p="1080,1920"><th scope="row">Instagram Story</th><td>Full-screen vertical stories</td><td class="size">1080 × 1920 px</td></tr>
+  <tr data-p="1280,720"><th scope="row">YouTube Thumbnail</th><td>Video thumbnails</td><td class="size">1280 × 720 px</td></tr>
+  <tr data-p="1200,630"><th scope="row">Facebook Post</th><td>Shared links and feed posts</td><td class="size">1200 × 630 px</td></tr>
+  <tr data-p="1600,900"><th scope="row">X (Twitter) Post</th><td>Images in posts</td><td class="size">1600 × 900 px</td></tr>
+  <tr data-p="1200,627"><th scope="row">LinkedIn Post</th><td>Feed posts and shared links</td><td class="size">1200 × 627 px</td></tr>
+  <tr data-p="1000,1500"><th scope="row">Pinterest Pin</th><td>Tall pins</td><td class="size">1000 × 1500 px</td></tr>
+  <tr data-p="500,500"><th scope="row">WhatsApp Profile</th><td>Square profile pictures</td><td class="size">500 × 500 px</td></tr>
+  </tbody></table></div>
 </div></section>
 
-<section class="guides" id="guides"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Guides</span><h2>Latest guides</h2><p class="lead">Short, practical guides to getting better results from your images &mdash; written for the tools on this site.</p></div>
-  <div class="grid guide-grid"><a class="card guide-card guide-featured" href="/guides/compress-image-without-losing-quality"><img src="/sample-beach.jpg" width="1080" height="720" alt="Beach photo used in the compression guide" loading="lazy"><div class="guide-body"><div class="guide-meta"><span class="g-tag">Compression</span><span class="g-time">8 min read</span></div><h3>How to compress an image without losing quality</h3><p>Pick the right format and quality setting for your photos.</p><span class="go">Read guide &rarr;</span></div></a><a class="card guide-card" href="/guides/social-media-image-sizes-2026"><img src="/sample-city.jpg" width="1080" height="720" alt="City skyline photo used in the social sizes guide" loading="lazy"><div class="guide-body"><div class="guide-meta"><span class="g-tag">Social media</span><span class="g-time">8 min read</span></div><h3>Social media image sizes for 2026</h3><p>Every preset size ToolHubs ships with, in one place.</p><span class="go">Read guide &rarr;</span></div></a><a class="card guide-card" href="/guides/webp-vs-jpeg-vs-png"><img src="/sample-architecture.jpg" width="1080" height="720" alt="Modern building photo used in the formats guide" loading="lazy"><div class="guide-body"><div class="guide-meta"><span class="g-tag">Formats</span><span class="g-time">8 min read</span></div><h3>WebP vs JPEG vs PNG</h3><p>Which format to use for photos, graphics and transparency.</p><span class="go">Read guide &rarr;</span></div></a><a class="card guide-card" href="/guides/remove-background-from-image-free"><img src="/sample-oranges-cutout.webp" width="900" height="900" alt="Oranges with the background removed, used in the background guide" loading="lazy"><div class="guide-body"><div class="guide-meta"><span class="g-tag">Backgrounds</span><span class="g-time">7 min read</span></div><h3>How to remove a background from an image for free</h3><p>AI cutouts for real photos and colour removal for solid backgrounds.</p><span class="go">Read guide &rarr;</span></div></a><a class="card guide-card" href="/guides/image-optimization-checklist-bloggers-wordpress"><img src="/sample-forest.jpg" width="1080" height="720" alt="Forest photo used in the image optimization guide" loading="lazy"><div class="guide-body"><div class="guide-meta"><span class="g-tag">SEO</span><span class="g-time">9 min read</span></div><h3>Image optimization checklist for bloggers and WordPress</h3><p>A checklist to shrink post images and speed up pages.</p><span class="go">Read guide &rarr;</span></div></a><a class="card guide-card" href="/guides/resize-vs-crop-vs-compress"><img src="/sample-desert-vivid.jpg" width="1080" height="720" alt="Desert photo used in the resize vs crop vs compress guide" loading="lazy"><div class="guide-body"><div class="guide-meta"><span class="g-tag">Basics</span><span class="g-time">7 min read</span></div><h3>Resize vs crop vs compress</h3><p>Three tools that make images smaller in different ways.</p><span class="go">Read guide &rarr;</span></div></a></div>
+<section class="sec" id="how-it-works"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">How it works</span><h2>Edit an image in 3 easy steps</h2></div>
+  <ol class="steps-list">
+    <li><span class="step-kicker">STEP 1</span><h3>Add your image</h3><p>Drag and drop, browse for a file, or paste a screenshot. JPG, PNG, WebP, AVIF and GIF all work.</p></li>
+    <li><span class="step-kicker">STEP 2</span><h3>Choose a tool</h3><p>Resize, crop, rotate, add filters or a watermark, or remove the background. Every step can be undone.</p></li>
+    <li><span class="step-kicker">STEP 3</span><h3>Download the result</h3><p>Pick WebP, JPG or PNG, set the quality, check the real file size, then save.</p></li>
+  </ol>
 </div></section>
 
-<section class="faq" id="faq"><div class="w">
+<section class="sec" id="privacy"><div class="wrap"><div class="privacy-panel">
+  <svg class="privacy-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 420"><defs><radialGradient id="pg" cx=".85" cy=".85" r=".6"><stop offset="0" stop-color="#3B3FDB" stop-opacity=".6"/><stop offset="1" stop-color="#3B3FDB" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="420" fill="url(#pg)"/><g fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"><circle cx="1100" cy="380" r="90"/><circle cx="1100" cy="380" r="180"/><circle cx="1100" cy="380" r="270"/><circle cx="1100" cy="380" r="360"/></g></svg>
+  <div class="privacy-copy"><span class="eyebrow">Privacy</span><h2>A private image editor that works on your device</h2><p>Most online tools upload your photos to a server. ToolHubs edits in your browser, so IDs, receipts and client work never reach us. The AI model downloads once and your image is not uploaded.</p></div>
+  <ul class="privacy-list"><li>No upload and no waiting</li><li>No account or email needed</li><li>Real output size shown before download</li><li>Undo any edit with Ctrl+Z</li></ul>
+</div></div></section>
+
+<section class="sec" id="use-cases"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Made for everyday jobs</span><h2>Image tools for bloggers, sellers and creators</h2></div>
+  <ul class="use-list">
+    <li><h3>Bloggers and website owners</h3><p>Compress and convert images to WebP to improve page speed and Core Web Vitals.</p></li>
+    <li><h3>Online sellers</h3><p>Remove backgrounds, crop to a square and add a watermark before you list.</p></li>
+    <li><h3>Social media creators</h3><p>Resize to Instagram, YouTube and Facebook sizes with one click.</p></li>
+    <li><h3>Developers and designers</h3><p>Convert PNG to WebP, rotate assets and compress before you ship.</p></li>
+  </ul>
+</div></section>
+
+<section class="sec sec-band guides-sec" id="guides"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Guides</span><h2>Image guides and tips from ToolHubs</h2><p>Short, practical guides for getting better results from your images.</p></div>
+  <div class="guides-top">
+    <div class="g-feat"><article class="g-feat-card"><a href="/guides/compress-image-without-losing-quality">
+      <div class="g-feat-img"><img src="/sample-beach.jpg" width="1080" height="720" alt="Beach photo used in the compression guide" loading="lazy"></div>
+      <div class="g-feat-body"><span class="g-tag light">Featured · Compression</span><h3>How to compress an image without losing quality</h3><p>Pick the right format and quality setting for your photos. Around 75 to 85 percent quality usually looks the same while the file gets much smaller.</p><span class="g-more">Read the guide →</span></div>
+    </a></article></div>
+    <div class="g-side">
+      <article class="g-horiz"><a href="/guides/social-media-image-sizes-2026">
+        <div class="g-thumb"><img src="/sample-city.jpg" width="1080" height="720" alt="City skyline photo used in the social sizes guide" loading="lazy"></div>
+        <div class="g-horiz-body"><span class="g-tag">Social</span><h3>Social media image sizes for 2026</h3><span class="g-more">Read guide →</span></div>
+      </a></article>
+      <article class="g-horiz"><a href="/guides/webp-vs-jpeg-vs-png">
+        <div class="g-thumb"><img src="/sample-architecture.jpg" width="1080" height="720" alt="Modern building photo used in the formats guide" loading="lazy"></div>
+        <div class="g-horiz-body"><span class="g-tag">Formats</span><h3>WebP vs JPEG vs PNG</h3><span class="g-more">Read guide →</span></div>
+      </a></article>
+    </div>
+  </div>
+  <ul class="g-row">
+    <li><article class="g-card"><a href="/guides/remove-background-from-image-free">
+      <div class="g-img"><img src="/sample-oranges-cutout.webp" width="900" height="900" alt="Oranges with the background removed, used in the background guide" loading="lazy"></div>
+      <div class="g-body"><span class="g-tag">Backgrounds</span><h3>How to remove a background from an image for free</h3><p>AI cutouts for real photos and colour removal for solid backgrounds.</p><span class="g-more">Read guide →</span></div>
+    </a></article></li>
+    <li><article class="g-card"><a href="/guides/image-optimization-checklist-bloggers-wordpress">
+      <div class="g-img"><img src="/sample-forest.jpg" width="1080" height="720" alt="Forest photo used in the image optimization guide" loading="lazy"></div>
+      <div class="g-body"><span class="g-tag">Speed</span><h3>Image optimization checklist for bloggers and WordPress</h3><p>A checklist to shrink post images and speed up pages.</p><span class="g-more">Read guide →</span></div>
+    </a></article></li>
+    <li><article class="g-card"><a href="/guides/resize-vs-crop-vs-compress">
+      <div class="g-img"><img src="/sample-desert-vivid.jpg" width="1080" height="720" alt="Desert photo used in the resize vs crop vs compress guide" loading="lazy"></div>
+      <div class="g-body"><span class="g-tag">Basics</span><h3>Resize vs crop vs compress</h3><p>Three tools that make images smaller in different ways.</p><span class="g-more">Read guide →</span></div>
+    </a></article></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
-  <div class="faq-list"><details><summary>Are my images uploaded to a server?</summary><p>No. Your images are processed on your device and are not uploaded to our servers. The AI background remover downloads its model to your device, but your image itself is not uploaded.</p></details><details><summary>How do I compress an image without losing quality?</summary><p>Export as WebP or JPEG and lower the quality slider a little. Around 75–85% usually looks the same while the file gets much smaller.</p></details><details><summary>Which formats can I export?</summary><p>WebP, JPEG and PNG. You can upload JPG, PNG, WebP, AVIF and GIF. Use PNG or WebP to keep a transparent background.</p></details><details><summary>Does the background remover work on real photos?</summary><p>Yes. The AI mode handles people, products and animals. It works best on clear subjects; fine hair, glass and similar colours may need manual cleanup.</p></details><details><summary>Is there a file size limit?</summary><p>There is no upload limit, because ToolHubs is private by design. Very large images depend on your device memory and may be slow on older phones or computers.</p></details><details><summary>Is ToolHubs free?</summary><p>Yes, every tool is free to use with no signup and no account needed.</p></details><details><summary>Do I need to install anything?</summary><p>No. ToolHubs runs entirely in your browser on phones and desktops, so there is nothing to download and no software to update.</p></details><details><summary>What image sizes should I use for social media?</summary><p>The presets built into ToolHubs cover the common sizes for Instagram, YouTube, Facebook, X, LinkedIn, Pinterest and WhatsApp. See the full list in the <a href="/guides/social-media-image-sizes-2026">social media image sizes guide for 2026</a>.</p></details><details><summary>Can I edit the same image with more than one tool?</summary><p>Yes. Upload once, then switch between the eight tools in the editor — resize, compress, crop, rotate, filters, watermark, background removal and format conversion.</p></details></div>
-</div></section>
-
-<section class="cta-wrap"><div class="w">
-  <div class="cta">
-    <img class="cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach photo" loading="lazy">
-    <div class="cta-overlay" aria-hidden="true"></div>
-    <div class="cta-inner">
-      <h2>Your next image is one click away</h2>
-      <p>Upload a photo and resize it, shrink it or cut out the background right now — the same three jobs shown in the examples above. No account, no watermark. Private by design.</p>
-      <div class="hero-actions">
-        <button class="btn" type="button" onclick="file.click()">Upload an image</button>
-        <button class="btn-ghost" type="button" data-home data-go="tools">See all tools</button>
-      </div>
-      <ul class="trust-list"><li>Free to use</li><li>Private by design</li><li>No account needed</li></ul>
-    </div>
+  <div class="faq-list">
+    <details><summary>Are my images uploaded to a server?</summary><p>No. Your images are processed on your device and are not uploaded to our servers. The AI background remover downloads its model to your device, but your image itself is not uploaded.</p></details>
+    <details><summary>How do I compress an image without losing quality?</summary><p>Export as WebP or JPEG and lower the quality slider a little. Around 75 to 85 percent usually looks the same while the file gets much smaller.</p></details>
+    <details><summary>Which image formats can I export?</summary><p>WebP, JPEG and PNG. You can upload JPG, PNG, WebP, AVIF and GIF. Use PNG or WebP to keep a transparent background.</p></details>
+    <details><summary>Does the background remover work on real photos?</summary><p>Yes. The AI mode handles people, products and animals. Fine hair, glass and similar colours may need manual cleanup.</p></details>
+    <details><summary>Is there a file size limit?</summary><p>There is no upload limit because your images stay on your device. Very large images depend on your device memory.</p></details>
+    <details><summary>Is ToolHubs free?</summary><p>Yes, every tool is free with no signup and no account.</p></details>
   </div>
 </div></section>
+
+<section class="cta-sec" id="start">
+  <img class="cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach photo" loading="lazy">
+  <div class="cta-overlay" aria-hidden="true"></div>
+  <div class="wrap cta-inner">
+    <h2>Your next image is one click away</h2>
+    <p>No account, no watermark, no upload.</p>
+    <button class="btn-light" type="button" onclick="file.click()">Upload an image</button>
+  </div>
+</section>
 </main>
 
 <main id="tp" class="hidden"><section id="tools"><div class="w">
@@ -863,47 +603,29 @@ section.cta:last-of-type{padding-bottom:0}
   <div class="grid"><a class="card tool-card" href="/resize-image" data-t="resize"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><h3>Resize image</h3><p>Exact pixels or percentage, with aspect lock.</p></a><a class="card tool-card" href="/compress-image" data-t="compress"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><h3>Compress image</h3><p>Shrink JPG, PNG and WebP. See the real saved size.</p></a><a class="card tool-card" href="/crop-image" data-t="crop"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><h3>Crop image</h3><p>Drag on the image to select. Free, 1:1, 16:9, 4:3.</p></a><a class="card tool-card" href="/rotate-flip-image" data-t="rotate"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Rotate &amp; flip</h3><p>Turn 90° or mirror horizontally and vertically.</p></a><a class="card tool-card" href="/image-filters" data-t="filters"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg></span><h3>Filters</h3><p>Brightness, contrast, saturation, blur, grayscale.</p></a><a class="card tool-card" href="/add-watermark-to-image" data-t="watermark"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><h3>Add watermark</h3><p>Stamp your text with custom size and opacity.</p></a><a class="card tool-card" href="/ai-enhance"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>AI enhance</h3><p>Sharpen, brighten and upscale your photo in the browser.</p></a><a class="card tool-card" href="/ai-eraser"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span><h3>AI eraser</h3><p>Brush over any object and fill it from the background.</p></a><a class="card tool-card" href="/image-to-text"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h8"/><path d="M7 16h5"/></svg></span><h3>Image to text</h3><p>Extract text from any image with free OCR.</p></a><a class="card tool-card" href="/remove-background" data-t="bg"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>Remove background</h3><p>AI cutout for real photos, plus a quick mode for plain backgrounds.</p></a><a class="card tool-card" href="/convert-image-format" data-t="convert"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Convert format</h3><p>WebP, JPG and PNG conversion.</p></a></div>
 </div></section></main>
 <section id="info" class="w hidden"></section>
-<!-- ToolHubs new-design footer snippet (copy into each page).
-     Requires SHELL.css. Contact email is hello@toolhubs.pro — never a placeholder.
-     Tool links keep data-t so the SPA editor opens on that tool. -->
-<footer class="site-footer"><div class="w"><div class="footer-grid">
+<footer class="site-footer"><div class="footer-grid">
   <div class="footer-brand">
     <a class="logo" href="/" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
-    <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p>
+    <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a file.</p>
+    <p><a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></p>
   </div>
-  <div class="footer-col"><h4>Tools</h4><ul>
+  <div class="footer-col"><h2>Tools</h2><ul>
     <li><a href="/resize-image" data-t="resize">Resize image</a></li>
     <li><a href="/compress-image" data-t="compress">Compress image</a></li>
     <li><a href="/crop-image" data-t="crop">Crop image</a></li>
     <li><a href="/remove-background" data-t="bg">Remove background</a></li>
     <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
-    <li><a href="/ai-enhance">AI enhance</a></li>
-    <li><a href="/tools">All 11 tools &rarr;</a></li>
   </ul></div>
-  <div class="footer-col"><h4>Explore</h4><ul>
-    <li><a href="/" data-home>Home</a></li>
-    <li><a href="/tools" data-home data-go="tools">All tools</a></li>
+  <div class="footer-col"><h2>Company</h2><ul>
+    <li><a href="/guides">Guides</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="/contact">Contact</a></li>
     <li><a href="/privacy-policy">Privacy Policy</a></li>
     <li><a href="/terms">Terms</a></li>
     <li><a href="/cookie-policy">Cookie Policy</a></li>
   </ul></div>
-  <div class="footer-col"><h4>Guides</h4><ul>
-    <li><a href="/guides/compress-image-without-losing-quality">Compress without losing quality</a></li>
-    <li><a href="/guides/social-media-image-sizes-2026">Social media image sizes 2026</a></li>
-    <li><a href="/guides/webp-vs-jpeg-vs-png">WebP vs JPEG vs PNG</a></li>
-    <li><a href="/guides/remove-background-from-image-free">Remove background for free</a></li>
-  </ul></div>
-</div></div>
-<div class="footer-bottom">
-  <span>© 2026 ToolHubs. All rights reserved.</span>
-  <span>Contact: <a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></span>
-  <span>Built for fast, private image editing.</span>
-</div></footer>
-<!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
-     Place just before </body>. Shown only if localStorage has no
-     "toolhubs-cookie-choice" entry. -->
+</div>
+<p class="footer-bottom">© 2026 ToolHubs. Built for fast, private image editing.</p></footer>
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
   <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
@@ -912,7 +634,6 @@ section.cta:last-of-type{padding-bottom:0}
     <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
   </div>
 </div>
-
 
 <script>
 /* ===== HELPERS & STATE ===== */
@@ -943,7 +664,7 @@ function metaSet(title,desc,path){document.title=title;$('meta[name=description]
 function info(t){const d=T[t];let h='<h1 style="font-size:clamp(28px,4vw,40px)">'+d[0].replace(' | ToolHubs','')+'</h1><p class="sub" style="margin-top:10px">'+d[2]+'</p><div class="info-cols"><div><h2 style="font-size:32px;margin:24px 0 10px">How it works</h2><ol class="sub" style="padding-left:22px">'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ol>';if(d[5])h+=d[5];if(d[6])h+=d[6];if(d[7])h+=d[7];h+='</div><div><h2 style="font-size:32px;margin:24px 0 12px">Frequently asked questions</h2>'+d[4].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');if(d[8])h+=d[8];h+='</div></div>';$('#info').innerHTML=h}
 function goPath(t){const p=PATHS[t];if(location.pathname!=p)history.pushState(null,'',p);const d=T[t];metaSet(d[0],d[1],p);info(t)}
 function route(){const p=location.pathname.replace(/\/+$/,'')||'/',t=Object.keys(PATHS).find(k=>PATHS[k]==p);
-  if(t){if(!$('#ed').classList.contains('hidden')&&orig)setTool(t);else{resetEd();showEd(t)}}
+  if(t){if($('#home').classList.contains('hidden')&&orig)setTool(t);else{resetEd();showEd(t)}}
   else if(p=='/tools')show('tp');
   else{if(p!='/')history.replaceState(null,'','/');show('home')}}
 addEventListener('popstate',route);
@@ -951,7 +672,9 @@ addEventListener('popstate',route);
 /* ===== NAVIGATION ===== */
 $('#tabs').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
 const TT={home:'ToolHubs: Free Online Image Tools (No Upload)',tp:'All Image Tools – Resize, Compress, Crop | ToolHubs',ed:'Image Editor | ToolHubs'};
-function show(id){['home','tp','ed'].forEach(p=>$('#'+p).classList.toggle('hidden',p!=id));$('#info').classList.toggle('hidden',id!='ed');if(id!='ed'){const p=HP[id];if(location.pathname!=p)history.pushState(null,'',p);metaSet(TT[id],id=='home'?HOME_D:TOOLS_D,p)}scrollTo(0,0)}
+/* Homepage adaptation: the live editor card (#ed) stays visible in the hero on
+   the home view (reference layout), so show() only hides it in the #tp view. */
+function show(id){['home','tp'].forEach(p=>$('#'+p).classList.toggle('hidden',p!=id));$('#ed').classList.toggle('hidden',id=='tp');$('#info').classList.toggle('hidden',id!='ed');if(id!='ed'){const p=HP[id];if(location.pathname!=p)history.pushState(null,'',p);metaSet(TT[id],id=='home'?HOME_D:TOOLS_D,p)}scrollTo(0,0)}
 function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}
 function go(fn,l){if(!l)return fn();$('#ldt').textContent=l;$('#ld').classList.remove('hidden');setTimeout(()=>{fn();$('#ld').classList.add('hidden')},500)}
 function resetEd(){orig=null;hist=[];cv.width=cv.height=1;cv.style.filter='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';$('#stat').textContent='Upload an image to see sizes.';file.value=''}
@@ -962,13 +685,13 @@ function setTool(t){if(t!='watermark')endWm();tool=t;$$('[data-tab]').forEach(b=
   goPath(t);$('#et').textContent=TOOLS[t];if(t=='crop'&&orig)cropInit();if(t=='compress')stat()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-t],[data-tab],[data-home]');if(!a)return;
   if(a.dataset.tab)return setTool(a.dataset.tab);e.preventDefault();
-  if(a.dataset.t){const k=a.dataset.t;if(!$('#ed').classList.contains('hidden'))return setTool(k);go(()=>{resetEd();showEd(k)},'Opening '+TOOLS[k]+'…')}
+  if(a.dataset.t){const k=a.dataset.t;if($('#home').classList.contains('hidden'))return setTool(k);go(()=>{resetEd();showEd(k)},'Opening '+TOOLS[k]+'…')}
   else go(()=>showHome(a.dataset.go),a.dataset.go=='tools'?'Loading tools…':'')});
 
 /* ===== UPLOAD (click, drag, paste) ===== */
 $('#up').onclick=$('#new').onclick=()=>file.click();
 const file=$('#file');file.onchange=()=>file.files[0]&&load(file.files[0]);
-const dz=$('#drop');dz.onclick=()=>file.click();dz.onkeydown=e=>e.key=='Enter'&&file.click();
+const dz=$('#empty');dz.onclick=()=>file.click();dz.onkeydown=e=>(e.key=='Enter'||e.key==' ')&&(e.preventDefault(),file.click());
 ['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.toggle('on',ev=='dragover');if(ev=='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])}));
 document.addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];f&&load(f)});
 function load(f){
@@ -1098,24 +821,35 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
 </script>
 <script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();</script>
 <script>
-/* TH design: FAQ single-open + hamburger Escape + sticky actions */
+/* FAQ single-open + hamburger Escape */
 (function(){
-  var faqs=document.querySelectorAll('details');
+  var faqs=document.querySelectorAll('.faq-list details');
   faqs.forEach(function(d){var s=d.querySelector('summary');if(!s)return;s.setAttribute('aria-expanded',d.open?'true':'false');d.addEventListener('toggle',function(){s.setAttribute('aria-expanded',d.open?'true':'false');if(d.open){faqs.forEach(function(o){if(o!==d&&o.open)o.open=false;});}});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){var n=document.getElementById('mainNav'),b=document.querySelector('.ham');if(n&&n.classList.contains('open')){n.classList.remove('open');if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');}}}});
-  var bar=document.getElementById('th-actions');
-  if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
 </script>
-
 <script>
-/* Compare slider (new design): the range input drives --pos on .compare-slider */
+/* Compare slider: the range input drives --pos on .compare-slider */
 document.querySelectorAll('.compare-slider').forEach(function(s){
   var r=s.querySelector('.compare-range');
   if(!r)return;
   var set=function(){s.style.setProperty('--pos',r.value+'%');};
   r.addEventListener('input',set);set();
 });
+</script>
+<script>
+/* Homepage editor extras: format pills + bottom quality slider (mirror the
+   sidebar export controls) and clickable social-size table rows. */
+(function(){
+  var fmtPills=$$('[data-fmt]');
+  function syncPills(){var v=$('#fmt').value;fmtPills.forEach(function(x){x.classList.toggle('on',x.dataset.fmt===v);});}
+  fmtPills.forEach(function(b){b.addEventListener('click',function(){$('#fmt').value=b.dataset.fmt;syncPills();stat();});});
+  var f=$('#fmt');if(f)f.addEventListener('change',syncPills);
+  var q3=$('#q3'),qv3=$('#qv3');
+  if(q3){q3.addEventListener('input',function(){setQ(+q3.value);if(qv3)qv3.textContent=q3.value;});
+    ['q','q2'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){q3.value=el.value;if(qv3)qv3.textContent=el.value;});});}
+  $$('tr[data-p]').forEach(function(r){r.addEventListener('click',function(){pre=r.dataset.p.split(',').map(Number);if(orig){showEd('resize');applyPre();}else{resetEd();showEd('resize');file.click();}});});
+})();
 </script>
 
 </body>

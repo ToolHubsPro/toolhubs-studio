@@ -29,7 +29,7 @@
 <!-- ===== STRUCTURED DATA ===== -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"ToolHubs","url":"https://toolhubs.pro/","logo":"https://toolhubs.pro/logo.png"},{"@type":"WebSite","name":"ToolHubs","url":"https://toolhubs.pro/"},{"@type":"WebApplication","name":"ToolHubs","url":"https://toolhubs.pro/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my photo uploaded to remove the background?","acceptedAnswer":{"@type":"Answer","text":"No. The AI model is downloaded to your browser and your image is processed on your device. Nothing you upload is sent to our servers."}},{"@type":"Question","name":"How do I get a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Export as PNG or WebP. JPEG cannot store transparency, so a JPEG export fills the background with a solid colour instead."}},{"@type":"Question","name":"Why does the AI need to download a model?","acceptedAnswer":{"@type":"Answer","text":"The AI runs on your device, not on a server, so the model — about 40 MB — is downloaded to your browser once on first use. After that it is ready whenever you need it."}},{"@type":"Question","name":"What if the background is a similar colour to the subject?","acceptedAnswer":{"@type":"Answer","text":"That is the hardest case for any background remover. Try colour mode with a carefully picked colour and a low tolerance, or use a photo where the subject stands out more clearly from the background."}},{"@type":"Question","name":"Can I remove a white background from a logo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use colour mode, pick the white background with Pick from image, set a tolerance that catches the shading without eating into the logo, and press Remove background. Export as PNG to keep the transparency."}},{"@type":"Question","name":"Does it work on animals and products?","acceptedAnswer":{"@type":"Answer","text":"Yes. The AI mode handles people, products and animals. It works best on clear subjects; fine hair, glass and similar colours may need manual cleanup."}},{"@type":"Question","name":"Why are the edges rough on hair or glass?","acceptedAnswer":{"@type":"Answer","text":"Fine hair and glass are the hardest edges for background removal, because the boundary is made of thin strands or see-through material. A clear, well-lit photo with a plain background gives the best result."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap">
 <style>
 /* ==========================================================================
    ToolHubs — SHELL.css (canonical design system, new design)
@@ -668,185 +668,284 @@ section.cta:last-of-type{padding-bottom:0}
   .cols-3{grid-template-columns:1fr}
 }
 </style>
+<style>
+/* ===== REFERENCE OVERRIDES — Final_web.html (exact tokens) ===== */
+:root{--accent:#3B3FDB;--accent-2:#3B3FDB;--grad:#14161C;--mut:#5B6270}
+html{scroll-behavior:smooth}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3B3FDB;outline-offset:2px}
+/* SPA sinks: the editor JS writes into #info and toggles #home/#tp; they stay hidden on tool pages */
+#info,#home,#tp{display:none!important}
+/* header: static like the reference (no fixed bar, no border) */
+.site-header{position:relative;border-bottom:0}
+/* hero */
+.hero{padding:56px 0 104px}
+.hero-inner{align-items:center}
+.hero-copy{gap:26px}
+.hero .rf-h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:56px;line-height:1.06;letter-spacing:-.01em}
+/* sections */
+.rf-sec{padding:104px 0 0}
+.rf-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:680px}
+.rf-eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3B3FDB;font-weight:600}
+.rf-h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1}
+.rf-steps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:32px}
+.rf-steps li{flex:1 1 300px;display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:2px solid #14161C}
+.rf-steps .rf-st{color:#3B3FDB;font-weight:600;font-size:14px}
+.rf-steps h3{margin:0;font-size:22px}
+.rf-steps p{margin:0;color:#5B6270;font-size:16px;line-height:1.6}
+.rf-feat-sec{padding:104px 0;background:#F1EEE7;margin-top:104px}
+.rf-feat{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px}
+.rf-feat li{flex:1 1 250px;padding:26px;border-radius:18px;background:#FFFFFF;border:1px solid #E7E2D9}
+.rf-feat .rf-n{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;color:#3B3FDB}
+.rf-feat h3{margin:10px 0 8px;font-size:19px}
+.rf-feat p{margin:0;color:#5B6270;font-size:15px;line-height:1.6}
+.rf-uses-sec{position:relative;overflow:hidden;padding:104px 0;background:#0B0E1A;color:#fff}
+.rf-uses{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px}
+.rf-uses li{flex:1 1 250px;padding:26px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.rf-uses h3{margin:0 0 8px;font-size:19px}
+.rf-uses p{margin:0;color:#B9C0D6;font-size:15px;line-height:1.6}
+.rf-uses-sec .rf-eyebrow{color:#A9AEFF}
+.rf-rel{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px}
+.rf-rel li{flex:1 1 220px;display:flex}
+.rf-rel a{flex:1;padding:22px;border-radius:16px;background:#FFFFFF;border:1px solid #E7E2D9;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.rf-rel strong{font-size:17px}
+.rf-rel .rf-d{font-size:14px;color:#5B6270}
+.rf-rel .rf-go{font-size:14px;font-weight:600;color:#3B3FDB}
+.rf-faq-in{max-width:820px;border-top:1px solid #E7E2D9}
+.rf-faq-in details{background:none;border:0;border-bottom:1px solid #E7E2D9;border-radius:0;padding:12px 0;margin-bottom:0}
+.rf-faq-in summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:600}
+.rf-faq-in summary::after{display:none}
+.rf-faq-in details p{margin:8px 0 12px;color:#5B6270;font-size:16px;line-height:1.65}
+.rf-cta-sec{position:relative;overflow:hidden;padding:120px 0;background:#0B0E1A;color:#fff;margin-top:104px}
+.rf-cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rf-cta-ov{position:absolute;inset:0;background:#0B0E1A;opacity:.25}
+.rf-cta-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+.rf-cta-h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:52px;line-height:1.05;max-width:760px}
+.rf-cta-in p{margin:0;color:#E3E6F6;font-size:18px}
+.rf-btn-w{background:#fff;color:#0B0E1A;border:1px solid #fff;font-weight:600;font-size:16px;min-height:48px;padding:0 26px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+/* footer bottom line */
+.rf-foot-p{max-width:1200px;margin:32px auto 0;padding:0 32px;color:#AEB5CC;font-size:14px}
+.rf-foot-p a{color:#AEB5CC}
+/* editor card */
+#ed{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:20px;gap:16px}
+#ed .tabs{padding:0;border-bottom:0;background:transparent;overflow:visible;flex-wrap:wrap}
+#ed .tabs button{min-height:44px;padding:0 14px;border-radius:10px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;border:0}
+#ed .tabs button.on{background:#14161C;color:#fff}
+#ed .stage{min-height:0;padding:0}
+#ed #empty{position:static;background:transparent}
+#ed #empty::before{display:none}
+#ed .empty-card{width:100%;max-width:none;min-height:200px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;padding:24px;gap:10px}
+#ed .empty-card .ic-t{width:auto;height:auto;background:transparent;color:#3B3FDB;margin-bottom:0}
+#ed .empty-card .ic-t svg{width:36px;height:36px}
+#ed .empty-card b{font-size:18px}
+#ed .empty-card .sub{font-size:14px;color:#5B6270}
+.rf-controls{display:flex;flex-direction:column;gap:14px}
+.rf-undo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rf-undo button{min-height:40px;padding:0 14px;border-radius:10px;background:#F1EEE7;border:0;font-weight:600;font-size:14px;color:#14161C}
+.rf-panel{display:flex;flex-direction:column;gap:14px}
+.rf-panel label{display:block;font-size:13px;color:#5B6270;font-weight:600}
+.rf-panel label.rf-check{display:flex;align-items:center;gap:8px;font-size:14px;color:#14161C;font-weight:400}
+.rf-panel .row button{min-height:44px;padding:0 14px;font-size:14px;border-radius:10px;background:#F1EEE7;border:0;font-weight:600;color:#14161C}
+.rf-panel input[type=text],.rf-panel select{width:100%;background:#F1EEE7;border:1px solid #E7E2D9;border-radius:10px;padding:0 14px;font-size:14px;min-height:44px}
+.rf-field{display:flex;flex-direction:column;gap:6px}
+.rf-lab{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#5B6270;font-weight:600}
+.rf-seg{display:flex;gap:4px;flex-wrap:wrap;background:#F1EEE7;border-radius:10px;padding:4px}
+.rf-seg button{flex:1 1 auto;min-height:40px;padding:0 12px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;white-space:nowrap;border:0;color:#14161C}
+.rf-seg button.on{background:#FFFFFF}
+.rf-box{min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid #E7E2D9;border-radius:10px;font-size:14px;color:#14161C;background:#fff}
+.rf-box input{border:0;background:transparent;padding:0;font-size:14px;width:100%;min-height:42px}
+.rf-box .rf-px{color:#5B6270;flex:none}
+.rf-whrow{display:flex;gap:14px;flex-wrap:wrap}
+.rf-whrow .rf-field{flex:1 1 200px}
+.rf-act{width:100%;min-height:48px;border-radius:12px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:16px;border:0;display:flex;align-items:center;justify-content:center;gap:8px}
+#ed #dl{width:100%}
+#ed input[type=range]{width:100%;min-height:44px}
+.rf-export{display:flex;flex-direction:column;gap:14px}
+.rf-export .stat{font-size:14px;color:#5B6270}
+/* cookie banner: reference tokens, no gradient, no cyan */
+.cookie-banner{background:#0B0E1A;border:1px solid rgba(255,255,255,.14);color:#F8FAFC}
+.cookie-banner p{color:#B9C0D6}
+.cookie-banner a{color:#A9AEFF}
+.cookie-accept{background:#fff;border:0;color:#0B0E1A;font-weight:600}
+.cookie-decline{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+#ld .bar{background:#3B3FDB}
+.nav-cta:hover{background:#F1EEE7}
+/* responsive: reference breakpoints */
+@media (min-width:768px) and (max-width:1030px){
+  .rf-sec{padding:80px 0 0}
+  .rf-feat-sec,.rf-uses-sec{padding:80px 0}
+  .rf-cta-sec{padding:96px 0}
+}
+@media (max-width:767px){
+  .hero{padding:32px 0 64px}
+  .hero-inner{gap:32px}
+  .hero .rf-h1{font-size:40px}
+  .rf-sec{padding:64px 0 0}
+  .rf-feat-sec,.rf-uses-sec{padding:64px 0}
+  .rf-cta-sec{padding:64px 0}
+  .rf-h2{font-size:34px}
+  .rf-cta-h2{font-size:40px}
+  .rf-foot-p{padding:0 20px}
+}
+</style>
+<style>
+/* Finding (d): cutout preview shows the transparency checkerboard — no solid white backing on the canvas. The stage already paints the checker; #cv must stay transparent so it shows through. Downloads are unaffected (canvas bitmap, not CSS). */
+#cv{background:transparent}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhubs.pro/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolhubs.pro/tools"},{"@type":"ListItem","position":3,"name":"Remove Image Background Online"}]}</script>
 </head>
 <body>
-<a href="#home" class="skip">Skip to main content</a>
+<a href="#main" class="skip">Skip to main content</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
-<!-- ToolHubs new-design header snippet (copy into each page).
-     Requires SHELL.css + the verbatim editor scripts (hamburger + cookie JS).
-     Nav uses data-home/data-go so the SPA view-switcher handles clicks:
-     data-go="tools-grid" scrolls to the homepage tools grid,
-     data-go="tools" opens the All Tools view (#tp). -->
 <header class="site-header"><div class="w">
-  <a href="/" class="logo" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
-    <a href="#tools-grid" data-home data-go="tools-grid">Tools</a>
-    <a href="#social-sizes" data-home data-go="social-sizes">Social sizes</a>
-    <a href="#how-it-works" data-home data-go="how-it-works">How it works</a>
-    <a href="#faq" data-home data-go="faq">FAQ</a>
+    <a href="/compress-image">Compress</a>
+    <a href="/resize-image">Resize</a>
+    <a href="/crop-image">Crop</a>
+    <a href="/remove-background">Remove BG</a>
+    <a href="/tools">All tools</a>
   </nav>
-  <button class="nav-cta" id="up" type="button">Upload image</button>
+  <button class="nav-cta" id="up" type="button">Open editor</button>
 </div></header>
-
+<main id="main">
 <section class="hero">
-  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="hero-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#1B1F52"/><stop offset=".75" stop-color="#5B50C8"/><stop offset="1" stop-color="#E9967A"/></linearGradient><radialGradient id="hero-glow" cx=".72" cy=".58" r=".5"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="800" fill="url(#hero-g)"/><circle cx="1040" cy="470" r="220" fill="url(#hero-glow)"/><circle cx="1040" cy="470" r="70" fill="#FFE3C7"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/></svg>
+  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="remove-background-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#1B1F52"/><stop offset=".75" stop-color="#5B50C8"/><stop offset="1" stop-color="#E9967A"/></linearGradient><radialGradient id="remove-background-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></radialGradient><linearGradient id="remove-background-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".92"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".35"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#remove-background-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#remove-background-hg)"/><circle cx="1040" cy="470" r="70" fill="#FFE3C7"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#remove-background-hv)"/></svg>
   <div class="w hero-inner">
     <div class="hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-home>Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/tools" data-home data-go="tools">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Remove Image Background Online</span></nav>
-      <span class="hero-pill">100% free · private · no signup</span>
-      <p class="h1like">Remove Image Background Online</p>
-      <p class="hero-sub">ToolHubs is a free online image editor that runs in your browser. Shrink photos for faster websites, cut out backgrounds with AI, resize for Instagram or YouTube, and convert between WebP, JPG and PNG. Your files never leave your device.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Remove background</span></nav>
+      <h1 class="rf-h1">Remove image backgrounds free with AI</h1>
+      <p class="hero-sub">Cut out people, products and pets and save a transparent PNG. The AI runs in your browser, so your image is not uploaded.</p>
       <div class="hero-actions">
         <button class="btn" type="button" onclick="file.click()">Upload an image</button>
-        <button class="btn-ghost" type="button" data-home data-go="tools">Explore all 11 tools</button>
+        <a class="btn-ghost" href="/tools">All 11 tools</a>
       </div>
-      <ul class="trust-list"><li>No upload to any server</li><li>Real file-size preview</li><li>Works on phone &amp; desktop</li></ul>
+      <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
     <div class="hero-side">
       <div id="ed" class="hero-editor">
-  <div class="tabs" id="tabs"></div>
-  <div class="main">
-    <div class="stage" style="position:relative">
-      <div id="empty"><div class="empty-card"><span class="ic-t" style="width:72px;height:72px;border-radius:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b style="font-size:20px">Upload an image to use <span id="et" style="color:var(--c)"></span></b><p class="sub" style="margin:0">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" style="padding:15px 30px" onclick="file.click()">Upload an image</button></div></div>
-      <div id="box"><canvas id="cv"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
-    </div>
-    <aside class="side">
-      <div class="row"><button id="undo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> Undo</button><button id="reset">Reset</button><button id="new">New image</button></div>
-      <div id="dim" class="hint"></div>
-
-      <!-- Tool panels -->
-      <div data-p="resize"><div class="row"><div><label for="w">Width</label><input type="number" id="w" min="1"></div><div><label for="h">Height</label><input type="number" id="h" min="1"></div></div>
-        <label><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
-        <div class="row" style="margin:8px 0"><button data-s=".25">25%</button><button data-s=".5">50%</button><button data-s=".75">75%</button><button data-s="2">200%</button></div>
-        <label for="rm">Fit mode</label><select id="rm"><option value="stretch">Stretch to size</option><option value="cover">Fill &amp; crop (keeps ratio)</option><option value="contain">Fit inside (adds empty space)</option></select><button class="btn" id="doResize" style="width:100%;margin-top:10px">Apply resize</button></div>
-      <div data-p="compress"><div class="cs" id="cs">Upload an image to see the live size.</div><label>Quality <b id="qv2">80</b>%</label><input type="range" id="q2" min="5" max="100" value="80"><div class="row" style="margin-top:8px"><button data-q="50">Smallest</button><button data-q="75">Balanced</button><button data-q="90">Best</button></div><p class="hint" style="margin-top:8px">Move the slider and watch the size change live. WebP and JPEG shrink most. For PNG the slider reduces colors (lossy). Change the format with Export format below.</p></div>
-      <div data-p="crop"><div class="row" style="flex-wrap:wrap"><button data-r="0" class="on">Free</button><button data-r="1">1:1</button><button data-r="0.8">4:5</button><button data-r="1.333">4:3</button><button data-r="1.777">16:9</button><button data-r="0.5625">9:16</button></div>
-        <p class="hint" style="margin:8px 0">Drag the box to move it. Drag a corner to resize it.</p><button class="btn" id="doCrop" style="width:100%">Apply crop</button></div>
-      <div data-p="rotate"><div class="row"><button id="rl"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
-      <div data-p="filters"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset">Reset</button><button class="btn" id="doFilter">Save filters</button></div></div>
-      <div data-p="watermark"><p class="hint">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><button class="btn" id="doWm" style="width:100%;margin-top:10px">Apply watermark</button></div>
-      <div data-p="bg"><button class="btn" id="doAi" style="width:100%"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> AI remove (works on real photos)</button>
-        <p class="hint" id="aiMsg" style="margin:6px 0 14px">First use downloads a ~40 MB model once. Your image stays on your device.</p>
-        <p class="hint" style="margin-bottom:8px"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p>
-        <div class="row" style="align-items:center"><button id="pickBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div>
-        <div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><label>Tolerance <b id="tv">20</b></label><input type="range" id="tol" min="1" max="60" value="20"><button class="btn" id="doBg" style="width:100%;margin-top:10px">Remove background</button></div>
-      <div data-p="convert" class="hint">Choose the output format below, then download.</div>
-
-      <!-- Export (always visible) -->
-      <div style="margin-top:auto"><label for="fmt">Export format</label>
-        <select id="fmt"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="application/pdf">PDF</option></select>
-        <label>Quality <b id="qv">80</b>%</label><input type="range" id="q" min="5" max="100" value="80">
-        <div class="stat" id="stat" style="margin:10px 0">Upload an image to see sizes.</div>
-        <button class="btn" id="dl" style="width:100%;padding:12px">Download</button></div>
-    </aside>
-  </div>
-</div>
-      <div class="sticky-actions" id="th-actions"><button id="th-a-undo" type="button">Undo</button><button id="th-a-reset" type="button">Reset</button><button id="th-a-dl" class="btn" type="button">Download</button></div>
-      <figure class="hero-shot"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Sample image of a mountain lake at sunset, used to show what the tools do" fetchpriority="high"><span class="crop-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><figcaption><span><b>1,080 × 720 px · 118 KB</b> sample image</span><span>As WebP at 80%: <b>63 KB · 47% smaller</b></span></figcaption></figure>
-      <div class="drop slim" id="drop" tabindex="0" role="button" aria-label="Upload image"><span class="drop-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span><b>Drop an image or click to browse</b><small>JPG &middot; PNG &middot; WebP &middot; AVIF &middot; GIF &middot; paste with Ctrl+V</small></span></div>
+        <div class="tabs" id="tabs"></div>
+        <div class="main">
+          <div class="stage">
+            <div id="empty"><div class="empty-card"><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b>Upload an image to use <span id="et"></span></b><p class="sub">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" type="button" onclick="file.click()">Upload an image</button></div></div>
+            <div id="box"><canvas id="cv"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+          </div>
+        </div>
+        <div class="rf-controls">
+          <div class="rf-undo"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">New image</button><span id="dim" class="hint"></span></div>
+          <div data-p="resize" class="rf-panel"><div class="rf-whrow"><div class="rf-field"><span class="rf-lab">Width</span><div class="rf-box"><input type="number" id="w" min="1" placeholder="1080" aria-label="Width in pixels"><span class="rf-px">px</span></div></div><div class="rf-field"><span class="rf-lab">Height</span><div class="rf-box"><input type="number" id="h" min="1" placeholder="1080" aria-label="Height in pixels"><span class="rf-px">px</span></div></div></div>
+            <label class="rf-check"><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
+            <div class="rf-field"><span class="rf-lab">Scale</span><div class="rf-seg"><button type="button" data-s=".25">25%</button><button type="button" data-s=".5">50%</button><button type="button" data-s=".75">75%</button><button type="button" data-s="2">200%</button></div></div>
+            <div class="rf-field"><span class="rf-lab">Fit mode</span><div class="rf-seg" id="rmSeg"><button type="button" data-rm="stretch">Stretch</button><button type="button" data-rm="cover" class="on">Fill &amp; crop</button><button type="button" data-rm="contain">Fit inside</button></div><select id="rm" hidden><option value="stretch">Stretch to size</option><option value="cover" selected>Fill &amp; crop (keeps ratio)</option><option value="contain">Fit inside (adds empty space)</option></select></div>
+            <button class="rf-act" id="doResize" type="button">Apply resize</button></div>
+          <div data-p="compress" class="rf-panel"><div class="rf-seg"><button type="button" data-q="50">Smallest</button><button type="button" data-q="75">Balanced</button><button type="button" data-q="90">Best</button></div><p class="hint" style="margin:0">Move the slider and watch the size change live. WebP and JPEG shrink most. For PNG the slider reduces colors (lossy). Change the format with Export format below.</p></div>
+          <div data-p="crop" class="rf-panel"><div class="rf-field"><span class="rf-lab">Ratio</span><div class="rf-seg"><button type="button" data-r="0" class="on">Free</button><button type="button" data-r="1">1:1</button><button type="button" data-r="0.8">4:5</button><button type="button" data-r="1.333">4:3</button><button type="button" data-r="1.777">16:9</button><button type="button" data-r="0.5625">9:16</button></div></div><div class="rf-field"><span class="rf-lab">Crop box</span><div class="rf-box">Drag to move, drag a corner to resize</div></div><button class="rf-act" id="doCrop" type="button">Apply crop</button></div>
+          <div data-p="rotate" class="rf-panel"><div class="row"><button id="rl" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
+          <div data-p="filters" class="rf-panel"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset" type="button">Reset</button><button class="btn" id="doFilter" type="button">Save filters</button></div></div>
+          <div data-p="watermark" class="rf-panel"><p class="hint" style="margin:0">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><button class="rf-act" id="doWm" type="button">Apply watermark</button></div>
+          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box">Transparent PNG or WebP</div></div><label class="rf-lab">Tolerance (colour mode) <b id="tv">20</b><input type="range" id="tol" min="1" max="60" value="20"></label><div id="aiBlock"><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> AI remove (works on real photos)</button><p class="hint" id="aiMsg" style="margin:6px 0 0">First use downloads a ~40 MB model once. Your image stays on your device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><button class="rf-act" id="doBg" type="button">Remove background</button></div></div>
+          <div data-p="convert" class="rf-panel hint">Choose the output format below, then download.</div>
+          <div class="rf-export">
+            <div class="rf-field"><span class="rf-lab">Export format</span><div class="rf-seg" id="fmtSeg"><button type="button" data-fmt="image/webp">WebP</button><button type="button" data-fmt="image/jpeg">JPG</button><button type="button" data-fmt="image/png" class="on">PNG</button><button type="button" data-fmt="application/pdf">PDF</button></div><select id="fmt" hidden><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png" selected>PNG</option><option value="application/pdf">PDF</option></select></div>
+            <label class="rf-lab">Quality <b id="qv">80</b>%<input type="range" id="q" min="5" max="100" value="80"></label>
+            <div class="rf-field"><span class="rf-lab">Size preview</span><div class="rf-box" id="cs">Upload an image to see the live size.</div></div>
+            <div class="stat" id="stat">Upload an image to see sizes.</div>
+            <button class="btn" id="dl" type="button">Download</button>
+            <div hidden><input type="range" id="q2" min="5" max="100" value="80"><b id="qv2">80</b></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<main id="home" class="hidden">
-
-<section class="tools" id="tools-grid"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Popular tools</span><h2>Popular image tools</h2><p class="lead">Whether you need a smaller file, the right dimensions or a clean cutout, start with one of these.</p></div>
-  <div class="grid tools-grid"><a class="card tool-card" href="/compress-image" data-t="compress"><span class="tag">Most used</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><h3>Compress images</h3><p>Make JPG, PNG and WebP files smaller for faster websites and easier sharing. Preview the exact size saved before you download.</p><span class="go">Open tool <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="card tool-card" href="/resize-image" data-t="resize"><span class="tag">Social ready</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><h3>Resize images</h3><p>Set exact pixels or scale by percentage. Fill, fit or stretch to match any social media size.</p><span class="go">Open tool <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="card tool-card" href="/remove-background" data-t="bg"><span class="tag">AI powered</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>Remove background</h3><p>AI cutout for people, products and pets, saved as a transparent PNG. Runs in your browser.</p><span class="go">Open tool <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="card tool-card" href="/convert-image-format" data-t="convert"><span class="tag">WebP · JPG · PNG</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Convert format</h3><p>Turn PNG into WebP or WebP into JPG with adjustable quality and a live size preview.</p><span class="go">Open tool <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a></div>
-  <div class="tools-more"><button class="btn-ghost" type="button" data-home data-go="tools">Browse all 11 tools &rarr;</button></div>
+<section class="rf-sec" id="how-it-works"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to remove a background in 3 steps</h2></div>
+  <ol class="rf-steps">
+    <li><span class="rf-st">STEP 1</span><h3>Add your image</h3><p>Drag and drop, browse, or paste with Ctrl+V.</p></li>
+    <li><span class="rf-st">STEP 2</span><h3>Choose a mode</h3><p>Use AI remove for real photos, or colour mode to remove a solid colour. Pick the colour from the image and set the tolerance.</p></li>
+    <li><span class="rf-st">STEP 3</span><h3>Download</h3><p>Save as PNG or WebP to keep the transparency.</p></li>
+  </ol>
 </div></section>
-<section class="social-sizes" id="social-sizes"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Social media sizes</span><h2>Social media image sizes, one click away</h2><p class="lead">Choose a platform, upload your photo, and it opens ready to resize at the recommended dimensions. Use “Fill &amp; crop” to avoid stretching.</p></div>
-  <div class="grid size-grid"><button class="sz" data-p="1080,1080"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig1)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.4" fill="#fff"/></svg></span><span class="rt rt-1-1" ></span><b>Instagram Post</b><small>1080 × 1080 px</small></button><button class="sz" data-p="1080,1920"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig2)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.4" fill="#fff"/></svg></span><span class="rt rt-9-16" ></span><b>Instagram Story</b><small>1080 × 1920 px</small></button><button class="sz" data-p="1280,720"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><rect x="5" y="10" width="30" height="20" rx="6" fill="#F00"/><path d="M17 14.5v11l9-5.5z" fill="#fff"/></svg></span><span class="rt rt-16-9" ></span><b>YouTube Thumbnail</b><small>1280 × 720 px</small></button><button class="sz" data-p="1200,630"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1877F2"/><path d="M22.5 33V21.5h3.6l.6-4.2h-4.2v-2.6c0-1.2.4-2 2.1-2h2.2V9.1c-.4 0-1.7-.2-3.2-.2-3.2 0-5.3 1.9-5.3 5.4v3H14v4.2h3.3V33z" fill="#fff"/></svg></span><span class="rt rt-1-91-1" ></span><b>Facebook Post</b><small>1200 × 630 px</small></button><button class="sz" data-p="1600,900"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#000"/><path d="M11 10h5l13 20h-5z" fill="#fff"/><path d="M28.5 10 11.5 30" stroke="#fff" stroke-width="1.8"/></svg></span><span class="rt rt-16-9" ></span><b>X (Twitter) Post</b><small>1600 × 900 px</small></button><button class="sz" data-p="1200,627"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A66C2"/><rect x="9" y="16" width="4.6" height="14" fill="#fff"/><circle cx="11.3" cy="11.6" r="2.7" fill="#fff"/><path d="M17.5 16h4.4v2c.7-1.3 2.3-2.3 4.5-2.3 4 0 4.8 2.5 4.8 5.8V30h-4.6v-7.4c0-1.6-.1-3-2-3s-2.5 1.4-2.5 3V30h-4.6z" fill="#fff"/></svg></span><span class="rt rt-1200-627" ></span><b>LinkedIn Post</b><small>1200 × 627 px</small></button><button class="sz" data-p="1000,1500"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E60023"/><path d="M20.4 9C14.6 9 11.5 12.9 11.5 17.1c0 2 1.1 4.4 2.8 5.2.3.1.4 0 .5-.3l.4-1.6c0-.2 0-.3-.1-.5-.6-.7-1-1.7-1-2.8 0-2.7 2-5.300 5.500-5.300 3 0 5 2 5 4.800 0 3.200-1.600 5.400-3.700 5.400-1.200 0-2-.9-1.700-2.100.3-1.400 1-2.900 1-3.900 0-.9-.5-1.700-1.500-1.700-1.200 0-2.100 1.200-2.100 2.800 0 1 .3 1.700.3 1.700l-1.400 5.900c-.4 1.800 0 4.100 0 4.300 0 .1.2.2.3.1.1-.2 1.800-2.200 2.400-4.200l.9-3.500c.5.900 1.800 1.600 3.200 1.600 4.200 0 7-3.800 7-8.700C29.300 12 25.900 9 20.400 9z" fill="#fff"/></svg></span><span class="rt rt-2-3" ></span><b>Pinterest Pin</b><small>1000 × 1500 px</small></button><button class="sz" data-p="500,500"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#25D366"/><path d="M20 9.500a10.500 10.500 0 0 0-9 15.800L9.500 30.500l5.400-1.400A10.500 10.500 0 1 0 20 9.500z" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><path d="M16.200 15.200c.3-.6.7-.5 1-.5.3 0 .5.4.7 1 .1.5-.4.9-.6 1.200.8 1.500 1.900 2.400 3.200 3 .3-.3.7-1 1.100-1 .4 0 1.600.7 1.700 1 .1.300-.4 1.700-1.800 1.900-3.200.4-7-3.400-6.100-7z" fill="#fff"/></svg></span><span class="rt rt-1-1" ></span><b>WhatsApp Profile</b><small>500 × 500 px</small></button></div>
-  
+<section class="rf-feat-sec" id="features"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">Why ToolHubs</span><h2 class="rf-h2" id="features-h">A free, private way to remove a background</h2></div>
+  <ul class="rf-feat">
+    <li><span class="rf-n" aria-hidden="true">01</span><h3>AI cutout for real photos</h3><p>Works well on people, products and animals with clear subjects.</p></li>
+    <li><span class="rf-n" aria-hidden="true">02</span><h3>Colour mode</h3><p>Remove any solid colour. Pick it from the image and adjust the tolerance.</p></li>
+    <li><span class="rf-n" aria-hidden="true">03</span><h3>Transparent output</h3><p>Save as PNG or WebP to keep the transparent background.</p></li>
+    <li><span class="rf-n" aria-hidden="true">04</span><h3>Private by design</h3><p>The model downloads once to your device, about 40 MB. Your image is not uploaded.</p></li>
+  </ul>
 </div></section>
-<section class="how-it-works" id="how-it-works"><div class="w">
-  <div class="sec-head"><span class="eyebrow">How it works</span><h2>Edit an image in 3 easy steps</h2><p class="lead">No account, no software to install, no waiting in a queue.</p></div>
-  <div class="grid steps"><div class="card step"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span><span class="step-num">Step 1</span><h3>Add your image</h3><p>Drag and drop, browse for a file, or paste a screenshot with Ctrl+V. JPG, PNG, WebP, AVIF and GIF all work.</p><small class="step-note">Takes 2 seconds</small></div><div class="card step"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="step-num">Step 2</span><h3>Choose a tool</h3><p>Resize, crop, rotate, add filters or a watermark, or remove the background. Every step can be undone.</p><small class="step-note">11 tools, one editor</small></div><div class="card step"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="step-num">Step 3</span><h3>Download the result</h3><p>Pick WebP, JPG, PNG or PDF, set the quality, check the real file size, then save it to your device.</p><small class="step-note">Private by design</small></div></div>
+<section class="rf-uses-sec" id="use-cases">
+  <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1440 760"><defs><radialGradient id="remove-background-zg" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#3B3FDB" stop-opacity=".45"/><stop offset="1" stop-color="#3B3FDB" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="760" fill="url(#remove-background-zg)"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"><rect x="1010" y="70" width="220" height="220" rx="10"/><rect x="1270" y="40" width="120" height="213" rx="10" stroke-dasharray="8 7"/><rect x="1030" y="340" width="320" height="180" rx="10"/><rect x="1300" y="300" width="100" height="150" rx="10" stroke-dasharray="8 7"/><rect x="1040" y="560" width="200" height="160" rx="10" stroke-dasharray="8 7"/></g></svg>
+  <div class="w" style="position:relative">
+  <div class="rf-head"><span class="rf-eyebrow">Best for</span><h2 class="rf-h2" id="uses-h">What people use remove background for</h2></div>
+  <ul class="rf-uses">
+    <li><h3>Product photos</h3><p>Clean cutouts for shops and listings.</p></li>
+    <li><h3>Profile pictures</h3><p>Remove a messy background in seconds.</p></li>
+    <li><h3>Design projects</h3><p>Get transparent assets for posters and slides.</p></li>
+    <li><h3>Logos and graphics</h3><p>Use colour mode for flat backgrounds.</p></li>
+  </ul>
+  </div>
+</section>
+<section class="rf-sec" id="related"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">More tools</span><h2 class="rf-h2" id="related-h">Other free image tools</h2></div>
+  <ul class="rf-rel">
+    <li><a href="/compress-image"><strong>Compress image</strong><span class="rf-d">Reduce image file size right in your browser.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/resize-image"><strong>Resize image</strong><span class="rf-d">Set the width and height you need, or scale by percentage.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/crop-image"><strong>Crop image</strong><span class="rf-d">Drag a box over your photo, choose a ratio such as 1:1 or 16:9 and crop.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/convert-image-format"><strong>Convert image format</strong><span class="rf-d">Turn PNG into WebP or WebP into JPG with adjustable quality and a live size preview.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/rotate-flip-image"><strong>Rotate and flip</strong><span class="rf-d">Turn your image 90 degrees left or right, or mirror it horizontally and vertically.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/image-filters"><strong>Image filters</strong><span class="rf-d">Adjust brightness, contrast, saturation and blur, or turn a photo grayscale.</span><span class="rf-go">Open tool →</span></a></li>
+    <li><a href="/add-watermark-to-image"><strong>Add watermark</strong><span class="rf-d">Stamp your text on a photo with custom size, opacity and position.</span><span class="rf-go">Open tool →</span></a></li>
+  </ul>
 </div></section>
-<section class="privacy" id="privacy"><div class="w">
-  <div class="privacy-card">
-    <span class="eyebrow">Why ToolHubs</span>
-    <h2>An image editor that respects your files and your time</h2>
-    <p class="lead">Most online tools upload your photos to a server. ToolHubs does the work on your own device, so it is faster and safer.</p>
-    <ul class="privacy-points"><li>No account or email needed</li><li>No upload, no waiting for a server</li><li>Undo any edit with Ctrl+Z</li><li>Free to use, no signup</li></ul>
-    <div class="privacy-grid"><div class="grid"><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Private by design</h3><p>Editing runs on your device with the browser Canvas API. IDs, receipts and client work never reach a server.</p></div><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><h3>Honest size numbers</h3><p>See your original file size next to the real output size, so you know exactly what you saved.</p></div><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>AI background removal</h3><p>Cut out people, products and pets from real photos. The model loads only when you use it.</p></div><div class="card"><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><h3>Light and fast</h3><p>No sign-up wall and no account needed.</p></div></div></div>
+<section class="rf-sec" id="faq"><div class="w">
+  <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Remove background: frequently asked questions</h2></div>
+  <div class="rf-faq-in">
+    <details><summary>Does the background remover work on real photos?</summary><p>Yes. The AI mode handles people, products and animals. Fine hair, glass and similar colours may need manual cleanup.</p></details>
+    <details><summary>Why is the first use slower?</summary><p>The AI model, about 40 MB, downloads once to your device. After that it is faster.</p></details>
+    <details><summary>Which format keeps the transparent background?</summary><p>PNG and WebP. JPG does not support transparency.</p></details>
+    <details><summary>Is my image uploaded?</summary><p>No. Only the model is downloaded. Your image stays on your device.</p></details>
   </div>
 </div></section>
-<section class="use-cases" id="use-cases"><div class="w">
-  <div class="sec-head"><span class="eyebrow">Use cases</span><h2>Made for everyday image jobs</h2><p class="lead">From blog posts to product listings, ToolHubs covers the small tasks that eat your time.</p></div>
-  <div class="grid use-grid"><div class="card use-case-card"><img src="/sample-mountains.webp" width="1080" height="720" alt="Mountain photo compressed to WebP for a faster page" loading="lazy"><div class="use-body"><h3>Bloggers &amp; website owners</h3><p>Compress images and convert them to WebP to improve page speed and Core Web Vitals without visible quality loss.</p></div></div><div class="card use-case-card"><img src="/sample-product-cutout.webp" width="900" height="900" alt="Apple with its white background removed" loading="lazy"><div class="use-body"><h3>Online sellers</h3><p>Remove backgrounds from product photos, crop to a square and add a watermark before you list them.</p></div></div><div class="card use-case-card"><img src="/sample-flowers-square.jpg" width="720" height="720" alt="Yellow poppies cropped square for social media" loading="lazy"><div class="use-body"><h3>Social media creators</h3><p>Resize to Instagram, YouTube and Facebook sizes with one click, then export at the right quality.</p></div></div><div class="card use-case-card"><img src="/sample-desert-vivid.jpg" width="1080" height="720" alt="Desert photo with stronger colour and contrast" loading="lazy"><div class="use-body"><h3>Developers &amp; designers</h3><p>Convert PNG to WebP, flip or rotate assets and compress images before you ship them.</p></div></div></div>
-</div></section>
-<section class="faq" id="faq"><div class="w">
-  <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
-  <div class="faq-list"><details><summary>Are my images uploaded to a server?</summary><p>No. Editing happens locally in your browser. The AI background remover downloads its model to your device, but your image itself is not uploaded to our servers.</p></details><details><summary>How do I compress an image without losing quality?</summary><p>Export as WebP or JPEG and lower the quality slider a little. Around 75–85% usually looks the same while cutting the file size a lot. The editor shows the real saving.</p></details><details><summary>Which formats can I export?</summary><p>WebP, JPEG and PNG. You can upload JPG, PNG, WebP, AVIF and GIF. Use PNG or WebP to keep a transparent background.</p></details><details><summary>Does the background remover work on real photos?</summary><p>Yes. The AI mode handles people, products and animals. It works best on clear subjects; fine hair, glass and similar colours may need manual cleanup. The plain-color mode is for white or solid backgrounds only.</p></details><details><summary>Is there a file size limit?</summary><p>There is no upload limit because your images are processed on your device and are not uploaded to our servers. Very large images depend on your device memory.</p></details><details><summary>Is ToolHubs free?</summary><p>Yes, every tool is free with no signup.</p></details></div>
-</div></section>
-<section class="cta-wrap"><div class="w">
-  <div class="cta">
-    <img class="cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach photo" loading="lazy">
-    <div class="cta-overlay" aria-hidden="true"></div>
-    <div class="cta-inner">
-      <h2>Your next image is one click away</h2>
-      <p>Upload a photo and resize it, shrink it or cut out the background right now. No account, no watermark, and your images are processed on your device and are not uploaded to our servers.</p>
-      <div class="hero-actions">
-        <button class="btn" type="button" onclick="file.click()">Upload an image</button>
-        <button class="btn-ghost" type="button" data-home data-go="tools">See all tools</button>
-      </div>
-      <ul class="trust-list"><li>Free to use, no signup</li><li>Private</li><li>No signup</li></ul>
-    </div>
+<section class="rf-cta-sec" id="start">
+  <img class="rf-cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="" aria-hidden="true" loading="lazy">
+  <div class="rf-cta-ov" aria-hidden="true"></div>
+  <div class="w rf-cta-in">
+    <h2 class="rf-cta-h2" id="cta-h">Ready to remove a background?</h2>
+    <p>No account, no watermark, no upload.</p>
+    <button class="rf-btn-w" type="button" onclick="file.click()">Upload an image</button>
   </div>
-</div></section>
+</section>
 </main>
-
-<main id="tp" class="hidden"><section id="tools"><div class="w">
-  <h2>All free image tools</h2>
-  <p class="lead">Eleven browser-based tools to resize, compress, crop, rotate, filter, watermark, convert and cut out backgrounds — plus AI enhance, AI eraser and image to text. Pick one, then upload your image. Your images are processed on your device and are not uploaded to our servers.</p>
-  <div class="grid"><a class="card tool-card" href="/resize-image" data-t="resize"><span class="tool-num">01</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><h3>Resize image</h3><p>Exact pixels or percentage, with aspect lock.</p></a><a class="card tool-card" href="/compress-image" data-t="compress"><span class="tool-num">02</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><h3>Compress image</h3><p>Shrink JPG, PNG and WebP. See the real saved size.</p></a><a class="card tool-card" href="/crop-image" data-t="crop"><span class="tool-num">03</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><h3>Crop image</h3><p>Drag on the image to select. Free, 1:1, 16:9, 4:3.</p></a><a class="card tool-card" href="/rotate-flip-image" data-t="rotate"><span class="tool-num">04</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Rotate &amp; flip</h3><p>Turn 90° or mirror horizontally and vertically.</p></a><a class="card tool-card" href="/image-filters" data-t="filters"><span class="tool-num">05</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg></span><h3>Filters</h3><p>Brightness, contrast, saturation, blur, grayscale.</p></a><a class="card tool-card" href="/add-watermark-to-image" data-t="watermark"><span class="tool-num">06</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><h3>Add watermark</h3><p>Stamp your text with custom size and opacity.</p></a><a class="card tool-card" href="/remove-background" data-t="bg"><span class="tool-num">07</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><h3>Remove background</h3><p>AI cutout for real photos, plus a quick mode for plain backgrounds.</p></a><a class="card tool-card" href="/convert-image-format" data-t="convert"><span class="tool-num">08</span><span class="ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Convert format</h3><p>WebP, JPG and PNG conversion.</p></a></div>
-</div></section></main>
-<section id="info" class="w"><h1>Remove Image Background Free – AI, No Upload</h1><p class="sub">Cut a person, product or pet out of a photo and save it with a transparent background, ready for a listing, a logo, a presentation or a social post. The background remover offers two ways to do it: an AI mode that handles real photos, and a colour mode that removes any solid colour. Both run in your browser with no signup. Your images are processed on your device and are not uploaded to our servers &mdash; the AI model is downloaded to your browser on first use, but your photo itself never leaves your device.</p><h2>How it works</h2><ol class="sub"><li>Upload your image. Click <b>Upload an image</b>, drag a file onto the editor, or paste a screenshot with Ctrl+V. JPG, PNG, WebP, AVIF and GIF files all work.</li><li>For real photos, press <b>&#10024; AI remove (works on real photos)</b>. The first use downloads a model of about 40 MB once; after that it runs on your device.</li><li>For a solid background, use colour mode instead. Press <b>&#127919; Pick from image</b> to sample a colour, or <b>Choose color</b> to set one yourself, adjust the <b>Tolerance</b>, then press <b>Remove background</b>.</li><li>Export as PNG or WebP to keep the transparency, then press <b>Download</b>. JPEG cannot store transparency, so it would fill the background with a solid colour.</li></ol><h2>Background removal settings explained</h2><p class="sub">AI mode is the right choice for real photos: people, products, pets and anything shot against a normal background. It works best on clear subjects with good light and a background that looks different from the subject. Fine hair, glass and subjects whose colours match the background may need manual cleanup afterwards, because the model has to guess where the edge is and those edges are genuinely hard to see.</p><p class="sub">Colour mode removes one solid colour everywhere in the image. Press <b>Pick from image</b> and click the background to sample its exact colour, or use <b>Choose color</b> to set it by hand. If you skip picking a colour, the colour at the image corner is used. <b>Tolerance</b> (starting at 20) controls how close a pixel&rsquo;s colour must be to count as background: raise it to catch shaded or uneven areas of the same colour, and lower it when the removal starts eating into the subject. The option to remove the colour everywhere, not only in connected areas, decides whether separate patches of the same colour &mdash; such as gaps between arms and body &mdash; are removed too.</p><p class="sub">The export format is part of the result. Only PNG and WebP can store transparency; if you export as JPEG, the transparent area becomes a solid colour and the cutout effect is lost. So always pick PNG or WebP in the download panel when you want a transparent background.</p><h2>Common use cases</h2><ul class="sub"><li><b>Product photos for listings.</b> Remove a messy room background so a product stands alone on a clean, transparent canvas.</li><li><b>Logos and stickers.</b> Cut a logo out of its background and save it as a transparent PNG to place on any design.</li><li><b>Profile pictures.</b> Isolate a person from a busy photo for a tidy avatar.</li><li><b>Presentations and documents.</b> Drop a cutout product or person onto a slide without a white box around it.</li><li><b>Social graphics.</b> Layer a cutout over a coloured background or another photo for posts and thumbnails.</li></ul><h2>Tips and mistakes to avoid</h2><ul class="sub"><li><b>Start with a clear, well-lit photo.</b> Sharp subjects against a plain background give the cleanest edges.</li><li><b>Use colour mode for solid backgrounds.</b> A white or single-colour backdrop is faster and cleaner with colour removal than with AI.</li><li><b>Check the edges at full size.</b> Zoom into hair, fur and thin objects before downloading, because small fringes only show up close.</li><li><b>Adjust tolerance in small steps.</b> Raising it too far removes parts of the subject; lowering it too far leaves a coloured halo.</li><li><b>Export as PNG or WebP.</b> JPEG cannot keep transparency, so a JPEG export undoes the whole point of the cutout.</li><li><b>Combine with Resize.</b> After removing the background, switch to the Resize tool to set the exact size a listing or profile asks for.</li></ul><h2>Frequently asked questions</h2><details><summary>Is my photo uploaded to remove the background?</summary><p>No. The AI model is downloaded to your browser and your image is processed on your device. Nothing you upload is sent to our servers.</p></details><details><summary>How do I get a transparent background?</summary><p>Export as PNG or WebP. JPEG cannot store transparency, so a JPEG export fills the background with a solid colour instead.</p></details><details><summary>Why does the AI need to download a model?</summary><p>The AI runs on your device, not on a server, so the model &mdash; about 40 MB &mdash; is downloaded to your browser once on first use. After that it is ready whenever you need it.</p></details><details><summary>What if the background is a similar colour to the subject?</summary><p>That is the hardest case for any background remover. Try colour mode with a carefully picked colour and a low tolerance, or use a photo where the subject stands out more clearly from the background.</p></details><details><summary>Can I remove a white background from a logo?</summary><p>Yes. Use colour mode, pick the white background with Pick from image, set a tolerance that catches the shading without eating into the logo, and press Remove background. Export as PNG to keep the transparency.</p></details><details><summary>Does it work on animals and products?</summary><p>Yes. The AI mode handles people, products and animals. It works best on clear subjects; fine hair, glass and similar colours may need manual cleanup.</p></details><details><summary>Why are the edges rough on hair or glass?</summary><p>Fine hair and glass are the hardest edges for background removal, because the boundary is made of thin strands or see-through material. A clear, well-lit photo with a plain background gives the best result.</p></details><h2>Related tools</h2><p class="sub"><a href="/resize-image">Resize an image to exact pixels</a> <a href="/compress-image">Compress an image to a smaller file</a> <a href="/convert-image-format">Convert an image to WebP, JPG or PNG</a></p><h2>Related guides</h2><p class="sub"><a href="/guides/remove-background-from-image-free">How to remove the background from an image for free</a> <a href="/guides/transparent-png-logos-product-photos">Transparent PNGs for logos and product photos</a> <a href="/guides/crop-image-square-profile-pictures">How to crop an image square for profile pictures</a></p></section>
-<!-- ToolHubs new-design footer snippet (copy into each page).
-     Requires SHELL.css. Contact email is hello@toolhubs.pro — never a placeholder.
-     Tool links keep data-t so the SPA editor opens on that tool. -->
+<main id="home" class="hidden" hidden></main>
+<main id="tp" class="hidden" hidden></main>
+<div id="info" class="hidden" hidden></div>
+<div id="drop" tabindex="0" role="button" aria-label="Upload image" hidden></div>
 <footer class="site-footer"><div class="w"><div class="footer-grid">
   <div class="footer-brand">
-    <a class="logo" href="/" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
-    <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p>
+    <a class="logo" href="/"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+    <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a file.</p>
   </div>
-  <div class="footer-col"><h4>Tools</h4><ul>
-    <li><a href="/resize-image" data-t="resize">Resize image</a></li>
-    <li><a href="/compress-image" data-t="compress">Compress image</a></li>
-    <li><a href="/crop-image" data-t="crop">Crop image</a></li>
-    <li><a href="/remove-background" data-t="bg">Remove background</a></li>
-    <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
-    <li><a href="/ai-enhance">AI enhance</a></li>
-    <li><a href="/tools">All 11 tools &rarr;</a></li>
+  <div class="footer-col"><h2>Tools</h2><ul>
+    <li><a href="/resize-image">Resize image</a></li>
+    <li><a href="/compress-image">Compress image</a></li>
+    <li><a href="/crop-image">Crop image</a></li>
+    <li><a href="/remove-background">Remove background</a></li>
+    <li><a href="/convert-image-format">Convert format</a></li>
   </ul></div>
-  <div class="footer-col"><h4>Explore</h4><ul>
-    <li><a href="/" data-home>Home</a></li>
-    <li><a href="/tools" data-home data-go="tools">All tools</a></li>
+  <div class="footer-col"><h2>Company</h2><ul>
+    <li><a href="/guides">Guides</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="/contact">Contact</a></li>
     <li><a href="/privacy-policy">Privacy Policy</a></li>
     <li><a href="/terms">Terms</a></li>
     <li><a href="/cookie-policy">Cookie Policy</a></li>
   </ul></div>
-  <div class="footer-col"><h4>Guides</h4><ul>
-    <li><a href="/guides/compress-image-without-losing-quality">Compress without losing quality</a></li>
-    <li><a href="/guides/social-media-image-sizes-2026">Social media image sizes 2026</a></li>
-    <li><a href="/guides/webp-vs-jpeg-vs-png">WebP vs JPEG vs PNG</a></li>
-    <li><a href="/guides/remove-background-from-image-free">Remove background for free</a></li>
-  </ul></div>
 </div></div>
-<div class="footer-bottom">
-  <span>© 2026 ToolHubs. All rights reserved.</span>
-  <span>Contact: <a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></span>
-  <span>Built for fast, private image editing.</span>
-</div></footer>
-<!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
-     Place just before </body>. Shown only if localStorage has no
-     "toolhubs-cookie-choice" entry. -->
+<p class="rf-foot-p">© 2026 ToolHubs. Built for fast, private image editing. Contact: <a href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></p>
+</footer>
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
   <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
@@ -855,8 +954,21 @@ section.cta:last-of-type{padding-bottom:0}
     <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
   </div>
 </div>
-
-
+<script>
+/* Reference-UI wiring: segmented pills drive the live editor's hidden selects. */
+(function(){
+  function $(s){return document.querySelector(s)}
+  function syncFmt(){var f=$('#fmt');if(!f)return;var v=f.value;document.querySelectorAll('#fmtSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.fmt===v)})}
+  document.querySelectorAll('#fmtSeg button').forEach(function(b){b.addEventListener('click',function(){var f=$('#fmt');f.value=b.dataset.fmt;f.dispatchEvent(new Event('change'));syncFmt()})});
+  document.querySelectorAll('#rmSeg button').forEach(function(b){b.addEventListener('click',function(){var s=$('#rm');s.value=b.dataset.rm;document.querySelectorAll('#rmSeg button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+  var ai=$('#aiBlock'),co=$('#colorBlock');
+  document.querySelectorAll('#modeSeg button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#modeSeg button').forEach(function(x){x.classList.toggle('on',x===b)});
+    var colour=b.dataset.mode==='colour';if(ai)ai.classList.toggle('hidden',colour);if(co)co.classList.toggle('hidden',!colour);
+  })});
+  syncFmt();setInterval(syncFmt,800);
+})();
+</script>
 <script>
 /* ===== HELPERS & STATE ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
