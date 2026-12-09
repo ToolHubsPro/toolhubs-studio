@@ -217,6 +217,7 @@ table{display:block;overflow-x:auto;max-width:100%}
 .guide-card .g-time{font-size:13px;color:var(--muted)}
 .eyebrow{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
 @media(max-width:860px){.sec-h{text-align:left!important;margin-left:0}.stats{text-align:left!important}.final{text-align:left!important}p[style*="text-align:center"]{text-align:left!important}}
+.empty-card{max-width:440px;width:100%;border:2px dashed #3B82F666;border-radius:20px;padding:40px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--p);text-align:center}.empty-card .fmt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.empty-card .fmt span{font-size:12px;font-weight:600;color:var(--m);border:1px solid var(--bd);border-radius:99px;padding:4px 10px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhubs.pro/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolhubs.pro/tools"},{"@type":"ListItem","position":3,"name":"Add Watermark to Image Online"}]}</script>
 </head>
@@ -331,7 +332,7 @@ table{display:block;overflow-x:auto;max-width:100%}
   <div class="tabs" id="tabs"></div>
   <div class="main">
     <div class="stage" style="position:relative">
-      <div id="empty"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><b>Upload an image to use <span id="et" style="color:var(--c)"></span></b><button class="btn" onclick="file.click()">Upload an image</button></div>
+      <div id="empty"><div class="empty-card"><span class="ic-t" style="width:72px;height:72px;border-radius:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b style="font-size:20px">Upload an image to use <span id="et" style="color:var(--c)"></span></b><p class="sub" style="margin:0">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" style="padding:14px 28px" onclick="file.click()">Upload an image</button></div></div>
       <div id="box"><canvas id="cv"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
     </div>
     <aside class="side">
