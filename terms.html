@@ -45,9 +45,10 @@ table{max-width:100%}
 .ham{display:none;background:#111827;border:1px solid #253148;border-radius:10px;padding:8px 12px;font-size:18px;line-height:1;color:#F8FAFC}
 @media(max-width:1024px){.ham{display:block}header nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#080B12;flex-direction:column;align-items:stretch;padding:10px 16px;border-bottom:1px solid #253148;z-index:60}header nav.open{display:flex!important}header nav.open a{display:block!important;padding:10px 12px}}
 /* TH-DESIGN (brief §4-6): tokens, type, focus, cards, icons, ad-slot, mobile */
-:root{--surface:#0F1522;--surface-2:#151C2E;--border:#1F2940;--text:#E8ECF5;--muted:#A3AEC4;--accent:#22D3EE;--accent-soft:rgba(34,211,238,.12);--success:#3DD68C;--danger:#FF6B6B;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--container:1160px;--gutter:20px;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--section-y:96px}
-@media(max-width:1023px){:root{--section-y:72px;--hh:64px}}
-@media(max-width:599px){:root{--section-y:20px;--gutter:16px;--hh:60px}}
+:root{--surface:#0F1522;--surface-2:#151C2E;--border:#1F2940;--text:#E8ECF5;--muted:#A3AEC4;--accent:#22D3EE;--accent-soft:rgba(34,211,238,.12);--success:#3DD68C;--danger:#FF6B6B;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--container:1160px;--gutter:20px;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--section-y:96px;--hh:130px}
+@media(max-width:1023px){:root{--section-y:72px;--hh:120px}}
+@media(max-width:599px){:root{--section-y:20px;--gutter:16px;--hh:100px}}
+@media(max-width:599px){header .logo img{width:150px}}
 html{color-scheme:dark}
 body{font-size:16px}
 h1{font-size:clamp(44px,5vw,48px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
@@ -99,7 +100,7 @@ table{display:block;overflow-x:auto;max-width:100%}
 <header><div class="w"><a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="113" style="width:200px;height:auto" onerror="this.remove()"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav aria-label="Main" id="mainNav"><a href="/">Home</a><a href="/tools">All Tools</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
-<nav aria-label="Breadcrumb" style="max-width:1120px;margin:0 auto;padding:96px 20px 0;font-size:13px;color:#94A3B8"><a href="/" style="color:#22D3EE;text-decoration:none">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Terms of Service</span></nav>
+<nav aria-label="Breadcrumb" style="max-width:1120px;margin:0 auto;padding:140px 20px 0;font-size:13px;color:#94A3B8"><a href="/" style="color:#22D3EE;text-decoration:none">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Terms of Service</span></nav>
 <main id="main">
 <h1>Terms of Service</h1>
 <p class="sub">By using ToolHubs you agree to these terms. The tools are free to use, no signup.</p>
