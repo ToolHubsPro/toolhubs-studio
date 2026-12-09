@@ -1,0 +1,316 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pixelforge-studio-alpha.vercel.app"
+        }
+      ],
+      "destination": "https://toolhubs.pro/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pixelforge-studio-psi.vercel.app"
+        }
+      ],
+      "destination": "https://toolhubs.pro/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.toolhubs.pro"
+        }
+      ],
+      "destination": "https://toolhubs.pro/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/add-watermark-to-image",
+      "destination": "/add-watermark-to-image--index.html"
+    },
+    {
+      "source": "/avif-to-jpg",
+      "destination": "/avif-to-jpg.html"
+    },
+    {
+      "source": "/compress-image",
+      "destination": "/compress-image--index.html"
+    },
+    {
+      "source": "/compress-image-to-100kb",
+      "destination": "/compress-image-to-100kb.html"
+    },
+    {
+      "source": "/compress-image-to-50kb",
+      "destination": "/compress-image-to-50kb.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/convert-image-format",
+      "destination": "/convert-image-format--index.html"
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/cookie-policy.html"
+    },
+    {
+      "source": "/credits",
+      "destination": "/credits.html"
+    },
+    {
+      "source": "/crop-image",
+      "destination": "/crop-image--index.html"
+    },
+    {
+      "source": "/crop-image-to-square",
+      "destination": "/crop-image-to-square.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/are-online-image-editors-safe",
+      "destination": "/guides/are-online-image-editors-safe.html"
+    },
+    {
+      "source": "/guides/avif-vs-webp",
+      "destination": "/guides/avif-vs-webp.html"
+    },
+    {
+      "source": "/guides/compress-image-without-losing-quality",
+      "destination": "/guides/compress-image-without-losing-quality.html"
+    },
+    {
+      "source": "/guides/convert-png-to-webp",
+      "destination": "/guides/convert-png-to-webp.html"
+    },
+    {
+      "source": "/guides/convert-webp-to-jpg",
+      "destination": "/guides/convert-webp-to-jpg.html"
+    },
+    {
+      "source": "/guides/crop-image-square-profile-pictures",
+      "destination": "/guides/crop-image-square-profile-pictures.html"
+    },
+    {
+      "source": "/guides/image-compression-seo-core-web-vitals",
+      "destination": "/guides/image-compression-seo-core-web-vitals.html"
+    },
+    {
+      "source": "/guides/image-optimization-checklist-bloggers-wordpress",
+      "destination": "/guides/image-optimization-checklist-bloggers-wordpress.html"
+    },
+    {
+      "source": "/guides/product-photo-white-background",
+      "destination": "/guides/product-photo-white-background.html"
+    },
+    {
+      "source": "/guides/reduce-image-size-to-100kb",
+      "destination": "/guides/reduce-image-size-to-100kb.html"
+    },
+    {
+      "source": "/guides/remove-background-from-image-free",
+      "destination": "/guides/remove-background-from-image-free.html"
+    },
+    {
+      "source": "/guides/resize-photo-for-passport",
+      "destination": "/guides/resize-photo-for-passport.html"
+    },
+    {
+      "source": "/guides/resize-vs-crop-vs-compress",
+      "destination": "/guides/resize-vs-crop-vs-compress.html"
+    },
+    {
+      "source": "/guides/rotate-flip-images-correctly",
+      "destination": "/guides/rotate-flip-images-correctly.html"
+    },
+    {
+      "source": "/guides/social-media-image-sizes-2026",
+      "destination": "/guides/social-media-image-sizes-2026.html"
+    },
+    {
+      "source": "/guides/transparent-png-logos-product-photos",
+      "destination": "/guides/transparent-png-logos-product-photos.html"
+    },
+    {
+      "source": "/guides/watermark-photos-protect-work",
+      "destination": "/guides/watermark-photos-protect-work.html"
+    },
+    {
+      "source": "/guides/webp-vs-jpeg-vs-png",
+      "destination": "/guides/webp-vs-jpeg-vs-png.html"
+    },
+    {
+      "source": "/heic-to-jpg",
+      "destination": "/heic-to-jpg.html"
+    },
+    {
+      "source": "/iloveimg-alternative",
+      "destination": "/iloveimg-alternative.html"
+    },
+    {
+      "source": "/image-filters",
+      "destination": "/image-filters--index.html"
+    },
+    {
+      "source": "/image-to-pdf",
+      "destination": "/image-to-pdf.html"
+    },
+    {
+      "source": "/jpeg-to-png",
+      "destination": "/jpeg-to-png.html"
+    },
+    {
+      "source": "/jpeg-to-webp",
+      "destination": "/jpeg-to-webp.html"
+    },
+    {
+      "source": "/jpg-to-jpeg",
+      "destination": "/jpg-to-jpeg.html"
+    },
+    {
+      "source": "/jpg-to-pdf",
+      "destination": "/jpg-to-pdf.html"
+    },
+    {
+      "source": "/jpg-to-png",
+      "destination": "/jpg-to-png.html"
+    },
+    {
+      "source": "/jpg-to-webp",
+      "destination": "/jpg-to-webp.html"
+    },
+    {
+      "source": "/passport-photo",
+      "destination": "/passport-photo.html"
+    },
+    {
+      "source": "/png-to-jpg",
+      "destination": "/png-to-jpg.html"
+    },
+    {
+      "source": "/png-to-webp",
+      "destination": "/png-to-webp.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/remove-background",
+      "destination": "/remove-background--index.html"
+    },
+    {
+      "source": "/removebg-alternative",
+      "destination": "/removebg-alternative.html"
+    },
+    {
+      "source": "/resize-image",
+      "destination": "/resize-image--index.html"
+    },
+    {
+      "source": "/resize-image-for-instagram",
+      "destination": "/resize-image-for-instagram.html"
+    },
+    {
+      "source": "/resize-image-for-youtube-thumbnail",
+      "destination": "/resize-image-for-youtube-thumbnail.html"
+    },
+    {
+      "source": "/resize-image-to-1080x1080",
+      "destination": "/resize-image-to-1080x1080.html"
+    },
+    {
+      "source": "/rotate-flip-image",
+      "destination": "/rotate-flip-image--index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/tinypng-alternative",
+      "destination": "/tinypng-alternative.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools--index.html"
+    },
+    {
+      "source": "/webp-to-jpg",
+      "destination": "/webp-to-jpg.html"
+    },
+    {
+      "source": "/webp-to-png",
+      "destination": "/webp-to-png.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(logo.png|logo-icon.png|favicon.ico|favicon-16x16.png|favicon-32x32.png|apple-touch-icon.png|android-chrome-192x192.png|android-chrome-512x512.png|og-image.png|site.webmanifest)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/models/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
