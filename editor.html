@@ -458,9 +458,6 @@ details[open ] summary::after{transform:rotate(225deg)}
   .hero h1{font-size:40px}
   .hero-sub{font-size:17px}
   .hero-actions .btn,.hero-actions .btn-ghost{padding:12px 20px}
-  #ed .main{flex-direction:column}
-  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
-  .stage{min-height:280px;padding:12px}
   #cv{max-height:50vh}
   .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid,
   .guide-grid,.steps,.compare-grid .grid{grid-template-columns:1fr}
@@ -479,6 +476,15 @@ details[open ] summary::after{transform:rotate(225deg)}
     backdrop-filter:blur(10px)}
   #ed:not(.hidden)~#th-actions button{flex:1;min-height:48px;white-space:nowrap}
   #ed:not(.hidden)~#th-actions .btn{padding:10px 8px}
+}
+/* Editor: side-by-side (image left, tools right) down to 600px; stack only on small phones */
+@media (min-width:600px) and (max-width:767px){
+  .side{width:300px}
+}
+@media (max-width:599px){
+  #ed .main{flex-direction:column}
+  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .stage{min-height:280px;padding:12px}
 }
 /* Desktop 1031px+: 4-col grids (defaults above); hero side-by-side */
 @media (min-width:1031px){
