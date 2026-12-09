@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="ToolHubs">
 <meta property="og:image" content="https://toolhubs.pro/og-image.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ToolHubs – Free Online Image Tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://toolhubs.pro/og-image.png">
@@ -44,7 +44,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hh);backgroun
 header .w{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px}
 .logo{font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center}.logo img{width:200px;height:auto;flex:none}
 nav{display:flex;gap:4px;font-size:13px}nav a{padding:6px 12px;border-radius:99px;color:var(--m)}nav a:hover{color:var(--t);background:var(--p)}
-@media(max-width:800px){nav a:not(.keep){display:none}}
+@media(max-width:1024px){nav a:not(.keep){display:none}}
 /* ===== HERO (full viewport) ===== */
 .hero{min-height:100vh;min-height:100svh;padding-top:var(--hh);display:flex;align-items:center;background:radial-gradient(600px 300px at 50% 20%,#3B82F626,transparent)}
 .hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding-block:32px}
@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--m);font-size:13
 .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--p);font-size:13px;color:var(--c);margin-bottom:20px}
 .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}.ghost{background:transparent}
-.trust{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--m);font-size:13px;list-style:none;padding:0}.trust li:before{content:"✓ ";color:var(--c)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--m);font-size:13px;list-style:none;padding:0}.trust li:before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");vertical-align:-3px}
 .drop{box-shadow:0 20px 60px -20px #3B82F666}
 .fmts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}.fmts span{font-size:11px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);color:var(--m)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center;color:var(--m);font-size:12px}
@@ -197,15 +197,60 @@ h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05}h2{font-size:clamp(28px,3.8
 img{max-width:100%}
 table{max-width:100%}
 .ham{display:none;background:#111827;border:1px solid #253148;border-radius:10px;padding:8px 12px;font-size:18px;line-height:1;color:#F8FAFC}
-@media(max-width:800px){.ham{display:block}header nav{display:none!important;position:absolute;top:var(--hh,72px);left:0;right:0;background:#080B12;flex-direction:column;align-items:stretch;padding:10px 16px;border-bottom:1px solid #253148;z-index:60}header nav.open{display:flex!important}header nav.open a{display:block!important;padding:10px 12px}}
+@media(max-width:1024px){.ham{display:block}header nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#080B12;flex-direction:column;align-items:stretch;padding:10px 16px;border-bottom:1px solid #253148;z-index:60}header nav.open{display:flex!important}header nav.open a{display:block!important;padding:10px 12px}}
+/* TH-DESIGN (brief §4-6): tokens, type, focus, cards, icons, ad-slot, mobile */
+:root{--surface:#0F1522;--surface-2:#151C2E;--border:#1F2940;--text:#E8ECF5;--muted:#A3AEC4;--accent:#22D3EE;--accent-soft:rgba(34,211,238,.12);--success:#3DD68C;--danger:#FF6B6B;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--container:1160px;--gutter:20px;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--section-y:96px}
+@media(max-width:1023px){:root{--section-y:72px;--hh:64px}}
+@media(max-width:599px){:root{--section-y:48px;--gutter:16px;--hh:60px}}
+html{color-scheme:dark}
+body{font-size:16px}
+h1{font-size:clamp(44px,5vw,48px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+@media(max-width:599px){h1{font-size:30px}}
+h2{font-size:clamp(30px,3.5vw,34px);line-height:1.2;text-wrap:balance}
+@media(max-width:599px){h2{font-size:24px}}
+h3{font-size:18px;line-height:1.3}
+@media(max-width:599px){h3{font-size:17px}}
+section{padding:var(--section-y) 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{min-height:44px}
+input[type=number],input[type=text],select{font-size:16px;min-height:48px}
+input[type=range]{min-height:0}
+.card{border-radius:16px}
+a.card:hover,button.card:hover{border-color:rgba(34,211,238,.4);transform:translateY(-2px)}
+.ic-t{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.ic-t svg{width:24px;height:24px}
+.card .ic-t{margin-bottom:8px}
+.ad-slot{display:none;min-height:250px;margin:32px auto;text-align:center}
+.ad-slot .ad-label{font-size:12px;color:var(--muted)}
+@media(max-width:599px){.ad-slot{min-height:280px}}
+header{height:auto;min-height:var(--hh)}
+header .w{min-height:var(--hh);padding-block:8px}
+@media(max-width:1024px){.ham{display:block}header nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#080B12;flex-direction:column;align-items:stretch;padding:10px 16px;border-bottom:1px solid var(--bd);z-index:60}header nav.open{display:flex!important}header nav.open a{display:block!important;padding:12px;min-height:48px}}
+@media(max-width:1024px){nav a:not(.keep){display:none}}
+.ham span{display:block;width:20px;height:2px;background:currentColor;margin:5px auto;border-radius:2px;transition:transform .2s}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;float:right;margin-top:6px}
+details[open ] summary::after{transform:rotate(225deg)}
+table{display:block;overflow-x:auto;max-width:100%}
+.sticky-actions{display:none}
+@media(max-width:860px){.sticky-actions{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#080B12f2;border-top:1px solid var(--bd);backdrop-filter:blur(10px)}.sticky-actions button{flex:1;min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.guide-card{background:var(--surface-2)}
+.guide-card .g-tag{font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.guide-card .g-time{font-size:13px;color:var(--muted)}
+.eyebrow{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhubs.pro/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://toolhubs.pro/guides"},{"@type":"ListItem","position":3,"name":"Best Image Sizes for Instagram, Facebook, YouTube, X and LinkedIn (2026 Guide)"}]}</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
 <header><div class="w">
-  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" style="width:200px;height:auto" onerror="this.remove()"></a>
-  <button class="ham" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="113" style="width:200px;height:auto" onerror="this.remove()"></a>
+  <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav aria-label="Main" id="mainNav">
     <a href="/" class="keep">Home</a>
     <a href="/tools" class="keep">Tools</a>
@@ -283,7 +328,7 @@ table{max-width:100%}
 <details><summary>Will resizing a photo make it blurry?</summary><p>Scaling down keeps a photo sharp. Scaling up — enlarging a small image — makes it soft. Always start from the largest original you have, and never upscale beyond the original size.</p></details>
 <div class="card author"><span class="av">T</span><div><b>By ToolHubs Team</b><p>The ToolHubs team builds free, private image tools that run entirely in your browser. We write these guides from hands-on use of the tools, so every step reflects what you will actually see on screen.</p></div></div>
 <div class="card related"><h3>Keep reading</h3>
-<a href="/resize-image">Resize an image with ToolHubs →</a>
+<a href="/resize-image">Resize an image with ToolHubs <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 <a href="/guides/crop-image-square-profile-pictures">How to Crop an Image to a Square (1:1) for Profile Pictures</a>
 <a href="/guides/resize-vs-crop-vs-compress">Resize vs Crop vs Compress: What Is the Difference?</a>
 <a href="/guides/compress-image-without-losing-quality">How to Compress an Image Without Losing Quality</a>
@@ -291,10 +336,10 @@ table{max-width:100%}
 </article>
 </main>
 <footer><div class="w"><div class="fg">
-  <div><a class="logo" href="/"><img src="/logo.png" alt="ToolHubs" style="width:200px;height:auto" onerror="this.remove()"></a><p style="margin-top:10px;max-width:300px">Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p></div>
+  <div><a class="logo" href="/"><img src="/logo.png" alt="ToolHubs" width="200" height="113" style="width:200px;height:auto" onerror="this.remove()"></a><p style="margin-top:10px;max-width:300px">Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a single file.</p></div>
   <div><h4>Tools</h4><a href="/resize-image">Resize image</a><a href="/compress-image">Compress image</a><a href="/crop-image">Crop image</a><a href="/remove-background">Remove background</a><a href="/convert-image-format">Convert format</a><a href="/rotate-flip-image">Rotate &amp; flip</a><a href="/image-filters">Filters</a><a href="/add-watermark-to-image">Add watermark</a></div>
   <div><h4>Explore</h4><a href="/">Home</a><a href="/tools">All tools</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/cookie-policy">Cookie Policy</a></div>
-  <div><h4>Good to know</h4><p>✓ Files stay on your device<br>✓ No account needed<br>✓ Works on phone and desktop<br>✓ Free to use</p></div>
+  <div><h4>Guides</h4><a href="/guides/compress-image-without-losing-quality">Compress without losing quality</a><a href="/guides/social-media-image-sizes-2026">Social media image sizes 2026</a><a href="/guides/webp-vs-jpeg-vs-png">WebP vs JPEG vs PNG</a><a href="/guides/remove-background-from-image-free">Remove background for free</a></div>
 </div><div class="fb"><span>© 2026 ToolHubs. All rights reserved.</span><span>Built for fast, private image editing.</span></div></div></footer>
 <!--
   ToolHubs cookie consent banner — paste this snippet just before </body>
@@ -323,6 +368,16 @@ document.getElementById('th-cookie-accept').addEventListener('click',function(){
 document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
 })();
 </script>
-<script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'\u2715':'\u2630';});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='\u2630';}});})();</script>
+<script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.classList.toggle('open',o);});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.classList.remove('open');}});})();</script>
+<script>
+/* TH design: FAQ single-open + hamburger Escape + sticky actions */
+(function(){
+  var faqs=document.querySelectorAll('details');
+  faqs.forEach(function(d){var s=d.querySelector('summary');if(!s)return;s.setAttribute('aria-expanded',d.open?'true':'false');d.addEventListener('toggle',function(){s.setAttribute('aria-expanded',d.open?'true':'false');if(d.open){faqs.forEach(function(o){if(o!==d&&o.open)o.open=false;});}});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var n=document.getElementById('mainNav'),b=document.querySelector('.ham');if(n&&n.classList.contains('open')){n.classList.remove('open');if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');}}}});
+  var bar=document.getElementById('th-actions');
+  if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
+})();
+</script>
 </body>
 </html>

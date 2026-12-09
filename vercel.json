@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/apply-filters",
+      "destination": "/image-filters",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -64,6 +69,14 @@
     {
       "source": "/disclaimer",
       "destination": "/disclaimer.html"
+    },
+    {
+      "source": "/excel-to-jpg",
+      "destination": "/excel-to-jpg.html"
+    },
+    {
+      "source": "/excel-to-pdf",
+      "destination": "/excel-to-pdf.html"
     },
     {
       "source": "/guides",
@@ -190,12 +203,28 @@
       "destination": "/passport-photo.html"
     },
     {
+      "source": "/pdf-to-jpg",
+      "destination": "/pdf-to-jpg.html"
+    },
+    {
+      "source": "/pdf-to-png",
+      "destination": "/pdf-to-png.html"
+    },
+    {
+      "source": "/pdf-to-word",
+      "destination": "/pdf-to-word.html"
+    },
+    {
       "source": "/png-to-jpg",
       "destination": "/png-to-jpg.html"
     },
     {
       "source": "/png-to-webp",
       "destination": "/png-to-webp.html"
+    },
+    {
+      "source": "/powerpoint-to-pdf",
+      "destination": "/powerpoint-to-pdf.html"
     },
     {
       "source": "/privacy-policy",
@@ -248,6 +277,14 @@
     {
       "source": "/webp-to-png",
       "destination": "/webp-to-png.html"
+    },
+    {
+      "source": "/word-to-jpg",
+      "destination": "/word-to-jpg.html"
+    },
+    {
+      "source": "/word-to-pdf",
+      "destination": "/word-to-pdf.html"
     }
   ],
   "headers": [
