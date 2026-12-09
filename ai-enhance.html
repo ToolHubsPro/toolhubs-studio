@@ -186,7 +186,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 #ed:not(.hidden) ~ .hero-shot,
 #ed:not(.hidden) ~ .drop{display:none}
 #ed{min-height:0;display:flex;flex-direction:column}
-#ed .main{display:flex;flex:1;min-height:0}
+#ed .main{display:flex;flex:1;min-height:0;align-items:flex-start}
 .tabs{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;background:var(--surface);
   border-bottom:1px solid var(--line);align-items:center}
 .tabs button{white-space:nowrap;font-size:13px;padding:8px 14px;background:var(--surface-2);
@@ -195,6 +195,8 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;
   overflow:auto;min-height:340px;min-width:0;
   background:repeating-conic-gradient(#E9E6DE 0 25%,#FAF8F4 0 50%) 0 0/20px 20px}
+/* Stage hugs the loaded image (no excess checkerboard above/below the canvas). Empty state keeps the 340px floor from the base .stage rule. */
+.stage:has(#box:not(.hidden)){min-height:0}
 #box{position:relative;line-height:0;touch-action:none}
 #cv{max-width:100%;max-height:62vh;display:block;border:1px solid var(--line);background:#fff}
 #sel{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(11,14,26,.55);
@@ -458,7 +460,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   .hero h1{font-size:40px}
   .hero-sub{font-size:17px}
   .hero-actions .btn,.hero-actions .btn-ghost{padding:12px 20px}
-  #ed .main{flex-direction:column}
+  #ed .main{flex-direction:column;align-items:stretch}
   .side{width:100%;border-left:0;border-top:1px solid var(--line)}
   .stage{min-height:280px;padding:12px}
   #cv{max-height:50vh}
@@ -777,6 +779,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 .rf-steps li{border-top-color:#A9AEFF}
 .rf-cta-sec{border-top:4px solid #3B3FDB}
 </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WSM7GJHM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -794,7 +802,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 </div></header>
 <main id="main">
 <section class="hero">
-  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="ai-enhance-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#3B3FDB"/><stop offset=".75" stop-color="#B9C0D6"/><stop offset="1" stop-color="#F1EEE7"/></linearGradient><radialGradient id="ai-enhance-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B9C0D6" stop-opacity=".8"/><stop offset="1" stop-color="#B9C0D6" stop-opacity="0"/></radialGradient><linearGradient id="ai-enhance-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".92"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".35"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#ai-enhance-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#ai-enhance-hg)"/><circle cx="1040" cy="470" r="70" fill="#B9C0D6"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#ai-enhance-hv)"/></svg>
+  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="ai-enhance-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080A14"/><stop offset=".16" stop-color="#3B3FDB"/><stop offset=".42" stop-color="#3B3FDB"/><stop offset=".68" stop-color="#A9AEFF"/><stop offset="1" stop-color="#B9C0D6"/></linearGradient><radialGradient id="ai-enhance-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B9C0D6" stop-opacity="1"/><stop offset="1" stop-color="#B9C0D6" stop-opacity="0"/></radialGradient><linearGradient id="ai-enhance-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".55"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".18"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#ai-enhance-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#ai-enhance-hg)"/><circle cx="1040" cy="470" r="110" fill="#B9C0D6"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#ai-enhance-hv)"/></svg>
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">AI Enhance Image</span></nav>
@@ -804,17 +812,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
         <button class="btn" type="button" onclick="document.getElementById('enfile').click()">Enhance a photo now</button>
         <a class="btn-ghost" href="/tools">All 11 tools</a>
       </div>
-      <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
+      
+      <input type="file" id="enfile" accept="image/*" hidden>
+      <div id="heroDrop" class="hero-drop" tabindex="0" role="button" aria-label="Upload image" style="min-height:96px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;color:#14161C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px 20px;cursor:pointer"><strong style="font-size:15px">Drop an image here, or click to browse</strong><span style="font-size:13px;color:#5B6270">JPG, PNG, WebP, AVIF, GIF &middot; or paste with Ctrl+V</span></div><ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
-    <div class="hero-side">
-      <div class="card tool-panel">
-        <h2>Enhance a photo</h2>
-        <p class="sub">Your photo never leaves your device — it is enhanced right here in your browser.</p>
-        
-<div id="endrop" class="tool-drop" tabindex="0" role="button" aria-label="Upload image"><div class="ic-t tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div><p><b>Drop an image here or click to browse</b></p><p class="sub">JPG, PNG, WebP, AVIF or GIF &middot; processed on your device, nothing is uploaded</p><input type="file" id="enfile" accept="image/*" hidden></div><p id="enstatus" class="tool-status" role="status">Choose an image to start.</p><canvas id="enc" class="tool-media"></canvas><div id="encontrols" class="tool-controls"><label class="tool-ctl">Strength <input type="range" class="tool-range" id="enstrength" min="0" max="100" value="60"> <b id="enstrengthv">60</b></label><label class="tool-ctl">Sharpen <input type="range" class="tool-range" id="ensharp" min="0" max="100" value="50"> <b id="ensharpv">50</b></label><label class="tool-ctl">Upscale <select id="enup" class="tool-select"><option value="1">1x (same size)</option><option value="2">2x (double size)</option></select></label><button class="btn" id="enrun" type="button">Enhance</button><button class="btn btn-ghost" id="encmp" type="button">Hold to compare</button><button class="btn btn-ghost" id="enreset" type="button">Reset</button><label class="tool-ctl">Format <select id="enfmt" class="tool-select"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="application/pdf">PDF</option></select></label><label class="tool-ctl">Quality <input type="range" class="tool-range" id="enq" min="10" max="100" value="90"> <b id="enqv">90</b></label><button class="btn" id="endl" type="button">Download</button></div><p class="sub tool-note">Honest note: this is smart auto-enhance — auto levels, colour and sharpening in your browser. It is not a generative AI model, so it cannot invent detail that is not in the photo.</p>
-  
-      </div>
-    </div>
+    
   </div>
 </section>
 <section class="rf-sec" id="how-it-works"><div class="w">
@@ -911,123 +913,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
     <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
   </div>
 </div>
+
 <script>
-
-(function(){var $=function(s){return document.querySelector(s)};
-var origCv=document.createElement('canvas'),enhCv=document.createElement('canvas'),fname='image',enhanced=false;
-function status(t){$('#enstatus').textContent=t}
-function show(cv){var c=$('#enc');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0)}
-function openFile(f){if(!f||!f.type||f.type.indexOf('image/')!==0){status('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).');return}
-var img=new Image(),url=URL.createObjectURL(f);
-img.onload=function(){URL.revokeObjectURL(url);
-var sc=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));
-var w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
-origCv.width=w;origCv.height=h;origCv.getContext('2d').drawImage(img,0,0,w,h);
-fname=f.name.replace(/\.[^.]+$/,'')||'image';enhanced=false;enhCv.width=0;show(origCv);
-$('#enc').style.display='block';$('#encontrols').style.display='flex';
-status('Loaded '+f.name+' ('+w+' × '+h+'). Set the sliders and press Enhance.')};
-img.onerror=function(){status('Could not read that image. Try a JPG, PNG or WebP file.')};
-img.src=url}
-function boxBlur(d,w,h,r){var tmp=new Float32Array(d.length),out=new Uint8ClampedArray(d.length),i,x,y,c,xx,yy;
-for(y=0;y<h;y++){for(x=0;x<w;x++){var sr=0,sg=0,sb=0,n=0;for(xx=-r;xx<=r;xx++){var px=x+xx;if(px<0)px=0;if(px>=w)px=w-1;var k=(y*w+px)*4;sr+=d[k];sg+=d[k+1];sb+=d[k+2];n++}var o=(y*w+x)*4;tmp[o]=sr/n;tmp[o+1]=sg/n;tmp[o+2]=sb/n;tmp[o+3]=d[o+3]}}
-for(y=0;y<h;y++){for(x=0;x<w;x++){var sr=0,sg=0,sb=0,n=0;for(yy=-r;yy<=r;yy++){var py=y+yy;if(py<0)py=0;if(py>=h)py=h-1;var k=(py*w+x)*4;sr+=tmp[k];sg+=tmp[k+1];sb+=tmp[k+2];n++}var o=(y*w+x)*4;out[o]=sr/n;out[o+1]=sg/n;out[o+2]=sb/n;out[o+3]=tmp[o+3]}}
-return out}
-function clamp(v){return v<0?0:v>255?255:v}
-function enhance(){if(!origCv.width){status('Upload an image first.');return}
-var strength=+$('#enstrength').value/100,sharp=+$('#ensharp').value/100,up=$('#enup').value==='2'?2:1;
-var w=origCv.width*up,h=origCv.height*up;
-enhCv.width=w;enhCv.height=h;var ctx=enhCv.getContext('2d');
-ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(origCv,0,0,w,h);
-var id=ctx.getImageData(0,0,w,h),d=id.data,total=w*h;
-var hist=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];
-for(var i=0;i<d.length;i+=4){hist[0][d[i]]++;hist[1][d[i+1]]++;hist[2][d[i+2]]++}
-var lo=[255,255,255],hi=[0,0,0],cut=Math.max(1,Math.round(total*0.005));
-for(var c=0;c<3;c++){var acc=0;for(var v=0;v<256;v++){acc+=hist[c][v];if(acc>cut){lo[c]=v;break}}acc=0;for(var v=255;v>=0;v--){acc+=hist[c][v];if(acc>cut){hi[c]=v;break}}if(hi[c]<=lo[c]){lo[c]=0;hi[c]=255}}
-var sat=1+0.25*strength;
-for(var i=0;i<d.length;i+=4){
-var r=clamp((d[i]-lo[0])*255/(hi[0]-lo[0])),g=clamp((d[i+1]-lo[1])*255/(hi[1]-lo[1])),b=clamp((d[i+2]-lo[2])*255/(hi[2]-lo[2]));
-var lum=0.299*r+0.587*g+0.114*b;
-d[i]=clamp(lum+(r-lum)*sat);d[i+1]=clamp(lum+(g-lum)*sat);d[i+2]=clamp(lum+(b-lum)*sat)}
-if(sharp>0){var blur=boxBlur(d,w,h,2),amt=sharp*0.9;
-for(var i=0;i<d.length;i+=4){d[i]=clamp(d[i]+(d[i]-blur[i])*amt);d[i+1]=clamp(d[i+1]+(d[i+1]-blur[i+1])*amt);d[i+2]=clamp(d[i+2]+(d[i+2]-blur[i+2])*amt)}}
-ctx.putImageData(id,0,0);enhanced=true;show(enhCv);
-status('Enhanced at '+w+' × '+h+'. Hold “Compare” to see the original, then download.')}
-var dz=$('#endrop');
-dz.addEventListener('click',function(){$('#enfile').click()});
-dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#enfile').click()}});
-dz.addEventListener('dragover',function(e){e.preventDefault()});
-dz.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length)thStoreAndGo(e.dataTransfer.files[0],'ai-enhance')});
-$('#enfile').addEventListener('change',function(e){thStoreAndGo(e.target.files[0],'ai-enhance')});
-$('#enstrength').addEventListener('input',function(){$('#enstrengthv').textContent=this.value});
-$('#ensharp').addEventListener('input',function(){$('#ensharpv').textContent=this.value});
-$('#enq').addEventListener('input',function(){$('#enqv').textContent=this.value});
-$('#enrun').addEventListener('click',enhance);
-$('#enreset').addEventListener('click',function(){if(!origCv.width)return;enhanced=false;enhCv.width=0;show(origCv);status('Back to the original. Press Enhance to apply it again.')});
-var cmp=$('#encmp');
-function cmpOn(e){if(e)e.preventDefault();if(enhanced)show(origCv)}
-function cmpOff(){if(enhanced)show(enhCv)}
-cmp.addEventListener('pointerdown',cmpOn);cmp.addEventListener('pointerup',cmpOff);
-cmp.addEventListener('pointerleave',cmpOff);cmp.addEventListener('pointercancel',cmpOff);
-function downloadPDF(cv,fname,q){var w=cv.width,h=cv.height,d=cv.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);var enc=new TextEncoder(),parts=[],len=0,off=[0];function add(s){var b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');var ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');var xr=len,x='xref\n0 6\n0000000000 65535 f \n';for(var i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));a.download=fname+'-toolhubs.pdf';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
-$('#endl').addEventListener('click',function(){if(!origCv.width){status('Upload an image first.');return}
-var cv=enhanced?enhCv:origCv,fmt=$('#enfmt').value,q=+$('#enq').value/100;
-if(fmt==='application/pdf')return downloadPDF(cv,fname,q);
-var ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[fmt];
-cv.toBlob(function(b){if(!b){status('Download failed — try again.');return}
-var rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;
-var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname+'-enhanced-toolhubs.'+rext;a.click();
-setTimeout(function(){URL.revokeObjectURL(a.href)},1000)},fmt,q)});
-
-  /* ToolHubs upload handoff (read): load a stored upload into this tool. */
-  (function(){
-    var TOOL='ai-enhance';
-    function withName(b, rec){
-      if(b&&!b.name){ try{ b=new File([b], (rec&&rec.name)||'image', {type:b.type||'image/png'}); }catch(e){} }
-      return b;
-    }
-    function consume(rec){
-      if(!rec||rec.tool!==TOOL) return;
-      try{ sessionStorage.removeItem('toolhubs-upload'); }catch(e){}
-      try{
-        var req=indexedDB.open('toolhubs',1);
-        req.onsuccess=function(){ try{ var db=req.result; var tx=db.transaction('uploads','readwrite'); tx.objectStore('uploads').delete('toolhubs-upload'); tx.oncomplete=function(){ try{db.close();}catch(e){} }; }catch(e){} };
-      }catch(e){}
-      var blob=rec.blob||null;
-      var done=function(b){
-        b=withName(b, rec);
-        if(b){ try{ openFile(b); }catch(e){} }
-      };
-      if(blob){ done(blob); }
-      else if(rec.dataUrl){ fetch(rec.dataUrl).then(function(r){ return r.blob(); }).then(done).catch(function(){}); }
-    }
-    function readStored(){
-      var fromSession=function(){
-        try{
-          var raw=sessionStorage.getItem('toolhubs-upload');
-          if(raw) consume(JSON.parse(raw));
-        }catch(e){}
-      };
-      try{
-        var req=indexedDB.open('toolhubs',1);
-        req.onupgradeneeded=function(){ try{ req.result.createObjectStore('uploads',{keyPath:'key'}); }catch(e){} };
-        req.onsuccess=function(){
-          var db=req.result, tx;
-          try{ tx=db.transaction('uploads','readonly'); }
-          catch(e){ try{db.close();}catch(e2){} fromSession(); return; }
-          var g=tx.objectStore('uploads').get('toolhubs-upload');
-          g.onsuccess=function(){ var rec=g.result||null; try{ db.close(); }catch(e){} if(rec) consume(rec); else fromSession(); };
-          g.onerror=function(){ try{ db.close(); }catch(e){} fromSession(); };
-        };
-        req.onerror=function(){ fromSession(); };
-      }catch(e){ fromSession(); }
-    }
-    readStored();
-  })();
-})();
-
-</script>
-<script>
-/* ToolHubs upload handoff: store the image, then open the full editor page. */
+/* ToolHubs upload handoff: uploads open the full editor page. */
 function thStoreAndGo(file, tool){
   if(!file||!file.type||file.type.indexOf('image/')!==0){ alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).'); return; }
   function fmtNow(){
@@ -1066,6 +954,26 @@ function thStoreAndGo(file, tool){
     req.onerror=function(){ fallback(); };
   }catch(e){ fallback(); }
 }
+/* Compact hero upload: browse, drop, paste -> /editor with this tool. */
+(function(){
+  var TOOL='ai-enhance';
+  var fi=document.getElementById('enfile');
+  function go(f){ if(f) thStoreAndGo(f,TOOL); }
+  if(fi){ fi.addEventListener('change',function(){ go(fi.files[0]); }); }
+  var up=document.getElementById('up');
+  if(up){ up.addEventListener('click',function(e){ e.preventDefault(); if(fi) fi.click(); }); }
+  var dz=document.getElementById('heroDrop');
+  if(dz){
+    dz.addEventListener('click',function(){ if(fi) fi.click(); });
+    dz.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(fi) fi.click(); }});
+    ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); }); });
+    dz.addEventListener('drop',function(e){ e.preventDefault(); if(e.dataTransfer.files[0]) go(e.dataTransfer.files[0]); });
+  }
+  document.addEventListener('paste',function(e){
+    var f=e.clipboardData&&e.clipboardData.files?e.clipboardData.files[0]:null;
+    if(f) go(f);
+  });
+})();
 </script>
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
@@ -1087,10 +995,6 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
 </script>
-<script>
-/* Header "Open editor" opens this page's file picker */
-(function(){var b=document.getElementById('up'),d=document.getElementById('endrop');
-if(!b||!d)return;b.addEventListener('click',function(){d.scrollIntoView({block:'center'});d.click();});})();
-</script>
+
 </body>
 </html>

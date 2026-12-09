@@ -186,7 +186,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 #ed:not(.hidden) ~ .hero-shot,
 #ed:not(.hidden) ~ .drop{display:none}
 #ed{min-height:0;display:flex;flex-direction:column}
-#ed .main{display:flex;flex:1;min-height:0}
+#ed .main{display:flex;flex:1;min-height:0;align-items:flex-start}
 .tabs{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;background:var(--surface);
   border-bottom:1px solid var(--line);align-items:center}
 .tabs button{white-space:nowrap;font-size:13px;padding:8px 14px;background:var(--surface-2);
@@ -195,6 +195,8 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;
   overflow:auto;min-height:340px;min-width:0;
   background:repeating-conic-gradient(#E9E6DE 0 25%,#FAF8F4 0 50%) 0 0/20px 20px}
+/* Stage hugs the loaded image (no excess checkerboard above/below the canvas). Empty state keeps the 340px floor from the base .stage rule. */
+.stage:has(#box:not(.hidden)){min-height:0}
 #box{position:relative;line-height:0;touch-action:none}
 #cv{max-width:100%;max-height:62vh;display:block;border:1px solid var(--line);background:#fff}
 #sel{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(11,14,26,.55);
@@ -458,7 +460,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   .hero h1{font-size:40px}
   .hero-sub{font-size:17px}
   .hero-actions .btn,.hero-actions .btn-ghost{padding:12px 20px}
-  #ed .main{flex-direction:column}
+  #ed .main{flex-direction:column;align-items:stretch}
   .side{width:100%;border-left:0;border-top:1px solid var(--line)}
   .stage{min-height:280px;padding:12px}
   #cv{max-height:50vh}
@@ -777,6 +779,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 .rf-rel a{background:#F1EEE7}
 .rf-cta-sec{border-top:4px solid #A9AEFF}
 </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WSM7GJHM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -796,7 +804,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 </div></header>
 <main id="main">
 <section class="hero">
-  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="resize-image-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#3B3FDB"/><stop offset=".75" stop-color="#A9AEFF"/><stop offset="1" stop-color="#E6E9F5"/></linearGradient><radialGradient id="resize-image-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#A9AEFF" stop-opacity=".8"/><stop offset="1" stop-color="#A9AEFF" stop-opacity="0"/></radialGradient><linearGradient id="resize-image-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".92"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".35"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#resize-image-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#resize-image-hg)"/><circle cx="1040" cy="470" r="70" fill="#A9AEFF"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#resize-image-hv)"/></svg>
+  <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="resize-image-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".20" stop-color="#3B3FDB"/><stop offset=".60" stop-color="#3B3FDB"/><stop offset=".82" stop-color="#A9AEFF"/><stop offset="1" stop-color="#A9AEFF"/></linearGradient><radialGradient id="resize-image-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#A9AEFF" stop-opacity="1"/><stop offset="1" stop-color="#A9AEFF" stop-opacity="0"/></radialGradient><linearGradient id="resize-image-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".55"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".18"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#resize-image-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#resize-image-hg)"/><circle cx="1040" cy="470" r="110" fill="#A9AEFF"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#resize-image-hv)"/></svg>
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Resize image</span></nav>
@@ -806,42 +814,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
         <button class="btn" type="button" onclick="file.click()">Upload an image</button>
         <a class="btn-ghost" href="/tools">All 11 tools</a>
       </div>
-      <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
+      
+      <div id="heroDrop" class="hero-drop" tabindex="0" role="button" aria-label="Upload image" style="min-height:96px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;color:#14161C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px 20px;cursor:pointer"><strong style="font-size:15px">Drop an image here, or click to browse</strong><span style="font-size:13px;color:#5B6270">JPG, PNG, WebP, AVIF, GIF &middot; or paste with Ctrl+V</span></div><ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
-    <div class="hero-side">
-      <div id="ed" class="hero-editor">
-        <div class="tabs" id="tabs"></div>
-        <div class="main">
-          <div class="stage">
-            <div id="empty"><div class="empty-card"><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b>Upload an image to use <span id="et"></span></b><p class="sub">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" type="button" onclick="file.click()">Upload an image</button></div></div>
-            <div id="box"><canvas id="cv"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
-          </div>
-        </div>
-        <div class="rf-controls">
-          <div class="rf-undo"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">New image</button><span id="dim" class="hint"></span></div>
-          <div data-p="resize" class="rf-panel"><div class="rf-whrow"><div class="rf-field"><span class="rf-lab">Width</span><div class="rf-box"><input type="number" id="w" min="1" placeholder="1080" aria-label="Width in pixels"><span class="rf-px">px</span></div></div><div class="rf-field"><span class="rf-lab">Height</span><div class="rf-box"><input type="number" id="h" min="1" placeholder="1080" aria-label="Height in pixels"><span class="rf-px">px</span></div></div></div>
-            <label class="rf-check"><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
-            <div class="rf-field"><span class="rf-lab">Scale</span><div class="rf-seg"><button type="button" data-s=".25">25%</button><button type="button" data-s=".5">50%</button><button type="button" data-s=".75">75%</button><button type="button" data-s="2">200%</button></div></div>
-            <div class="rf-field"><span class="rf-lab">Fit mode</span><div class="rf-seg" id="rmSeg"><button type="button" data-rm="stretch">Stretch</button><button type="button" data-rm="cover" class="on">Fill &amp; crop</button><button type="button" data-rm="contain">Fit inside</button></div><select id="rm" hidden><option value="stretch">Stretch to size</option><option value="cover" selected>Fill &amp; crop (keeps ratio)</option><option value="contain">Fit inside (adds empty space)</option></select></div>
-            <button class="rf-act" id="doResize" type="button">Apply resize</button></div>
-          <div data-p="compress" class="rf-panel"><div class="rf-seg"><button type="button" data-q="50">Smallest</button><button type="button" data-q="75">Balanced</button><button type="button" data-q="90">Best</button></div><p class="hint" style="margin:0">Move the slider and watch the size change live. WebP and JPEG shrink most. For PNG the slider reduces colors (lossy). Change the format with Export format below.</p></div>
-          <div data-p="crop" class="rf-panel"><div class="rf-field"><span class="rf-lab">Ratio</span><div class="rf-seg"><button type="button" data-r="0" class="on">Free</button><button type="button" data-r="1">1:1</button><button type="button" data-r="0.8">4:5</button><button type="button" data-r="1.333">4:3</button><button type="button" data-r="1.777">16:9</button><button type="button" data-r="0.5625">9:16</button></div></div><div class="rf-field"><span class="rf-lab">Crop box</span><div class="rf-box">Drag to move, drag a corner to resize</div></div><button class="rf-act" id="doCrop" type="button">Apply crop</button></div>
-          <div data-p="rotate" class="rf-panel"><div class="row"><button id="rl" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
-          <div data-p="filters" class="rf-panel"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset" type="button">Reset</button><button class="btn" id="doFilter" type="button">Save filters</button></div></div>
-          <div data-p="watermark" class="rf-panel"><p class="hint" style="margin:0">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><button class="rf-act" id="doWm" type="button">Apply watermark</button></div>
-          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box">Transparent PNG or WebP</div></div><label class="rf-lab"><span style="white-space:nowrap">Tolerance (colour mode) <b id="tv">20</b></span><input type="range" id="tol" min="1" max="60" value="20"></label><div id="aiBlock"><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> AI remove (works on real photos)</button><p class="hint" id="aiMsg" style="margin:6px 0 0">First use downloads a ~40 MB model once. Your image stays on your device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><button class="rf-act" id="doBg" type="button">Remove background</button></div></div>
-          <div data-p="convert" class="rf-panel hint">Choose the output format below, then download.</div>
-          <div class="rf-export">
-            <div class="rf-field"><span class="rf-lab">Export format</span><div class="rf-seg" id="fmtSeg"><button type="button" data-fmt="image/webp" class="on">WebP</button><button type="button" data-fmt="image/jpeg">JPG</button><button type="button" data-fmt="image/png">PNG</button><button type="button" data-fmt="application/pdf">PDF</button></div><select id="fmt" hidden><option value="image/webp" selected>WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="application/pdf">PDF</option></select></div>
-            <label class="rf-lab"><span style="white-space:nowrap">Quality <b id="qv">80</b>%</span><input type="range" id="q" min="5" max="100" value="80"></label>
-            <div class="rf-field"><span class="rf-lab">Size preview</span><div class="rf-box" id="cs">Upload an image to see the live size.</div></div>
-            <div class="stat" id="stat">Upload an image to see sizes.</div>
-            <button class="btn" id="dl" type="button">Download</button>
-            <div hidden><input type="range" id="q2" min="5" max="100" value="80"><b id="qv2">80</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    
   </div>
 </section>
 <section class="rf-sec" id="how-it-works"><div class="w">
@@ -940,198 +916,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
     <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
   </div>
 </div>
+
+
 <script>
-/* Reference-UI wiring: segmented pills drive the live editor's hidden selects. */
-(function(){
-  function $(s){return document.querySelector(s)}
-  function syncFmt(){var f=$('#fmt');if(!f)return;var v=f.value;document.querySelectorAll('#fmtSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.fmt===v)})}
-  document.querySelectorAll('#fmtSeg button').forEach(function(b){b.addEventListener('click',function(){var f=$('#fmt');f.value=b.dataset.fmt;f.dispatchEvent(new Event('change'));syncFmt()})});
-  document.querySelectorAll('#rmSeg button').forEach(function(b){b.addEventListener('click',function(){var s=$('#rm');s.value=b.dataset.rm;document.querySelectorAll('#rmSeg button').forEach(function(x){x.classList.toggle('on',x===b)})})});
-  var ai=$('#aiBlock'),co=$('#colorBlock');
-  document.querySelectorAll('#modeSeg button').forEach(function(b){b.addEventListener('click',function(){
-    document.querySelectorAll('#modeSeg button').forEach(function(x){x.classList.toggle('on',x===b)});
-    var colour=b.dataset.mode==='colour';if(ai)ai.classList.toggle('hidden',colour);if(co)co.classList.toggle('hidden',!colour);
-  })});
-  syncFmt();setInterval(syncFmt,800);
-})();
-</script>
-<script>
-/* ===== HELPERS & STATE ===== */
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const cv=$('#cv'),cx=cv.getContext('2d',{willReadFrequently:true});
-let tool='resize',hist=[],orig=null,origSize=0,fname='image',sel=null,ratio=0,st=null,tm;
-const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
-const TOOLS={resize:'Resize',compress:'Compress',crop:'Crop',rotate:'Rotate',filters:'Filters',watermark:'Watermark',bg:'Remove BG',convert:'Convert'};
-
-/* ===== ROUTING + PER-PAGE SEO ===== */
-const PATHS={resize:'/resize-image',compress:'/compress-image',crop:'/crop-image',rotate:'/rotate-flip-image',filters:'/image-filters',watermark:'/add-watermark-to-image',bg:'/remove-background',convert:'/convert-image-format'};
-const HP={home:'/',tp:'/tools'};
-const HOME_D='Resize, compress, crop, convert and remove backgrounds from images free. Everything runs in your browser — your photos never leave your device.';
-const TOOLS_D='Eleven free browser-based tools: resize, compress, crop, rotate, filters, watermark, background remover, format converter, AI enhance, AI eraser and image to text OCR. Your images are processed on your device and are not uploaded to our servers.';
-/* [title, meta description, intro, steps, faqs] */
-const T={
-resize:["Resize Image Online Free – Exact Pixels | ToolHubs", "Resize JPG, PNG and WebP to exact pixels or percentage. Presets for Instagram, YouTube, Facebook. Free, private, no upload, no signup. No account needed.", "Change the width and height of any JPG, PNG or WebP image to exact pixels, or scale it by percentage, without installing software or creating an account. The Resize tool is built for the everyday jobs that come up again and again: a profile picture that has to be square, a blog image that is wider than the content column, or a photo that needs to match a social media size. Your images are processed on your device and are not uploaded to our servers, so you can resize personal photos, client work and screenshots with the same tool.", ["Upload your image. Click <b>Upload an image</b>, drag a file onto the editor, or paste a screenshot with Ctrl+V. JPG, PNG, WebP, AVIF and GIF files all work.", "Set the new size. Type a Width and Height in pixels, or tap one of the percentage buttons: 25%, 50%, 75% or 200%. Keep <b>Keep aspect ratio</b> ticked so the image scales evenly instead of stretching.", "Choose a Fit mode. <b>Fill &amp; crop (keeps ratio)</b> fills the frame and trims the edges, <b>Fit inside (adds empty space)</b> fits the whole image inside the frame, and <b>Stretch to size</b> forces the exact dimensions you typed.", "Press <b>Apply resize</b>, check the preview, then choose an Export format and Quality and press <b>Download</b>. Use Undo or Ctrl+Z if you want to try a different size."], [["How do I resize an image without losing quality?", "Scale down rather than up, keep the aspect ratio locked and export as WebP or PNG at high quality. Enlarging a small image always softens it, because the same pixels are spread over a larger area."], ["What size should I use for Instagram?", "Use 1080 &times; 1080 px for square posts and 1080 &times; 1920 px for Stories. The social size buttons on the home page set these for you, and the presets on this page cover the other major platforms too."], ["What is the difference between Fill &amp; crop, Fit inside and Stretch?", "Fill &amp; crop fills the frame at the right ratio and trims the overflow, Fit inside shows the whole image and adds empty space around it, and Stretch forces the exact width and height even if that distorts the picture."], ["Can I resize an image by percentage?", "Yes. Tap 25%, 50%, 75% or 200% to scale the image relative to its original size, with the aspect ratio kept locked. For an exact size, type the width and height in pixels instead."], ["Will resizing make my file smaller?", "Yes, when you shrink an image. Fewer pixels means less data to store, and the effect is large: halving each side leaves roughly a quarter of the pixels. For the smallest file, resize first and then compress the result."], ["Is there a file size limit?", "There is no upload limit, because your images are processed on your device and are not uploaded to our servers. Very large images depend on your device memory, so they may be slow on older phones or computers."]], "<h2 style=\"font-size:26px;margin:24px 0 10px\">Resize settings explained</h2><p class=\"sub\" style=\"margin-top:10px\">The Width and Height boxes set the exact output size in pixels. When <b>Keep aspect ratio</b> is on, changing one value updates the other automatically, so circles stay circular and faces keep their natural shape. Turn it off only when you genuinely need an exact frame and are happy to let the Fit mode decide what happens to the edges.</p><p class=\"sub\" style=\"margin-top:10px\">The percentage buttons are the quick way to scale a photo down for sharing: 50% halves each side, which makes the file much smaller while keeping it sharp on screen. Scaling down almost always looks good. Scaling up is different &mdash; enlarging a small image spreads the same pixels over a larger area, so the result looks soft. If you need a bigger image, enlarge it as little as possible and export as WebP or PNG at high quality.</p><p class=\"sub\" style=\"margin-top:10px\">Fit mode only matters when the ratio you typed does not match the original image. <b>Fill &amp; crop</b> is the right choice for social media frames, because it fills the whole size and trims the overflow. <b>Fit inside</b> keeps the entire photo visible and adds empty space around it, which suits images you do not want to cut at all. <b>Stretch to size</b> forces the exact numbers but distorts the picture, so use it sparingly. The social size buttons on the home page open the editor already set to common platform sizes.</p>", "<h2 style=\"font-size:26px;margin:24px 0 10px\">Common use cases</h2><ul class=\"sub\" style=\"padding-left:22px\"><li><b>Social media posts and stories.</b> Make a 1080 &times; 1080 px square post, a 1080 &times; 1920 px story, or a 1280 &times; 720 px video thumbnail in a few clicks.</li><li><b>Profile pictures.</b> Resize a photo to a square and pair it with the Crop tool so your face sits in the middle of the frame.</li><li><b>Blog and website images.</b> Shrink wide camera photos to the width of your content column so pages load faster and images never overflow the layout.</li><li><b>Marketplace listings.</b> Match the size a shop or classified site asks for before you upload, instead of letting the platform stretch or crop your photo.</li><li><b>Email and messaging.</b> Cut a multi-megabyte camera photo down to a sensible size before attaching it or sending it in a chat.</li></ul>", "<h2 style=\"font-size:26px;margin:24px 0 10px\">Tips and mistakes to avoid</h2><ul class=\"sub\" style=\"padding-left:22px\"><li><b>Resize before you compress.</b> A smaller image compresses to a smaller file, so set the dimensions first and then use the Compress tool if the file is still too large.</li><li><b>Keep the aspect ratio locked</b> unless you have a reason not to. An unlocked resize is the most common cause of stretched-looking photos.</li><li><b>Do not enlarge small images</b> and expect them to stay sharp. Start from the largest original you have whenever quality matters.</li><li><b>Use Fill &amp; crop for exact frames</b> and check the preview before downloading, so you can see which edges were trimmed.</li><li><b>Keep your original file.</b> Resizing down throws pixels away, and you cannot get them back from the downloaded copy.</li></ul>", "<h2 style=\"font-size:26px;margin:24px 0 10px\">Related tools</h2><p class=\"sub\"><a href=\"/compress-image\">Compress an image</a> <a href=\"/crop-image\">Crop an image to a ratio</a> <a href=\"/convert-image-format\">Convert an image to WebP, JPG or PNG</a> <a href=\"/remove-background\">Remove the background from an image</a></p><h2 style=\"font-size:26px;margin:24px 0 10px\">Related guides</h2><p class=\"sub\"><a href=\"/guides/social-media-image-sizes-2026\">Social media image sizes for 2026</a> <a href=\"/guides/resize-vs-crop-vs-compress\">Resize vs crop vs compress: what is the difference?</a> <a href=\"/guides/image-optimization-checklist-bloggers-wordpress\">Image optimization checklist for bloggers and WordPress</a></p>"],
-compress:["Compress Image Online – Reduce JPG, PNG, WebP Size","Reduce image file size with a live size preview. Compress JPG, PNG and WebP free in your browser without uploading. No signup. No account needed.","Make photos smaller for faster websites, email and uploads. Move the quality slider and watch the real output size update live before you download.",["Upload your image.","Choose WebP or JPEG and drag the quality slider. Around 75–85% usually looks identical.","Check the size saved, then press Download."],[["How do I compress an image to under 100 KB?","Export as WebP or JPEG and lower the quality until the size shown drops below 100 KB. If needed, reduce the dimensions with the Resize tool first."],["Does compressing reduce quality?","Only slightly at sensible settings. At around 75–85% quality the loss is rarely visible while the file becomes much smaller."]]],
-crop:["Crop Image Online Free – 1:1, 16:9, 4:3 | ToolHubs","Crop photos with free-form or fixed ratios (1:1, 4:5, 16:9, 9:16). Fast, private and free — no signup, no upload. Works in your browser. No account needed.","Drag a selection box over your photo and crop it freehand or to a fixed ratio such as 1:1, 4:5, 4:3, 16:9 or 9:16. Your images are processed on your device and are not uploaded to our servers.",["Upload your image.","Choose a ratio, then move the box or drag a corner to resize it.","Press Apply crop and download the result."],[["How do I crop a photo to a square?","Select the 1:1 ratio, move the box over the part you want to keep and press Apply crop."],["Can I undo a crop?","Yes. Press Undo or Ctrl+Z, or use Reset to return to the original image."]]],
-rotate:["Rotate & Flip Image Online Free | ToolHubs","Rotate images 90 degrees or flip horizontally and vertically. Free online tool that works fully in your browser. Free, private, no signup. No account needed.","Turn a photo 90° left or right, or mirror it horizontally or vertically, in one click. It all happens in your browser.",["Upload your image.","Tap the rotate or flip buttons until the image looks right.","Choose a format and press Download."],[["How do I fix a sideways photo?","Press the 90° rotate buttons until the photo is upright, then download it."],["Does rotating reduce quality?","A 90° turn does not lose detail. Quality only changes if you export at a lower quality setting."]]],
-filters:["Free Online Image Filters & Adjustments | ToolHubs","Adjust brightness, contrast, saturation, blur and grayscale with a live preview. Free, private, no signup. Works fully in your browser. No account needed.","Fine-tune brightness, contrast, saturation, blur and grayscale with a live preview, then save the result. No upload and no signup.",["Upload your image.","Drag the sliders and watch the preview change.","Press Save filters, then download."],[["How do I make an image black and white?","Drag Grayscale to 100, press Save filters and download the image."],["Are filters included in the downloaded file?","Yes. Save filters bakes them in, and the export also includes any unsaved preview."]]],
-watermark:["Add Watermark to Image Online Free | ToolHubs","Add a text watermark with custom size, opacity and position. Protect your photos for free — no upload needed. Free, private, no signup. No account needed.","Stamp your own text on a photo with custom size, opacity and position to protect product shots and artwork. Everything runs locally.",["Upload your image.","Type your text and adjust size, opacity and position.","Press Apply watermark and download."],[["How do I add a text watermark to a photo?","Type your text, adjust the size, opacity and position, press Apply watermark and download."],["Can I change the watermark afterwards?","Yes. Until you apply another edit, changing the settings replaces the watermark instead of stacking a new one."]]],
-bg:["Remove Image Background Free – AI, No Upload | ToolHubs","Remove backgrounds from photos with AI and save a transparent PNG. Runs in your browser, so your images stay private. Free, no signup. No account needed.","Cut out people, products and pets with AI, or remove a solid background color. Save the result as a transparent PNG or WebP.",["Upload your image.","Press AI remove, or pick a background color and press Remove background. The AI model downloads once, about 40 MB.","Export as PNG or WebP to keep transparency."],[["Is my photo uploaded to remove the background?","No. The AI model is downloaded to your browser and your image is processed on your device."],["How do I get a transparent background?","Export as PNG or WebP. JPEG cannot store transparency."]]],
-convert:["Convert Image Format: PNG to WebP, JPG to PNG | ToolHubs","Convert images between WebP, JPG and PNG with quality control and a real file-size preview. Free, private, no signup. Works in your browser.","Convert PNG to WebP, WebP to JPG and more, with adjustable quality and a live file size preview. No upload.",["Upload your image.","Choose JPEG, PNG or WebP as the export format.","Set the quality and press Download."],[["How do I convert WebP to JPG?","Upload the WebP file, set Export format to JPEG and press Download."],["Which format is best for websites?","WebP usually gives the smallest files at similar quality. Use PNG for lossless graphics or when you need transparency in older software."]]]
-};
-function metaSet(title,desc,path){document.title=title;$('meta[name=description]').content=desc;const u=location.origin+path;$('link[rel=canonical]').href=u;$('meta[property="og:url"]').content=u;$('meta[property="og:title"]').content=title;$('meta[property="og:description"]').content=desc}
-function info(t){const d=T[t];let h='<div class="info-h1" style="font-size:clamp(28px,4vw,40px)">'+d[0].replace(' | ToolHubs','')+'</div><p class="sub" style="margin-top:10px">'+d[2]+'</p><div class="info-cols"><div><h2 style="font-size:32px;margin:24px 0 10px">How it works</h2><ol class="sub" style="padding-left:22px">'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ol>';if(d[5])h+=d[5];if(d[6])h+=d[6];if(d[7])h+=d[7];h+='</div><div><h2 style="font-size:32px;margin:24px 0 12px">Frequently asked questions</h2>'+d[4].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');if(d[8])h+=d[8];h+='</div></div>';$('#info').innerHTML=h}
-function goPath(t){const p=PATHS[t];if(location.pathname!=p)history.pushState(null,'',p);const d=T[t];metaSet(d[0],d[1],p);info(t)}
-function route(){const p=location.pathname.replace(/\/+$/,'')||'/',t=Object.keys(PATHS).find(k=>PATHS[k]==p);
-  if(t){if(!$('#ed').classList.contains('hidden')&&orig)setTool(t);else{resetEd();showEd(t)}}
-  else if(p=='/tools')show('tp');
-  else{if(p!='/')history.replaceState(null,'','/');show('home')}}
-addEventListener('popstate',route);
-
-/* ===== NAVIGATION ===== */
-$('#tabs').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
-const TT={home:'ToolHubs: Free Online Image Tools (No Upload)',tp:'All Image Tools – Resize, Compress, Crop | ToolHubs',ed:'Image Editor | ToolHubs'};
-function show(id){['home','tp','ed'].forEach(p=>$('#'+p).classList.toggle('hidden',p!=id));$('#info').classList.toggle('hidden',id!='ed');if(id!='ed'){const p=HP[id];if(location.pathname!=p)history.pushState(null,'',p);metaSet(TT[id],id=='home'?HOME_D:TOOLS_D,p)}scrollTo(0,0)}
-function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}
-function go(fn,l){if(!l)return fn();$('#ldt').textContent=l;$('#ld').classList.remove('hidden');setTimeout(()=>{fn();$('#ld').classList.add('hidden')},500)}
-function resetEd(){orig=null;hist=[];cv.width=cv.height=1;cv.style.filter='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';$('#stat').textContent='Upload an image to see sizes.';file.value=''}
-let pre=null;function applyPre(){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];$('#rm').value='cover';pre=null}}
-function showEd(t){show('ed');setTool(t||tool)}
-function setTool(t){if(t!='watermark')endWm();tool=t;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$$('[data-p]:not(button)').forEach(p=>p.classList.toggle('hidden',p.dataset.p!=t));
-  sel=null;$('#sel').classList.add('hidden');cv.style.filter='';fIn.forEach(i=>i.value=fDef[i.id]);cv.style.cursor=t=='bg'?'crosshair':'';$('#pk').classList.add('hidden');
-  goPath(t);$('#et').textContent=TOOLS[t];if(t=='crop'&&orig)cropInit();if(t=='compress')stat()}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-t],[data-tab],[data-home]');if(!a)return;
-  if(a.dataset.tab)return setTool(a.dataset.tab);
-  if(a.dataset.t)return; // real link: navigate to the tool's own page
-  if(!a.getAttribute('href')||a.getAttribute('href')[0]!=='#')return; // real link (logo -> /): navigate
-  e.preventDefault();
-  go(()=>showHome(a.dataset.go),a.dataset.go=='tools'?'Loading tools…':'')});
-
-/* ===== UPLOAD (click, drag, paste) ===== */
-$('#up').onclick=$('#new').onclick=()=>file.click();
-const file=$('#file');file.onchange=()=>file.files[0]&&load(file.files[0]);
-const dz=$('#drop');dz.onclick=()=>file.click();dz.onkeydown=e=>e.key=='Enter'&&file.click();
-['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.toggle('on',ev=='dragover');if(ev=='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])}));
-document.addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];f&&load(f)});
-function load(f){
-  if(!f.type.startsWith('image/'))return alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).');
-  const img=new Image();img.onload=()=>{if($('#ed').classList.contains('hidden'))tool='resize';$('#box').classList.remove('hidden');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cx.drawImage(img,0,0);
-    orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);origSize=f.size;fname=f.name.replace(/\.\w+$/,'');hist=[];
-    $('#empty').classList.add('hidden');URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre()};
-  img.onerror=()=>alert('This image could not be read. Try another file.');img.src=URL.createObjectURL(f)}
-
-/* ===== CORE EDIT / UNDO ===== */
-function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));hist.push(snap());if(hist.length>10)hist.shift();cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh()}
-function snap(){const c=mk(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);return c}
-function restore(c){cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);refresh()}
-$('#undo').onclick=()=>hist.length&&restore(hist.pop());
-$('#reset').onclick=()=>orig&&(hist=[],restore(orig));
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'&&!$('#ed').classList.contains('hidden')){e.preventDefault();$('#undo').click()}});
-function refresh(){wmBase=null;wmHist=false;$('#pk').classList.add('hidden');$('#w').value=cv.width;$('#h').value=cv.height;$('#dim').textContent=`${cv.width} × ${cv.height} px`;$('#sel').classList.add('hidden');if(tool=='crop'&&orig&&!$('#ed').classList.contains('hidden'))cropInit();stat()}
-
-/* ===== RESIZE ===== */
-$('#w').oninput=e=>$('#lock').checked&&($('#h').value=Math.round(e.target.value*cv.height/cv.width));
-$('#h').oninput=e=>$('#lock').checked&&($('#w').value=Math.round(e.target.value*cv.width/cv.height));
-$$('[data-s]').forEach(b=>b.onclick=()=>{$('#w').value=Math.round(cv.width*b.dataset.s);$('#h').value=Math.round(cv.height*b.dataset.s)});
-$('#doResize').onclick=()=>{if(!orig)return alert('Upload an image first.');const w=+$('#w').value,h=+$('#h').value,m=$('#rm').value;if(!(w>0&&h>0&&w*h<1e8))return alert('Enter a width and height (max 100 megapixels).');
-  edit(w,h,c=>{c.imageSmoothingQuality='high';const s=m=='cover'?Math.max(w/cv.width,h/cv.height):m=='contain'?Math.min(w/cv.width,h/cv.height):0,dw=s?cv.width*s:w,dh=s?cv.height*s:h;c.drawImage(cv,(w-dw)/2,(h-dh)/2,dw,dh)})};
-
-/* ===== CROP (movable box, corner handles, ratio lock) ===== */
-let cr={x:0,y:0,w:0,h:0},drag=null;const sl=$('#sel'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const pt=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
-function drawSel(){const k=cv.clientWidth/cv.width,s=sl.style;sl.classList.remove('hidden');s.left=cr.x*k+'px';s.top=cr.y*k+'px';s.width=cr.w*k+'px';s.height=cr.h*k+'px';$('#dim').textContent=`Crop area: ${Math.round(cr.w)} × ${Math.round(cr.h)} px`}
-function cropInit(){setRatio(ratio,1)}
-function setRatio(r,fresh){ratio=r;$$('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r==r));const W=cv.width,H=cv.height;let w=fresh?W*.8:cr.w,h=fresh?H*.8:cr.h;
-  if(r){h=w/r;if(h>H){h=H;w=h*r}}const mx=fresh?W/2:cr.x+cr.w/2,my=fresh?H/2:cr.y+cr.h/2;cr={x:cl(mx-w/2,0,W-w),y:cl(my-h/2,0,H-h),w,h};drawSel()}
-$$('[data-r]').forEach(b=>b.onclick=()=>setRatio(+b.dataset.r));
-sl.onpointerdown=e=>{e.preventDefault();sl.setPointerCapture(e.pointerId);drag={m:e.target.dataset.h||'move',p:pt(e),s:{...cr}}};
-sl.onpointermove=e=>{if(!drag)return;const[x,y]=pt(e),dx=x-drag.p[0],dy=y-drag.p[1],s=drag.s,m=drag.m,W=cv.width,H=cv.height;
-  if(m=='move')cr={...s,x:cl(s.x+dx,0,W-s.w),y:cl(s.y+dy,0,H-s.h)};
-  else{let x1=s.x,y1=s.y,x2=s.x+s.w,y2=s.y+s.h;
-    if(m[0]=='n')y1=cl(s.y+dy,0,y2-20);else y2=cl(y2+dy,y1+20,H);
-    if(m[1]=='w')x1=cl(s.x+dx,0,x2-20);else x2=cl(x2+dx,x1+20,W);
-    let w=x2-x1,h=y2-y1;if(ratio){h=w/ratio;const mh=m[0]=='n'?y2:H-y1;if(h>mh){h=mh;w=h*ratio}}
-    if(m[1]=='w')x1=x2-w;else x2=x1+w;if(m[0]=='n')y1=y2-h;else y2=y1+h;cr={x:x1,y:y1,w,h}}
-  drawSel()};
-sl.onpointerup=sl.onpointercancel=()=>drag=null;
-$('#doCrop').onclick=()=>{if(!orig)return alert('Upload an image first.');const{x,y,w,h}=cr;edit(Math.round(w),Math.round(h),c=>c.drawImage(cv,x,y,w,h,0,0,w,h))};
-addEventListener('resize',()=>tool=='crop'&&orig&&drawSel());
-
-/* ===== ROTATE / FLIP ===== */
-const rot=d=>edit(cv.height,cv.width,c=>{c.translate(cv.height/2,cv.width/2);c.rotate(d*Math.PI/2);c.drawImage(cv,-cv.width/2,-cv.height/2)});
-$('#rr').onclick=()=>rot(1);$('#rl').onclick=()=>rot(-1);
-const flip=(x,y)=>edit(cv.width,cv.height,c=>{c.translate(x<0?cv.width:0,y<0?cv.height:0);c.scale(x,y);c.drawImage(cv,0,0)});
-$('#fh').onclick=()=>flip(-1,1);$('#fv').onclick=()=>flip(1,-1);
-
-/* ===== FILTERS (live preview, Save bakes them in) ===== */
-const fIn=$$('[data-p="filters"] input'),fDef={'f-b':100,'f-c':100,'f-s':100,'f-bl':0,'f-g':0};
-const fDirty=()=>fIn.some(i=>+i.value!=fDef[i.id]);
-const fStr=w=>`brightness(${$('#f-b').value}%) contrast(${$('#f-c').value}%) saturate(${$('#f-s').value}%) blur(${(+$('#f-bl').value*w/500).toFixed(2)}px) grayscale(${$('#f-g').value}%)`;
-const fLive=()=>{cv.style.filter=fDirty()?fStr(cv.clientWidth):'';stat()};
-let fRaf=0;const fLiveRaf=()=>{if(fRaf)return;fRaf=requestAnimationFrame(()=>{fRaf=0;fLive()})};fIn.forEach(i=>i.oninput=fLiveRaf);
-$('#fReset').onclick=()=>{fIn.forEach(i=>i.value=fDef[i.id]);fLive()};
-$('#doFilter').onclick=()=>{if(!orig)return alert('Upload an image first.');if(!fDirty())return;if(!('filter' in CanvasRenderingContext2D.prototype))return alert('This browser cannot save filters. Try Chrome, Edge or Firefox.');
-  const f=fStr(cv.width);cv.style.filter='';edit(cv.width,cv.height,c=>{c.filter=f;c.drawImage(cv,0,0)});fIn.forEach(i=>i.value=fDef[i.id])};
-
-/* ===== WATERMARK (live preview, replaces instead of stacking) ===== */
-let wmBase=null,wmHist=false;
-function wmDraw(){if(!orig)return;if(!wmBase)wmBase=snap();const w=wmBase.width,h=wmBase.height,s=w*$('#ws').value/100,p=s*.6,pos=$('#wp').value,tx=$('#wt').value;
-  cv.width=w;cv.height=h;cx.drawImage(wmBase,0,0);if(tx.trim()){cx.save();cx.font=`700 ${s}px system-ui,sans-serif`;cx.globalAlpha=$('#wo').value/100;cx.fillStyle=$('#wc').value;cx.strokeStyle='#0008';cx.lineWidth=s/12;cx.textBaseline='bottom';
-  cx.textAlign=pos=='br'?'right':pos=='bl'?'left':'center';const x=pos=='br'?w-p:pos=='bl'?p:w/2,y=pos=='c'?h/2+s/2:h-p;cx.strokeText(tx,x,y);cx.fillText(tx,x,y);cx.restore()}stat()}
-function endWm(){if(wmBase&&!wmHist)restore(wmBase);wmBase=null;wmHist=false}
-let wmRaf=0;const wmDrawRaf=()=>{if(wmRaf)return;wmRaf=requestAnimationFrame(()=>{wmRaf=0;wmDraw()})};['wt','ws','wo','wp','wc'].forEach(i=>['input','change'].forEach(ev=>$('#'+i).addEventListener(ev,wmDrawRaf)));
-$('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){hist.push(wmBase);wmHist=true}$('#dim').textContent='Watermark saved'};
-
-/* ===== REMOVE BACKGROUND: click to pick a color, then remove ===== */
-let bgPick=null;$('#tol').oninput=e=>$('#tv').textContent=e.target.value;
-cv.addEventListener('pointerdown',e=>{if(tool!='bg'||!orig)return;const[X,Y]=pt(e),x=cl(X|0,0,cv.width-1),y=cl(Y|0,0,cv.height-1),d=cx.getImageData(x,y,1,1).data;
-  if(!d[3]){$('#bgmsg').textContent='That area is already transparent.';return}
-  bgPick={x,y,c:[d[0],d[1],d[2]]};setSw(bgPick.c,`Picked rgb(${d[0]}, ${d[1]}, ${d[2]}). Now press Remove.`);const k=cv.clientWidth/cv.width;$('#pk').style.left=x*k+'px';$('#pk').style.top=y*k+'px';$('#pk').classList.remove('hidden');$('#bgcol').value=hex(bgPick.c)});
-const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-const setSw=(c,m)=>{$('#bgsw').style.background=`rgb(${c.join(',')})`;$('#bgmsg').textContent=m};
-$('#bgcol').oninput=e=>{const v=e.target.value,c=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));bgPick={x:null,y:null,c};$('#pk').classList.add('hidden');$('#bgall').checked=true;setSw(c,'Color chosen. Now press Remove.')};
-$('#pickBtn').onclick=()=>{if(!orig)return alert('Upload an image first.');cv.style.cursor='crosshair';$('#bgmsg').textContent='Now click the background color on the image.'};
-$('#doBg').onclick=()=>{if(!orig)return alert('Upload an image first.');
-  const w=cv.width,h=cv.height,d=cx.getImageData(0,0,w,h),p=d.data,tl=765*Math.pow($('#tol').value/100,2)*.5;let sd=bgPick;
-  if(!sd)for(const[ax,ay,dx,dy]of[[0,0,1,1],[w-1,0,-1,1],[0,h-1,1,-1],[w-1,h-1,-1,-1]]){for(let k=0;k<Math.min(w,h)/2&&!sd;k++){const x=ax+dx*k,y=ay+dy*k,i=(y*w+x)*4;if(p[i+3])sd={x,y,c:[p[i],p[i+1],p[i+2]]}}if(sd)break}
-  if(!sd)return $('#bgmsg').textContent='Nothing left to remove near the edges. Click a color on the image to pick it.';
-  const c=sd.c;
-  const m=i=>Math.abs(p[i]-c[0])+Math.abs(p[i+1]-c[1])+Math.abs(p[i+2]-c[2])<=tl,ok=i=>!p[i+3]||m(i),before=(()=>{let n=0;for(let i=3;i<p.length;i+=4)if(p[i])n++;return n})();
-  if($('#bgall').checked){for(let i=0;i<p.length;i+=4)if(p[i+3]&&m(i))p[i+3]=0}
-  else{const seen=new Uint8Array(w*h),s=[];if(bgPick&&bgPick.x!=null)s.push(bgPick.y*w+bgPick.x);else{if(sd.x!=null)s.push(sd.y*w+sd.x);for(let x=0;x<w;x++)s.push(x,x+(h-1)*w);for(let y=0;y<h;y++)s.push(y*w,y*w+w-1)}
-    while(s.length){const n=s.pop();if(seen[n])continue;seen[n]=1;const i=n*4;if(!ok(i))continue;p[i+3]=0;const x=n%w;if(x>0)s.push(n-1);if(x<w-1)s.push(n+1);if(n>=w)s.push(n-w);if(n<w*(h-1))s.push(n+w)}}
-  let after=0;for(let i=3;i<p.length;i+=4)if(p[i])after++;if(after<before*.01)return $('#bgmsg').textContent='Tolerance is too high, it would erase almost the whole image. Lower it and try again.';hist.push(snap());cx.putImageData(d,0,0);if($('#fmt').value=='image/jpeg')$('#fmt').value='image/png';refresh();bgPick=null;$('#bgsw').style.background='';$('#pk').classList.add('hidden');$('#bgmsg').textContent='Removed. Pick another color to remove more, or press Undo to go back.'};
-
-/* ===== AI BACKGROUND REMOVAL (library loads only when clicked; runs in the browser) ===== */
-const RB=[['https://esm.sh/@imgly/background-removal@1.5.5',null],['https://esm.sh/@imgly/background-removal@1.5.5','https://unpkg.com/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.5.5','https://cdn.jsdelivr.net/npm/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.6.0',null]];
-$('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig)return alert('Upload an image first.');
-  btn.disabled=true;msg.textContent='Loading AI…';const errs=[];let res;const src=await new Promise(r=>cv.toBlob(r,'image/png'));
-  for(const[u,pp]of RB){try{const cfg={output:{format:'image/png'},progress:(k,c,t)=>{msg.textContent=(k.startsWith('fetch')?'Downloading AI model ':'Processing ')+Math.round(c/t*100)+'%'}};if(pp)cfg.publicPath=pp;
-    res=await(await import(u)).removeBackground(src,cfg);break}catch(e){console.warn('AI source failed',u,pp,e);errs.push(((e&&e.message)||e)+'');msg.textContent='Trying another server…'}}
-  if(res){const bmp=await createImageBitmap(res);hist.push(snap());cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);$('#fmt').value='image/png';refresh();msg.textContent='Done. Export as PNG or WebP to keep transparency.'}
-  else msg.textContent='AI model could not be downloaded ('+errs[0]+'). This usually means a blocked network, firewall, VPN or ad blocker. Try another network, or use color mode below.';
-  btn.disabled=false};
-
-/* ===== EXPORT: real size, download, base64 ===== */
-function out(){const f=$('#fmt').value,fp=fDirty()?fStr(cv.width):'',qn=+$('#q').value,pq=f=='image/png'&&qn<100;if(f!='image/jpeg'&&!fp&&!pq)return cv;const c=mk(cv.width,cv.height),x=c.getContext('2d');if(f=='image/jpeg'||f=='application/pdf'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}if(fp)x.filter=fp;x.drawImage(cv,0,0);
-  if(pq){const d=x.getImageData(0,0,c.width,c.height),p=d.data,n=Math.max(3,Math.round(256*Math.pow(qn/100,3))),s=255/(n-1);for(let i=0;i<p.length;i++)if(i%4!=3)p[i]=Math.round(Math.round(p[i]/s)*s);x.putImageData(d,0,0)}return c}
-function stat(){clearTimeout(tm);tm=setTimeout(()=>{if(!orig)return;const f=$('#fmt').value,ef=f=='application/pdf'?'image/jpeg':f;out().toBlob(b=>{if(!b)return;const r=b.size/origSize,d=Math.round((1-r)*100),sm=d>=0,col=sm?'#34D399':'#F87171',tx=sm?`${d}% smaller`:`${-d}% larger`;
-  $('#stat').innerHTML=`Original: <b>${fmtB(origSize)}</b><br>Output: <b>${fmtB(b.size)}</b> (${tx})`;
-  $('#cs').innerHTML=`<div class="csn"><span>${fmtB(origSize)}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><b style="color:${col}">${fmtB(b.size)}</b></div><div class="csb"><em style="width:${Math.min(100,Math.round(r*100))}%;background:${col}"></em></div><div style="color:${col};font-weight:700">${tx}</div>${f=='image/png'?'<div class="hint" style="margin-top:6px">PNG is lossless, so the slider reduces colors to shrink it. WebP or JPEG give smaller files.</div>':''}${b.type!=ef?'<div class="hint" style="margin-top:6px;color:#F87171">This browser cannot export '+f.split('/')[1].toUpperCase()+'. Choose JPEG.</div>':''}${f=='application/pdf'?'<div class="hint" style="margin-top:6px">PDF contains the image as a JPEG — about 1 KB larger than the JPEG size shown, one image per page, no transparency.</div>':''}`},ef,$('#q').value/100)},120)}
-const setQ=v=>{$('#q').value=v;$('#q2').value=v;$('#qv').textContent=$('#qv2').textContent=v;stat()};
-$('#q').oninput=e=>setQ(e.target.value);$('#q2').oninput=e=>setQ(e.target.value);$('#fmt').onchange=stat;
-
-function downloadPDF(){const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
-add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');const ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),download:fname+'-toolhubs.pdf'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-$('#dl').onclick=()=>{if(!orig)return alert('Upload an image first.');const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();const ext={ 'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
-  out().toBlob(b=>{const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},f,$('#q').value/100)};
-$$('[data-q]').forEach(b=>b.onclick=()=>{if($('#fmt').value=='image/png')$('#fmt').value='image/webp';setQ(b.dataset.q)});
-resetEd();route();
-</script>
-<script>
-/* ToolHubs upload handoff: uploads now open the full editor page. */
-/* ToolHubs upload handoff: store the image, then open the full editor page. */
+/* ToolHubs upload handoff: uploads open the full editor page. */
 function thStoreAndGo(file, tool){
   if(!file||!file.type||file.type.indexOf('image/')!==0){ alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).'); return; }
   function fmtNow(){
@@ -1170,10 +958,25 @@ function thStoreAndGo(file, tool){
     req.onerror=function(){ fallback(); };
   }catch(e){ fallback(); }
 }
+/* Compact hero upload: browse, drop, paste -> /editor with this tool. */
 (function(){
   var TOOL='resize';
-  var _thOrigLoad=load;
-  load=function(f){ thStoreAndGo(f,TOOL); };
+  var fi=document.getElementById('file');
+  function go(f){ if(f) thStoreAndGo(f,TOOL); }
+  if(fi){ fi.addEventListener('change',function(){ go(fi.files[0]); }); }
+  var up=document.getElementById('up');
+  if(up){ up.addEventListener('click',function(e){ e.preventDefault(); if(fi) fi.click(); }); }
+  var dz=document.getElementById('heroDrop');
+  if(dz){
+    dz.addEventListener('click',function(){ if(fi) fi.click(); });
+    dz.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(fi) fi.click(); }});
+    ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); }); });
+    dz.addEventListener('drop',function(e){ e.preventDefault(); if(e.dataTransfer.files[0]) go(e.dataTransfer.files[0]); });
+  }
+  document.addEventListener('paste',function(e){
+    var f=e.clipboardData&&e.clipboardData.files?e.clipboardData.files[0]:null;
+    if(f) go(f);
+  });
 })();
 </script>
 <script>
