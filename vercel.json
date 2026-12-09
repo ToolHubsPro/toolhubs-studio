@@ -285,6 +285,18 @@
     {
       "source": "/word-to-pdf",
       "destination": "/word-to-pdf.html"
+    },
+    {
+      "source": "/ai-enhance",
+      "destination": "/ai-enhance.html"
+    },
+    {
+      "source": "/ai-eraser",
+      "destination": "/ai-eraser.html"
+    },
+    {
+      "source": "/image-to-text",
+      "destination": "/image-to-text.html"
     }
   ],
   "headers": [
