@@ -65,7 +65,7 @@ a.card:hover{border-color:var(--b);transform:translateY(-3px)}
 .prose{max-width:780px}.prose p{color:var(--m);margin-bottom:14px;line-height:1.7}
 .prose p b,.prose li b{color:var(--t)}
 .prose ul{color:var(--m);margin:0 0 16px 20px;line-height:1.7}
-.steps{counter-reset:s}.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#3B82F633;color:var(--c);font-weight:700;margin-bottom:10px}
+.steps{counter-reset:s;grid-template-columns:repeat(3,1fr)}.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#3B82F633;color:var(--c);font-weight:700;margin:0 auto 10px}
 details{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}details p{color:var(--m);margin-top:8px}
 .crumb{font-size:13px;color:var(--m);margin-bottom:18px}.crumb a{color:var(--c)}
