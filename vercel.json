@@ -5,28 +5,6 @@
       "has": [
         {
           "type": "host",
-          "value": "pixelforge-studio-alpha.vercel.app"
-        }
-      ],
-      "destination": "https://toolhubs.pro/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "pixelforge-studio-psi.vercel.app"
-        }
-      ],
-      "destination": "https://toolhubs.pro/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
           "value": "www.toolhubs.pro"
         }
       ],
