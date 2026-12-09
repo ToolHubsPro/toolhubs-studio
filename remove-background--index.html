@@ -48,26 +48,26 @@
   --surface:#FFFFFF;       /* cards */
   --surface-2:#F1EEE7;     /* soft beige panels */
   --ink:#14161C;           /* main text */
-  --mut:#5B5F6B;           /* muted text */
+  --mut:#5B6270;           /* muted text */
   --line:#E7E2D9;          /* hairline borders */
   --navy:#0B0E1A;          /* dark sections / header / hero */
   --navy-2:#080A14;        /* footer */
   --navy-ink:#FFFFFF;
   --navy-mut:#B9C0D6;
   --navy-line:rgba(255,255,255,.14);
-  --accent:#4F46E5;        /* primary accent (indigo) */
-  --accent-2:#3B82F6;
-  --accent-soft:#EDEBFB;
-  --grad:linear-gradient(90deg,#3B82F6,#8B5CF6);
+  --accent:#3B3FDB;        /* primary accent */
+  --accent-2:#3B3FDB;
+  --accent-soft:#F1EEE7;
+  --grad:#14161C;
   --hh:76px;               /* fixed header height */
   --r:16px;                /* card radius */
   --r-lg:24px;
   --shadow:0 10px 30px rgba(20,22,28,.08);
   --shadow-lg:0 30px 80px rgba(0,0,0,.45);
   /* Editor-compat aliases (the verbatim editor HTML/JS uses these vars) */
-  --p:#FFFFFF; --p2:#F1EEE7; --bd:#E7E2D9; --t:#14161C; --m:#5B5F6B;
-  --c:#4F46E5; --b:#3B82F6; --pu:#8B5CF6;
-  --accent:#4F46E5; --muted:#5B5F6B; --surface-2:#F1EEE7;
+  --p:#FFFFFF; --p2:#F1EEE7; --bd:#E7E2D9; --t:#14161C; --m:#5B6270;
+  --c:#3B3FDB; --b:#3B3FDB; --pu:#3B3FDB;
+  --accent:#3B3FDB; --muted:#5B6270; --surface-2:#F1EEE7;
 }
 
 /* ---------- BASE ---------- */
@@ -127,7 +127,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 .main-nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .nav-cta{background:#fff;color:var(--navy);border:1px solid #fff;font-weight:600;
   font-size:15px;padding:0 26px;min-height:48px;border-radius:12px;white-space:nowrap}
-.nav-cta:hover{background:#EDEBFB}
+.nav-cta:hover{background:#F1EEE7}
 .ham{display:none;flex-direction:column;gap:5px;background:transparent;
   border:1px solid var(--navy-line);border-radius:10px;padding:12px;min-height:44px}
 .ham span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
@@ -169,7 +169,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
 .hero-shot figcaption b{color:#fff}
 
 /* ---------- HERO DROPZONE ---------- */
-.drop{border:2px dashed rgba(59,130,246,.4);border-radius:20px;padding:44px 24px;
+.drop{border:2px dashed rgba(59,63,219,.4);border-radius:20px;padding:44px 24px;
   text-align:center;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:.2s}
 .drop:hover,.drop.on{border-color:#fff;background:rgba(255,255,255,.12)}
 .drop b{display:block;font-size:19px;margin:8px 0 4px}
@@ -191,7 +191,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
   border-bottom:1px solid var(--line);align-items:center}
 .tabs button{white-space:nowrap;font-size:13px;padding:8px 14px;background:var(--surface-2);
   border:1px solid var(--line);border-radius:10px}
-.tabs button.on{border-color:var(--accent-2);color:var(--accent);background:#3B82F633}
+.tabs button.on{border-color:var(--accent-2);color:var(--accent);background:#3B3FDB33}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;
   overflow:auto;min-height:340px;min-width:0;
   background:repeating-conic-gradient(#E9E6DE 0 25%,#FAF8F4 0 50%) 0 0/20px 20px}
@@ -215,7 +215,7 @@ a.card:hover,button.card:hover{border-color:var(--accent-2);transform:translateY
   padding:7px 10px;font-size:16px;min-height:48px}
 .side .row{flex-wrap:wrap}
 .side .row button{padding:12px 14px}
-.side button.on{border-color:var(--accent-2);color:var(--accent);background:#3B82F633}
+.side button.on{border-color:var(--accent-2);color:var(--accent);background:#3B3FDB33}
 .row{display:flex;gap:8px}
 .row>*{flex:1;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
@@ -225,7 +225,7 @@ input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
 #empty::before{content:"";position:absolute;inset:0;
   background:url(/editor-bg.webp) center/cover no-repeat;opacity:.12;pointer-events:none}
 #empty>*{position:relative;z-index:1}
-.empty-card{max-width:440px;width:100%;border:2px dashed rgba(59,130,246,.4);
+.empty-card{max-width:440px;width:100%;border:2px dashed rgba(59,63,219,.4);
   border-radius:20px;padding:40px 28px;display:flex;flex-direction:column;
   align-items:center;gap:12px;background:var(--surface);text-align:center}
 .empty-card .fmt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -297,20 +297,6 @@ input[type=range]{width:100%;accent-color:var(--accent-2);min-height:0}
 
 /* ---------- SOCIAL SIZES ---------- */
 .social-sizes .sec-head{margin-bottom:28px}
-.size-grid{grid-template-columns:repeat(4,1fr)}
-.sz{position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  gap:3px;text-align:left;padding:18px;border-radius:var(--r)}
-.sz:hover{transform:translateY(-3px)}
-.sz .ic{width:42px;height:42px;border-radius:12px;display:block;margin-bottom:8px}
-.sz .ic svg{width:42px;height:42px;display:block;border-radius:11px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.sz .rt{position:absolute;top:18px;right:18px;height:34px;border:2px solid var(--mut);
-  border-radius:4px;opacity:.55}
-.sz b{font-size:15px}
-.sz small{color:var(--mut);font-size:13px}
-/* ratio preview widths (height fixed 34px) */
-.rt-1-1{width:34px}.rt-9-16{width:19px}.rt-16-9{width:60px}.rt-1-91-1{width:65px}
-.rt-2-3{width:23px}.rt-1200-627{width:65px}
 .sizes-details{background:var(--surface);border:1px solid var(--line);
   border-radius:12px;padding:14px 18px;margin-top:16px}
 .size-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;table-layout:fixed}
@@ -339,7 +325,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh) + 16px)}
   grid-template-columns:1fr 1fr;gap:12px 32px}
 .privacy-points li{display:flex;gap:10px;align-items:flex-start;color:#E6E9F5;font-size:15px}
 .privacy-points li::before{content:"";flex:0 0 auto;width:20px;height:20px;margin-top:2px;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")}
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9AEFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")}
 .privacy-grid{margin-top:28px}
 .privacy-grid .grid{grid-template-columns:repeat(4,1fr)}
 .privacy-grid .card{background:rgba(255,255,255,.06);border-color:var(--navy-line)}
@@ -387,7 +373,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 /* ---------- CTA ---------- */
 .cta{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:0}
 .cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cta-overlay{position:absolute;inset:0;background:rgba(11,14,26,.72)}
+.cta-overlay{position:absolute;inset:0;background:rgba(11,14,26,.25)}
 .cta-inner{position:relative;padding:72px 40px;color:#fff;display:flex;flex-direction:column;
   gap:24px;align-items:flex-start}
 .cta-inner h2{font-size:clamp(36px,4.5vw,56px);max-width:760px}
@@ -410,21 +396,17 @@ details[open ] summary::after{transform:rotate(225deg)}
 .info-cols li{margin-bottom:8px}
 
 /* ---------- FOOTER ---------- */
-.site-footer{background:var(--navy-2);color:#fff;border-top:1px solid var(--navy-line);
-  padding:64px 0 40px}
-.footer-grid{display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+.site-footer{background:#080A14;color:#fff;border-top:1px solid rgba(255,255,255,.1);padding:64px 32px 40px}
+.footer-grid{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
 .footer-brand{max-width:320px}
-.footer-brand p{color:#AEB5CC;font-size:15px;line-height:1.6;margin-top:14px}
+.footer-brand p{color:#AEB5CC;font-size:15px;line-height:1.6;margin:14px 0 0}
 .footer-brand .logo img{width:200px}
-.footer-col h2,.footer-col h4{margin:0 0 10px;font:600 14px 'Inter',system-ui,sans-serif;
-  color:#fff;letter-spacing:.02em}
-.footer-col ul{list-style:none;padding:0}
+.footer-mail{color:#A9AEFF}
+.footer-col h2{margin:0 0 10px;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;color:#fff}
+.footer-col ul{list-style:none;padding:0;margin:0}
 .footer-col a{display:inline-block;padding:7px 0;color:#AEB5CC;font-size:15px}
 .footer-col a:hover{color:#fff}
-.footer-mail{color:#22D3EE!important}
-.footer-bottom{max-width:1200px;margin:32px auto 0;padding:32px 32px 0;
-  border-top:1px solid var(--navy-line);display:flex;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;color:#AEB5CC;font-size:14px}
+.footer-bottom{max-width:1200px;margin:32px auto 0;color:#AEB5CC;font-size:14px}
 
 /* ---------- COOKIE BANNER ---------- */
 .cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;
@@ -433,7 +415,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   font:14px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .cookie-banner p{margin:0 0 4px;color:#CBD5E1}
-.cookie-banner a{color:#22D3EE}
+.cookie-banner a{color:#A9AEFF}
 .cookie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .cookie-accept{background:var(--grad);border:0;color:#fff;font-weight:600;
   border-radius:10px;padding:9px 18px}
@@ -443,7 +425,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 /* ---------- RESPONSIVE ---------- */
 /* Tablet 768–1030px: hamburger nav, 2-col grids */
 @media (min-width:768px) and (max-width:1030px){
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(2,1fr)}
+  .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(2,1fr)}
   .guide-grid{grid-template-columns:repeat(2,1fr)}
   .guide-featured{grid-column:span 2}
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -480,7 +462,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   .side{width:100%;border-left:0;border-top:1px solid var(--line)}
   .stage{min-height:280px;padding:12px}
   #cv{max-height:50vh}
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid,
+  .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid,
   .guide-grid,.steps,.compare-grid .grid{grid-template-columns:1fr}
   .guide-featured{grid-column:span 1}
   .privacy-points{grid-template-columns:1fr}
@@ -489,6 +471,7 @@ details[open ] summary::after{transform:rotate(225deg)}
   .cta-inner{padding:48px 24px}
   .ba{grid-template-columns:1fr}
   .info-cols{grid-template-columns:1fr}
+  .site-footer{padding:48px 20px 32px}
   .footer-grid{gap:32px}
   #ed:not(.hidden)~#th-actions{display:flex;position:fixed;left:0;right:0;bottom:0;
     z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -499,7 +482,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 }
 /* Desktop 1031px+: 4-col grids (defaults above); hero side-by-side */
 @media (min-width:1031px){
-  .tools-grid,.size-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(4,1fr)}
+  .tools-grid,.use-grid,.privacy-grid .grid,#tp .grid{grid-template-columns:repeat(4,1fr)}
   .guide-grid{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
 }
@@ -541,9 +524,9 @@ details[open ] summary::after{transform:rotate(225deg)}
 .tool-panel h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
 .tool-panel>.sub{margin-bottom:20px}
 /* Dropzone (light version of .drop) */
-.tool-drop{border:2px dashed rgba(59,130,246,.45);border-radius:16px;padding:32px 16px;
+.tool-drop{border:2px dashed rgba(59,63,219,.45);border-radius:16px;padding:32px 16px;
   text-align:center;cursor:pointer;background:var(--surface-2);transition:border-color .2s,background .2s}
-.tool-drop:hover,.tool-drop.on{border-color:var(--accent-2);background:#EDEBFB}
+.tool-drop:hover,.tool-drop.on{border-color:var(--accent-2);background:#F1EEE7}
 .tool-drop b{display:block;margin-top:8px}
 .tool-ic{margin:0 auto 10px;width:64px;height:64px;border-radius:18px}
 .tool-ic svg{width:36px;height:36px}
@@ -648,7 +631,7 @@ details[open ] summary::after{transform:rotate(225deg)}
 .note h2{font-size:24px;margin:0 0 12px}
 .note p{color:var(--mut);font-size:15px;line-height:1.65;margin:0 0 12px}
 .note p:last-child{margin-bottom:0}
-.tip{background:var(--accent-soft);border:1px solid #D9D4F7;border-radius:var(--r);padding:20px 24px;margin:24px 0}
+.tip{background:var(--accent-soft);border:1px solid #E7E2D9;border-radius:var(--r);padding:20px 24px;margin:24px 0}
 .tip p{margin:0;color:var(--mut);font-size:15px}
 .mailbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:25px;margin:0 0 24px}
 .mailbox a{font-size:19px;font-weight:600;color:var(--accent)}
@@ -844,11 +827,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
           <div data-p="rotate" class="rf-panel"><div class="row"><button id="rl" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
           <div data-p="filters" class="rf-panel"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset" type="button">Reset</button><button class="btn" id="doFilter" type="button">Save filters</button></div></div>
           <div data-p="watermark" class="rf-panel"><p class="hint" style="margin:0">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><button class="rf-act" id="doWm" type="button">Apply watermark</button></div>
-          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box">Transparent PNG or WebP</div></div><label class="rf-lab">Tolerance (colour mode) <b id="tv">20</b><input type="range" id="tol" min="1" max="60" value="20"></label><div id="aiBlock"><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> AI remove (works on real photos)</button><p class="hint" id="aiMsg" style="margin:6px 0 0">First use downloads a ~40 MB model once. Your image stays on your device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><button class="rf-act" id="doBg" type="button">Remove background</button></div></div>
+          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box">Transparent PNG or WebP</div></div><label class="rf-lab"><span style="white-space:nowrap">Tolerance (colour mode) <b id="tv">20</b></span><input type="range" id="tol" min="1" max="60" value="20"></label><div id="aiBlock"><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> AI remove (works on real photos)</button><p class="hint" id="aiMsg" style="margin:6px 0 0">First use downloads a ~40 MB model once. Your image stays on your device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><button class="rf-act" id="doBg" type="button">Remove background</button></div></div>
           <div data-p="convert" class="rf-panel hint">Choose the output format below, then download.</div>
           <div class="rf-export">
             <div class="rf-field"><span class="rf-lab">Export format</span><div class="rf-seg" id="fmtSeg"><button type="button" data-fmt="image/webp">WebP</button><button type="button" data-fmt="image/jpeg">JPG</button><button type="button" data-fmt="image/png" class="on">PNG</button><button type="button" data-fmt="application/pdf">PDF</button></div><select id="fmt" hidden><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png" selected>PNG</option><option value="application/pdf">PDF</option></select></div>
-            <label class="rf-lab">Quality <b id="qv">80</b>%<input type="range" id="q" min="5" max="100" value="80"></label>
+            <label class="rf-lab"><span style="white-space:nowrap">Quality <b id="qv">80</b>%</span><input type="range" id="q" min="5" max="100" value="80"></label>
             <div class="rf-field"><span class="rf-lab">Size preview</span><div class="rf-box" id="cs">Upload an image to see the live size.</div></div>
             <div class="stat" id="stat">Upload an image to see sizes.</div>
             <button class="btn" id="dl" type="button">Download</button>
@@ -923,17 +906,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 <main id="tp" class="hidden" hidden></main>
 <div id="info" class="hidden" hidden></div>
 <div id="drop" tabindex="0" role="button" aria-label="Upload image" hidden></div>
-<footer class="site-footer"><div class="w"><div class="footer-grid">
+<footer class="site-footer"><div class="footer-grid">
   <div class="footer-brand">
-    <a class="logo" href="/"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+    <a class="logo" href="/" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
     <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a file.</p>
+    <p><a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></p>
   </div>
   <div class="footer-col"><h2>Tools</h2><ul>
-    <li><a href="/resize-image">Resize image</a></li>
-    <li><a href="/compress-image">Compress image</a></li>
-    <li><a href="/crop-image">Crop image</a></li>
-    <li><a href="/remove-background">Remove background</a></li>
-    <li><a href="/convert-image-format">Convert format</a></li>
+    <li><a href="/resize-image" data-t="resize">Resize image</a></li>
+    <li><a href="/compress-image" data-t="compress">Compress image</a></li>
+    <li><a href="/crop-image" data-t="crop">Crop image</a></li>
+    <li><a href="/remove-background" data-t="bg">Remove background</a></li>
+    <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
   </ul></div>
   <div class="footer-col"><h2>Company</h2><ul>
     <li><a href="/guides">Guides</a></li>
@@ -943,9 +927,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
     <li><a href="/terms">Terms</a></li>
     <li><a href="/cookie-policy">Cookie Policy</a></li>
   </ul></div>
-</div></div>
-<p class="rf-foot-p">© 2026 ToolHubs. Built for fast, private image editing. Contact: <a href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></p>
-</footer>
+</div>
+<p class="footer-bottom">© 2026 ToolHubs. Built for fast, private image editing.</p></footer>
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
   <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
@@ -1016,9 +999,11 @@ function setTool(t){if(t!='watermark')endWm();tool=t;$$('[data-tab]').forEach(b=
   sel=null;$('#sel').classList.add('hidden');cv.style.filter='';fIn.forEach(i=>i.value=fDef[i.id]);cv.style.cursor=t=='bg'?'crosshair':'';$('#pk').classList.add('hidden');
   goPath(t);$('#et').textContent=TOOLS[t];if(t=='crop'&&orig)cropInit();if(t=='compress')stat()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-t],[data-tab],[data-home]');if(!a)return;
-  if(a.dataset.tab)return setTool(a.dataset.tab);e.preventDefault();
-  if(a.dataset.t){const k=a.dataset.t;if(!$('#ed').classList.contains('hidden'))return setTool(k);go(()=>{resetEd();showEd(k)},'Opening '+TOOLS[k]+'…')}
-  else go(()=>showHome(a.dataset.go),a.dataset.go=='tools'?'Loading tools…':'')});
+  if(a.dataset.tab)return setTool(a.dataset.tab);
+  if(a.dataset.t)return; // real link: navigate to the tool's own page
+  if(!a.getAttribute('href')||a.getAttribute('href')[0]!=='#')return; // real link (logo -> /): navigate
+  e.preventDefault();
+  go(()=>showHome(a.dataset.go),a.dataset.go=='tools'?'Loading tools…':'')});
 
 /* ===== UPLOAD (click, drag, paste) ===== */
 $('#up').onclick=$('#new').onclick=()=>file.click();
@@ -1048,7 +1033,6 @@ $('#h').oninput=e=>$('#lock').checked&&($('#w').value=Math.round(e.target.value*
 $$('[data-s]').forEach(b=>b.onclick=()=>{$('#w').value=Math.round(cv.width*b.dataset.s);$('#h').value=Math.round(cv.height*b.dataset.s)});
 $('#doResize').onclick=()=>{if(!orig)return alert('Upload an image first.');const w=+$('#w').value,h=+$('#h').value,m=$('#rm').value;if(!(w>0&&h>0&&w*h<1e8))return alert('Enter a width and height (max 100 megapixels).');
   edit(w,h,c=>{c.imageSmoothingQuality='high';const s=m=='cover'?Math.max(w/cv.width,h/cv.height):m=='contain'?Math.min(w/cv.width,h/cv.height):0,dw=s?cv.width*s:w,dh=s?cv.height*s:h;c.drawImage(cv,(w-dw)/2,(h-dh)/2,dw,dh)})};
-$$('.sz').forEach(b=>b.onclick=()=>{pre=b.dataset.p.split(',').map(Number);if(orig){showEd('resize');applyPre()}else{resetEd();showEd('resize');file.click()}});
 
 /* ===== CROP (movable box, corner handles, ratio lock) ===== */
 let cr={x:0,y:0,w:0,h:0},drag=null;const sl=$('#sel'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
