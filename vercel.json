@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/guides/",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
       "source": "/apply-filters",
       "destination": "/image-filters",
       "permanent": true
