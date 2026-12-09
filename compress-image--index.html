@@ -1123,6 +1123,53 @@ $$('[data-q]').forEach(b=>b.onclick=()=>{if($('#fmt').value=='image/png')$('#fmt
 resetEd();route();
 </script>
 <script>
+/* ToolHubs upload handoff: uploads now open the full editor page. */
+/* ToolHubs upload handoff: store the image, then open the full editor page. */
+function thStoreAndGo(file, tool){
+  if(!file||!file.type||file.type.indexOf('image/')!==0){ alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).'); return; }
+  function fmtNow(){
+    var s=document.querySelector('[data-hfmt].on');
+    if(s) return s.dataset.hfmt;
+    var f=document.getElementById('fmt');
+    return (f&&f.value)?f.value:'image/webp';
+  }
+  function qNow(){
+    var h=document.getElementById('hq');
+    if(h&&h.value) return +h.value;
+    var q=document.getElementById('q');
+    return (q&&q.value)?+q.value:80;
+  }
+  function go(){ location.href='/editor?tool='+encodeURIComponent(tool); }
+  function fallback(){
+    try{
+      var r=new FileReader();
+      r.onload=function(){ try{ sessionStorage.setItem('toolhubs-upload', JSON.stringify({dataUrl:r.result,tool:tool,format:fmtNow(),quality:qNow(),preset:null,name:file.name})); }catch(e){} go(); };
+      r.onerror=function(){ go(); };
+      r.readAsDataURL(file);
+    }catch(e){ go(); }
+  }
+  var rec={key:'toolhubs-upload',blob:file,tool:tool,format:fmtNow(),quality:qNow(),preset:null,name:file.name,savedAt:Date.now()};
+  try{
+    var req=indexedDB.open('toolhubs',1);
+    req.onupgradeneeded=function(){ try{ req.result.createObjectStore('uploads',{keyPath:'key'}); }catch(e){} };
+    req.onsuccess=function(){
+      var db=req.result, tx;
+      try{ tx=db.transaction('uploads','readwrite'); }
+      catch(e){ try{db.close();}catch(e2){} fallback(); return; }
+      tx.objectStore('uploads').put(rec);
+      tx.oncomplete=function(){ try{db.close();}catch(e){} go(); };
+      tx.onerror=function(){ try{db.close();}catch(e){} fallback(); };
+    };
+    req.onerror=function(){ fallback(); };
+  }catch(e){ fallback(); }
+}
+(function(){
+  var TOOL='compress';
+  var _thOrigLoad=load;
+  load=function(f){ thStoreAndGo(f,TOOL); };
+})();
+</script>
+<script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
 try{if(localStorage.getItem(KEY))return;}catch(e){return;}
 box.hidden=false;

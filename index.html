@@ -378,7 +378,6 @@ a.card:hover{border-color:#3B3FDB;transform:translateY(-2px)}
 </head>
 <body>
 <a href="#home" class="skip">Skip to main content</a>
-<input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
 <header class="site-header"><div class="header-inner">
   <a href="/" class="logo" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
@@ -400,49 +399,23 @@ a.card:hover{border-color:#3B3FDB;transform:translateY(-2px)}
       <h1>Free online image tools: resize, compress, crop and remove backgrounds</h1>
       <p class="hero-sub">ToolHubs is a free image editor that runs in your browser. Shrink photos for faster websites, cut out backgrounds with AI and convert between WebP, JPG and PNG. Your files never leave your device.</p>
       <div class="hero-actions">
-        <button class="btn-light" type="button" onclick="file.click()">Upload an image</button>
+        <button class="btn-light" type="button" onclick="document.getElementById('heroFile').click()">Upload an image</button>
         <a class="btn-ghost-light" href="#tools-grid" data-home data-go="tools-grid">Explore all 11 tools</a>
       </div>
       <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
     <div class="hero-side" id="editor">
-      <div id="ed" class="hero-editor">
-  <div class="tabs" id="tabs"></div>
-  <div class="main">
-    <div class="stage" style="position:relative">
-      <div id="empty" tabindex="0" role="button" aria-label="Upload image"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3B3FDB" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><strong>Drop an image or paste with Ctrl+V</strong><span class="empty-sub">JPG, PNG, WebP, AVIF, GIF</span><span id="et" hidden></span></div>
-      <div id="box"><canvas id="cv"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
-    </div>
-    <aside class="side">
-      <div class="row"><button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> Undo</button><button id="reset">Reset</button><button id="new">New image</button></div>
-      <div id="dim" class="hint"></div>
-
-      <!-- Tool panels -->
-      <div data-p="resize"><div class="row"><div><label for="w">Width</label><input type="number" id="w" min="1"></div><div><label for="h">Height</label><input type="number" id="h" min="1"></div></div>
-        <label><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
-        <div class="row" style="margin:8px 0"><button data-s=".25">25%</button><button data-s=".5">50%</button><button data-s=".75">75%</button><button data-s="2">200%</button></div>
-        <label for="rm">Fit mode</label><select id="rm"><option value="stretch">Stretch to size</option><option value="cover">Fill &amp; crop (keeps ratio)</option><option value="contain">Fit inside (adds empty space)</option></select><button class="btn" id="doResize" style="width:100%;margin-top:10px">Apply resize</button></div>
-      <div data-p="compress"><div class="cs" id="cs">Upload an image to see the live size.</div><label>Quality <b id="qv2">80</b>%</label><input type="range" id="q2" min="5" max="100" value="80"><div class="row" style="margin-top:8px"><button data-q="50">Smallest</button><button data-q="75">Balanced</button><button data-q="90">Best</button></div><p class="hint" style="margin-top:8px">Move the slider and watch the size change live. WebP and JPEG shrink most. For PNG the slider reduces colors (lossy). Change the format with Export format below.</p></div>
-      <div data-p="crop"><div class="row" style="flex-wrap:wrap"><button data-r="0" class="on">Free</button><button data-r="1">1:1</button><button data-r="0.8">4:5</button><button data-r="1.333">4:3</button><button data-r="1.777">16:9</button><button data-r="0.5625">9:16</button></div>
-        <p class="hint" style="margin:8px 0">Drag the box to move it. Drag a corner to resize it.</p><button class="btn" id="doCrop" style="width:100%">Apply crop</button></div>
-      <div data-p="rotate"><div class="row"><button id="rl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> 90°</button><button id="rr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
-      <div data-p="filters"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset">Reset</button><button class="btn" id="doFilter">Save filters</button></div></div>
-      <div data-p="watermark"><p class="hint">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><button class="btn" id="doWm" style="width:100%;margin-top:10px">Apply watermark</button></div>
-      <div data-p="bg"><button class="btn" id="doAi" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> AI remove (works on real photos)</button>
-        <p class="hint" id="aiMsg" style="margin:6px 0 14px">First use downloads a ~40 MB model once. Your image stays on your device.</p>
-        <p class="hint" style="margin-bottom:8px"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p>
-        <div class="row" style="align-items:center"><button id="pickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div>
-        <div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><label>Tolerance <b id="tv">20</b></label><input type="range" id="tol" min="1" max="60" value="20"><button class="btn" id="doBg" style="width:100%;margin-top:10px">Remove background</button></div>
-      <div data-p="convert" class="hint">Choose the output format below, then download.</div>
-
-      <!-- Export (always visible) -->
-      <div style="margin-top:auto"><label for="fmt">Export format</label>
-        <select id="fmt"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="application/pdf">PDF</option></select>
-        <label>Quality <b id="qv">80</b>%</label><input type="range" id="q" min="5" max="100" value="80">
-        <div class="stat" id="stat" style="margin:10px 0">Upload an image to see sizes.</div>
-        <button class="btn" id="dl" style="width:100%;padding:12px">Download</button></div>
-    </aside>
-  </div>
+      <div class="hero-editor">
+        <nav aria-label="Popular tools" style="display:flex;gap:8px;flex-wrap:wrap"><a href="/resize-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Resize</a><a href="/compress-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Compress</a><a href="/crop-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Crop</a><a href="/rotate-flip-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Rotate</a><a href="/image-filters" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Filters</a><a href="/add-watermark-to-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Watermark</a><a href="/remove-background" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Remove BG</a><a href="/convert-image-format" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Convert</a><a href="/ai-enhance" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">AI Enhance</a><a href="/ai-eraser" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">AI Eraser</a><a href="/image-to-text" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Image to Text</a></nav>
+        <div id="heroDrop" tabindex="0" role="button" aria-label="Upload image" style="min-height:240px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;cursor:pointer">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3B3FDB" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+          <strong style="font-size:18px">Drop an image or paste with Ctrl+V</strong>
+          <span style="color:#5B6270;font-size:14px">JPG, PNG, WebP, AVIF, GIF</span>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div style="flex:1 1 200px;display:flex;gap:4px;background:#F1EEE7;border-radius:10px;padding:4px" role="group" aria-label="Export format"><button type="button" data-hfmt="image/webp" class="on" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#FFFFFF;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">WebP</button><button type="button" data-hfmt="image/jpeg" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">JPG</button><button type="button" data-hfmt="image/png" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">PNG</button></div>
+          <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5B6270"><span style="white-space:nowrap">Quality: <b id="hqv">80</b>%</span><input type="range" id="hq" min="5" max="100" value="80" style="width:100%;min-height:44px"></label>
+        </div>
+        <input type="file" id="heroFile" accept="image/*" hidden>
       </div>
     </div>
   </div>
@@ -575,7 +548,7 @@ a.card:hover{border-color:#3B3FDB;transform:translateY(-2px)}
   <div class="wrap cta-inner">
     <h2>Your next image is one click away</h2>
     <p>No account, no watermark, no upload.</p>
-    <button class="btn-light" type="button" onclick="file.click()">Upload an image</button>
+    <a class="btn-light" href="/editor" style="text-decoration:none">Upload an image</a>
   </div>
 </section>
 </main>
@@ -618,180 +591,91 @@ a.card:hover{border-color:#3B3FDB;transform:translateY(-2px)}
   </div>
 </div>
 
+
 <script>
-/* ===== HELPERS & STATE ===== */
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const cv=$('#cv'),cx=cv.getContext('2d',{willReadFrequently:true});
-let tool='resize',hist=[],orig=null,origSize=0,fname='image',sel=null,ratio=0,st=null,tm;
-const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
-const TOOLS={resize:'Resize',compress:'Compress',crop:'Crop',rotate:'Rotate',filters:'Filters',watermark:'Watermark',bg:'Remove BG',convert:'Convert'};
+/* ToolHubs homepage hero: upload an image and open it in the full editor. */
+(function(){
+  function fmtNow(){
+    var s=document.querySelector('[data-hfmt].on');
+    if(s) return s.dataset.hfmt;
+    return 'image/webp';
+  }
+  function qNow(){
+    var h=document.getElementById('hq');
+    return (h&&h.value)?+h.value:80;
+  }
+  function go(){ location.href='/editor?tool=resize'; }
+  function fallback(file){
+    try{
+      var r=new FileReader();
+      r.onload=function(){ try{ sessionStorage.setItem('toolhubs-upload', JSON.stringify({dataUrl:r.result,tool:'resize',format:fmtNow(),quality:qNow(),preset:null,name:file.name})); }catch(e){} go(); };
+      r.onerror=function(){ go(); };
+      r.readAsDataURL(file);
+    }catch(e){ go(); }
+  }
+  function storeAndGo(file){
+    if(!file||!file.type||file.type.indexOf('image/')!==0){ alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).'); return; }
+    var rec={key:'toolhubs-upload',blob:file,tool:'resize',format:fmtNow(),quality:qNow(),preset:null,name:file.name,savedAt:Date.now()};
+    try{
+      var req=indexedDB.open('toolhubs',1);
+      req.onupgradeneeded=function(){ try{ req.result.createObjectStore('uploads',{keyPath:'key'}); }catch(e){} };
+      req.onsuccess=function(){
+        var db=req.result, tx;
+        try{ tx=db.transaction('uploads','readwrite'); }
+        catch(e){ try{db.close();}catch(e2){} fallback(file); return; }
+        tx.objectStore('uploads').put(rec);
+        tx.oncomplete=function(){ try{db.close();}catch(e){} go(); };
+        tx.onerror=function(){ try{db.close();}catch(e){} fallback(file); };
+      };
+      req.onerror=function(){ fallback(file); };
+    }catch(e){ fallback(file); }
+  }
+  /* Format segmented control. */
+  function syncHfmt(){
+    document.querySelectorAll('[data-hfmt]').forEach(function(b){
+      b.style.background=b.classList.contains('on')?'#FFFFFF':'transparent';
+    });
+  }
+  document.querySelectorAll('[data-hfmt]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-hfmt]').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); syncHfmt();
+    });
+  });
+  syncHfmt();
+  /* Quality slider value. */
+  var hq=document.getElementById('hq'), hqv=document.getElementById('hqv');
+  if(hq){ hq.addEventListener('input',function(){ if(hqv) hqv.textContent=hq.value; }); }
+  /* Upload: browse, drop, paste. */
+  var heroFile=document.getElementById('heroFile');
+  if(heroFile){ heroFile.addEventListener('change',function(){ if(heroFile.files[0]) storeAndGo(heroFile.files[0]); }); }
+  var dz=document.getElementById('heroDrop');
+  if(dz){
+    dz.addEventListener('click',function(){ if(heroFile) heroFile.click(); });
+    dz.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(heroFile) heroFile.click(); } });
+    ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); }); });
+    dz.addEventListener('drop',function(e){ e.preventDefault(); if(e.dataTransfer.files[0]) storeAndGo(e.dataTransfer.files[0]); });
+  }
+  ['dragover','drop'].forEach(function(ev){ document.addEventListener(ev,function(e){ e.preventDefault(); }); });
+  document.addEventListener('paste',function(e){
+    var f=e.clipboardData&&e.clipboardData.files?e.clipboardData.files[0]:null;
+    if(f) storeAndGo(f);
+  });
+  /* Header "Open editor" button goes to the full editor page. */
+  var up=document.getElementById('up');
+  if(up){ up.addEventListener('click',function(){ location.href='/editor'; }); }
+  /* Social-size table rows: open the editor at the recommended size. */
+  document.querySelectorAll('tr[data-p]').forEach(function(r){
+    r.addEventListener('click',function(){
+      var p=r.dataset.p.split(',').map(Number);
+      if(p.length===2&&p[0]>0&&p[1]>0){
+        try{ sessionStorage.setItem('toolhubs-preset', JSON.stringify(p)); }catch(e){}
+      }
+      location.href='/editor?tool=resize';
+    });
+  });
+})();
 
-/* ===== ROUTING + PER-PAGE SEO ===== */
-const PATHS={resize:'/resize-image',compress:'/compress-image',crop:'/crop-image',rotate:'/rotate-flip-image',filters:'/image-filters',watermark:'/add-watermark-to-image',bg:'/remove-background',convert:'/convert-image-format'};
-const HP={home:'/',tp:'/tools'};
-const HOME_D='Resize, compress, crop, convert and remove backgrounds from images free. Everything runs in your browser — your photos never leave your device.';
-const TOOLS_D='Eleven free browser-based tools: resize, compress, crop, rotate, filters, watermark, background remover, format converter, AI enhance, AI eraser and image to text OCR. Your images are processed on your device and are not uploaded to our servers.';
-/* [title, meta description, intro, steps, faqs] */
-const T={
-resize:["Resize Image Online Free – Exact Pixels | ToolHubs","Resize JPG, PNG and WebP to exact pixels or percentage. Presets for Instagram, YouTube, Facebook. Free, private, no upload, no signup. No account needed.","Change the width and height of any JPG, PNG or WebP image to exact pixels, or scale it by percentage. Everything runs in your browser, so your photo is never uploaded.",["Upload your image.","Enter a new width and height or tap a percentage. Keep the aspect ratio locked to avoid stretching.","Pick Fill & crop, Fit or Stretch, press Apply resize, then download."],[["How do I resize an image without losing quality?","Scale down rather than up, keep the aspect ratio locked and export as WebP or PNG at high quality. Enlarging a small image always softens it."],["What size should I use for Instagram?","Use 1080 × 1080 px for square posts and 1080 × 1920 px for Stories. The social size buttons on the home page set these for you."]]],
-compress:["Compress Image Online – Reduce JPG, PNG, WebP Size","Reduce image file size with a live size preview. Compress JPG, PNG and WebP free in your browser without uploading. No signup. No account needed.","Make photos smaller for faster websites, email and uploads. Move the quality slider and watch the real output size update live before you download.",["Upload your image.","Choose WebP or JPEG and drag the quality slider. Around 75–85% usually looks identical.","Check the size saved, then press Download."],[["How do I compress an image to under 100 KB?","Export as WebP or JPEG and lower the quality until the size shown drops below 100 KB. If needed, reduce the dimensions with the Resize tool first."],["Does compressing reduce quality?","Only slightly at sensible settings. At around 75–85% quality the loss is rarely visible while the file becomes much smaller."]]],
-crop:["Crop Image Online Free – 1:1, 16:9, 4:3 | ToolHubs","Crop photos with free-form or fixed ratios (1:1, 4:5, 16:9, 9:16). Fast, private and free — no signup, no upload. Works in your browser. No account needed.","Drag a selection box over your photo and crop it freehand or to a fixed ratio such as 1:1, 4:5, 4:3, 16:9 or 9:16. Your images are processed on your device and are not uploaded to our servers.",["Upload your image.","Choose a ratio, then move the box or drag a corner to resize it.","Press Apply crop and download the result."],[["How do I crop a photo to a square?","Select the 1:1 ratio, move the box over the part you want to keep and press Apply crop."],["Can I undo a crop?","Yes. Press Undo or Ctrl+Z, or use Reset to return to the original image."]]],
-rotate:["Rotate & Flip Image Online Free | ToolHubs","Rotate images 90 degrees or flip horizontally and vertically. Free online tool that works fully in your browser. Free, private, no signup. No account needed.","Turn a photo 90° left or right, or mirror it horizontally or vertically, in one click. It all happens in your browser.",["Upload your image.","Tap the rotate or flip buttons until the image looks right.","Choose a format and press Download."],[["How do I fix a sideways photo?","Press the 90° rotate buttons until the photo is upright, then download it."],["Does rotating reduce quality?","A 90° turn does not lose detail. Quality only changes if you export at a lower quality setting."]]],
-filters:["Free Online Image Filters & Adjustments | ToolHubs","Adjust brightness, contrast, saturation, blur and grayscale with a live preview. Free, private, no signup. Works fully in your browser. No account needed.","Fine-tune brightness, contrast, saturation, blur and grayscale with a live preview, then save the result. No upload and no signup.",["Upload your image.","Drag the sliders and watch the preview change.","Press Save filters, then download."],[["How do I make an image black and white?","Drag Grayscale to 100, press Save filters and download the image."],["Are filters included in the downloaded file?","Yes. Save filters bakes them in, and the export also includes any unsaved preview."]]],
-watermark:["Add Watermark to Image Online Free | ToolHubs","Add a text watermark with custom size, opacity and position. Protect your photos for free — no upload needed. Free, private, no signup. No account needed.","Stamp your own text on a photo with custom size, opacity and position to protect product shots and artwork. Everything runs locally.",["Upload your image.","Type your text and adjust size, opacity and position.","Press Apply watermark and download."],[["How do I add a text watermark to a photo?","Type your text, adjust the size, opacity and position, press Apply watermark and download."],["Can I change the watermark afterwards?","Yes. Until you apply another edit, changing the settings replaces the watermark instead of stacking a new one."]]],
-bg:["Remove Image Background Free – AI, No Upload | ToolHubs","Remove backgrounds from photos with AI and save a transparent PNG. Runs in your browser, so your images stay private. Free, no signup. No account needed.","Cut out people, products and pets with AI, or remove a solid background color. Save the result as a transparent PNG or WebP.",["Upload your image.","Press AI remove, or pick a background color and press Remove background. The AI model downloads once, about 40 MB.","Export as PNG or WebP to keep transparency."],[["Is my photo uploaded to remove the background?","No. The AI model is downloaded to your browser and your image is processed on your device."],["How do I get a transparent background?","Export as PNG or WebP. JPEG cannot store transparency."]]],
-convert:["Convert Image Format: PNG to WebP, JPG to PNG | ToolHubs","Convert images between WebP, JPG and PNG with quality control and a real file-size preview. Free, private, no signup. Works in your browser.","Convert PNG to WebP, WebP to JPG and more, with adjustable quality and a live file size preview. No upload.",["Upload your image.","Choose JPEG, PNG or WebP as the export format.","Set the quality and press Download."],[["How do I convert WebP to JPG?","Upload the WebP file, set Export format to JPEG and press Download."],["Which format is best for websites?","WebP usually gives the smallest files at similar quality. Use PNG for lossless graphics or when you need transparency in older software."]]]
-};
-function metaSet(title,desc,path){document.title=title;$('meta[name=description]').content=desc;const u=location.origin+path;$('link[rel=canonical]').href=u;$('meta[property="og:url"]').content=u;$('meta[property="og:title"]').content=title;$('meta[property="og:description"]').content=desc}
-function info(t){const d=T[t];let h='<h1 style="font-size:clamp(28px,4vw,40px)">'+d[0].replace(' | ToolHubs','')+'</h1><p class="sub" style="margin-top:10px">'+d[2]+'</p><div class="info-cols"><div><h2 style="font-size:32px;margin:24px 0 10px">How it works</h2><ol class="sub" style="padding-left:22px">'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ol>';if(d[5])h+=d[5];if(d[6])h+=d[6];if(d[7])h+=d[7];h+='</div><div><h2 style="font-size:32px;margin:24px 0 12px">Frequently asked questions</h2>'+d[4].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');if(d[8])h+=d[8];h+='</div></div>';$('#info').innerHTML=h}
-function goPath(t){const p=PATHS[t];if(location.pathname!=p)history.pushState(null,'',p);const d=T[t];metaSet(d[0],d[1],p);info(t)}
-function route(){const p=location.pathname.replace(/\/+$/,'')||'/',t=Object.keys(PATHS).find(k=>PATHS[k]==p);
-  if(t){if($('#home').classList.contains('hidden')&&orig)setTool(t);else{resetEd();showEd(t)}}
-  else if(p=='/tools')show('tp');
-  else{if(p!='/')history.replaceState(null,'','/');show('home')}}
-addEventListener('popstate',route);
-
-/* ===== NAVIGATION ===== */
-$('#tabs').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
-const TT={home:'ToolHubs: Free Online Image Tools (No Upload)',tp:'All Image Tools – Resize, Compress, Crop | ToolHubs',ed:'Image Editor | ToolHubs'};
-/* Homepage adaptation: the live editor card (#ed) stays visible in the hero on
-   the home view (reference layout), so show() only hides it in the #tp view. */
-function show(id){['home','tp'].forEach(p=>$('#'+p).classList.toggle('hidden',p!=id));$('#ed').classList.toggle('hidden',id=='tp');$('#info').classList.toggle('hidden',id!='ed');if(id!='ed'){const p=HP[id];if(location.pathname!=p)history.pushState(null,'',p);metaSet(TT[id],id=='home'?HOME_D:TOOLS_D,p)}scrollTo(0,0)}
-function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}
-function go(fn,l){if(!l)return fn();$('#ldt').textContent=l;$('#ld').classList.remove('hidden');setTimeout(()=>{fn();$('#ld').classList.add('hidden')},500)}
-function resetEd(){orig=null;hist=[];cv.width=cv.height=1;cv.style.filter='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';$('#stat').textContent='Upload an image to see sizes.';file.value=''}
-let pre=null;function applyPre(){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];$('#rm').value='cover';pre=null}}
-function showEd(t){show('ed');setTool(t||tool)}
-function setTool(t){if(t!='watermark')endWm();tool=t;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$$('[data-p]:not(button)').forEach(p=>p.classList.toggle('hidden',p.dataset.p!=t));
-  sel=null;$('#sel').classList.add('hidden');cv.style.filter='';fIn.forEach(i=>i.value=fDef[i.id]);cv.style.cursor=t=='bg'?'crosshair':'';$('#pk').classList.add('hidden');
-  goPath(t);$('#et').textContent=TOOLS[t];if(t=='crop'&&orig)cropInit();if(t=='compress')stat()}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-t],[data-tab],[data-home]');if(!a)return;
-  if(a.dataset.tab)return setTool(a.dataset.tab);
-  if(a.dataset.t)return; // real link: navigate to the tool's own page
-  e.preventDefault();
-  go(()=>showHome(a.dataset.go),a.dataset.go=='tools'?'Loading tools…':'')});
-
-/* ===== UPLOAD (click, drag, paste) ===== */
-$('#up').onclick=$('#new').onclick=()=>file.click();
-const file=$('#file');file.onchange=()=>file.files[0]&&load(file.files[0]);
-const dz=$('#empty');dz.onclick=()=>file.click();dz.onkeydown=e=>(e.key=='Enter'||e.key==' ')&&(e.preventDefault(),file.click());
-['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.toggle('on',ev=='dragover');if(ev=='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])}));
-document.addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];f&&load(f)});
-function load(f){
-  if(!f.type.startsWith('image/'))return alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).');
-  const img=new Image();img.onload=()=>{if($('#ed').classList.contains('hidden'))tool='resize';$('#box').classList.remove('hidden');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cx.drawImage(img,0,0);
-    orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);origSize=f.size;fname=f.name.replace(/\.\w+$/,'');hist=[];
-    $('#empty').classList.add('hidden');URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre()};
-  img.onerror=()=>alert('This image could not be read. Try another file.');img.src=URL.createObjectURL(f)}
-
-/* ===== CORE EDIT / UNDO ===== */
-function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));hist.push(snap());if(hist.length>10)hist.shift();cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh()}
-function snap(){const c=mk(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);return c}
-function restore(c){cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);refresh()}
-$('#undo').onclick=()=>hist.length&&restore(hist.pop());
-$('#reset').onclick=()=>orig&&(hist=[],restore(orig));
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'&&!$('#ed').classList.contains('hidden')){e.preventDefault();$('#undo').click()}});
-function refresh(){wmBase=null;wmHist=false;$('#pk').classList.add('hidden');$('#w').value=cv.width;$('#h').value=cv.height;$('#dim').textContent=`${cv.width} × ${cv.height} px`;$('#sel').classList.add('hidden');if(tool=='crop'&&orig&&!$('#ed').classList.contains('hidden'))cropInit();stat()}
-
-/* ===== RESIZE ===== */
-$('#w').oninput=e=>$('#lock').checked&&($('#h').value=Math.round(e.target.value*cv.height/cv.width));
-$('#h').oninput=e=>$('#lock').checked&&($('#w').value=Math.round(e.target.value*cv.width/cv.height));
-$$('[data-s]').forEach(b=>b.onclick=()=>{$('#w').value=Math.round(cv.width*b.dataset.s);$('#h').value=Math.round(cv.height*b.dataset.s)});
-$('#doResize').onclick=()=>{if(!orig)return alert('Upload an image first.');const w=+$('#w').value,h=+$('#h').value,m=$('#rm').value;if(!(w>0&&h>0&&w*h<1e8))return alert('Enter a width and height (max 100 megapixels).');
-  edit(w,h,c=>{c.imageSmoothingQuality='high';const s=m=='cover'?Math.max(w/cv.width,h/cv.height):m=='contain'?Math.min(w/cv.width,h/cv.height):0,dw=s?cv.width*s:w,dh=s?cv.height*s:h;c.drawImage(cv,(w-dw)/2,(h-dh)/2,dw,dh)})};
-
-/* ===== CROP (movable box, corner handles, ratio lock) ===== */
-let cr={x:0,y:0,w:0,h:0},drag=null;const sl=$('#sel'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const pt=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
-function drawSel(){const k=cv.clientWidth/cv.width,s=sl.style;sl.classList.remove('hidden');s.left=cr.x*k+'px';s.top=cr.y*k+'px';s.width=cr.w*k+'px';s.height=cr.h*k+'px';$('#dim').textContent=`Crop area: ${Math.round(cr.w)} × ${Math.round(cr.h)} px`}
-function cropInit(){setRatio(ratio,1)}
-function setRatio(r,fresh){ratio=r;$$('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r==r));const W=cv.width,H=cv.height;let w=fresh?W*.8:cr.w,h=fresh?H*.8:cr.h;
-  if(r){h=w/r;if(h>H){h=H;w=h*r}}const mx=fresh?W/2:cr.x+cr.w/2,my=fresh?H/2:cr.y+cr.h/2;cr={x:cl(mx-w/2,0,W-w),y:cl(my-h/2,0,H-h),w,h};drawSel()}
-$$('[data-r]').forEach(b=>b.onclick=()=>setRatio(+b.dataset.r));
-sl.onpointerdown=e=>{e.preventDefault();sl.setPointerCapture(e.pointerId);drag={m:e.target.dataset.h||'move',p:pt(e),s:{...cr}}};
-sl.onpointermove=e=>{if(!drag)return;const[x,y]=pt(e),dx=x-drag.p[0],dy=y-drag.p[1],s=drag.s,m=drag.m,W=cv.width,H=cv.height;
-  if(m=='move')cr={...s,x:cl(s.x+dx,0,W-s.w),y:cl(s.y+dy,0,H-s.h)};
-  else{let x1=s.x,y1=s.y,x2=s.x+s.w,y2=s.y+s.h;
-    if(m[0]=='n')y1=cl(s.y+dy,0,y2-20);else y2=cl(y2+dy,y1+20,H);
-    if(m[1]=='w')x1=cl(s.x+dx,0,x2-20);else x2=cl(x2+dx,x1+20,W);
-    let w=x2-x1,h=y2-y1;if(ratio){h=w/ratio;const mh=m[0]=='n'?y2:H-y1;if(h>mh){h=mh;w=h*ratio}}
-    if(m[1]=='w')x1=x2-w;else x2=x1+w;if(m[0]=='n')y1=y2-h;else y2=y1+h;cr={x:x1,y:y1,w,h}}
-  drawSel()};
-sl.onpointerup=sl.onpointercancel=()=>drag=null;
-$('#doCrop').onclick=()=>{if(!orig)return alert('Upload an image first.');const{x,y,w,h}=cr;edit(Math.round(w),Math.round(h),c=>c.drawImage(cv,x,y,w,h,0,0,w,h))};
-addEventListener('resize',()=>tool=='crop'&&orig&&drawSel());
-
-/* ===== ROTATE / FLIP ===== */
-const rot=d=>edit(cv.height,cv.width,c=>{c.translate(cv.height/2,cv.width/2);c.rotate(d*Math.PI/2);c.drawImage(cv,-cv.width/2,-cv.height/2)});
-$('#rr').onclick=()=>rot(1);$('#rl').onclick=()=>rot(-1);
-const flip=(x,y)=>edit(cv.width,cv.height,c=>{c.translate(x<0?cv.width:0,y<0?cv.height:0);c.scale(x,y);c.drawImage(cv,0,0)});
-$('#fh').onclick=()=>flip(-1,1);$('#fv').onclick=()=>flip(1,-1);
-
-/* ===== FILTERS (live preview, Save bakes them in) ===== */
-const fIn=$$('[data-p="filters"] input'),fDef={'f-b':100,'f-c':100,'f-s':100,'f-bl':0,'f-g':0};
-const fDirty=()=>fIn.some(i=>+i.value!=fDef[i.id]);
-const fStr=w=>`brightness(${$('#f-b').value}%) contrast(${$('#f-c').value}%) saturate(${$('#f-s').value}%) blur(${(+$('#f-bl').value*w/500).toFixed(2)}px) grayscale(${$('#f-g').value}%)`;
-const fLive=()=>{cv.style.filter=fDirty()?fStr(cv.clientWidth):'';stat()};
-let fRaf=0;const fLiveRaf=()=>{if(fRaf)return;fRaf=requestAnimationFrame(()=>{fRaf=0;fLive()})};fIn.forEach(i=>i.oninput=fLiveRaf);
-$('#fReset').onclick=()=>{fIn.forEach(i=>i.value=fDef[i.id]);fLive()};
-$('#doFilter').onclick=()=>{if(!orig)return alert('Upload an image first.');if(!fDirty())return;if(!('filter' in CanvasRenderingContext2D.prototype))return alert('This browser cannot save filters. Try Chrome, Edge or Firefox.');
-  const f=fStr(cv.width);cv.style.filter='';edit(cv.width,cv.height,c=>{c.filter=f;c.drawImage(cv,0,0)});fIn.forEach(i=>i.value=fDef[i.id])};
-
-/* ===== WATERMARK (live preview, replaces instead of stacking) ===== */
-let wmBase=null,wmHist=false;
-function wmDraw(){if(!orig)return;if(!wmBase)wmBase=snap();const w=wmBase.width,h=wmBase.height,s=w*$('#ws').value/100,p=s*.6,pos=$('#wp').value,tx=$('#wt').value;
-  cv.width=w;cv.height=h;cx.drawImage(wmBase,0,0);if(tx.trim()){cx.save();cx.font=`700 ${s}px system-ui,sans-serif`;cx.globalAlpha=$('#wo').value/100;cx.fillStyle=$('#wc').value;cx.strokeStyle='#0008';cx.lineWidth=s/12;cx.textBaseline='bottom';
-  cx.textAlign=pos=='br'?'right':pos=='bl'?'left':'center';const x=pos=='br'?w-p:pos=='bl'?p:w/2,y=pos=='c'?h/2+s/2:h-p;cx.strokeText(tx,x,y);cx.fillText(tx,x,y);cx.restore()}stat()}
-function endWm(){if(wmBase&&!wmHist)restore(wmBase);wmBase=null;wmHist=false}
-let wmRaf=0;const wmDrawRaf=()=>{if(wmRaf)return;wmRaf=requestAnimationFrame(()=>{wmRaf=0;wmDraw()})};['wt','ws','wo','wp','wc'].forEach(i=>['input','change'].forEach(ev=>$('#'+i).addEventListener(ev,wmDrawRaf)));
-$('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){hist.push(wmBase);wmHist=true}$('#dim').textContent='Watermark saved'};
-
-/* ===== REMOVE BACKGROUND: click to pick a color, then remove ===== */
-let bgPick=null;$('#tol').oninput=e=>$('#tv').textContent=e.target.value;
-cv.addEventListener('pointerdown',e=>{if(tool!='bg'||!orig)return;const[X,Y]=pt(e),x=cl(X|0,0,cv.width-1),y=cl(Y|0,0,cv.height-1),d=cx.getImageData(x,y,1,1).data;
-  if(!d[3]){$('#bgmsg').textContent='That area is already transparent.';return}
-  bgPick={x,y,c:[d[0],d[1],d[2]]};setSw(bgPick.c,`Picked rgb(${d[0]}, ${d[1]}, ${d[2]}). Now press Remove.`);const k=cv.clientWidth/cv.width;$('#pk').style.left=x*k+'px';$('#pk').style.top=y*k+'px';$('#pk').classList.remove('hidden');$('#bgcol').value=hex(bgPick.c)});
-const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-const setSw=(c,m)=>{$('#bgsw').style.background=`rgb(${c.join(',')})`;$('#bgmsg').textContent=m};
-$('#bgcol').oninput=e=>{const v=e.target.value,c=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));bgPick={x:null,y:null,c};$('#pk').classList.add('hidden');$('#bgall').checked=true;setSw(c,'Color chosen. Now press Remove.')};
-$('#pickBtn').onclick=()=>{if(!orig)return alert('Upload an image first.');cv.style.cursor='crosshair';$('#bgmsg').textContent='Now click the background color on the image.'};
-$('#doBg').onclick=()=>{if(!orig)return alert('Upload an image first.');
-  const w=cv.width,h=cv.height,d=cx.getImageData(0,0,w,h),p=d.data,tl=765*Math.pow($('#tol').value/100,2)*.5;let sd=bgPick;
-  if(!sd)for(const[ax,ay,dx,dy]of[[0,0,1,1],[w-1,0,-1,1],[0,h-1,1,-1],[w-1,h-1,-1,-1]]){for(let k=0;k<Math.min(w,h)/2&&!sd;k++){const x=ax+dx*k,y=ay+dy*k,i=(y*w+x)*4;if(p[i+3])sd={x,y,c:[p[i],p[i+1],p[i+2]]}}if(sd)break}
-  if(!sd)return $('#bgmsg').textContent='Nothing left to remove near the edges. Click a color on the image to pick it.';
-  const c=sd.c;
-  const m=i=>Math.abs(p[i]-c[0])+Math.abs(p[i+1]-c[1])+Math.abs(p[i+2]-c[2])<=tl,ok=i=>!p[i+3]||m(i),before=(()=>{let n=0;for(let i=3;i<p.length;i+=4)if(p[i])n++;return n})();
-  if($('#bgall').checked){for(let i=0;i<p.length;i+=4)if(p[i+3]&&m(i))p[i+3]=0}
-  else{const seen=new Uint8Array(w*h),s=[];if(bgPick&&bgPick.x!=null)s.push(bgPick.y*w+bgPick.x);else{if(sd.x!=null)s.push(sd.y*w+sd.x);for(let x=0;x<w;x++)s.push(x,x+(h-1)*w);for(let y=0;y<h;y++)s.push(y*w,y*w+w-1)}
-    while(s.length){const n=s.pop();if(seen[n])continue;seen[n]=1;const i=n*4;if(!ok(i))continue;p[i+3]=0;const x=n%w;if(x>0)s.push(n-1);if(x<w-1)s.push(n+1);if(n>=w)s.push(n-w);if(n<w*(h-1))s.push(n+w)}}
-  let after=0;for(let i=3;i<p.length;i+=4)if(p[i])after++;if(after<before*.01)return $('#bgmsg').textContent='Tolerance is too high, it would erase almost the whole image. Lower it and try again.';hist.push(snap());cx.putImageData(d,0,0);if($('#fmt').value=='image/jpeg')$('#fmt').value='image/png';refresh();bgPick=null;$('#bgsw').style.background='';$('#pk').classList.add('hidden');$('#bgmsg').textContent='Removed. Pick another color to remove more, or press Undo to go back.'};
-
-/* ===== AI BACKGROUND REMOVAL (library loads only when clicked; runs in the browser) ===== */
-const RB=[['https://esm.sh/@imgly/background-removal@1.5.5',null],['https://esm.sh/@imgly/background-removal@1.5.5','https://unpkg.com/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.5.5','https://cdn.jsdelivr.net/npm/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.6.0',null]];
-$('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig)return alert('Upload an image first.');
-  btn.disabled=true;msg.textContent='Loading AI…';const errs=[];let res;const src=await new Promise(r=>cv.toBlob(r,'image/png'));
-  for(const[u,pp]of RB){try{const cfg={output:{format:'image/png'},progress:(k,c,t)=>{msg.textContent=(k.startsWith('fetch')?'Downloading AI model ':'Processing ')+Math.round(c/t*100)+'%'}};if(pp)cfg.publicPath=pp;
-    res=await(await import(u)).removeBackground(src,cfg);break}catch(e){console.warn('AI source failed',u,pp,e);errs.push(((e&&e.message)||e)+'');msg.textContent='Trying another server…'}}
-  if(res){const bmp=await createImageBitmap(res);hist.push(snap());cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);$('#fmt').value='image/png';refresh();msg.textContent='Done. Export as PNG or WebP to keep transparency.'}
-  else msg.textContent='AI model could not be downloaded ('+errs[0]+'). This usually means a blocked network, firewall, VPN or ad blocker. Try another network, or use color mode below.';
-  btn.disabled=false};
-
-/* ===== EXPORT: real size, download, base64 ===== */
-function out(){const f=$('#fmt').value,fp=fDirty()?fStr(cv.width):'',qn=+$('#q').value,pq=f=='image/png'&&qn<100;if(f!='image/jpeg'&&!fp&&!pq)return cv;const c=mk(cv.width,cv.height),x=c.getContext('2d');if(f=='image/jpeg'||f=='application/pdf'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}if(fp)x.filter=fp;x.drawImage(cv,0,0);
-  if(pq){const d=x.getImageData(0,0,c.width,c.height),p=d.data,n=Math.max(3,Math.round(256*Math.pow(qn/100,3))),s=255/(n-1);for(let i=0;i<p.length;i++)if(i%4!=3)p[i]=Math.round(Math.round(p[i]/s)*s);x.putImageData(d,0,0)}return c}
-function stat(){clearTimeout(tm);tm=setTimeout(()=>{if(!orig)return;const f=$('#fmt').value,ef=f=='application/pdf'?'image/jpeg':f;out().toBlob(b=>{if(!b)return;const r=b.size/origSize,d=Math.round((1-r)*100),sm=d>=0,col=sm?'#34D399':'#F87171',tx=sm?`${d}% smaller`:`${-d}% larger`;
-  $('#stat').innerHTML=`Original: <b>${fmtB(origSize)}</b><br>Output: <b>${fmtB(b.size)}</b> (${tx})`;
-  $('#cs').innerHTML=`<div class="csn"><span>${fmtB(origSize)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><b style="color:${col}">${fmtB(b.size)}</b></div><div class="csb"><em style="width:${Math.min(100,Math.round(r*100))}%;background:${col}"></em></div><div style="color:${col};font-weight:700">${tx}</div>${f=='image/png'?'<div class="hint" style="margin-top:6px">PNG is lossless, so the slider reduces colors to shrink it. WebP or JPEG give smaller files.</div>':''}${b.type!=ef?'<div class="hint" style="margin-top:6px;color:#F87171">This browser cannot export '+f.split('/')[1].toUpperCase()+'. Choose JPEG.</div>':''}${f=='application/pdf'?'<div class="hint" style="margin-top:6px">PDF contains the image as a JPEG — about 1 KB larger than the JPEG size shown, one image per page, no transparency.</div>':''}`},ef,$('#q').value/100)},120)}
-const setQ=v=>{$('#q').value=v;$('#q2').value=v;$('#qv').textContent=$('#qv2').textContent=v;stat()};
-$('#q').oninput=e=>setQ(e.target.value);$('#q2').oninput=e=>setQ(e.target.value);$('#fmt').onchange=stat;
-
-function downloadPDF(){const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
-add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');const ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),download:fname+'-toolhubs.pdf'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-$('#dl').onclick=()=>{if(!orig)return alert('Upload an image first.');const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();const ext={ 'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
-  out().toBlob(b=>{const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},f,$('#q').value/100)};
-$$('[data-q]').forEach(b=>b.onclick=()=>{if($('#fmt').value=='image/png')$('#fmt').value='image/webp';setQ(b.dataset.q)});
-resetEd();route();
 </script>
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
@@ -820,20 +704,7 @@ document.querySelectorAll('.compare-slider').forEach(function(s){
   r.addEventListener('input',set);set();
 });
 </script>
-<script>
-/* Homepage editor extras: format pills + bottom quality slider (mirror the
-   sidebar export controls) and clickable social-size table rows. */
-(function(){
-  var fmtPills=$$('[data-fmt]');
-  function syncPills(){var v=$('#fmt').value;fmtPills.forEach(function(x){x.classList.toggle('on',x.dataset.fmt===v);});}
-  fmtPills.forEach(function(b){b.addEventListener('click',function(){$('#fmt').value=b.dataset.fmt;syncPills();stat();});});
-  var f=$('#fmt');if(f)f.addEventListener('change',syncPills);
-  var q3=$('#q3'),qv3=$('#qv3');
-  if(q3){q3.addEventListener('input',function(){setQ(+q3.value);if(qv3)qv3.textContent=q3.value;});
-    ['q','q2'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){q3.value=el.value;if(qv3)qv3.textContent=el.value;});});}
-  $$('tr[data-p]').forEach(function(r){r.addEventListener('click',function(){pre=r.dataset.p.split(',').map(Number);if(orig){showEd('resize');applyPre();}else{resetEd();showEd('resize');file.click();}});});
-})();
-</script>
+
 
 </body>
 </html>
