@@ -116,6 +116,29 @@ main>section.rf-sec:nth-of-type(5){background:#E6E9F5;padding:104px 0;margin-top
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<style>
+/* ToolHubs embedded on-page tool (per-page, no shared CSS touched) */
+.th-tool{display:flex;flex-direction:column;gap:12px;text-align:left}
+.th-drop{border:2px dashed rgba(59,63,219,.45);border-radius:16px;padding:20px 14px;text-align:center;cursor:pointer;background:#FAF8F4;color:#14161C}
+.th-drop:hover,.th-drop.on{border-color:#3B3FDB;background:#F1EEE7}
+.th-drop strong{display:block;font-size:15px}
+.th-drop span{display:block;font-size:13px;color:#5B6270;margin-top:4px}
+.th-tool canvas{max-width:100%;height:auto;border-radius:12px;display:block;background:#fff}
+.th-lab{font-size:14px;font-weight:600;color:#14161C;display:flex;flex-direction:column;gap:6px}
+.th-lab input[type=range]{width:100%}
+.th-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.th-row input[type=number]{width:96px;padding:8px;border:1px solid #E7E2D9;border-radius:8px;font:inherit}
+.th-tool select{padding:8px;border:1px solid #E7E2D9;border-radius:8px;font:inherit;background:#fff;max-width:100%}
+.th-check{font-size:14px;display:flex;gap:8px;align-items:center}
+.th-status{font-size:14px;line-height:1.55;color:#14161C;margin:0;overflow-wrap:anywhere}
+.th-warn{font-size:14px;color:#B45309;margin:0}
+.th-note{font-size:13px;color:#5B6270;margin:0;line-height:1.55}
+.th-mini{padding:6px 10px;border:1px solid #E7E2D9;border-radius:999px;background:#fff;cursor:pointer;font:inherit;font-size:13px}
+.th-dl{width:100%;cursor:pointer}
+.th-dl:disabled{opacity:.45;cursor:not-allowed}
+.th-tool .btn{cursor:pointer}
+#th-tool .hint{margin:0}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -132,13 +155,13 @@ main>section.rf-sec:nth-of-type(5){background:#E6E9F5;padding:104px 0;margin-top
   <a class="nav-cta" href="/tools">Upload image</a>
 </div></header>
 <main id="main">
-<section class="hero"><svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="heic-to-jpg-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".20" stop-color="#3B3FDB"/><stop offset=".58" stop-color="#3B3FDB"/><stop offset=".82" stop-color="#BDB6A8"/><stop offset="1" stop-color="#BDB6A8"/></linearGradient><radialGradient id="heic-to-jpg-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#BDB6A8" stop-opacity="1"/><stop offset="1" stop-color="#BDB6A8" stop-opacity="0"/></radialGradient><linearGradient id="heic-to-jpg-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".55"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".18"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#heic-to-jpg-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#heic-to-jpg-hg)"/><circle cx="1040" cy="470" r="110" fill="#BDB6A8"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#heic-to-jpg-hv)"/></svg><div class="w"><div class="hero-inner"><div class="hero-copy"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">HEIC to JPG Converter</span></nav><span class="hero-pill">Free · No upload · No signup</span><h1 class="rf-h1">HEIC to JPG Converter Online Free</h1><p class="hero-sub">HEIC is the format iPhones use for photos: it stores great quality in a small file, which is why Apple made it the default. The problem starts when the photo leaves the iPhone. Windows PCs, older apps, many websites and most email clients cannot open HEIC files at all, so a photo that looks perfect on your phone arrives as an error — or as nothing — everywhere else. JPG opens everywhere, which is why converting HEIC to JPG is one of the most searched photo jobs there is.</p><p class="hero-sub">Now the honest part, before you upload anything: whether ToolHubs can convert your HEIC file depends on your browser. Safari on iPhone and Mac can decode HEIC, so the converter works there. Chrome and Firefox on Windows and Mac generally cannot open HEIC files, so in those browsers the upload may fail or show nothing at all. This page tells you plainly when it works, and gives you the reliable workarounds for when it does not.</p><div class="hero-actions"><a class="btn" href="/convert-image-format">Try converting HEIC to JPG</a><a class="btn-ghost" href="/tools">All 11 tools</a></div><ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul></div><div class="hero-side"><div class="card tool-panel"><h2>Format converter</h2><p class="sub">Open the tool, drop in your image, download the result.</p><div class="tool-actions"><a class="btn" href="/convert-image-format">Try converting HEIC to JPG</a></div><p class="hint">Your image stays on your device.</p></div></div></div></div></section>
+<section class="hero"><svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="heic-to-jpg-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".20" stop-color="#3B3FDB"/><stop offset=".58" stop-color="#3B3FDB"/><stop offset=".82" stop-color="#BDB6A8"/><stop offset="1" stop-color="#BDB6A8"/></linearGradient><radialGradient id="heic-to-jpg-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#BDB6A8" stop-opacity="1"/><stop offset="1" stop-color="#BDB6A8" stop-opacity="0"/></radialGradient><linearGradient id="heic-to-jpg-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".55"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".18"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#heic-to-jpg-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#heic-to-jpg-hg)"/><circle cx="1040" cy="470" r="110" fill="#BDB6A8"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#heic-to-jpg-hv)"/></svg><div class="w"><div class="hero-inner"><div class="hero-copy"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">HEIC to JPG Converter</span></nav><span class="hero-pill">Free · No upload · No signup</span><h1 class="rf-h1">HEIC to JPG Converter Online Free</h1><p class="hero-sub">HEIC is the format iPhones use for photos: it stores great quality in a small file, which is why Apple made it the default. The problem starts when the photo leaves the iPhone. Windows PCs, older apps, many websites and most email clients cannot open HEIC files at all, so a photo that looks perfect on your phone arrives as an error — or as nothing — everywhere else. JPG opens everywhere, which is why converting HEIC to JPG is one of the most searched photo jobs there is.</p><p class="hero-sub">Now the honest part, before you upload anything: whether ToolHubs can convert your HEIC file depends on your browser. Safari on iPhone and Mac can decode HEIC, so the converter works there. Chrome and Firefox on Windows and Mac generally cannot open HEIC files, so in those browsers the upload may fail or show nothing at all. This page tells you plainly when it works, and gives you the reliable workarounds for when it does not.</p><div class="hero-actions"><button class="btn" type="button" id="th-cta">Try converting HEIC to JPG</button><a class="btn-ghost" href="/tools">All 11 tools</a></div><ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul></div><div class="hero-side"><div class="card tool-panel" id="th-tool"><h2>Format converter</h2><div class="th-tool"><input type="file" id="th-file" accept="image/heic,image/heif,image/*" hidden><div class="th-drop" id="th-drop" tabindex="0" role="button" aria-label="Upload image"><strong>Drop an image here, or click to browse</strong><span>HEIC (Safari), JPG, PNG, WebP · or paste with Ctrl+V</span></div><div id="th-controls" hidden><label class="th-lab">Output format<select id="th-fmt"><option value="image/webp">WebP</option><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG</option></select></label><label class="th-lab" id="th-q-row">Quality <b id="th-qv">85</b>%<input type="range" id="th-q" min="5" max="100" value="85"></label><p class="th-note" id="th-q-note" style="display:none">PNG is lossless — the quality slider does not apply to PNG. Choose WebP or JPEG for smaller files.</p><p class="th-note">Honest note: Safari on iPhone and Mac can decode HEIC, so the converter works there. Chrome and Firefox on Windows and Mac generally cannot open HEIC files — if your upload fails here, convert it on your iPhone or Mac first (Photos → share as JPG). JPG, PNG and WebP files work in every browser.</p></div><div id="th-preview" hidden><canvas id="th-cv"></canvas><p class="th-note" id="th-info"></p><p class="th-status" id="th-status" role="status"></p><p class="th-warn" id="th-warn" role="status"></p></div><button class="btn th-dl" id="th-dl" type="button" disabled>Download JPG</button><p class="hint">Your image stays on your device — nothing is uploaded.</p></div></div></div></div></div></section>
 <section class="rf-sec" id="how-it-works"><div class="w"><div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2">How to convert HEIC to JPG (when it works)</h2><p class="sub">Best in Safari on iPhone or Mac. Read the honest note first.</p></div><ol class="rf-steps"><li><span class="rf-st">STEP 1</span><h3>Open the converter in Safari</h3><p>This matters most: use Safari on an iPhone or Mac, where the browser can decode HEIC. In Chrome or Firefox the file may not open at all — see the note below.</p></li><li><span class="rf-st">STEP 2</span><h3>Upload your HEIC file</h3><p>Click <b>Upload an image</b> and choose the .heic file. If the photo appears in the editor, your browser decoded it and the conversion will work.</p></li><li><span class="rf-st">STEP 3</span><h3>Set Export format to JPEG</h3><p>In the Export panel, open the format menu and select <b>JPEG</b>. Set the <b>Quality</b> slider to around 85 for a good balance of size and detail.</p></li><li><span class="rf-st">STEP 4</span><h3>Press Download</h3><p>Click <b>Download</b> and the file saves as a JPG you can send, upload or print anywhere. If the upload never showed a photo, use a workaround below instead.</p></li></ol></div></section>
 <section class="rf-sec"><div class="w"><div class="rf-head"><h2 class="rf-h2">Why your iPhone saves HEIC</h2></div><div class="prose"><p>Apple switched iPhones to HEIC because it stores the same photo in roughly half the space of a JPEG, with equal or better quality. That saves storage on the phone and makes iCloud backups smaller. It is a genuinely good format — the trouble is only compatibility. Apple devices handle it natively, and so do recent versions of macOS, but Windows and the wider web were slow to adopt it, and many programs still have no HEIC support at all.</p></div></div></section><section class="rf-sec"><div class="w"><div class="rf-head"><h2 class="rf-h2">Which browsers can open HEIC?</h2></div><div class="prose"><p>Safari on iPhone, iPad and Mac can decode HEIC, because Apple built the support into its devices and browser. That is why the ToolHubs converter works for HEIC in Safari: the browser reads the file, the editor draws it on a canvas, and it exports as a JPG like any other photo.</p><p>Chrome, Firefox and Edge on Windows and Mac generally cannot decode HEIC, because their makers have not shipped a HEIC decoder. In those browsers the file picker may accept the file, but the editor cannot display it, so there is nothing to convert. This is a browser limitation, not something a website can work around — no browser-based converter can open a file the browser itself cannot read.</p></div></div></section><section class="rf-sec"><div class="w"><div class="rf-head"><h2 class="rf-h2">If it will not open: the reliable workarounds</h2></div><div class="prose"><p>The most reliable fix is on the iPhone itself. Open the Photos app, select the photos, tap Share, and choose the option that sends them as JPEG — or, to stop the problem at the source, go to Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPEG from then on, and the change takes ten seconds.</p><p>On a Mac, open the HEIC file in Preview, choose File, then Export, and pick JPEG as the format. On Windows, the Photos app can open HEIC files if the HEIF Image Extensions are installed from the Microsoft Store, and iCloud for Windows can download your photos as JPEGs automatically. Any of these routes gives you a real JPEG — no browser decoding required.</p></div></div></section>
 <section class="rf-sec" id="related"><div class="w"><div class="rf-head"><span class="rf-eyebrow">More tools</span><h2 class="rf-h2">Related tools</h2><p class="sub">More free tools that pair well with this one.</p></div><ul class="rf-rel"><li><a href="/convert-image-format"><strong>Convert format</strong><span class="rf-d">Try HEIC to JPG in Safari.</span><span class="rf-go">Open tool →</span></a></li><li><a href="/compress-image"><strong>Compress image</strong><span class="rf-d">Shrink the JPG for sending.</span><span class="rf-go">Open tool →</span></a></li><li><a href="/resize-image"><strong>Resize image</strong><span class="rf-d">Match the size a form needs.</span><span class="rf-go">Open tool →</span></a></li></ul><h3 class="related-guides-h">Related guides</h3><div class="guide-list"><a href="/guides/webp-vs-jpeg-vs-png">WebP vs JPEG vs PNG: which format to use </a><a href="/guides/convert-webp-to-jpg">How to convert WebP to JPG </a></div></div></section>
 <section class="rf-sec" id="faq"><div class="w"><div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2">Frequently asked questions</h2><p class="sub">Straight answers about this exact job.</p></div><div class="rf-faq-in"><details><summary>Why will my HEIC file not open in Chrome?</summary><p>Because Chrome cannot decode HEIC files. The browser itself has no HEIC decoder, so no website running in Chrome can read the file either. Use Safari on an iPhone or Mac, or convert the photo on the iPhone or Mac first.</p></details><details><summary>Can I convert HEIC to JPG on Windows with ToolHubs?</summary><p>Only if your browser can decode HEIC — and on Windows, browsers generally cannot. The reliable route on Windows is the Photos app with HEIF support installed, or iCloud for Windows set to download photos as JPEG.</p></details><details><summary>How do I stop my iPhone saving photos as HEIC?</summary><p>Go to Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPEG. Photos already taken stay as HEIC until you convert them.</p></details><details><summary>Is my photo uploaded to a server?</summary><p>No. Everything ToolHubs does happens in your browser on your device, and your photo is never uploaded. If the browser cannot decode the HEIC, the file never even loads into the editor.</p></details>
 </div></div></section>
-<section class="rf-cta-sec" id="start"><img class="rf-cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach at sunset" loading="lazy"><div class="rf-cta-ov" aria-hidden="true"></div><div class="w rf-cta-in"><h2 class="rf-cta-h2">Get that iPhone photo into a JPG</h2><p>In Safari it takes seconds. Anywhere else, convert it on the iPhone or Mac first — then it opens everywhere.</p><a class="rf-btn-w" href="/convert-image-format">Try converting HEIC to JPG</a></div></section>
+<section class="rf-cta-sec" id="start"><img class="rf-cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach at sunset" loading="lazy"><div class="rf-cta-ov" aria-hidden="true"></div><div class="w rf-cta-in"><h2 class="rf-cta-h2">Get that iPhone photo into a JPG</h2><p>In Safari it takes seconds. Anywhere else, convert it on the iPhone or Mac first — then it opens everywhere.</p><a class="rf-btn-w" href="#th-tool">Try converting HEIC to JPG</a></div></section>
 </main>
 <footer class="site-footer"><div class="footer-grid">
   <div class="footer-brand">
@@ -161,6 +184,7 @@ main>section.rf-sec:nth-of-type(5){background:#E6E9F5;padding:104px 0;margin-top
     <li><a href="/privacy-policy">Privacy Policy</a></li>
     <li><a href="/terms">Terms</a></li>
     <li><a href="/cookie-policy">Cookie Policy</a></li>
+    <li><a href="/disclaimer">Disclaimer</a></li>
   </ul></div>
 </div>
 <p class="footer-bottom">© 2026 ToolHubs. Built for fast, private image editing.</p></footer>
@@ -194,6 +218,347 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   var bar=document.getElementById('th-actions');
   if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
+</script>
+<script>
+/* ToolHubs embedded on-page tool — preset: convert */
+/* ToolHubs embedded on-page tool — self-contained, canvas-based.
+   Reuses the editor's approach: decode with createImageBitmap/Image,
+   draw to canvas, encode with canvas.toBlob, download via an <a> blob URL.
+   CFG is replaced at build time with the page's preset (see build.py). */
+(function () {
+  "use strict";
+  var CFG = {"kind": "convert", "outMime": "image/jpeg", "outExt": "jpg", "outLabel": "JPG", "quality": 85, "accept": "image/heic,image/heif,image/*", "acceptLabel": "HEIC (Safari), JPG, PNG, WebP", "dlLabel": "Download JPG", "note": "Honest note: Safari on iPhone and Mac can decode HEIC, so the converter works there. Chrome and Firefox on Windows and Mac generally cannot open HEIC files \u2014 if your upload fails here, convert it on your iPhone or Mac first (Photos \u2192 share as JPG). JPG, PNG and WebP files work in every browser."};
+  function $(id) { return document.getElementById(id); }
+  var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
+    prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
+    statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl");
+  var orig = null, work = null, lastBlob = null, lastMeta = null;
+
+  function fmtSize(n) {
+    if (n < 1000) return n + " B";
+    if (n < 1000000) { var k = n / 1000; return (Math.round(k * 10) / 10) + " KB"; }
+    return (n / 1000000).toFixed(2) + " MB";
+  }
+  function setStatus(t) { if (statusEl) statusEl.textContent = t; }
+  function setWarn(t) { if (warnEl) warnEl.textContent = t; }
+  function blobOf(c, mime, q) {
+    return new Promise(function (res) { c.toBlob(function (b) { res(b); }, mime, q); });
+  }
+  function decode(f) {
+    return new Promise(function (res, rej) {
+      function viaImg() {
+        var url = URL.createObjectURL(f), im = new Image();
+        im.onload = function () { URL.revokeObjectURL(url); res(im); };
+        im.onerror = function () { URL.revokeObjectURL(url); rej(new Error("decode")); };
+        im.src = url;
+      }
+      if (window.createImageBitmap) { createImageBitmap(f).then(res, viaImg); }
+      else viaImg();
+    });
+  }
+  function curQuality() {
+    var qs = $("th-q"); return qs ? (+qs.value) / 100 : (CFG.quality == null ? 0.85 : CFG.quality / 100);
+  }
+  function curMime() {
+    var fs = $("th-fmt"); return fs ? fs.value : CFG.outMime;
+  }
+  function exportCanvas() {
+    var mime = curMime();
+    if (mime === "image/jpeg" || CFG.kind === "pdf") {
+      var c = document.createElement("canvas"); c.width = work.width; c.height = work.height;
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(work, 0, 0); return c;
+    }
+    return work;
+  }
+  function buildPDF(jpg, w, h) {
+    var enc = new TextEncoder(), parts = [], len = 0, off = [0];
+    function add(s) { var b = enc.encode(s); parts.push(b); len += b.length; }
+    function addB(b) { parts.push(b); len += b.length; }
+    add("%PDF-1.4\n"); off[1] = len;
+    add("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"); off[2] = len;
+    add("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"); off[3] = len;
+    add("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + w + " " + h + "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"); off[4] = len;
+    add("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
+    addB(jpg); add("\nendstream\nendobj\n");
+    var ct = "q " + w + " 0 0 " + h + " 0 0 cm /Im0 Do Q"; off[5] = len;
+    add("5 0 obj\n<< /Length " + ct.length + " >>\nstream\n" + ct + "\nendstream\nendobj\n");
+    var xr = len, x = "xref\n0 6\n0000000000 65535 f \n";
+    for (var i = 1; i <= 5; i++) x += String(off[i]).padStart(10, "0") + " 00000 n \n";
+    x += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF"; add(x);
+    return new Blob(parts, { type: "application/pdf" });
+  }
+  async function encodePDF() {
+    var c = exportCanvas(), q = curQuality();
+    var dataUrl = c.toDataURL("image/jpeg", q);
+    var bin = atob(dataUrl.split(",")[1]), jpg = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+    return { blob: buildPDF(jpg, c.width, c.height), mime: "application/pdf", w: c.width, h: c.height, fallback: false };
+  }
+  async function encodeCurrent() {
+    if (!work) return null;
+    if (CFG.kind === "pdf") return encodePDF();
+    var mime = curMime(), q = curQuality(), c = exportCanvas();
+    var b = await blobOf(c, mime, q);
+    if (!b) {
+      var b2 = await blobOf(c, "image/png");
+      return { blob: b2, mime: "image/png", w: work.width, h: work.height, fallback: true };
+    }
+    return { blob: b, mime: b.type || mime, w: work.width, h: work.height, fallback: false };
+  }
+  function drawPreview() {
+    if (!work) return;
+    var maxW = 520, scale = Math.min(1, maxW / work.width);
+    cv.width = Math.max(1, Math.round(work.width * scale));
+    cv.height = Math.max(1, Math.round(work.height * scale));
+    var x = cv.getContext("2d");
+    x.drawImage(work, 0, 0, cv.width, cv.height);
+    if (CFG.kind === "crop" || CFG.kind === "passport") {
+      var box = cropBox(), s2 = cv.width / work.width;
+      x.strokeStyle = "#fff"; x.lineWidth = 3;
+      x.strokeRect(box.x * s2, box.y * s2, box.w * s2, box.h * s2);
+      x.strokeStyle = "#3B3FDB"; x.lineWidth = 1.5;
+      x.strokeRect(box.x * s2, box.y * s2, box.w * s2, box.h * s2);
+    }
+    if (infoEl) infoEl.textContent = "Image: " + work.width + " × " + work.height + " px" + (orig ? " (original " + orig.w + " × " + orig.h + " px)" : "");
+  }
+  async function updateSize() {
+    if (!orig || !work) return;
+    var r = await encodeCurrent(); if (!r || !r.blob) return;
+    lastBlob = r.blob; lastMeta = r;
+    var pct = Math.round((1 - r.blob.size / orig.size) * 100);
+    setStatus("Original: " + fmtSize(orig.size) + " · " + orig.w + " × " + orig.h + " px · " + (orig.type || "image") +
+      " → Output: " + fmtSize(r.blob.size) + " · " + r.w + " × " + r.h + " px · " + r.mime +
+      " (" + (pct >= 0 ? pct + "% smaller" : (-pct) + "% larger") + ")");
+    setWarn("");
+    if (r.blob.size > orig.size) setWarn("The output is larger than the original — keep the original file instead of downloading this one.");
+    if (r.fallback) setWarn("This browser cannot export " + (curMime().split("/")[1] || "").toUpperCase() + ", so the download is a PNG instead. Try Chrome or Edge for " + CFG.outLabel + ".");
+  }
+  function cropBox() {
+    var cx = (+$("th-cx").value) / 100, cy = (+$("th-cy").value) / 100;
+    if (CFG.kind === "passport") {
+      var pw = +$("th-w").value || 600, ph = +$("th-h").value || 600, ar = pw / ph, bw, bh;
+      if (work.width / work.height > ar) { bh = work.height; bw = Math.round(bh * ar); }
+      else { bw = work.width; bh = Math.round(bw / ar); }
+      return { w: bw, h: bh, x: Math.round(cx * (work.width - bw)), y: Math.round(cy * (work.height - bh)) };
+    }
+    var side = Math.min(work.width, work.height);
+    return { w: side, h: side, x: Math.round(cx * (work.width - side)), y: Math.round(cy * (work.height - side)) };
+  }
+  function applyCrop() {
+    if (!work) return;
+    var b = cropBox(), c = document.createElement("canvas");
+    c.width = b.w; c.height = b.h;
+    c.getContext("2d").drawImage(work, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
+    work = c; drawPreview(); updateSize();
+  }
+  function applyResize() {
+    if (!work) return;
+    var w = +$("th-w").value, h = +$("th-h").value;
+    if (!(w > 0) || !(h > 0)) { setStatus("Enter a width and height in pixels."); return; }
+    var fit = ($("th-fit") || {}).value || "cover";
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    if (fit === "stretch") { x.drawImage(work, 0, 0, w, h); }
+    else if (fit === "cover") {
+      var s = Math.max(w / work.width, h / work.height), dw = work.width * s, dh = work.height * s;
+      x.drawImage(work, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    } else {
+      x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+      var s2 = Math.min(w / work.width, h / work.height), dw2 = work.width * s2, dh2 = work.height * s2;
+      x.drawImage(work, (w - dw2) / 2, (h - dh2) / 2, dw2, dh2);
+    }
+    work = c; drawPreview(); updateSize();
+  }
+  function applyPassport() {
+    if (!work) return;
+    var pw = +$("th-w").value, ph = +$("th-h").value;
+    if (!(pw > 0) || !(ph > 0)) { setStatus("Enter a width and height in pixels."); return; }
+    applyCrop();
+    var c = document.createElement("canvas"); c.width = pw; c.height = ph;
+    var x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    x.drawImage(work, 0, 0, pw, ph);
+    work = c; drawPreview(); updateSize();
+  }
+  async function encodeScaled(scale, q, mime) {
+    var sw = Math.max(1, Math.round(work.width * scale)), sh = Math.max(1, Math.round(work.height * scale));
+    var c = document.createElement("canvas"); c.width = sw; c.height = sh;
+    var x = c.getContext("2d");
+    if (mime === "image/jpeg") { x.fillStyle = "#fff"; x.fillRect(0, 0, sw, sh); }
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    x.drawImage(work, 0, 0, sw, sh);
+    var b = await blobOf(c, mime, q); if (!b) return null;
+    return { blob: b, w: sw, h: sh };
+  }
+  async function runTarget(kb) {
+    if (!orig) return { ok: false, reason: "no-image" };
+    kb = Math.round(+kb);
+    var ts = $("th-target-status");
+    if (!(kb > 0)) { if (ts) ts.textContent = "Enter a target size in KB (1 KB = 1,000 bytes)."; return { ok: false }; }
+    var mime = curMime();
+    if (mime === "image/png") { mime = "image/webp"; var fe = $("th-fmt"); if (fe) fe.value = "image/webp"; }
+    var target = kb * 1000, smallest = null;
+    function track(r, q) { if (r && r.blob && (!smallest || r.blob.size < smallest.blob.size)) smallest = { blob: r.blob, w: r.w, h: r.h, q: q }; }
+    async function search(scale) {
+      var lo = 5, hi = 95, found = null;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1, r = await encodeScaled(scale, mid / 100, mime);
+        if (!r) break; track(r, mid);
+        if (r.blob.size <= target) { found = { blob: r.blob, w: r.w, h: r.h, q: mid }; lo = mid + 1; }
+        else hi = mid - 1;
+      }
+      return found;
+    }
+    if (ts) ts.textContent = "Searching for the highest quality that fits " + kb + " KB… (1 KB = 1,000 bytes)";
+    var found = await search(1), scale = 1;
+    if (!found) {
+      var scales = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.15, 0.1];
+      for (var i = 0; i < scales.length; i++) { found = await search(scales[i]); if (found) { scale = scales[i]; break; } }
+    }
+    var result;
+    if (found) {
+      var qs = $("th-q"); if (qs) { qs.value = found.q; var qv = $("th-qv"); if (qv) qv.textContent = found.q; }
+      if (scale < 1) {
+        var c = document.createElement("canvas"); c.width = found.w; c.height = found.h;
+        var x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+        x.drawImage(work, 0, 0, found.w, found.h); work = c;
+      }
+      await updateSize();
+      var m = "Reached " + fmtSize(found.blob.size) + " — under your " + kb + " KB target (1 KB = 1,000 bytes) at quality " + found.q + ", " + found.w + " × " + found.h + " px" + (scale < 1 ? " — the image was resized because quality alone could not reach " + kb + " KB." : ".");
+      if (ts) ts.textContent = m;
+      result = { ok: true, size: found.blob.size, quality: found.q, w: found.w, h: found.h, scale: scale };
+    } else {
+      await updateSize();
+      var s = smallest ? ("smallest possible is " + fmtSize(smallest.blob.size) + " at " + smallest.w + " × " + smallest.h + " px, quality " + smallest.q) : "no output could be made";
+      if (ts) ts.textContent = "Could not reach " + kb + " KB — " + s + ". Try a larger target or a smaller image.";
+      result = { ok: false, size: smallest ? smallest.blob.size : null, w: smallest ? smallest.w : null, h: smallest ? smallest.h : null, quality: smallest ? smallest.q : null };
+    }
+    window.__thTargetResult = result;
+    return result;
+  }
+  function syncSizeInputs() {
+    if (!orig) return;
+    var wEl = $("th-w"), hEl = $("th-h");
+    if (!wEl || !hEl) return;
+    if (CFG.kind === "resize" && CFG.presets && CFG.presets.length === 1) return; /* preset already filled */
+    if (CFG.kind === "passport") return;
+  }
+  async function loadFile(f) {
+    if (!f) return;
+    var okType = f.type && f.type.indexOf("image/") === 0;
+    var okName = /\.(heic|heif|avif|jpe?g|png|webp|gif|bmp)$/i.test(f.name || "");
+    if (!okType && !okName) { setStatus("That file is not an image. Choose a JPG, PNG, WebP, AVIF or GIF file."); return; }
+    setStatus("Loading…");
+    try {
+      var img = await decode(f);
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) throw new Error("decode");
+      orig = { img: img, w: w, h: h, size: f.size, name: f.name, type: f.type || "image/jpeg" };
+      work = document.createElement("canvas"); work.width = w; work.height = h;
+      work.getContext("2d").drawImage(img, 0, 0);
+      ctrls.hidden = false; prev.hidden = false; dlBtn.disabled = false;
+      drawPreview();
+      await updateSize();
+      if (CFG.kind === "compress" && CFG.targetKB) await runTarget(CFG.targetKB);
+      else if (CFG.kind === "compress") { var ts0 = $("th-target-status"); }
+    } catch (e) {
+      var heic = /\.(heic|heif)$/i.test(f.name || "") || /heic|heif/i.test(f.type || "");
+      if (heic) setStatus("This browser could not open that HEIC file. Safari on iPhone and Mac can decode HEIC; Chrome and Firefox on Windows and Mac generally cannot open HEIC files. Convert it on your iPhone or Mac first (Photos → share as JPG), or choose a JPG, PNG or WebP file here instead.");
+      else setStatus("That image could not be opened in this browser. Try a JPG, PNG or WebP file.");
+    }
+  }
+  /* ---- wiring ---- */
+  fileEl.addEventListener("change", function () { loadFile(fileEl.files[0]); });
+  drop.addEventListener("click", function () { fileEl.click(); });
+  drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileEl.click(); } });
+  ["dragover", "dragenter"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("on"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("on"); }); });
+  drop.addEventListener("drop", function (e) { if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+  document.addEventListener("paste", function (e) {
+    var f = e.clipboardData && e.clipboardData.files ? e.clipboardData.files[0] : null;
+    if (f) loadFile(f);
+  });
+  var cta = $("th-cta"); if (cta) cta.addEventListener("click", function () { fileEl.click(); });
+  var qs = $("th-q");
+  if (qs) qs.addEventListener("input", function () { var qv = $("th-qv"); if (qv) qv.textContent = qs.value; updateSize(); });
+  var fe = $("th-fmt");
+  if (fe) fe.addEventListener("change", function () {
+    var qr = $("th-q-row"); if (qr) qr.style.display = (fe.value === "image/png") ? "none" : "";
+    var qn = $("th-q-note"); if (qn) qn.style.display = (fe.value === "image/png") ? "" : "none";
+    updateSize();
+  });
+  var wEl = $("th-w"), hEl = $("th-h"), lockEl = $("th-lock");
+  if (wEl && hEl) {
+    wEl.addEventListener("input", function () { if (lockEl && lockEl.checked && work) hEl.value = Math.max(1, Math.round((+wEl.value || 0) * work.height / work.width)); });
+    hEl.addEventListener("input", function () { if (lockEl && lockEl.checked && work) wEl.value = Math.max(1, Math.round((+hEl.value || 0) * work.width / work.height)); });
+  }
+  var ps = $("th-preset");
+  if (ps) ps.addEventListener("change", function () {
+    var p = CFG.presets[+ps.value]; if (!p) return;
+    $("th-w").value = p.w; $("th-h").value = p.h; if (work) drawPreview();
+  });
+  var ap = $("th-apply");
+  if (ap) ap.addEventListener("click", function () {
+    if (CFG.kind === "crop") applyCrop();
+    else if (CFG.kind === "passport") applyPassport();
+    else applyResize();
+  });
+  ["th-cx", "th-cy"].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener("input", function () { if (work) drawPreview(); });
+  });
+  if (cv) {
+    var dragging = false;
+    function posFromEvent(e) {
+      var r = cv.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      var cx = $("th-cx"), cy = $("th-cy"); if (!cx || !cy || !work) return;
+      var box = cropBox(), s = cv.width / work.width;
+      var bx = (box.x + box.w / 2) * s / cv.width, by = (box.y + box.h / 2) * s / cv.height;
+      cx.value = Math.max(0, Math.min(100, Math.round((+cx.value) + (px - bx) * 100 * (work.width / Math.max(1, work.width - box.w)))));
+      cy.value = Math.max(0, Math.min(100, Math.round((+cy.value) + (py - by) * 100 * (work.height / Math.max(1, work.height - box.h)))));
+      drawPreview();
+    }
+    cv.addEventListener("pointerdown", function (e) { if (!work) return; dragging = true; cv.setPointerCapture(e.pointerId); posFromEvent(e); });
+    cv.addEventListener("pointermove", function (e) { if (dragging) posFromEvent(e); });
+    cv.addEventListener("pointerup", function () { dragging = false; });
+  }
+  var tb = $("th-target-btn");
+  if (tb) tb.addEventListener("click", function () { var t = $("th-target"); runTarget(t ? t.value : CFG.targetKB); });
+  document.querySelectorAll("[data-tgt]").forEach(function (b) {
+    b.addEventListener("click", function () { var t = $("th-target"); if (t) t.value = b.dataset.tgt; });
+  });
+  dlBtn.addEventListener("click", async function () {
+    if (!orig) { setStatus("Upload an image first."); return; }
+    var r = await encodeCurrent();
+    if (!r || !r.blob) { setStatus("This browser could not make that file. Try Chrome or Edge."); return; }
+    var ext = CFG.outExt;
+    if (CFG.kind === "pdf") ext = "pdf";
+    else if (r.mime === "image/png" && CFG.outMime !== "image/png") ext = "png";
+    else if (r.mime === "image/jpeg") ext = (CFG.outMime === "image/jpeg" && CFG.outExt === "jpeg") ? "jpeg" : "jpg";
+    else if (r.mime === "image/webp") ext = "webp";
+    var base = (orig.name || "image").replace(/\.[^.]+$/, "") || "image";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(r.blob); a.download = base + "-toolhubs." + ext;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    window.__thLastDownload = { size: r.blob.size, type: r.mime, w: r.w, h: r.h, filename: a.download };
+  });
+  window.__thTool = {
+    cfg: CFG, loadFile: loadFile, encodeCurrent: encodeCurrent, runTarget: runTarget,
+    applyResize: applyResize, applyCrop: applyCrop, applyPassport: applyPassport,
+    state: function () {
+      return {
+        loaded: !!orig,
+        orig: orig ? { w: orig.w, h: orig.h, size: orig.size, type: orig.type, name: orig.name } : null,
+        work: work ? { w: work.width, h: work.height } : null,
+        last: lastBlob ? { size: lastBlob.size, type: lastBlob.type } : null,
+        status: statusEl ? statusEl.textContent : "",
+        targetStatus: ($("th-target-status") || {}).textContent || ""
+      };
+    }
+  };
+})();
+
 </script>
 </body>
 </html>
