@@ -85,6 +85,10 @@
       "destination": "/compress-image-to-100kb.html"
     },
     {
+      "source": "/compress-image-to-10kb",
+      "destination": "/compress-image-to-10kb.html"
+    },
+    {
       "source": "/compress-image-to-200kb",
       "destination": "/compress-image-to-200kb.html"
     },
@@ -379,6 +383,14 @@
     {
       "source": "/resize-image-to-1080x1080",
       "destination": "/resize-image-to-1080x1080.html"
+    },
+    {
+      "source": "/resize-photo-for-form",
+      "destination": "/resize-photo-for-form.html"
+    },
+    {
+      "source": "/resize-signature",
+      "destination": "/resize-signature.html"
     },
     {
       "source": "/rotate-flip-image",
