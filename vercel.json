@@ -11,6 +11,31 @@
       "permanent": true
     },
     {
+      "source": "/iloveimg-alternative",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tinypng-alternative",
+      "destination": "/compress-image",
+      "permanent": true
+    },
+    {
+      "source": "/removebg-alternative",
+      "destination": "/remove-background",
+      "permanent": true
+    },
+    {
+      "source": "/jpeg-to-webp",
+      "destination": "/jpg-to-webp",
+      "permanent": true
+    },
+    {
+      "source": "/jpeg-to-png",
+      "destination": "/jpg-to-png",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -180,10 +205,6 @@
       "destination": "/heic-to-jpg.html"
     },
     {
-      "source": "/iloveimg-alternative",
-      "destination": "/iloveimg-alternative.html"
-    },
-    {
       "source": "/image-filters",
       "destination": "/image-filters--index.html"
     },
@@ -194,14 +215,6 @@
     {
       "source": "/image-to-text",
       "destination": "/image-to-text.html"
-    },
-    {
-      "source": "/jpeg-to-png",
-      "destination": "/jpeg-to-png.html"
-    },
-    {
-      "source": "/jpeg-to-webp",
-      "destination": "/jpeg-to-webp.html"
     },
     {
       "source": "/jpg-to-jpeg",
@@ -256,10 +269,6 @@
       "destination": "/remove-background--index.html"
     },
     {
-      "source": "/removebg-alternative",
-      "destination": "/removebg-alternative.html"
-    },
-    {
       "source": "/resize-image",
       "destination": "/resize-image--index.html"
     },
@@ -282,10 +291,6 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
-    },
-    {
-      "source": "/tinypng-alternative",
-      "destination": "/tinypng-alternative.html"
     },
     {
       "source": "/tools",
