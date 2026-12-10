@@ -35,7 +35,13 @@
       "@type": "Organization",
       "name": "ToolHubs",
       "url": "https://toolhubs.pro/",
-      "logo": "https://toolhubs.pro/logo.png"
+      "logo": "https://toolhubs.pro/logo.png",
+      "sameAs": ["https://github.com/ToolHubsPro/toolhubs-studio"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hello@toolhubs.pro",
+        "contactType": "customer support"
+      }
     },
     {
       "@type": "WebSite",
@@ -67,7 +73,7 @@
           "name": "Is there a direct Excel to JPG button?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — upload the spreadsheet, pick a sheet, then Download JPG (or PNG). The sheet becomes one image."
+            "text": "Yes — upload the spreadsheet, pick a sheet, then Download JPG (or PNG). The first 500 rows of the sheet become one image."
           }
         },
         {
@@ -127,7 +133,7 @@
     <a href="/compress-image">Compress</a>
     <a href="/resize-image">Resize</a>
     <a href="/crop-image">Crop</a>
-    <a href="/remove-background">Remove BG</a>
+    <a href="/remove-background">Remove background</a>
     <a href="/tools">All tools</a>
   </nav>
   <button class="nav-cta" id="up" type="button">Open editor</button>
@@ -140,7 +146,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Excel to JPG Converter</span></nav>
       <h1 class="rf-h1">Excel to JPG Converter Online Free</h1>
       <div class="hero-note"><b>It works right here:</b> upload a spreadsheet, pick a sheet, and download it as a JPG or PNG image. The file never leaves your device. One sheet at a time; the image shows the values as saved in the file.</div>
-      <p class="hero-sub">A spreadsheet page as a picture is useful more often than people expect: a price list to post in a chat, a timetable to share on social media, a table to attach where only images are accepted. A screenshot works, but it is fiddly and low quality — the clean route is Excel to PDF, then PDF page to JPG.</p>      <p class="hero-sub">First the sheet becomes a PDF, using Excel or Google Sheets — with the print area set so only the table you want is included. Then the PDF page becomes a JPG with the ToolHubs PDF to JPG tool. Both steps are free, and nothing is uploaded to a converter site.</p>
+      <p class="hero-sub">A spreadsheet page as a picture is useful more often than people expect: a price list to post in a chat, a timetable to share on social media, a table to attach where only images are accepted. A screenshot works, but it is fiddly and low quality — this tool reads the sheet and draws it as a clean image instead.</p>      <p class="hero-sub">Upload the spreadsheet, pick the sheet, choose JPG or PNG, and download. The first 500 rows of the sheet become one image, rendered at double size so the numbers stay readable. Nothing is uploaded to a converter site.</p>
       <div class="hero-actions">
         <button class="btn" type="button" onclick="document.getElementById('xlsfile').click()">Convert a spreadsheet now</button>
         <a class="btn-ghost" href="/tools">All 11 tools</a>
@@ -178,14 +184,14 @@
   <ol class="rf-steps">
     <li><span class="rf-st">STEP 1</span><h3>Upload the spreadsheet</h3><p>Drop the .xlsx or .xls file on the box above, or click it to browse. The reader loads only when you need it, and the file stays on your device.</p></li>
     <li><span class="rf-st">STEP 2</span><h3>Pick the sheet</h3><p>Choose the sheet from the list. The preview shows the values exactly as saved in the file.</p></li>
-    <li><span class="rf-st">STEP 3</span><h3>Download the image</h3><p>Choose JPG or PNG, set the quality, and press Download image. The picture saves to your device, ready to share.</p></li>
+    <li><span class="rf-st">STEP 3</span><h3>Download the image</h3><p>Choose JPG or PNG and press Download image. The quality slider applies to JPG only — PNG is lossless, so it has no quality setting. The picture saves to your device, ready to share.</p></li>
   </ol>
 </div></section>
 <section class="rf-feat-sec" id="features"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Why ToolHubs</span><h2 class="rf-h2" id="features-h">A free, private way to convert Excel to JPG</h2></div>
   <ul class="rf-feat">
-    <li><span class="rf-n" aria-hidden="true">01</span><h3>One sheet at a time</h3><p>Pick the sheet from the list. The image contains the sheet you picked — the whole sheet, up to the first 500 rows.</p></li>
-    <li><span class="rf-n" aria-hidden="true">02</span><h3>JPG or PNG</h3><p>Choose JPG or PNG, set the quality, and press Download image. PNG keeps small text sharpest; JPG is smaller.</p></li>
+    <li><span class="rf-n" aria-hidden="true">01</span><h3>One sheet at a time</h3><p>Pick the sheet from the list. The image contains the first 500 rows of the sheet you picked.</p></li>
+    <li><span class="rf-n" aria-hidden="true">02</span><h3>JPG or PNG</h3><p>Choose JPG or PNG and press Download image. The quality slider applies to JPG only — PNG is lossless, so it has no quality setting. PNG keeps small text sharpest; JPG is smaller.</p></li>
     <li><span class="rf-n" aria-hidden="true">03</span><h3>Double-size render</h3><p>The image is rendered at double size, so the numbers stay readable.</p></li>
     <li><span class="rf-n" aria-hidden="true">04</span><h3>Private and free</h3><p>Your spreadsheet never leaves your device — it is read right here in your browser.</p></li>
   </ul>
@@ -195,7 +201,7 @@
   <div class="w" style="position:relative">
   <div class="rf-head"><span class="rf-eyebrow">Best for</span><h2 class="rf-h2" id="uses-h">What people use Excel to JPG for</h2></div>
   <ul class="rf-uses">
-    <li><h3>Sharing a sheet</h3><p>The sheet becomes one image, ready to share.</p></li>
+    <li><h3>Sharing a sheet</h3><p>The first 500 rows of the sheet become one image, ready to share.</p></li>
     <li><h3>Text tables</h3><p>For a table full of small text and lines, PNG is usually better: it is lossless, so the numbers stay crisp.</p></li>
     <li><h3>Tables with photos</h3><p>JPG is smaller and fine for tables with photos or colour fills.</p></li>
     <li><h3>One sheet at a time</h3><p>Pick the sheet you need from the list; repeat for each sheet you want as an image.</p></li>
@@ -217,7 +223,7 @@
 <section class="rf-sec" id="faq"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Excel to JPG: frequently asked questions</h2></div>
   <div class="rf-faq-in">
-    <details><summary>Is there a direct Excel to JPG button?</summary><p>Yes — upload the spreadsheet, pick a sheet, then Download JPG (or PNG). The sheet becomes one image.</p></details>
+    <details><summary>Is there a direct Excel to JPG button?</summary><p>Yes — upload the spreadsheet, pick a sheet, then Download JPG (or PNG). The first 500 rows of the sheet become one image.</p></details>
     <details><summary>Will the numbers stay readable?</summary><p>Yes — the image is rendered at double size, and PNG keeps small text sharpest. For text-heavy tables choose PNG; JPG is smaller and better for tables with photos or colour fills.</p></details>
     <details><summary>Can I convert the whole workbook at once?</summary><p>No — one sheet at a time. Pick the sheet you need from the list; repeat for each sheet you want as an image.</p></details>
     <details><summary>Is it free?</summary><p>Yes — free, no signup, and the file never leaves your device.</p></details>
@@ -227,8 +233,8 @@
   <img class="rf-cta-bg" src="/sample-beach.jpg" width="1080" height="720" alt="Beach at sunset" loading="lazy">
   <div class="rf-cta-ov" aria-hidden="true"></div>
   <div class="w rf-cta-in">
-    <h2 class="rf-cta-h2" id="cta-h">Spreadsheet page to JPG, in two free steps</h2>
-    <p>Excel to PDF, then PDF page to JPG. Set the print area first — that is the whole trick.</p>
+    <h2 class="rf-cta-h2" id="cta-h">Spreadsheet page to JPG, right here in your browser</h2>
+    <p>Upload the spreadsheet, pick a sheet, and download the image — no detour through PDF, no upload, no signup.</p>
     <button class="rf-btn-w" type="button" onclick="document.getElementById('xlsfile').click()">Convert a spreadsheet now</button>
   </div>
 </section>

@@ -1,0 +1,40 @@
+# ToolHubs
+
+> ToolHubs is a free online image-tools website. No signup, no account, no
+> installation. Everything runs in the browser: images are processed locally
+> on your device and are not uploaded to a server. See the privacy proof page
+> for how this works: https://toolhubs.pro/privacy-how-it-works
+
+## Tools
+
+- [Resize Image](https://toolhubs.pro/resize-image): resize an image to exact pixel dimensions or a preset size.
+- [Compress Image](https://toolhubs.pro/compress-image): reduce image file size with a quality control.
+- [Crop Image](https://toolhubs.pro/crop-image): crop an image to a selected area or aspect ratio.
+- [Remove Background](https://toolhubs.pro/remove-background): remove the background from a photo.
+- [Convert Image Format](https://toolhubs.pro/convert-image-format): convert images between formats such as JPG, PNG and WebP.
+- [Rotate & Flip Image](https://toolhubs.pro/rotate-flip-image): rotate and flip images.
+- [Image Filters](https://toolhubs.pro/image-filters): apply filters and adjustments to a photo.
+- [Add Watermark to Image](https://toolhubs.pro/add-watermark-to-image): add a text watermark to an image.
+- [AI Enhance](https://toolhubs.pro/ai-enhance): enhance a photo in the browser editor.
+- [AI Eraser](https://toolhubs.pro/ai-eraser): erase an object from a photo in the browser editor.
+- [Image to Text (OCR)](https://toolhubs.pro/image-to-text): extract text from an image.
+
+## Editor and all tools
+
+- [Full image editor](https://toolhubs.pro/editor): the full editor with all tools in one place.
+- [All tools](https://toolhubs.pro/tools): the complete list of ToolHubs tools.
+
+## Guides
+
+- [All guides](https://toolhubs.pro/guides)
+- [How to Compress an Image Without Losing Quality](https://toolhubs.pro/guides/compress-image-without-losing-quality)
+- [Social Media Image Sizes 2026](https://toolhubs.pro/guides/social-media-image-sizes-2026)
+- [WebP vs JPEG vs PNG](https://toolhubs.pro/guides/webp-vs-jpeg-vs-png)
+- [How to Remove Background from Image Free](https://toolhubs.pro/guides/remove-background-from-image-free)
+- [Image Optimization Checklist for Bloggers and WordPress](https://toolhubs.pro/guides/image-optimization-checklist-bloggers-wordpress)
+- [Resize vs Crop vs Compress](https://toolhubs.pro/guides/resize-vs-crop-vs-compress)
+
+## More information
+
+- [How privacy works on ToolHubs](https://toolhubs.pro/privacy-how-it-works)
+- [Sitemap](https://toolhubs.pro/sitemap.xml)
