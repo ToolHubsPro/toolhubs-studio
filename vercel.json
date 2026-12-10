@@ -77,6 +77,14 @@
       "destination": "/compress-image-to-100kb.html"
     },
     {
+      "source": "/compress-image-to-200kb",
+      "destination": "/compress-image-to-200kb.html"
+    },
+    {
+      "source": "/compress-image-to-20kb",
+      "destination": "/compress-image-to-20kb.html"
+    },
+    {
       "source": "/compress-image-to-50kb",
       "destination": "/compress-image-to-50kb.html"
     },
@@ -249,6 +257,10 @@
       "destination": "/pdf-to-word.html"
     },
     {
+      "source": "/pdf-tools",
+      "destination": "/pdf-tools.html"
+    },
+    {
       "source": "/png-to-jpg",
       "destination": "/png-to-jpg.html"
     },
@@ -273,12 +285,48 @@
       "destination": "/remove-background--index.html"
     },
     {
+      "source": "/remove-background-for-logo",
+      "destination": "/remove-background-for-logo.html"
+    },
+    {
+      "source": "/remove-background-product-photo",
+      "destination": "/remove-background-product-photo.html"
+    },
+    {
+      "source": "/remove-background-transparent-png",
+      "destination": "/remove-background-transparent-png.html"
+    },
+    {
       "source": "/resize-image",
       "destination": "/resize-image--index.html"
     },
     {
+      "source": "/resize-image-for-facebook-cover",
+      "destination": "/resize-image-for-facebook-cover.html"
+    },
+    {
       "source": "/resize-image-for-instagram",
       "destination": "/resize-image-for-instagram.html"
+    },
+    {
+      "source": "/resize-image-for-linkedin-banner",
+      "destination": "/resize-image-for-linkedin-banner.html"
+    },
+    {
+      "source": "/resize-image-for-pinterest-pin",
+      "destination": "/resize-image-for-pinterest-pin.html"
+    },
+    {
+      "source": "/resize-image-for-tiktok",
+      "destination": "/resize-image-for-tiktok.html"
+    },
+    {
+      "source": "/resize-image-for-whatsapp-dp",
+      "destination": "/resize-image-for-whatsapp-dp.html"
+    },
+    {
+      "source": "/resize-image-for-x-header",
+      "destination": "/resize-image-for-x-header.html"
     },
     {
       "source": "/resize-image-for-youtube-thumbnail",
