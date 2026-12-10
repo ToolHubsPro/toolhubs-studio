@@ -6,7 +6,7 @@
 <!-- ===== SEO ===== -->
 <title>Compress Image Online – Reduce JPG, PNG, WebP Size</title>
 <meta name="description" content="Reduce image file size with a live size preview. Compress JPG, PNG and WebP free in your browser without uploading. No signup. No account needed.">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0B0E1A">
 <link rel="canonical" href="https://toolhubs.pro/compress-image">
 <meta property="og:type" content="website">
@@ -58,7 +58,7 @@
           "name": "How do I compress an image to under 100 KB?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Export as WebP or JPEG and lower the quality until the size shown drops below 100 KB. If it still will not fit, reduce the dimensions with the Resize tool first — fewer pixels means a much smaller file."
+            "text": "Type 100 in the Target size box and press “Compress to target size”. The tool finds the highest quality that fits in 100,000 bytes and reports the exact output size. If it cannot reach 100 KB, resize the image smaller first — fewer pixels means a much smaller file."
           }
         },
         {
@@ -87,10 +87,26 @@
         },
         {
           "@type": "Question",
-          "name": "Are my images uploaded when I compress them?",
+          "name": "Which format compresses best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebP and JPEG shrink the most. PNG keeps transparency, and its slider reduces the number of colours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my image uploaded?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Your images are processed on your device and are not uploaded to our servers. Compression runs entirely in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a file size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no upload limit. Very large images depend on your device memory."
           }
         }
       ]
@@ -194,9 +210,13 @@
 <section class="rf-sec" id="faq"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Compress image: frequently asked questions</h2></div>
   <div class="rf-faq-in">
-    <details><summary>How do I compress an image without losing quality?</summary><p>Export as WebP or JPEG and lower the quality slider a little. Around 75 to 85 percent usually looks the same while the file gets much smaller.</p></details>
+    <details><summary>How do I compress an image without losing quality?</summary><p>Export as WebP or JPEG and lower the quality slider a little. Around 75–85% usually looks the same while the file gets much smaller, and the editor shows the real size saved before you download.</p></details>
+    <details><summary>How do I compress an image to under 100 KB?</summary><p>Type 100 in the Target size box and press “Compress to target size”. The tool finds the highest quality that fits in 100,000 bytes and reports the exact output size. If it cannot reach 100 KB, resize the image smaller first — fewer pixels means a much smaller file.</p></details>
+    <details><summary>Why is my PNG still large after compressing?</summary><p>PNG is built for exact, lossless graphics, so photos saved as PNG stay large. The quality slider reduces colours for PNG, but for a photo you will get a far smaller file by exporting as WebP or JPEG instead.</p></details>
+    <details><summary>Does compressing reduce quality?</summary><p>Only slightly at sensible settings. At around 75–85% quality the loss is rarely visible at normal viewing size, while the file becomes much smaller. Very low settings will show blocky patches and blurred detail.</p></details>
+    <details><summary>What quality setting should I use?</summary><p>Use Balanced (75) for everyday photos, Best (90) when quality matters most, and Smallest (50) for drafts, thumbnails or images that only need to be recognisable. The 75–85% range suits most photos.</p></details>
     <details><summary>Which format compresses best?</summary><p>WebP and JPEG shrink the most. PNG keeps transparency, and its slider reduces the number of colours.</p></details>
-    <details><summary>Is my image uploaded?</summary><p>No. Compression runs in your browser and your image is not uploaded to our servers.</p></details>
+    <details><summary>Is my image uploaded?</summary><p>No. Your images are processed on your device and are not uploaded to our servers. Compression runs entirely in your browser.</p></details>
     <details><summary>Is there a file size limit?</summary><p>There is no upload limit. Very large images depend on your device memory.</p></details>
   </div>
 </div></section>

@@ -261,6 +261,10 @@
       "destination": "/powerpoint-to-pdf.html"
     },
     {
+      "source": "/privacy-how-it-works",
+      "destination": "/privacy-how-it-works.html"
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/privacy-policy.html"
     },
@@ -287,6 +291,10 @@
     {
       "source": "/rotate-flip-image",
       "destination": "/rotate-flip-image--index.html"
+    },
+    {
+      "source": "/social-media-image-sizes",
+      "destination": "/social-media-image-sizes.html"
     },
     {
       "source": "/terms",

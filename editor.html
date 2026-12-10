@@ -6,7 +6,7 @@
 <!-- ===== SEO ===== -->
 <title>Image Editor Online Free | ToolHubs</title>
 <meta name="description" content="Free online image editor: resize, compress, crop, rotate, add filters, watermark and remove backgrounds. Works in your browser, no upload, no signup.">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0B0E1A">
 <link rel="canonical" href="https://toolhubs.pro/editor">
 <meta property="og:type" content="website">
@@ -501,7 +501,7 @@ window.__thRunTarget=runTargetKB;
 function downloadPDF(){const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
 add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');const ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),download:fname+'-toolhubs.pdf'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
 $('#dl').onclick=()=>{if(!orig)return alert('Upload an image first.');const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();const ext={ 'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
-  out().toBlob(b=>{const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},f,$('#q').value/100)};
+  out().toBlob(b=>{if(!b){out().toBlob(b2=>{if(!b2)return;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b2),download:`${fname}-toolhubs.png`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);$('#stat').innerHTML='<div class="hint" style="color:#F87171">This browser cannot export '+ext.toUpperCase()+', so the download is a PNG instead. Try Chrome or Edge for '+ext.toUpperCase()+'.</div>'},'image/png');return}const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},f,$('#q').value/100)};
 $$('[data-q]').forEach(b=>b.onclick=()=>{if($('#fmt').value=='image/png')$('#fmt').value='image/webp';setQ(b.dataset.q)});
 resetEd();route();
 </script>
