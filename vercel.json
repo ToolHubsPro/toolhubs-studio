@@ -41,6 +41,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/social-media-image-sizes-2026",
+      "destination": "/guides/social-media-image-sizes",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -246,8 +251,8 @@
       "destination": "/guides/rotate-flip-images-correctly.html"
     },
     {
-      "source": "/guides/social-media-image-sizes-2026",
-      "destination": "/guides/social-media-image-sizes-2026.html"
+      "source": "/guides/social-media-image-sizes",
+      "destination": "/guides/social-media-image-sizes.html"
     },
     {
       "source": "/guides/transparent-png-logos-product-photos",

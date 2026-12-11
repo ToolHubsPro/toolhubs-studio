@@ -28,7 +28,7 @@
 
 - [All guides](https://toolhubs.pro/guides)
 - [How to Compress an Image Without Losing Quality](https://toolhubs.pro/guides/compress-image-without-losing-quality)
-- [Social Media Image Sizes 2026](https://toolhubs.pro/guides/social-media-image-sizes-2026)
+- [Social Media Image Sizes 2026](https://toolhubs.pro/guides/social-media-image-sizes)
 - [WebP vs JPEG vs PNG](https://toolhubs.pro/guides/webp-vs-jpeg-vs-png)
 - [How to Remove Background from Image Free](https://toolhubs.pro/guides/remove-background-from-image-free)
 - [Image Optimization Checklist for Bloggers and WordPress](https://toolhubs.pro/guides/image-optimization-checklist-bloggers-wordpress)

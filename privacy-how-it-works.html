@@ -6,7 +6,7 @@
 <title>How Privacy Works on ToolHubs | ToolHubs</title>
 <meta name="description" content="How ToolHubs keeps your images private: every tool runs in your browser, nothing is uploaded. Check it yourself in the Network tab.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0B0E1A">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/privacy-how-it-works">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How Privacy Works on ToolHubs | ToolHubs">
@@ -48,9 +48,9 @@
   <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
-    <a href="/compress-image">Compress</a>
-    <a href="/resize-image">Resize</a>
-    <a href="/crop-image">Crop</a>
+    <a href="/compress-image">Compress image</a>
+    <a href="/resize-image">Resize image</a>
+    <a href="/crop-image">Crop image</a>
     <a href="/remove-background">Remove background</a>
     <a href="/tools">All tools</a>
   </nav>
@@ -72,12 +72,12 @@
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Check it yourself: the Network tab</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">You can watch this happen in your own browser, in under a minute. The steps work in Chrome, Edge and Firefox; Safari's Web Inspector has the same Network tab under a slightly different layout.</p>
 <ol style="margin:0 0 14px;padding-left:22px;font-size:17px;line-height:1.75;color:#5B6270">
-<li style="margin-bottom:10px">Open any tool — for example, <a href="/compress-image">Compress image</a> — and press <b>F12</b> (or Ctrl+Shift+I on Windows and Linux, Cmd+Option+I on Mac) to open DevTools.</li>
+<li style="margin-bottom:10px">Open any tool — for example, the <a href="/compress-image">image compressor</a> — and press <b>F12</b> (or Ctrl+Shift+I on Windows and Linux, Cmd+Option+I on Mac) to open DevTools.</li>
 <li style="margin-bottom:10px">Click the <b>Network</b> tab at the top of the DevTools panel. If the tab is empty, reload the page while DevTools is open so it starts recording.</li>
 <li style="margin-bottom:10px">Upload an image and edit it — change the quality, resize it, crop it — then download the result.</li>
 <li style="margin-bottom:10px">Look at the list of requests. You will see the page itself, the stylesheets and the scripts that make the tool work. You will not see your image being sent anywhere: there is no upload request, and no request carrying your image data.</li>
 </ol>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">One exception is worth knowing about before you try this. The first time you use the <a href="/remove-background">AI background remover</a>, the tool downloads the AI model to your device so the model can run locally. That download appears in the Network tab as a set of model files. It is a download, not an upload — your image still does not leave your device — and it only happens once, because the model is then cached in your browser. On later uses you will see no model download at all. Everything else — resize, compress, crop, rotate, filters, watermark, format conversion, AI enhance, AI eraser and image-to-text — needs no download beyond the page, its stylesheets and its scripts.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">One exception is worth knowing about before you try this. The first time you use the <a href="/remove-background">AI background remover</a>, the tool downloads the AI model to your device so the model can run locally. That download appears in the Network tab as a set of model files. It is a download, not an upload — your image still does not leave your device — and it only happens once, because the model is then cached in your browser. On later uses you will see no model download at all. Everything else — resize, compress, crop, rotate, filters, watermark, format conversion, AI enhance, AI eraser and image-to-text — needs no download beyond the page, its stylesheets and its scripts.</p><p style="margin:0 0 16px;font-size:17px;line-height:1.75;color:#5B6270">The same check works on any site, not just ToolHubs — our guide shows <a href="/guides/check-if-website-uploads-your-photos">how to check if a website uploads your photos</a>, step by step.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">What happens the first time you use the AI background remover</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">The background remover is the one tool that needs something extra. It uses an AI model, and that model has to reach your device before it can run. So on first use, the tool downloads the model files to your browser. While they download, the tool shows that it is loading; once they are in place, the background is removed on your device, in your browser, exactly like every other tool. The model is cached in your browser's storage, so the next time you use the tool it starts straight away. If you clear your browser's cache and stored data, the cached model is removed with it, and the tool downloads it again on the next use.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">What is never sent</h2>
@@ -101,16 +101,22 @@
     <li><a href="/crop-image" data-t="crop">Crop image</a></li>
     <li><a href="/remove-background" data-t="bg">Remove background</a></li>
     <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
+    <li><a href="/rotate-flip-image" data-t="rotate">Rotate and flip</a></li>
+    <li><a href="/image-filters" data-t="filters">Image filters</a></li>
+    <li><a href="/add-watermark-to-image" data-t="watermark">Add watermark</a></li>
+    <li><a href="/ai-enhance" data-t="ai-enhance">AI Enhance</a></li>
+    <li><a href="/ai-eraser" data-t="ai-eraser">AI Eraser</a></li>
+    <li><a href="/image-to-text" data-t="image-to-text">Image to Text</a></li>
     <li><a href="/tools">All 11 tools</a></li>
   </ul></div>
   <div class="footer-col"><h2>Company</h2><ul>
-    <li><a href="/guides">Guides</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/contact">Contact</a></li>
+    <li><a href="/guides">Image guides</a></li>
+    <li><a href="/about">About ToolHubs</a></li>
+    <li><a href="/contact">Contact us</a></li>
     <li><a href="/privacy-policy">Privacy Policy</a></li>
-    <li><a href="/terms">Terms</a></li>
+    <li><a href="/terms">Terms of use</a></li>
     <li><a href="/cookie-policy">Cookie Policy</a></li>
-    <li><a href="/disclaimer">Disclaimer</a></li>
+    <li><a href="/disclaimer">ToolHubs disclaimer</a></li>
   </ul></div>
 </div>
 <p class="footer-bottom">© 2026 ToolHubs. Built for fast, private image editing.</p></footer>
@@ -121,7 +127,7 @@
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
+  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. Google Analytics cookies count anonymous tool use. No advertising cookies are set and no personalised ads are shown.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
   <div class="cookie-actions">
     <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>

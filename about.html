@@ -6,7 +6,7 @@
 <title>About ToolHubs – Free Online Image Tools</title>
 <meta name="description" content="About ToolHubs — free online image tools that run in your browser. Resize, compress, crop and remove backgrounds with no signup and no upload.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0B0E1A">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/about">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About ToolHubs – Free Online Image Tools">
@@ -48,9 +48,9 @@
   <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
-    <a href="/compress-image">Compress</a>
-    <a href="/resize-image">Resize</a>
-    <a href="/crop-image">Crop</a>
+    <a href="/compress-image">Compress image</a>
+    <a href="/resize-image">Resize image</a>
+    <a href="/crop-image">Crop image</a>
     <a href="/remove-background">Remove background</a>
     <a href="/tools">All tools</a>
   </nav>
@@ -76,7 +76,7 @@
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">How the tools work</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Every tool runs on your own device, in your browser, using the Canvas API. When you choose an image, it is read into your browser's memory and edited there — resizing, compression, cropping, filters and watermarks are all plain browser code, with no server involved. The AI background remover is the one exception to the "nothing downloads" rule: on first use it downloads an AI model to your device, so the model can run locally. Your image itself is still not uploaded. The model is cached in your browser, so later uses are faster. The third-party software behind the tools is credited on our <a href="/credits">Credits page</a>.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Privacy first</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Because editing happens on your device, we never see the images you work on, and we have nothing to store, share or lose. There is no account, no image storage and no tracking of what you edit. The site does load Google Tag Manager, a tag manager (not Google Analytics) that loads the tags configured in the container; the site's own code sends no personal data and no image data through it. We do not currently show advertising; if analytics or advertising tags are added in future, our <a href="/privacy-policy">Privacy Policy</a> and <a href="/cookie-policy">Cookie Policy</a> will be updated first to say exactly what changes. Read the full detail in the <a href="/privacy-policy">Privacy Policy</a>.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Because editing happens on your device, we never see the images you work on, and we have nothing to store, share or lose. There is no account, no image storage and no tracking of what you edit. The site does load Google Tag Manager, which runs Google Analytics to count anonymous usage — which pages are visited and which tools are used. The site's own code sends no personal data and no image data through it. We do not currently show advertising; if advertising tags are added in future, our <a href="/privacy-policy">Privacy Policy</a> and <a href="/cookie-policy">Cookie Policy</a> will be updated first to say exactly what changes. Read the <a href="/privacy-policy">full privacy details</a>.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Free, no signup</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">All eleven tools — resize, compress, crop, rotate and flip, filters, watermark, background removal, format conversion, AI enhance, AI eraser and image to text OCR — are free to use, with no account and no limit on the number of images you edit. The editor shows the real output file size before you download, so you can see exactly what you saved. If advertising is ever added to help pay for hosting, it will be disclosed clearly and will never change how the tools themselves work.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Contact</h2>
@@ -96,16 +96,22 @@
     <li><a href="/crop-image" data-t="crop">Crop image</a></li>
     <li><a href="/remove-background" data-t="bg">Remove background</a></li>
     <li><a href="/convert-image-format" data-t="convert">Convert format</a></li>
+    <li><a href="/rotate-flip-image" data-t="rotate">Rotate and flip</a></li>
+    <li><a href="/image-filters" data-t="filters">Image filters</a></li>
+    <li><a href="/add-watermark-to-image" data-t="watermark">Add watermark</a></li>
+    <li><a href="/ai-enhance" data-t="ai-enhance">AI Enhance</a></li>
+    <li><a href="/ai-eraser" data-t="ai-eraser">AI Eraser</a></li>
+    <li><a href="/image-to-text" data-t="image-to-text">Image to Text</a></li>
     <li><a href="/tools">All 11 tools</a></li>
   </ul></div>
   <div class="footer-col"><h2>Company</h2><ul>
-    <li><a href="/guides">Guides</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/contact">Contact</a></li>
+    <li><a href="/guides">Image guides</a></li>
+    <li><a href="/about">About ToolHubs</a></li>
+    <li><a href="/contact">Contact us</a></li>
     <li><a href="/privacy-policy">Privacy Policy</a></li>
-    <li><a href="/terms">Terms</a></li>
+    <li><a href="/terms">Terms of use</a></li>
     <li><a href="/cookie-policy">Cookie Policy</a></li>
-    <li><a href="/disclaimer">Disclaimer</a></li>
+    <li><a href="/disclaimer">ToolHubs disclaimer</a></li>
   </ul></div>
 </div>
 <p class="footer-bottom">© 2026 ToolHubs. Built for fast, private image editing.</p></footer>
@@ -116,7 +122,7 @@
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
+  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. Google Analytics cookies count anonymous tool use. No advertising cookies are set and no personalised ads are shown.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
   <div class="cookie-actions">
     <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
