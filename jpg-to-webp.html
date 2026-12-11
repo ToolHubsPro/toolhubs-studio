@@ -243,6 +243,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   "use strict";
   var CFG = {"kind": "convert", "outMime": "image/webp", "outExt": "webp", "outLabel": "WebP", "quality": 80, "accept": "image/jpeg,image/*", "acceptLabel": "JPG, PNG, WebP", "dlLabel": "Download WebP", "note": "Check the live size preview below before you download \u2014 it shows the real output size for your photo."};
   function $(id) { return document.getElementById(id); }
+  function thEv(ev, tool) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: ev, tool: tool }); }
   var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
     prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
     statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl");
@@ -316,6 +317,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     var b = await blobOf(c, mime, q);
     if (!b) {
       var b2 = await blobOf(c, "image/png");
+      if (!b2) thEv("tool_error", "jpg-to-webp");
       return { blob: b2, mime: "image/png", w: work.width, h: work.height, fallback: true };
     }
     return { blob: b, mime: b.type || mime, w: work.width, h: work.height, fallback: false };
@@ -440,11 +442,13 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       await updateSize();
       var m = "Reached " + fmtSize(found.blob.size) + " — under your " + kb + " KB target (1 KB = 1,000 bytes) at quality " + found.q + ", " + found.w + " × " + found.h + " px" + (scale < 1 ? " — the image was resized because quality alone could not reach " + kb + " KB." : ".");
       if (ts) ts.textContent = m;
+      thEv("tool_success", "jpg-to-webp");
       result = { ok: true, size: found.blob.size, quality: found.q, w: found.w, h: found.h, scale: scale };
     } else {
       await updateSize();
       var s = smallest ? ("smallest possible is " + fmtSize(smallest.blob.size) + " at " + smallest.w + " × " + smallest.h + " px, quality " + smallest.q) : "no output could be made";
       if (ts) ts.textContent = "Could not reach " + kb + " KB — " + s + ". Try a larger target or a smaller image.";
+      thEv("tool_error", "jpg-to-webp");
       result = { ok: false, size: smallest ? smallest.blob.size : null, w: smallest ? smallest.w : null, h: smallest ? smallest.h : null, quality: smallest ? smallest.q : null };
     }
     window.__thTargetResult = result;
@@ -462,6 +466,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     var okType = f.type && f.type.indexOf("image/") === 0;
     var okName = /\.(heic|heif|avif|jpe?g|png|webp|gif|bmp)$/i.test(f.name || "");
     if (!okType && !okName) { setStatus("That file is not an image. Choose a JPG, PNG, WebP, AVIF or GIF file."); return; }
+    thEv("tool_start", "jpg-to-webp");
     setStatus("Loading…");
     try {
       var img = await decode(f);
@@ -474,8 +479,9 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       drawPreview();
       await updateSize();
       if (CFG.kind === "compress" && CFG.targetKB) await runTarget(CFG.targetKB);
-      else if (CFG.kind === "compress") { var ts0 = $("th-target-status"); }
+      else { thEv("tool_success", "jpg-to-webp"); if (CFG.kind === "compress") { var ts0 = $("th-target-status"); } }
     } catch (e) {
+      thEv("tool_error", "jpg-to-webp");
       var heic = /\.(heic|heif)$/i.test(f.name || "") || /heic|heif/i.test(f.type || "");
       if (heic) setStatus("This browser could not open that HEIC file. Safari on iPhone and Mac can decode HEIC; Chrome and Firefox on Windows and Mac generally cannot open HEIC files. Convert it on your iPhone or Mac first (Photos → share as JPG), or choose a JPG, PNG or WebP file here instead.");
       else setStatus("That image could not be opened in this browser. Try a JPG, PNG or WebP file.");
@@ -545,6 +551,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     if (!orig) { setStatus("Upload an image first."); return; }
     var r = await encodeCurrent();
     if (!r || !r.blob) { setStatus("This browser could not make that file. Try Chrome or Edge."); return; }
+    thEv("export_click", "jpg-to-webp");
     var ext = CFG.outExt;
     if (CFG.kind === "pdf") ext = "pdf";
     else if (r.mime === "image/png" && CFG.outMime !== "image/png") ext = "png";

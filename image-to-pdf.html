@@ -260,18 +260,20 @@
   </div>
 </div>
 <script>
-(function(){var $=function(s){return document.querySelector(s)};
+(function(){function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
+var $=function(s){return document.querySelector(s)};
 var cv=document.createElement('canvas'),fname='image';
 function status(t){$('#ipstatus').textContent=t}
 function show(){var c=$('#ipcv');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0)}
 function openFile(f){if(!f||!f.type||f.type.indexOf('image/')!==0){status('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).');return}
+thEv('tool_start','image-to-pdf');
 var img=new Image(),url=URL.createObjectURL(f);
 img.onload=function(){URL.revokeObjectURL(url);
 cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext('2d').drawImage(img,0,0);
 fname=f.name.replace(/\.[^.]+$/,'')||'image';show();
 $('#ipcv').style.display='block';$('#ipcontrols').style.display='flex';
-status('Loaded '+f.name+' ('+cv.width+' \u00d7 '+cv.height+'). Set the quality and press Download PDF.')};
-img.onerror=function(){status('Could not read that image. Try a JPG, PNG or WebP file.')};
+status('Loaded '+f.name+' ('+cv.width+' \u00d7 '+cv.height+'). Set the quality and press Download PDF.');thEv('tool_success','image-to-pdf');};
+img.onerror=function(){status('Could not read that image. Try a JPG, PNG or WebP file.');thEv('tool_error','image-to-pdf');};
 img.src=url}
 function downloadPDF(cv,fname,q){var w=cv.width,h=cv.height,d=cv.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);var enc=new TextEncoder(),parts=[],len=0,off=[0];function add(s){var b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');var ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');var xr=len,x='xref\n0 6\n0000000000 65535 f \n';for(var i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));a.download=fname+'-toolhubs.pdf';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
 var dz=$('#ipdrop');
@@ -282,6 +284,7 @@ dz.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.file
 $('#ipfile').addEventListener('change',function(e){openFile(e.target.files[0])});
 $('#ipq').addEventListener('input',function(){$('#ipqv').textContent=this.value});
 $('#ipdl').addEventListener('click',function(){if(!cv.width){status('Upload an image first.');return}
+thEv('export_click','image-to-pdf');
 downloadPDF(cv,fname,+$('#ipq').value/100)});
 })();
 </script>

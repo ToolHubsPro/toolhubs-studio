@@ -240,6 +240,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   "use strict";
   var GIFENC_URL = "https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js";
   function $(id) { return document.getElementById(id); }
+  function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
   var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
     prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
     statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl"),
@@ -316,7 +317,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   async function updateSize() {
     if (!orig || !work) return;
     setStatus("Encoding GIF…");
-    var r = await encodeCurrent(); if (!r || !r.blob) return;
+    var r = await encodeCurrent(); if (!r || !r.blob) { thEv("tool_error", "webp-to-gif"); return; }
     lastBlob = r.blob; lastMeta = r;
     var pct = Math.round((1 - r.blob.size / orig.size) * 100);
     setStatus("Original: " + fmtSize(orig.size) + " · " + orig.w + " × " + orig.h + " px · " + (orig.type || "image") +
@@ -331,6 +332,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     var okType = f.type && f.type.indexOf("image/") === 0;
     var okName = /\.(heic|heif|avif|jpe?g|png|webp|gif|bmp)$/i.test(f.name || "");
     if (!okType && !okName) { setStatus("That file is not an image. Choose a JPG, PNG, WebP, AVIF or GIF file."); return; }
+    thEv("tool_start", "webp-to-gif");
     setStatus("Loading…");
     try {
       var img = await decode(f);
@@ -342,7 +344,9 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       ctrls.hidden = false; prev.hidden = false; dlBtn.disabled = false;
       drawPreview();
       await updateSize();
+      if (lastBlob) thEv("tool_success", "webp-to-gif");
     } catch (e) {
+      thEv("tool_error", "webp-to-gif");
       var heic = /\.(heic|heif)$/i.test(f.name || "") || /heic|heif/i.test(f.type || "");
       if (heic) setStatus("This browser could not open that HEIC file. Safari on iPhone and Mac can decode HEIC; Chrome and Firefox on Windows and Mac generally cannot open HEIC files. Convert it on your iPhone or Mac first (Photos → share as JPG), or choose a JPG, PNG or WebP file here instead.");
       else setStatus("That image could not be opened in this browser. Try a JPG, PNG or WebP file.");
@@ -363,6 +367,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if (palEl) palEl.addEventListener("change", function () { updateSize(); });
   dlBtn.addEventListener("click", async function () {
     if (!orig) { setStatus("Upload an image first."); return; }
+    thEv("export_click", "webp-to-gif");
     var r = await encodeCurrent();
     if (!r || !r.blob) { setStatus("This browser could not make that file. Try Chrome or Edge."); return; }
     var base = (orig.name || "image").replace(/\.[^.]+$/, "") || "image";

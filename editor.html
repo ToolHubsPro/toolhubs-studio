@@ -121,6 +121,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
 </script>
 </head>
 <body>
@@ -339,7 +340,7 @@ let pre=null;function applyPre(){if(pre){$('#lock').checked=false;$('#w').value=
 function showEd(t){show('ed');setTool(t||tool)}
 function setTool(t){if(t!='watermark')endWm();if(t!='ai-enhance'&&typeof endAe==='function')endAe();if(t!='ai-eraser'&&typeof endEr==='function')endEr();tool=t;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$$('[data-p]:not(button)').forEach(p=>p.classList.toggle('hidden',p.dataset.p!=t));
   sel=null;$('#sel').classList.add('hidden');cv.style.filter='';fIn.forEach(i=>i.value=fDef[i.id]);cv.style.cursor=t=='bg'?'crosshair':'';$('#pk').classList.add('hidden');
-  goPath(t);$('#et').textContent=TOOLS[t];if(t=='crop'&&orig)cropInit();if(t=='compress')stat();if(t=='ai-eraser'&&orig&&typeof erShow==='function')erShow()}
+  goPath(t);$('#et').textContent=TOOLS[t];if(t=='crop'&&orig)cropInit();if(t=='compress')stat();if(t=='ai-eraser'&&orig&&typeof erShow==='function')erShow();if(orig)thEv('tool_start',t)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-t],[data-tab],[data-home]');if(!a)return;
   if(a.dataset.tab)return setTool(a.dataset.tab);
   if(a.dataset.t)return; // real link: navigate to the tool's own page
@@ -358,10 +359,10 @@ function load(f){
   const img=new Image();img.onload=()=>{if($('#ed').classList.contains('hidden'))tool='resize';$('#box').classList.remove('hidden');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cx.drawImage(img,0,0);
     orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);origSize=f.size;fname=f.name.replace(/\.\w+$/,'');hist=[];if(typeof aeClear==='function')aeClear();if(typeof erClear==='function')erClear();
     $('#empty').classList.add('hidden');URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre()};
-  img.onerror=()=>alert('This image could not be read. Try another file.');img.src=URL.createObjectURL(f)}
+  img.onerror=()=>{thEv('tool_error',tool);alert('This image could not be read. Try another file.')};img.src=URL.createObjectURL(f)}
 
 /* ===== CORE EDIT / UNDO ===== */
-function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));hist.push(snap());if(hist.length>10)hist.shift();cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh()}
+function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));hist.push(snap());if(hist.length>10)hist.shift();cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh();if(tool!=='ai-enhance'&&tool!=='compress')thEv('tool_success',tool)}
 function snap(){const c=mk(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);return c}
 function restore(c){cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);refresh()}
 $('#undo').onclick=()=>{if(hist.length){restore(hist.pop());if(typeof aeClear==='function')aeClear();if(typeof erClear==='function')erClear();}};
@@ -420,7 +421,7 @@ function wmDraw(){if(!orig)return;if(!wmBase)wmBase=snap();const w=wmBase.width,
   cx.textAlign=pos=='br'?'right':pos=='bl'?'left':'center';const x=pos=='br'?w-p:pos=='bl'?p:w/2,y=pos=='c'?h/2+s/2:h-p;cx.strokeText(tx,x,y);cx.fillText(tx,x,y);cx.restore()}stat()}
 function endWm(){if(wmBase&&!wmHist)restore(wmBase);wmBase=null;wmHist=false}
 let wmRaf=0;const wmDrawRaf=()=>{if(wmRaf)return;wmRaf=requestAnimationFrame(()=>{wmRaf=0;wmDraw()})};['wt','ws','wo','wp','wc'].forEach(i=>['input','change'].forEach(ev=>$('#'+i).addEventListener(ev,wmDrawRaf)));
-$('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){hist.push(wmBase);wmHist=true}$('#dim').textContent='Watermark saved'};
+$('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){hist.push(wmBase);wmHist=true}$('#dim').textContent='Watermark saved';thEv('tool_success','watermark')};
 
 /* ===== REMOVE BACKGROUND: click to pick a color, then remove ===== */
 let bgPick=null;$('#tol').oninput=e=>$('#tv').textContent=e.target.value;
@@ -440,7 +441,7 @@ $('#doBg').onclick=()=>{if(!orig)return alert('Upload an image first.');
   if($('#bgall').checked){for(let i=0;i<p.length;i+=4)if(p[i+3]&&m(i))p[i+3]=0}
   else{const seen=new Uint8Array(w*h),s=[];if(bgPick&&bgPick.x!=null)s.push(bgPick.y*w+bgPick.x);else{if(sd.x!=null)s.push(sd.y*w+sd.x);for(let x=0;x<w;x++)s.push(x,x+(h-1)*w);for(let y=0;y<h;y++)s.push(y*w,y*w+w-1)}
     while(s.length){const n=s.pop();if(seen[n])continue;seen[n]=1;const i=n*4;if(!ok(i))continue;p[i+3]=0;const x=n%w;if(x>0)s.push(n-1);if(x<w-1)s.push(n+1);if(n>=w)s.push(n-w);if(n<w*(h-1))s.push(n+w)}}
-  let after=0;for(let i=3;i<p.length;i+=4)if(p[i])after++;if(after<before*.01)return $('#bgmsg').textContent='Tolerance is too high, it would erase almost the whole image. Lower it and try again.';hist.push(snap());cx.putImageData(d,0,0);if($('#fmt').value=='image/jpeg')$('#fmt').value='image/png';refresh();bgPick=null;$('#bgsw').style.background='';$('#pk').classList.add('hidden');$('#bgmsg').textContent='Removed. Pick another color to remove more, or press Undo to go back.'};
+  let after=0;for(let i=3;i<p.length;i+=4)if(p[i])after++;if(after<before*.01){thEv('tool_error','bg');return $('#bgmsg').textContent='Tolerance is too high, it would erase almost the whole image. Lower it and try again.';}hist.push(snap());cx.putImageData(d,0,0);if($('#fmt').value=='image/jpeg')$('#fmt').value='image/png';refresh();bgPick=null;$('#bgsw').style.background='';$('#pk').classList.add('hidden');$('#bgmsg').textContent='Removed. Pick another color to remove more, or press Undo to go back.';thEv('tool_success','bg')};
 
 /* ===== AI BACKGROUND REMOVAL (library loads only when clicked; runs in the browser) ===== */
 const RB=[['https://esm.sh/@imgly/background-removal@1.5.5',null],['https://esm.sh/@imgly/background-removal@1.5.5','https://unpkg.com/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.5.5','https://cdn.jsdelivr.net/npm/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.6.0',null]];
@@ -448,8 +449,8 @@ $('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig)retur
   btn.disabled=true;msg.textContent='Loading AI…';const errs=[];let res;const src=await new Promise(r=>cv.toBlob(r,'image/png'));
   for(const[u,pp]of RB){try{const cfg={output:{format:'image/png'},progress:(k,c,t)=>{msg.textContent=(k.startsWith('fetch')?'Downloading AI model ':'Processing ')+Math.round(c/t*100)+'%'}};if(pp)cfg.publicPath=pp;
     res=await(await import(u)).removeBackground(src,cfg);break}catch(e){console.warn('AI source failed',u,pp,e);errs.push(((e&&e.message)||e)+'');msg.textContent='Trying another server…'}}
-  if(res){const bmp=await createImageBitmap(res);hist.push(snap());cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);$('#fmt').value='image/png';refresh();msg.textContent='Done. Export as PNG or WebP to keep transparency.'}
-  else msg.textContent='AI model could not be downloaded ('+errs[0]+'). This usually means a blocked network, firewall, VPN or ad blocker. Try another network, or use color mode below.';
+  if(res){const bmp=await createImageBitmap(res);hist.push(snap());cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);$('#fmt').value='image/png';refresh();msg.textContent='Done. Export as PNG or WebP to keep transparency.';thEv('tool_success','bg')}
+  else{thEv('tool_error','bg');msg.textContent='AI model could not be downloaded ('+errs[0]+'). This usually means a blocked network, firewall, VPN or ad blocker. Try another network, or use color mode below.';}
   btn.disabled=false};
 
 /* ===== EXPORT: real size, download, base64 ===== */
@@ -491,11 +492,11 @@ async function runTargetKB(kb){
     setQ(found.q);
     if(scale<1){ const src=out(); edit(found.w,found.h,c=>{ c.imageSmoothingQuality='high'; c.drawImage(src,0,0,found.w,found.h); }); }
     if(msg) msg.textContent='Reached '+thFmtKB(found.blob.size)+' — under your '+kb+' KB target (1 KB = 1,000 bytes) at quality '+found.q+', '+found.w+' × '+found.h+' px'+(scale<1?' — the image was resized because quality alone could not reach '+kb+' KB.':'.');
-    result={ok:true,size:found.blob.size,quality:found.q,w:found.w,h:found.h,scale:scale};
+    result={ok:true,size:found.blob.size,quality:found.q,w:found.w,h:found.h,scale:scale};thEv('tool_success','compress');
   } else {
     const s=smallest?('smallest possible is '+thFmtKB(smallest.blob.size)+' at '+smallest.w+' × '+smallest.h+' px, quality '+smallest.q):'no output could be made';
     if(msg) msg.textContent='Could not reach '+kb+' KB — '+s+'. Try a larger target or a smaller image.';
-    result={ok:false,size:smallest?smallest.blob.size:null,w:smallest?smallest.w:null,h:smallest?smallest.h:null,quality:smallest?smallest.q:null};
+    result={ok:false,size:smallest?smallest.blob.size:null,w:smallest?smallest.w:null,h:smallest?smallest.h:null,quality:smallest?smallest.q:null};thEv('tool_error','compress');
   }
   window.__thTargetResult=result; return result;
 }
@@ -504,9 +505,9 @@ const doTgt=$('#doTarget'); if(doTgt) doTgt.addEventListener('click',()=>runTarg
 window.__thRunTarget=runTargetKB;
 
 
-function downloadPDF(){const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
+function downloadPDF(){thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
 add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');const ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),download:fname+'-toolhubs.pdf'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-$('#dl').onclick=()=>{if(!orig)return alert('Upload an image first.');const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();const ext={ 'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
+$('#dl').onclick=()=>{if(!orig)return alert('Upload an image first.');const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const ext={ 'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
   out().toBlob(b=>{if(!b){out().toBlob(b2=>{if(!b2)return;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b2),download:`${fname}-toolhubs.png`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);$('#stat').innerHTML='<div class="hint" style="color:#F87171">This browser cannot export '+ext.toUpperCase()+', so the download is a PNG instead. Try Chrome or Edge for '+ext.toUpperCase()+'.</div>'},'image/png');return}const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},f,$('#q').value/100)};
 $$('[data-q]').forEach(b=>b.onclick=()=>{if($('#fmt').value=='image/png')$('#fmt').value='image/webp';setQ(b.dataset.q)});
 resetEd();route();
@@ -557,6 +558,7 @@ function aeEnhance(){
   edit(w,h,function(c){c.drawImage(t,0,0)});
   aeEnhanced=snap();
   st.textContent='Enhanced at '+w+' × '+h+'. Hold \u201cCompare\u201d to see the original, then download.'+note;
+  thEv('tool_success','ai-enhance');
 }
 document.getElementById('ae-strength').addEventListener('input',function(){document.getElementById('ae-strengthv').textContent=this.value});
 document.getElementById('ae-sharp').addEventListener('input',function(){document.getElementById('ae-sharpv').textContent=this.value});
@@ -628,6 +630,7 @@ function erErase(){
   erMask=new Uint8Array(n);erOx.clearRect(0,0,w,h);
   refresh();
   st.textContent='Erased. Brush again and press Erase for more, or Undo if you do not like it.';
+  thEv('tool_success','ai-eraser');
 }
 document.getElementById('er-brush').addEventListener('input',function(){document.getElementById('er-brushv').textContent=this.value});
 document.getElementById('er-run').addEventListener('click',erErase);

@@ -263,6 +263,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   var PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
   var PDFLIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
   function $(id) { return document.getElementById(id); }
+  function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
   var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
     prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
     statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl"),
@@ -348,8 +349,10 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       } else {
         setWarn("");
       }
+      thEv("tool_success", "compress-pdf");
       dlBtn.disabled = false;
     } catch (e) {
+      if (seq === runSeq) thEv("tool_error", "compress-pdf");
       if (seq === runSeq) setStatus("Compression failed — check your connection (the PDF libraries load from a CDN) and try again.");
       busy = false;
     }
@@ -362,6 +365,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       setStatus("That does not look like a PDF file. Please choose a file ending in .pdf.");
       return;
     }
+    thEv("tool_start", "compress-pdf");
     runSeq++; /* interrupts any compress still running */
     var seq = runSeq;
     setStatus("Loading the PDF libraries…");
@@ -380,6 +384,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
         ". Pages are re-rendered as JPEG images and rebuilt into a new PDF — text becomes unselectable.";
       await compress(seq);
     } catch (e) {
+      thEv("tool_error", "compress-pdf");
       if (e && e.name === "PasswordException") {
         setStatus("This PDF is password-protected, and protected PDFs are not supported.");
       } else {
@@ -412,6 +417,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   });
   dlBtn.addEventListener("click", function () {
     if (!lastBlob) return;
+    thEv("export_click", "compress-pdf");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(lastBlob);
     a.download = origName + "-compressed.pdf";

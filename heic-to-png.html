@@ -246,6 +246,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   "use strict";
   var CFG = {"kind": "convert", "outMime": "image/png", "outExt": "png", "outLabel": "PNG", "quality": null, "accept": "image/heic,image/heif,image/*", "acceptLabel": "HEIC, HEIF, JPG, PNG, WebP", "dlLabel": "Download PNG", "note": "First HEIC file downloads a 1.4 MB decoder (heic2any) from jsDelivr \u2014 after that your browser caches it. The HEIC is decoded on your device; nothing is uploaded. A HEIC file with more than one photo converts only the first photo."};
   function $(id) { return document.getElementById(id); }
+  function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
   var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
     prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
     statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl");
@@ -380,7 +381,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   }
   async function updateSize() {
     if (!orig || !work) return;
-    var r = await encodeCurrent(); if (!r || !r.blob) return;
+    var r = await encodeCurrent(); if (!r || !r.blob) { thEv("tool_error", "heic-to-png"); return; }
     lastBlob = r.blob; lastMeta = r;
     var pct = Math.round((1 - r.blob.size / orig.size) * 100);
     setStatus("Original: " + fmtSize(orig.size) + " · " + orig.w + " × " + orig.h + " px · " + (orig.type || "image") +
@@ -504,6 +505,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     var okType = f.type && f.type.indexOf("image/") === 0;
     var okName = /\.(heic|heif|avif|jpe?g|png|webp|gif|bmp)$/i.test(f.name || "");
     if (!okType && !okName) { setStatus("That file is not an image. Choose a JPG, PNG, WebP, AVIF or GIF file."); return; }
+    thEv("tool_start", "heic-to-png");
     setStatus(isHeic(f) ? "Decoding your HEIC file in this browser…" : "Loading…");
     try {
       var img = await decode(f);
@@ -517,7 +519,9 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       await updateSize();
       if (CFG.kind === "compress" && CFG.targetKB) await runTarget(CFG.targetKB);
       else if (CFG.kind === "compress") { var ts0 = $("th-target-status"); }
+      if (lastBlob) thEv("tool_success", "heic-to-png");
     } catch (e) {
+      thEv("tool_error", "heic-to-png");
       if (e && e.message === "decoder-load") setStatus("The HEIC decoder could not be downloaded (it comes from jsDelivr, about 1.4 MB, and is needed only the first time). Check your connection and try again — your file was not uploaded anywhere.");
       else if (isHeic(f)) setStatus("That HEIC file could not be decoded here. Very large files can run out of memory on a phone — try a desktop browser — and 10-bit HEIC files sometimes decode with shifted colours. Or convert it on your iPhone or Mac first (Photos → share as PNG).");
       else setStatus("That image could not be opened in this browser. Try a JPG, PNG or WebP file.");
@@ -585,6 +589,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   });
   dlBtn.addEventListener("click", async function () {
     if (!orig) { setStatus("Upload an image first."); return; }
+    thEv("export_click", "heic-to-png");
     var r = await encodeCurrent();
     if (!r || !r.blob) { setStatus("This browser could not make that file. Try Chrome or Edge."); return; }
     var ext = CFG.outExt;

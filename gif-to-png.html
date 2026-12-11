@@ -247,6 +247,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   "use strict";
   var CFG = {"kind": "convert", "outMime": "image/png", "outExt": "png", "outLabel": "PNG", "quality": null, "accept": "image/gif,image/*", "acceptLabel": "GIF, JPG, PNG, WebP", "dlLabel": "Download PNG", "note": "An animated GIF becomes a single still PNG — the first frame. Transparency is kept, and PNG is lossless, so the still keeps every pixel of that frame.", "largerNote": "The PNG is larger than the GIF — that is normal. A GIF stores at most 256 colours, while PNG stores every pixel of the frame exactly, in full colour."};
   function $(id) { return document.getElementById(id); }
+  function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
   var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
     prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
     statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl");
@@ -342,7 +343,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   }
   async function updateSize() {
     if (!orig || !work) return;
-    var r = await encodeCurrent(); if (!r || !r.blob) return;
+    var r = await encodeCurrent(); if (!r || !r.blob) { thEv("tool_error", "gif-to-png"); return; }
     lastBlob = r.blob; lastMeta = r;
     var pct = Math.round((1 - r.blob.size / orig.size) * 100);
     setStatus("Original: " + fmtSize(orig.size) + " · " + orig.w + " × " + orig.h + " px · " + (orig.type || "image") +
@@ -466,6 +467,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     var okType = f.type && f.type.indexOf("image/") === 0;
     var okName = /\.(heic|heif|avif|jpe?g|png|webp|gif|bmp)$/i.test(f.name || "");
     if (!okType && !okName) { setStatus("That file is not an image. Choose a JPG, PNG, WebP, AVIF or GIF file."); return; }
+    thEv("tool_start", "gif-to-png");
     setStatus("Loading…");
     try {
       var img = await decode(f);
@@ -479,7 +481,9 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       await updateSize();
       if (CFG.kind === "compress" && CFG.targetKB) await runTarget(CFG.targetKB);
       else if (CFG.kind === "compress") { var ts0 = $("th-target-status"); }
+      if (lastBlob) thEv("tool_success", "gif-to-png");
     } catch (e) {
+      thEv("tool_error", "gif-to-png");
       var heic = /\.(heic|heif)$/i.test(f.name || "") || /heic|heif/i.test(f.type || "");
       if (heic) setStatus("This browser could not open that HEIC file. Safari on iPhone and Mac can decode HEIC; Chrome and Firefox on Windows and Mac generally cannot open HEIC files. Convert it on your iPhone or Mac first (Photos → share as JPG), or choose a JPG, PNG or WebP file here instead.");
       else setStatus("That image could not be opened in this browser. Try a JPG, PNG or WebP file.");
@@ -547,6 +551,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   });
   dlBtn.addEventListener("click", async function () {
     if (!orig) { setStatus("Upload an image first."); return; }
+    thEv("export_click", "gif-to-png");
     var r = await encodeCurrent();
     if (!r || !r.blob) { setStatus("This browser could not make that file. Try Chrome or Edge."); return; }
     var ext = CFG.outExt;

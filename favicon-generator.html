@@ -255,6 +255,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   "use strict";
   var SIZES = [16, 32, 48];
   function $(id) { return document.getElementById(id); }
+  function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
   var fileEl = $("th-file"), drop = $("th-drop"), ctrls = $("th-controls"),
     prev = $("th-preview"), cv = $("th-cv"), infoEl = $("th-info"),
     statusEl = $("th-status"), warnEl = $("th-warn"), dlBtn = $("th-dl");
@@ -360,7 +361,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   }
   async function updateSize() {
     if (!orig || !work) return;
-    var r = await encodeICO(); if (!r || !r.blob) return;
+    var r = await encodeICO(); if (!r || !r.blob) { thEv("tool_error", "favicon-generator"); return; }
     lastBlob = r.blob; lastMeta = r;
     setStatus("favicon.ico — " + r.sizes.length + " images inside (16×16, 32×32, 48×48) · " + fmtSize(r.blob.size) +
       " · PNG data " + r.pngBytes.map(function (n) { return fmtSize(n); }).join(" + ") + " · mode: " + (r.mode === "crop" ? "crop to fill" : "fit whole image") + (r.whiteBg ? " · white background" : ""));
@@ -371,6 +372,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
     var okType = f.type && f.type.indexOf("image/") === 0;
     var okName = /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name || "");
     if (!okType && !okName) { setStatus("That file is not an image. Choose a JPG or PNG file."); return; }
+    thEv("tool_start", "favicon-generator");
     setStatus("Loading…");
     try {
       var img = await decode(f);
@@ -382,7 +384,9 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
       ctrls.hidden = false; prev.hidden = false; dlBtn.disabled = false;
       drawPreview();
       await updateSize();
+      if (lastBlob) thEv("tool_success", "favicon-generator");
     } catch (e) {
+      thEv("tool_error", "favicon-generator");
       var heic = /\.(heic|heif)$/i.test(f.name || "") || /heic|heif/i.test(f.type || "");
       if (heic) setStatus("This browser could not open that HEIC file. Safari on iPhone and Mac can decode HEIC; Chrome and Firefox on Windows and Mac generally cannot open HEIC files. Convert it on your iPhone or Mac first (Photos → share as JPG), or choose a JPG or PNG file here instead.");
       else setStatus("That image could not be opened in this browser. Try a JPG or PNG file.");
@@ -407,6 +411,7 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if (wb) wb.addEventListener("change", function () { if (work) { drawPreview(); updateSize(); } });
   dlBtn.addEventListener("click", async function () {
     if (!orig) { setStatus("Upload an image first."); return; }
+    thEv("export_click", "favicon-generator");
     var r = await encodeICO();
     if (!r || !r.blob) { setStatus("This browser could not make that file. Try Chrome or Edge."); return; }
     var a = document.createElement("a");

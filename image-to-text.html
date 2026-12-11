@@ -267,7 +267,8 @@
 </div>
 <script>
 
-(function(){var $=function(s){return document.querySelector(s)};
+(function(){function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
+var $=function(s){return document.querySelector(s)};
 var worker=null,workerLang=null,imgFile=null,fname='image',loading=false;
 function status(t){$('#ocrstatus').textContent=t}
 function setProgress(p){$('#ocrbar').style.width=Math.round(p*100)+'%'}
@@ -287,13 +288,14 @@ logger:function(m){if(m.status==='recognizing text'){setProgress(m.progress);sta
 else if(m.status==='loading tesseract core'||m.status==='initializing tesseract'||m.status==='loading language traineddata'){status('Loading OCR data… ('+m.status+')')}}});
 workerLang=lang;return worker}
 function openFile(f){if(!f||!f.type||f.type.indexOf('image/')!==0){status('Please choose an image file (JPG, PNG, WebP or a screenshot).');return}
+thEv('tool_start','image-to-text');
 imgFile=f;fname=f.name.replace(/\.[^.]+$/,'')||'image';
 var img=new Image(),url=URL.createObjectURL(f);
 img.onload=function(){URL.revokeObjectURL(url);
 var pv=$('#ocrpv');pv.src=url;pv.style.display='block';
 $('#ocrcontrols').style.display='block';var _w=document.getElementById('ocr-work');if(_w)_w.hidden=false;
 status('Loaded '+f.name+'. Pick the language and press Extract text.')};
-img.onerror=function(){status('Could not read that image. Try a JPG, PNG or WebP file.')};
+img.onerror=function(){status('Could not read that image. Try a JPG, PNG or WebP file.');thEv('tool_error','image-to-text');};
 img.src=url}
 async function run(){if(!imgFile){status('Upload an image first.');return}
 if(loading)return;loading=true;
@@ -321,7 +323,8 @@ $('#ocrconf').textContent=text?('Confidence: '+conf+'% — '+(conf>=80?'clear te
 $('#ocrresult').style.display='block';
 status(text?'Done — '+text.length+' characters found. Copy it or download it as a .txt file.':'No text found in this image. Try a clearer photo, or a different language.');
 setProgress(1);
-}catch(e){status('OCR failed: '+(e&&e.message?e.message:'the engine could not load — check your connection and try again.'));setProgress(0)}
+thEv('tool_success','image-to-text');
+}catch(e){status('OCR failed: '+(e&&e.message?e.message:'the engine could not load — check your connection and try again.'));setProgress(0);thEv('tool_error','image-to-text');}
 loading=false;$('#ocrrun').disabled=false}
 var dz=$('#heroDrop');
 dz.addEventListener('click',function(){$('#ocrfile').click()});
@@ -336,6 +339,7 @@ function done(){status('Copied to the clipboard.')}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done()})}
 else{t.select();document.execCommand('copy');done()}});
 $('#ocrdl').addEventListener('click',function(){var t=$('#ocrtext').value;if(!t){status('There is no text to download yet — extract it first.');return}
+thEv('export_click','image-to-text');
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=fname+'-text-toolhubs.txt';a.click();
 setTimeout(function(){URL.revokeObjectURL(a.href)},1000);status('Downloaded as a .txt file.')});
 
