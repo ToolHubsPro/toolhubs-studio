@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/powerpoint-to-pdf",
+      "destination": "/guides/powerpoint-to-pdf",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -213,6 +218,10 @@
       "destination": "/guides/image-optimization-checklist-bloggers-wordpress.html"
     },
     {
+      "source": "/guides/powerpoint-to-pdf",
+      "destination": "/guides/powerpoint-to-pdf.html"
+    },
+    {
       "source": "/guides/product-photo-white-background",
       "destination": "/guides/product-photo-white-background.html"
     },
@@ -315,10 +324,6 @@
     {
       "source": "/png-to-webp",
       "destination": "/png-to-webp.html"
-    },
-    {
-      "source": "/powerpoint-to-pdf",
-      "destination": "/powerpoint-to-pdf.html"
     },
     {
       "source": "/privacy-how-it-works",
