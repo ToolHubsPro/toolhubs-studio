@@ -148,6 +148,10 @@
       "destination": "/about.html"
     },
     {
+      "source": "/add-text-to-image",
+      "destination": "/add-text-to-image.html"
+    },
+    {
       "source": "/add-watermark-to-image",
       "destination": "/add-watermark-to-image--index.html"
     },
@@ -166,6 +170,10 @@
     {
       "source": "/avif-to-png",
       "destination": "/avif-to-png.html"
+    },
+    {
+      "source": "/blur-face",
+      "destination": "/blur-face.html"
     },
     {
       "source": "/blur-image",
@@ -424,6 +432,10 @@
       "destination": "/jpg-to-webp.html"
     },
     {
+      "source": "/merge-pdf",
+      "destination": "/merge-pdf.html"
+    },
+    {
       "source": "/passport-photo",
       "destination": "/passport-photo.html"
     },
@@ -474,6 +486,10 @@
     {
       "source": "/remove-background-transparent-png",
       "destination": "/remove-background-transparent-png.html"
+    },
+    {
+      "source": "/remove-white-background",
+      "destination": "/remove-white-background.html"
     },
     {
       "source": "/resize-image",
@@ -558,6 +574,10 @@
     {
       "source": "/social-media-image-sizes",
       "destination": "/social-media-image-sizes.html"
+    },
+    {
+      "source": "/split-pdf",
+      "destination": "/split-pdf.html"
     },
     {
       "source": "/svg-to-png",

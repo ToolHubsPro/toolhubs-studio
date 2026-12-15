@@ -135,4 +135,9 @@ Home: [ToolHubs](https://toolhubs.pro/): Resize, compress, crop, convert and rem
 - [How Privacy Works on ToolHubs](https://toolhubs.pro/privacy-how-it-works): How ToolHubs keeps your images private: every tool runs in your browser, nothing is uploaded. Check it yourself in the Network tab.
 - [Privacy Policy Free Image Tools](https://toolhubs.pro/privacy-policy): ToolHubs Privacy Policy — your images are processed on your device and never uploaded. Read what data is collected, cookies, ads and your rights.
 - [Terms of Service Free Image Tools](https://toolhubs.pro/terms): ToolHubs Terms of Service — free image tools provided as-is. Read the rules for acceptable use, your image rights, liability and changes to terms.
+- [Remove white background Online Free | ToolHubs](https://toolhubs.pro/remove-white-background): Remove a white or plain background from a logo, signature or product photo and download a transparent PNG, with tolerance, connected and signature modes.
+- [Merge PDF Online Free | ToolHubs](https://toolhubs.pro/merge-pdf): Merge multiple PDFs into one file in your chosen order, entirely in your browser.
+- [Split PDF Online Free | ToolHubs](https://toolhubs.pro/split-pdf): Split a PDF by page ranges, extract pages, or save one file per page, entirely in your browser.
+- [Add text to image Online Free | ToolHubs](https://toolhubs.pro/add-text-to-image): Add captions, titles or labels to a photo with drag positioning, fonts, outline, shadow and background box.
+- [Blur face Online Free | ToolHubs](https://toolhubs.pro/blur-face): Blur, pixelate or black out faces, number plates and private details with manual boxes before sharing.
 - [Sitemap](https://toolhubs.pro/sitemap.xml)
