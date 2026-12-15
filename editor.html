@@ -345,7 +345,7 @@ function show(id){['home','tp','ed'].forEach(p=>$('#'+p).classList.toggle('hidde
 function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}
 function go(fn,l){if(!l)return fn();$('#ldt').textContent=l;$('#ld').classList.remove('hidden');setTimeout(()=>{fn();$('#ld').classList.add('hidden')},500)}
 function resetEd(){orig=null;hist=[];cv.width=cv.height=1;cv.style.filter='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';$('#stat').textContent='Upload an image to see sizes.';file.value=''}
-let pre=null;function applyPre(){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];$('#rm').value='cover';pre=null}}
+let pre=null;function applyPre(){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];var fm=(pre[2]&&['stretch','cover','contain'].indexOf(pre[2])>=0)?pre[2]:'cover';$('#rm').value=fm;document.querySelectorAll('#rmSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.rm===fm)});pre=null}}
 function showEd(t){show('ed');setTool(t||tool)}
 function setTool(t){if(t!='watermark')endWm();if(t!='ai-enhance'&&typeof endAe==='function')endAe();if(t!='ai-eraser'&&typeof endEr==='function')endEr();tool=t;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$$('[data-p]:not(button)').forEach(p=>p.classList.toggle('hidden',p.dataset.p!=t));
   sel=null;$('#sel').classList.add('hidden');cv.style.filter='';fIn.forEach(i=>i.value=fDef[i.id]);cv.style.cursor=t=='bg'?'crosshair':'';$('#pk').classList.add('hidden');
@@ -363,11 +363,15 @@ const file=$('#file');file.onchange=()=>file.files[0]&&load(file.files[0]);
 const dz=$('#drop');dz.onclick=()=>file.click();dz.onkeydown=e=>e.key=='Enter'&&file.click();
 ['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.toggle('on',ev=='dragover');if(ev=='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])}));
 document.addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];f&&load(f)});
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name||'')||/heic|heif/i.test(f.type||'');}
+var HEIC2ANY_URL='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',heic2anyP=null;
+function loadHeic2any(){if(window.heic2any)return Promise.resolve(window.heic2any);if(heic2anyP)return heic2anyP;heic2anyP=new Promise(function(res,rej){var sc=document.createElement('script');sc.src=HEIC2ANY_URL;sc.onload=function(){res(window.heic2any)};sc.onerror=function(){heic2anyP=null;rej(new Error('decoder-load'))};document.head.appendChild(sc)});return heic2anyP;}
 function load(f){
-  if(!f.type.startsWith('image/'))return alert('Please choose an image file (JPG, PNG, WebP, AVIF or GIF).');
+  if(!f.type.startsWith('image/')&&!isHeic(f))return alert('Please choose an image file (JPG, PNG, WebP, AVIF, GIF or HEIC).');
+  if(isHeic(f)){loadHeic2any().then(function(h){return h({blob:f,toType:'image/png'})}).then(function(b){if(Array.isArray(b))b=b[0];try{b=new File([b],(f.name||'image').replace(/\.(heic|heif)$/i,'')+'.png',{type:'image/png'})}catch(e){}load(b)}).catch(function(){thEv('tool_error',tool);alert('This HEIC file could not be decoded. Try converting it on an iPhone or Mac first.')});return;}
   const img=new Image();img.onload=()=>{if($('#ed').classList.contains('hidden'))tool='resize';$('#box').classList.remove('hidden');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cx.drawImage(img,0,0);
-    orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);origSize=f.size;fname=f.name.replace(/\.\w+$/,'');hist=[];if(typeof aeClear==='function')aeClear();if(typeof erClear==='function')erClear();
-    $('#empty').classList.add('hidden');URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre()};
+    orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);origSize=f.size;fname=(f.name||'image').replace(/\.\w+$/,'');hist=[];if(typeof aeClear==='function')aeClear();if(typeof erClear==='function')erClear();
+    $('#empty').classList.add('hidden');URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre();if(window.__thApplyHandoff)window.__thApplyHandoff()};
   img.onerror=()=>{thEv('tool_error',tool);alert('This image could not be read. Try another file.')};img.src=URL.createObjectURL(f)}
 
 /* ===== CORE EDIT / UNDO ===== */
@@ -684,6 +688,23 @@ document.getElementById('er-clear').addEventListener('click',function(){
   if(AI_TOOLS[tool]){ location.replace(AI_TOOLS[tool]); return; }
   try{ showEd(tool); }catch(e){ try{ setTool(tool); }catch(e2){} }
   try{ var tg=new URLSearchParams(location.search).get('target'); if(tool==='compress'&&tg&&+tg>0){ var ti=document.getElementById('tgt'); if(ti) ti.value=Math.round(+tg); } }catch(e){}
+  /* --- Landing-page handoff extras: crop ratio, blur, target auto-run. --- */
+  window.__thApplyHandoff=function(){
+    try{
+      if(tool==='compress'){
+        var tg2=new URLSearchParams(location.search).get('target');
+        if(tg2&&+tg2>0&&typeof runTargetKB==='function'&&!window.__thTargetRan){ window.__thTargetRan=true; setTimeout(function(){ runTargetKB(Math.round(+tg2)); },60); }
+      }
+      if(tool==='crop'){
+        var rg=new URLSearchParams(location.search).get('ratio');
+        if(rg&&+rg>0){ var rb=document.querySelector('[data-r="'+(+rg)+'"]'); if(rb) rb.click(); }
+      }
+      if(tool==='filters'){
+        var bl=new URLSearchParams(location.search).get('blur');
+        if(bl&&+bl>=0&&+bl<=10){ var fb=document.getElementById('f-bl'); if(fb){ fb.value=+bl; fb.dispatchEvent(new Event('input',{bubbles:true})); setTimeout(function(){ var d=document.getElementById('doFilter'); if(d) d.click(); },120); } }
+      }
+    }catch(e){}
+  };
   /* --- Social-size preset (stored by the homepage table). --- */
   var preset=null;
   try{
@@ -691,7 +712,7 @@ document.getElementById('er-clear').addEventListener('click',function(){
     if(praw){
       sessionStorage.removeItem('toolhubs-preset');
       var pa=JSON.parse(praw);
-      if(pa&&pa.length===2&&+pa[0]>0&&+pa[1]>0) preset=[+pa[0],+pa[1]];
+      if(pa&&pa.length>=2&&+pa[0]>0&&+pa[1]>0){ preset=[+pa[0],+pa[1]]; if(pa[2]) preset.push(pa[2]); }
     }
   }catch(e){}
   function applyPreset(){
@@ -730,7 +751,7 @@ document.getElementById('er-clear').addEventListener('click',function(){
       var req=indexedDB.open('toolhubs',1);
       req.onsuccess=function(){ try{ var db=req.result; var tx=db.transaction('uploads','readwrite'); tx.objectStore('uploads').delete('toolhubs-upload'); tx.oncomplete=function(){ try{db.close();}catch(e){} }; }catch(e){} };
     }catch(e){}
-    if(rec.preset&&rec.preset.length===2) preset=rec.preset;
+    if(rec.preset&&rec.preset.length>=2) preset=rec.preset;
     if(validTool(rec.tool)) tool=rec.tool;
     var blob=rec.blob||null;
     var finish=function(b){

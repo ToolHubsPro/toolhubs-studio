@@ -76,6 +76,61 @@
       "permanent": true
     },
     {
+      "source": "/tools/jpg-to-jpeg",
+      "destination": "/jpg-to-jpeg",
+      "permanent": true
+    },
+    {
+      "source": "/tools/passport-photo",
+      "destination": "/passport-photo",
+      "permanent": true
+    },
+    {
+      "source": "/tools/remove-bg",
+      "destination": "/remove-background",
+      "permanent": true
+    },
+    {
+      "source": "/tools/png-to-webp",
+      "destination": "/png-to-webp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/whatsapp-dp",
+      "destination": "/resize-image-for-whatsapp-dp",
+      "permanent": true
+    },
+    {
+      "source": "/tools/crop-image",
+      "destination": "/crop-image",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-compressor",
+      "destination": "/compress-image",
+      "permanent": true
+    },
+    {
+      "source": "/tools/resize-image",
+      "destination": "/resize-image",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ai-eraser",
+      "destination": "/ai-eraser",
+      "permanent": true
+    },
+    {
+      "source": "/guides/make-passport-photo-online",
+      "destination": "/passport-photo",
+      "permanent": true
+    },
+    {
+      "source": "/guides/convert-jpg-to-jpeg",
+      "destination": "/jpg-to-jpeg",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
