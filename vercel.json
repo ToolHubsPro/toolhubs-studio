@@ -172,6 +172,10 @@
       "destination": "/blur-image.html"
     },
     {
+      "source": "/bmp-to-jpg",
+      "destination": "/bmp-to-jpg.html"
+    },
+    {
       "source": "/compress-image",
       "destination": "/compress-image--index.html"
     },
@@ -182,6 +186,10 @@
     {
       "source": "/compress-image-to-10kb",
       "destination": "/compress-image-to-10kb.html"
+    },
+    {
+      "source": "/compress-image-to-150kb",
+      "destination": "/compress-image-to-150kb.html"
     },
     {
       "source": "/compress-image-to-1mb",
@@ -202,6 +210,10 @@
     {
       "source": "/compress-image-to-300kb",
       "destination": "/compress-image-to-300kb.html"
+    },
+    {
+      "source": "/compress-image-to-30kb",
+      "destination": "/compress-image-to-30kb.html"
     },
     {
       "source": "/compress-image-to-500kb",
@@ -270,6 +282,10 @@
     {
       "source": "/favicon-generator",
       "destination": "/favicon-generator.html"
+    },
+    {
+      "source": "/gif-to-jpg",
+      "destination": "/gif-to-jpg.html"
     },
     {
       "source": "/gif-to-png",
@@ -496,6 +512,10 @@
       "destination": "/resize-image-for-youtube-thumbnail.html"
     },
     {
+      "source": "/resize-image-in-cm",
+      "destination": "/resize-image-in-cm.html"
+    },
+    {
       "source": "/resize-image-to-1080x1080",
       "destination": "/resize-image-to-1080x1080.html"
     },
@@ -538,6 +558,10 @@
     {
       "source": "/social-media-image-sizes",
       "destination": "/social-media-image-sizes.html"
+    },
+    {
+      "source": "/svg-to-png",
+      "destination": "/svg-to-png.html"
     },
     {
       "source": "/terms",
