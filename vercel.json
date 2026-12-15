@@ -71,6 +71,11 @@
       "permanent": true
     },
     {
+      "source": "/resize-photo-for-passport",
+      "destination": "/passport-photo",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -124,12 +129,28 @@
       "destination": "/compress-image-to-10kb.html"
     },
     {
+      "source": "/compress-image-to-1mb",
+      "destination": "/compress-image-to-1mb.html"
+    },
+    {
       "source": "/compress-image-to-200kb",
       "destination": "/compress-image-to-200kb.html"
     },
     {
       "source": "/compress-image-to-20kb",
       "destination": "/compress-image-to-20kb.html"
+    },
+    {
+      "source": "/compress-image-to-2mb",
+      "destination": "/compress-image-to-2mb.html"
+    },
+    {
+      "source": "/compress-image-to-300kb",
+      "destination": "/compress-image-to-300kb.html"
+    },
+    {
+      "source": "/compress-image-to-500kb",
+      "destination": "/compress-image-to-500kb.html"
     },
     {
       "source": "/compress-image-to-50kb",
@@ -246,6 +267,10 @@
     {
       "source": "/guides/image-optimization-checklist-bloggers-wordpress",
       "destination": "/guides/image-optimization-checklist-bloggers-wordpress.html"
+    },
+    {
+      "source": "/guides/passport-photo-size-chart",
+      "destination": "/guides/passport-photo-size-chart.html"
     },
     {
       "source": "/guides/powerpoint-to-pdf",
@@ -422,6 +447,30 @@
     {
       "source": "/resize-photo-for-form",
       "destination": "/resize-photo-for-form.html"
+    },
+    {
+      "source": "/resize-photo-for-fpsc",
+      "destination": "/resize-photo-for-fpsc.html"
+    },
+    {
+      "source": "/resize-photo-for-ibps-sbi",
+      "destination": "/resize-photo-for-ibps-sbi.html"
+    },
+    {
+      "source": "/resize-photo-for-nadra",
+      "destination": "/resize-photo-for-nadra.html"
+    },
+    {
+      "source": "/resize-photo-for-ppsc",
+      "destination": "/resize-photo-for-ppsc.html"
+    },
+    {
+      "source": "/resize-photo-for-ssc",
+      "destination": "/resize-photo-for-ssc.html"
+    },
+    {
+      "source": "/resize-photo-for-upsc",
+      "destination": "/resize-photo-for-upsc.html"
     },
     {
       "source": "/resize-signature",

@@ -5,7 +5,7 @@
 > on your device and are not uploaded to a server. See the privacy proof page
 > for how this works: https://toolhubs.pro/privacy-how-it-works
 >
-> Last updated: 2026-12-11. Contact: hello@toolhubs.pro. Source code: https://github.com/ToolHubsPro/toolhubs-studio
+> Last updated: 2026-12-15. Contact: hello@toolhubs.pro. Source code: https://github.com/ToolHubsPro/toolhubs-studio
 
 Home: [ToolHubs](https://toolhubs.pro/): Resize, compress, crop, convert and remove backgrounds free in your browser. 11 tools, no upload, no signup, no watermark. Upload a photo and start now.
 
@@ -34,11 +34,15 @@ Home: [ToolHubs](https://toolhubs.pro/): Resize, compress, crop, convert and rem
 - [AVIF to JPG Converter Online Free](https://toolhubs.pro/avif-to-jpg): Convert AVIF to JPG online free — AVIF upload is supported. Turn tiny AVIF files into JPGs any app can open, in your browser, no signup. Free and private.
 - [AVIF to PNG Converter Online Free](https://toolhubs.pro/avif-to-png): Convert AVIF to PNG free in your browser, no upload or signup. PNG opens everywhere and keeps transparency — but the file is usually larger than the AVIF.
 - [Blur an Image Online Free](https://toolhubs.pro/blur-image): Blur a photo in your browser: soften backgrounds, hide details in screenshots, or add an artistic blur. Live preview, strength slider, free, no upload.
+- [Compress Image to 1 MB Online Free](https://toolhubs.pro/compress-image-to-1mb): Compress an image to 1 MB free — a phone photo that fits the 1 MB upload and attachment limits. No upload, no signup, no watermark.
 - [Compress Image to 10 KB Online Free](https://toolhubs.pro/compress-image-to-10kb): Shrink a photo to under 10 KB in your browser. The tool finds the best quality that fits — but expect soft, blocky results. Free, no upload, no signup.
 - [Compress Image to 100 KB Online Free](https://toolhubs.pro/compress-image-to-100kb): Shrink a photo to under 100 KB in your browser — the tool finds the best quality that fits. Download as WebP or JPEG, free, no upload, no signup.
+- [Compress Image to 2 MB Online Free](https://toolhubs.pro/compress-image-to-2mb): Compress an image to 2 MB free — near-original quality for uploads that accept larger files. No upload, no signup, no watermark.
 - [Compress Image to 20 KB Online Free](https://toolhubs.pro/compress-image-to-20kb): Shrink a photo to under 20 KB in your browser. Type 20 KB and the tool finds the best quality that fits. Download a WebP or JPEG — free, no upload, no signup.
 - [Compress Image to 200 KB Online Free](https://toolhubs.pro/compress-image-to-200kb): Shrink a photo to under 200 KB in your browser — the tool finds the best quality that fits. Download as WebP or JPEG, free, no upload, no signup.
+- [Compress Image to 300 KB Online Free](https://toolhubs.pro/compress-image-to-300kb): Compress an image to 300 KB free — a photo that fits form uploads, profiles and email. No upload, no signup, no watermark.
 - [Compress Image to 50 KB Online Free](https://toolhubs.pro/compress-image-to-50kb): Compress a photo to under 50 KB in your browser: set the target and the tool finds the highest quality that fits. Free, no upload, no signup.
+- [Compress Image to 500 KB Online Free](https://toolhubs.pro/compress-image-to-500kb): Compress an image to 500 KB free — sharp enough to share, small enough to send anywhere. No upload, no signup, no watermark.
 - [Compress JPEG Online Free — Smaller JPG Files](https://toolhubs.pro/compress-jpeg): Shrink a JPEG photo in your browser — pick a quality, see the live size, and download a smaller JPG. Free, private, no upload or signup.
 - [Compress PDF Online Free](https://toolhubs.pro/compress-pdf): Shrink a PDF in your browser — photo and scanned PDFs get much smaller. Free, no upload, no signup. Pages become images, so text-only PDFs may not shrink.
 - [Compress PNG Online Free — Smaller PNG Files](https://toolhubs.pro/compress-png): Shrink a PNG in your browser — resize it to fewer pixels and download a smaller PNG with transparency kept. Honest limits: photos stay big. Free, no upload.
@@ -73,7 +77,13 @@ Home: [ToolHubs](https://toolhubs.pro/): Resize, compress, crop, convert and rem
 - [Resize Image for X Header Online Free](https://toolhubs.pro/resize-image-for-x-header): Resize an image for an X header online free: 1500x500 px, the 3:1 banner X recommends for profiles. No upload, no signup, in your browser.
 - [Resize Image for YouTube Thumbnail Online Free](https://toolhubs.pro/resize-image-for-youtube-thumbnail): Resize images for YouTube thumbnails online free: exact 1280x720 pixels, under 2 MB, sharp and ready to upload. No upload, no signup. Free, fast and private.
 - [Resize Image to 1080x1080 Online Free](https://toolhubs.pro/resize-image-to-1080x1080): Resize any image to 1080x1080 pixels online free. Make exact square images for profiles, listings and posts. No upload, no signup, no watermark.
+- [Resize Photo & Signature for SSC Exams Free](https://toolhubs.pro/resize-photo-for-ssc): Resize a photo and signature for SSC exams — photo 3.5×4.5 cm, 20–50 KB; signature 10–20 KB. Free, no upload, no signup.
+- [Resize Photo & Signature for UPSC Free](https://toolhubs.pro/resize-photo-for-upsc): Resize a photo and signature for UPSC — photo 20–200 KB with live capture; triple signature 20–100 KB. Free, no upload, no signup.
+- [Resize Photo for FPSC Jobs Free](https://toolhubs.pro/resize-photo-for-fpsc): Resize a photo for FPSC Pakistan applications — JPG under 30 KB, passport-size, no pixel size set. Free, no upload, no signup.
+- [Resize Photo for IBPS & SBI Exams Free](https://toolhubs.pro/resize-photo-for-ibps-sbi): Resize a photo and signature for IBPS and SBI bank exams — photo 200×230 px, 20–50 KB; signature 140×60 px, 10–20 KB. Free, no upload, no signup.
+- [Resize Photo for NADRA Pak-ID Free](https://toolhubs.pro/resize-photo-for-nadra): Resize a photo for NADRA Pak-ID — at least 350×467 px, white background, colour. No file-size limit published. Free, no upload, no signup.
 - [Resize Photo for Online Form Free](https://toolhubs.pro/resize-photo-for-form): Resize a photo for online forms — 200×230 px for IBPS/SBI bank exams, 350×467 px for Pakistan passport and NADRA. Free, no upload, no signup.
+- [Resize Photo for PPSC Jobs Free](https://toolhubs.pro/resize-photo-for-ppsc): Resize a photo for PPSC Punjab applications — JPG under 25 KB, at least 3.5×4.5 cm, white background. Free, no upload, no signup.
 - [Resize Signature Online Free](https://toolhubs.pro/resize-signature): Resize a signature to 140×60 px for IBPS, SBI and other online forms — JPG, 10–20 KB. Free in your browser, no upload, no signup.
 - [Social Media Image Sizes 2026 — Quick Reference](https://toolhubs.pro/social-media-image-sizes): Every social media image size in one place — Instagram, YouTube, Facebook, X, LinkedIn, Pinterest, WhatsApp — checked against each platform's guidance.
 - [ToolHubs: Free Online Image Tools — No Upload, No Signup](https://toolhubs.pro/): Resize, compress, crop, convert and remove backgrounds free in your browser. 11 tools, no upload, no signup, no watermark. Upload a photo and start now.
@@ -99,6 +109,7 @@ Home: [ToolHubs](https://toolhubs.pro/): Resize, compress, crop, convert and rem
 - [Image Compression, Core Web Vitals and SEO](https://toolhubs.pro/guides/image-compression-seo-core-web-vitals): How does image compression improve Core Web Vitals and SEO? Learn how smaller images speed up LCP, reduce layout shift, and help your rankings.
 - [Image Guides and Tips](https://toolhubs.pro/guides): Free image guides from ToolHubs: compress, resize, crop, remove backgrounds, convert formats, watermark photos, and optimize images for the web.
 - [Image Optimization Checklist for Bloggers](https://toolhubs.pro/guides/image-optimization-checklist-bloggers-wordpress): A practical image optimization checklist for bloggers and WordPress users: sizing, formats, compression, alt text, and lazy loading — step by step.
+- [Passport Photo Size Chart by Country](https://toolhubs.pro/guides/passport-photo-size-chart): Passport photo sizes by country — print and digital dimensions, DPI, head size and background rules, checked against official sources on 11 December 2026.
 - [Product Photo Background Rules for Marketplaces](https://toolhubs.pro/guides/product-photo-white-background): Product photos for Amazon, Etsy and Daraz: background rules, shooting tips, and how to get a clean white background for professional listings.
 - [Reduce Image Size to 100 KB, 50 KB or 20 KB](https://toolhubs.pro/guides/reduce-image-size-to-100kb): Need to reduce image size to 100 KB, 50 KB or 20 KB? Follow this step-by-step guide to hit any file-size target without ruining your photo quality.
 - [Resize a Photo for Passport or Visa Photos](https://toolhubs.pro/guides/resize-photo-for-passport): How to resize a photo for a passport or visa application: size rules, framing, background, and a step-by-step workflow that keeps your photo accepted.
