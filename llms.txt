@@ -140,4 +140,11 @@ Home: [ToolHubs](https://toolhubs.pro/): Resize, compress, crop, convert and rem
 - [Split PDF Online Free | ToolHubs](https://toolhubs.pro/split-pdf): Split a PDF by page ranges, extract pages, or save one file per page, entirely in your browser.
 - [Add text to image Online Free | ToolHubs](https://toolhubs.pro/add-text-to-image): Add captions, titles or labels to a photo with drag positioning, fonts, outline, shadow and background box.
 - [Blur face Online Free | ToolHubs](https://toolhubs.pro/blur-face): Blur, pixelate or black out faces, number plates and private details with manual boxes before sharing.
+- [Remove EXIF Data From Photo Online Free | ToolHubs](https://toolhubs.pro/remove-exif-data): See and remove GPS, camera and date metadata from JPG, PNG and WebP photos, losslessly in your browser.
+- [PNG to ICO Converter Online Free | ToolHubs](https://toolhubs.pro/png-to-ico): Convert a PNG to a real multi-layer ICO file, 16 to 256 px, for Windows shortcuts, apps and favicons.
+- [TIFF to JPG Converter Online Free | ToolHubs](https://toolhubs.pro/tiff-to-jpg): Convert TIFF scans and faxes to JPG, one JPG per page, decoded in your browser.
+- [Pixelate Image Online Free | ToolHubs](https://toolhubs.pro/pixelate-image): Pixelate a whole image into mosaic blocks or drag a box over one area to censor it.
+- [QR Code Generator Online Free | ToolHubs](https://toolhubs.pro/qr-code-generator): Create a static QR code for a URL or text with PNG and SVG download. No tracking, no expiry.
+- [How to Make an Image Background Transparent | ToolHubs](https://toolhubs.pro/guides/make-background-transparent): AI cutout for photos, colour-key for logos and signatures, opacity for overlays — pick the right method.
+- [JPG vs JPEG: What Is the Difference? | ToolHubs](https://toolhubs.pro/guides/jpg-vs-jpeg): JPG and JPEG are the same format with two extensions; when forms reject one and whether to convert or rename.
 - [Sitemap](https://toolhubs.pro/sitemap.xml)

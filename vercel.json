@@ -348,6 +348,14 @@
       "destination": "/guides/image-optimization-checklist-bloggers-wordpress.html"
     },
     {
+      "source": "/guides/jpg-vs-jpeg",
+      "destination": "/guides/jpg-vs-jpeg.html"
+    },
+    {
+      "source": "/guides/make-background-transparent",
+      "destination": "/guides/make-background-transparent.html"
+    },
+    {
       "source": "/guides/passport-photo-size-chart",
       "destination": "/guides/passport-photo-size-chart.html"
     },
@@ -456,6 +464,14 @@
       "destination": "/pdf-tools.html"
     },
     {
+      "source": "/pixelate-image",
+      "destination": "/pixelate-image.html"
+    },
+    {
+      "source": "/png-to-ico",
+      "destination": "/png-to-ico.html"
+    },
+    {
       "source": "/png-to-jpg",
       "destination": "/png-to-jpg.html"
     },
@@ -472,6 +488,10 @@
       "destination": "/privacy-policy.html"
     },
     {
+      "source": "/qr-code-generator",
+      "destination": "/qr-code-generator.html"
+    },
+    {
       "source": "/remove-background",
       "destination": "/remove-background--index.html"
     },
@@ -486,6 +506,10 @@
     {
       "source": "/remove-background-transparent-png",
       "destination": "/remove-background-transparent-png.html"
+    },
+    {
+      "source": "/remove-exif-data",
+      "destination": "/remove-exif-data.html"
     },
     {
       "source": "/remove-white-background",
@@ -586,6 +610,10 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/tiff-to-jpg",
+      "destination": "/tiff-to-jpg.html"
     },
     {
       "source": "/tools",
