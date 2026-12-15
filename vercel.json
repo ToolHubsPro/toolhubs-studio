@@ -1,6 +1,31 @@
 {
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/editor.html",
+      "destination": "/editor",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/index.html",
+      "destination": "/guides",
+      "statusCode": 301
+    },
+    {
+      "source": "/compress-image/",
+      "destination": "/compress-image",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/powerpoint-to-pdf/",
+      "destination": "/guides/powerpoint-to-pdf",
+      "statusCode": 301
+    },
+    {
       "source": "/guides/",
       "destination": "/guides",
       "permanent": true

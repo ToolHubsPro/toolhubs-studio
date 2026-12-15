@@ -18,6 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ToolHubs – Free Online Image Tools">
 <meta name="twitter:image" content="https://toolhubs.pro/og-image.png">
+<meta name="twitter:title" content="Credits &amp; Licences | ToolHubs">
+<meta name="twitter:description" content="The open-source software behind ToolHubs, its versions and licences — including the background-removal library, the AI model, and the typeface.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -45,13 +47,14 @@
 <body>
 <a href="#main" class="skip">Skip to main content</a>
 <header class="site-header"><div class="w">
-  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
     <a href="/compress-image">Compress image</a>
     <a href="/resize-image">Resize image</a>
     <a href="/crop-image">Crop image</a>
     <a href="/remove-background">Remove background</a>
+    <a href="/pdf-tools">PDF tools</a>
     <a href="/tools">All tools</a>
   </nav>
   <a class="nav-cta" href="/" style="display:inline-flex;align-items:center">Open editor</a>
@@ -63,7 +66,7 @@
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Credits &amp; Licences</span></nav>
       <h1 class="rf-h1">Credits &amp; Licences</h1>
-      <p class="hero-sub">ToolHubs is built on open-source software. This page names every third-party component the site loads, its version, and its licence — including one licence that needs your attention.</p>
+      <p class="hero-sub">ToolHubs is built on <strong>open-source software</strong>. This page names every third-party component the site loads, its version, and its licence — including one licence that needs your attention.</p>
     </div>
   </div>
 </section>
@@ -71,7 +74,7 @@
 <p style="margin:0;color:#5B6270;font-size:14px">Last updated: 9 December 2026.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">What the site loads</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Everything else on ToolHubs — resizing, compression, cropping, filters, watermarks and format conversion — is hand-written code that uses the browser's built-in Canvas API. No JavaScript framework is used. Besides the background-removal library and the typeface below, the site lazily loads the document-converter libraries in the table when you use those tools — never on page load.</p>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;color:#5B6270;margin:0 0 14px">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;color:#5B6270;margin:0 0 14px"><caption style="text-align:left;padding:0 0 12px;font-size:14px;color:#5B6270">Third-party components, versions and licences</caption>
 <tr><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">Component</th><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">Version</th><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">Licence</th><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">What it does</th></tr>
 <tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top"><a href="https://github.com/imgly/background-removal-js">@imgly/background-removal</a> by IMG.LY GmbH</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">1.5.5 (primary); 1.6.0 (fallback)</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top"><b>GNU Affero General Public License v3 (AGPL-3.0)</b> — see the warning below</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Runs the AI background remover in your browser. Loaded lazily from esm.sh only when you click the AI button — never on page load.</td></tr>
 <tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top"><a href="https://github.com/imgly/background-removal-js">@imgly/background-removal-data</a> by IMG.LY GmbH</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">1.5.5</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Not verified from package metadata (see note below)</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">The AI model and WebAssembly runtime files, downloaded on first use of the AI background remover from IMG.LY's asset host, or from unpkg / jsDelivr as fallbacks.</td></tr>
@@ -87,10 +90,10 @@
 <tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Sample photos on the homepage — mountain lake at sunset, St. Mary Lake, Glacier National Park (photo via <a href="https://mountainfieldguide.com">mountainfieldguide.com</a>); red apple studio photo (free photo via <a href="https://www.vecteezy.com">Vecteezy</a>). Both are real photographs, resized and re-encoded by ToolHubs; the apple cutout was made from the Vecteezy photo. More sample photos across the site — city skyline, portrait, oranges, food, architecture, beach, dog, forest, mountains, flowers and desert — are real photographs from <a href="https://unsplash.com">Unsplash</a> (free licence), resized and re-encoded by ToolHubs; the oranges cutout was made from the Unsplash oranges photo.</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Homepage examples</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Used as illustrative samples with source links here.</td></tr><tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Editor background image — abstract blue-purple waves (<a href="https://www.imaginaformacion.com/">imaginaformacion.com</a>)</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">—</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Decorative background image, used at low opacity behind the editor empty state</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">The faint waves backdrop shown before you upload an image.</td></tr>
 </table></div>
 
-<h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" style="vertical-align:-4px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Important: the background-removal library is AGPL-3.0</h2>
+<h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Important: the background-removal library is AGPL-3.0</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">The <code>@imgly/background-removal</code> library is <b>not</b> MIT-licensed. Its published package metadata says "SEE LICENSE IN LICENSE.md", and the upstream project states the software is free for use under the <b>GNU Affero General Public License v3 (AGPL-3.0)</b>. The full licence text is in the project's <a href="https://github.com/imgly/background-removal-js">LICENSE.md</a>. IMG.LY offers other licensing options for projects that cannot use the AGPL — contact <a href="mailto:support@img.ly">support@img.ly</a>.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Why this matters: the AGPL is a copyleft licence, and its Section 13 requires anyone who runs the software over a network to offer users the complete corresponding source code. ToolHubs ships this library to visitors' browsers, and the site's corresponding source code is published at <a href="https://github.com/ToolHubsPro/toolhubs-studio">github.com/ToolHubsPro/toolhubs-studio</a>. This page does not claim that this alone clears every commercial-use question — IMG.LY also offers other licensing options for projects that cannot use the AGPL — but the source is offered openly here so that nobody mistakes the library for permissively licensed software. This page is attribution, not legal advice.</p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">The model itself is a different matter: the ISNet / DIS model is Apache-2.0 and the ONNX export is MIT, so the licence question is about the wrapper library, not the model weights.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">The model itself is a different matter: the ISNet / DIS model is <strong>Apache-2.0</strong> and the ONNX export is <strong>MIT</strong>, so the licence question is about the wrapper library, not the model weights.</p>
 
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">ToolHubs source code</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">The complete corresponding source code for this site is published at <a href="https://github.com/ToolHubsPro/toolhubs-studio">github.com/ToolHubsPro/toolhubs-studio</a>.</p>
@@ -105,7 +108,7 @@
 </main>
 <footer class="site-footer"><div class="footer-grid">
   <div class="footer-brand">
-    <a class="logo" href="/" data-home><img src="/logo.png" alt="ToolHubs" width="200" height="49"></a>
+    <a class="logo" href="/" data-home><img src="/logo.png" loading="lazy" alt="ToolHubs logo" width="200" height="49"></a>
     <p>Free, private online image tools. Resize, compress, crop, convert and remove backgrounds without uploading a file.</p>
     <p><a class="footer-mail" href="mailto:hello@toolhubs.pro">hello@toolhubs.pro</a></p>
   </div>
