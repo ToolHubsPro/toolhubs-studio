@@ -767,3 +767,11 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-sec .sec-head h2.social-heading{font-size:7.9cqw;line-height:1.1}
 @media(max-width:1030px){.social-wrap{grid-template-columns:1fr}.social-sec .sec-head h2.social-heading{font-size:7.4cqw}}
 @media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:7.6cqw;line-height:1.14}}
+
+/* Social heading fits within table width; cards image size unchanged.
+   sec-head is capped at the 660px table width and is the cqw container,
+   so 8.35cqw makes line 1 end inside that width at every viewport. */
+.social-sec .sec-head{max-width:660px;container-type:inline-size}
+.social-sec .sec-head h2.social-heading{font-size:8.35cqw;line-height:1.1;width:100%}
+@media(max-width:1030px){.social-sec .sec-head h2.social-heading{font-size:8.35cqw}}
+@media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:8.35cqw;line-height:1.14}}
