@@ -342,7 +342,7 @@ function show(id){['home','tp','ed'].forEach(p=>$('#'+p).classList.toggle('hidde
 function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}
 function go(fn,l){if(!l)return fn();$('#ldt').textContent=l;$('#ld').classList.remove('hidden');setTimeout(()=>{fn();$('#ld').classList.add('hidden')},500)}
 function resetEd(){orig=null;hist=[];cv.width=cv.height=1;cv.style.filter='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';$('#stat').textContent='Upload an image to see sizes.';file.value=''}
-let pre=null;function applyPre(){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];var fm=(pre[2]&&['stretch','cover','contain'].indexOf(pre[2])>=0)?pre[2]:'cover';$('#rm').value=fm;document.querySelectorAll('#rmSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.rm===fm)});pre=null}}
+let pre=null;function applyPre(keep){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];var fm=(pre[2]&&['stretch','cover','contain'].indexOf(pre[2])>=0)?pre[2]:'cover';$('#rm').value=fm;document.querySelectorAll('#rmSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.rm===fm)});if(!keep)pre=null}}
 function showEd(t){show('ed');setTool(t||tool)}
 function setTool(t){if(t!='watermark')endWm();if(t!='ai-enhance'&&typeof endAe==='function')endAe();if(t!='ai-eraser'&&typeof endEr==='function')endEr();tool=t;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$$('[data-p]:not(button)').forEach(p=>p.classList.toggle('hidden',p.dataset.p!=t));
   sel=null;$('#sel').classList.add('hidden');cv.style.filter='';fIn.forEach(i=>i.value=fDef[i.id]);cv.style.cursor=t=='bg'?'crosshair':'';$('#pk').classList.add('hidden');
@@ -726,7 +726,9 @@ document.getElementById('er-clear').addEventListener('click',function(){
     if(!preset) return;
     try{
       pre=preset; preset=null;
-      if(typeof orig!=='undefined'&&orig){ setTool('resize'); applyPre(); }
+      /* Select the exact size immediately, even before upload; keep the
+         preset so load() re-applies it after refresh() sets image dims. */
+      setTool('resize'); applyPre(!(typeof orig!=='undefined'&&orig));
     }catch(e){}
   }
   /* --- Stored upload: consume it, or redirect for an AI tool. --- */
