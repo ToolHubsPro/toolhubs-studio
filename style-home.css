@@ -761,3 +761,9 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-sec .sec-head h2.social-heading .sh2-line1{white-space:nowrap}
 .social-sec .sec-head h2.social-heading .social-em{white-space:nowrap}
 @media(max-width:1180px){.social-sec .sec-head h2.social-heading .sh2-line1{white-space:nowrap}}
+
+/* Social heading decisively larger: wider left column + bigger type */
+.social-wrap{max-width:1400px;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:40px}
+.social-sec .sec-head h2.social-heading{font-size:7.9cqw;line-height:1.1}
+@media(max-width:1030px){.social-wrap{grid-template-columns:1fr}.social-sec .sec-head h2.social-heading{font-size:7.4cqw}}
+@media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:7.6cqw;line-height:1.14}}
