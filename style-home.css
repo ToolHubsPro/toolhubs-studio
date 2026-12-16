@@ -775,3 +775,8 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-sec .sec-head h2.social-heading{font-size:8.35cqw;line-height:1.1;width:100%}
 @media(max-width:1030px){.social-sec .sec-head h2.social-heading{font-size:8.35cqw}}
 @media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:8.35cqw;line-height:1.14}}
+
+/* Social heading visibly larger: 64px desktop, fits left column, image unchanged */
+.social-sec .sec-head{max-width:760px}
+.social-sec .sec-head h2.social-heading{font-size:min(64px,8.4cqw);line-height:1.1}
+@media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:8.4cqw;line-height:1.14}}
