@@ -621,7 +621,7 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 @media(max-width:767px){.sh2-line1{font-size:31px}.social-sec .sec-head h2 .social-em{font-size:40px}}
 
 /* Social size guide (ToolHubs-Size-Guide.html design, lightweight: site fonts + repo art) */
-.social-sec-hidden{display:none!important}
+.social-sec-hidden,.th-guide-hidden{display:none!important}
 .th-guide{max-width:1200px;margin:0 auto;container-type:inline-size;color:#f6f6ff;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--art:url(/assets/hero/social-sizes-section.webp)}
 .th-guide *{box-sizing:border-box}
 .th-guide .thg-stage{position:relative;overflow:hidden;border-radius:28px;isolation:isolate;background:radial-gradient(ellipse 25% 41% at 9% 83%,#45283388,transparent),radial-gradient(ellipse 30% 65% at 16% 65%,#0a1434,transparent),#01051d;min-height:52cqw}
