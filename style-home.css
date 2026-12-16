@@ -493,7 +493,9 @@ article .faq-split{grid-template-columns:minmax(0,1fr) 240px;gap:28px}
 .social-sec .size-table td.size{color:#D8DBF2;font-weight:500;text-align:right}
 .social-sec .size-table td.size::after{content:none}
 .row-go{width:44px;text-align:right}
-.row-go span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(169,174,255,.5);border-radius:50%;color:#C9CCFF}
+.row-go span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.5px solid rgba(169,174,255,.65);border-radius:50%;color:#fff;background:rgba(124,92,255,.18);transition:background .2s,color .2s,transform .2s}
+.row-go svg{width:18px;height:18px;display:block}
+tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#7C5CFF;color:#fff;transform:translate(1px,-1px)}
 .size-foot{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid rgba(255,255,255,.1);color:#9AA3C7;font-size:13px;letter-spacing:.04em}
 .social-checks{display:flex;flex-wrap:wrap;gap:14px 28px;list-style:none;margin:22px 0 0;padding:0;color:#D8DBF2;font-size:15px}
 .social-checks li::before{content:"✓ ";color:#B9A7FF;font-weight:700}
