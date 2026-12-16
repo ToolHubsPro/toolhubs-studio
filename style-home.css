@@ -787,3 +787,7 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-cards img{width:112%;max-width:none;height:auto;display:block;margin-left:-7%}
 @media(max-width:1030px){.social-wrap{grid-template-columns:1fr}.social-cards{max-width:820px;width:100%;margin:0 auto}.social-cards img{width:108%;margin-left:-4%}}
 @media(max-width:767px){.social-cards{max-width:none}.social-cards img{width:112%;margin-left:-6%}}
+
+/* Social heading moved down: larger gap below eyebrow, size unchanged */
+.social-sec .sec-head h2.social-heading{margin-top:58px}
+@media(max-width:767px){.social-sec .sec-head h2.social-heading{margin-top:42px}}
