@@ -173,3 +173,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 }
 
 @media(max-width:900px){.faq-graphic{min-height:260px}.faq-cap-t{font-size:18px}}
+
+/* hero real photo */
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right;pointer-events:none}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,26,.94) 0%,rgba(11,14,26,.82) 45%,rgba(11,14,26,.35) 100%);pointer-events:none}
+.hero>.w,.th-hero>div{position:relative}
+@media(max-width:767px){.hero-photo{object-position:center}.hero-shade{background:linear-gradient(180deg,rgba(11,14,26,.88),rgba(11,14,26,.78))}}
