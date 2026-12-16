@@ -168,13 +168,13 @@
       <p class="hero-sub">ToolHubs is a free image editor that runs in your browser. Shrink photos for faster websites, cut out backgrounds with AI and convert between WebP, JPG and PNG. Your files never leave your device.</p>
       <div class="hero-actions">
         <button class="btn-light" type="button" onclick="document.getElementById('heroFile').click()">Choose an image</button>
-        <a class="btn-ghost-light" href="#tools-grid" data-home data-go="tools-grid">Explore all 11 tools</a>
+        <a class="btn-ghost-light" href="#tools-grid" data-home data-go="tools-grid">Explore all tools</a>
       </div>
       <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
     <div class="hero-side" id="editor">
       <div class="hero-editor">
-        <nav aria-label="Popular tools" style="display:flex;gap:8px;flex-wrap:wrap"><a href="/resize-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Resize image</a><a href="/compress-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Compress image</a><a href="/crop-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Crop image</a><a href="/remove-background" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Remove background</a><a href="/convert-image-format" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Convert format</a><a href="/image-to-text" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Image to Text</a></nav>
+        <nav aria-label="Popular tools" style="display:flex;gap:8px;flex-wrap:wrap"><a href="/compress-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Compress image</a><a href="/remove-background" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Remove background</a><a href="/passport-photo" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Passport photo</a><a href="/convert-image-format" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Convert format</a><a href="/resize-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Resize image</a><a href="/crop-image" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px">Crop image</a></nav>
         <div id="heroDrop" tabindex="0" role="button" aria-label="Upload image" style="min-height:240px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;cursor:pointer">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3B3FDB" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
           <strong style="font-size:18px">Drop an image or paste with Ctrl+V</strong>
@@ -200,11 +200,10 @@
       <img class="compare-after" src="/sample-landscape.webp" width="1080" height="720" alt="Same mountain lake photo compressed to WebP" fetchpriority="high">
       <div class="compare-before"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Sample mountain lake photo, original JPG"></div>
       <div class="compare-handle" aria-hidden="true"></div>
-      <span class="compare-tag tag-before">Original · 118 KB</span>
-      <span class="compare-tag tag-after">Compressed · 67.9 KB</span>
+      <span class="compare-tag tag-before">Original · <span id="compareSize">93.0 KB</span></span>
+      <span class="compare-tag tag-after">Compressed · <span id="comparePct">21% smaller</span></span>
       <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the original JPG with the compressed WebP">
     </div>
-    <p class="compare-live" aria-hidden="true">Showing <b id="compareSize">93.0 KB</b> · <b id="comparePct">21% smaller</b> than the original</p>
     <p class="compare-note">Real example: the same lake photo is 118 KB as a JPG and 67.9 KB as WebP at 80% quality — 42% smaller.</p>
   </div>
 </div></div></section>
@@ -284,38 +283,12 @@
       </a></article>
     </div>
   </div>
-  <ul class="g-row">
-    <li><article class="g-card"><a href="/guides/remove-background-from-image-free">
-      <div class="g-img"><img src="/sample-oranges-cutout.webp" width="900" height="900" alt="Oranges with the background removed, used in the background guide" loading="lazy"></div>
-      <div class="g-body"><span class="g-tag">Backgrounds</span><h3>How to remove a background from an image for free</h3><p>AI cutouts for real photos and colour removal for solid backgrounds.</p><span class="g-more">Read guide →</span></div>
-    </a></article></li>
-    <li><article class="g-card"><a href="/guides/image-optimization-checklist-bloggers-wordpress">
-      <div class="g-img"><img src="/sample-forest.jpg" width="1080" height="720" alt="Forest photo used in the image optimization guide" loading="lazy"></div>
-      <div class="g-body"><span class="g-tag">Speed</span><h3>Image optimization checklist for bloggers and WordPress</h3><p>A checklist to shrink post images and speed up pages.</p><span class="g-more">Read guide →</span></div>
-    </a></article></li>
-    <li><article class="g-card"><a href="/guides/resize-vs-crop-vs-compress">
-      <div class="g-img"><img src="/sample-desert-vivid.jpg" width="1080" height="720" alt="Desert photo used in the resize vs crop vs compress guide" loading="lazy"></div>
-      <div class="g-body"><span class="g-tag">Basics</span><h3>Resize vs crop vs compress</h3><p>Three tools that make images smaller in different ways.</p><span class="g-more">Read guide →</span></div>
-    </a></article></li>
-    <li><article class="g-card"><a href="/guides/reduce-image-size-to-100kb">
-      <div class="g-img"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Landscape photo used in the 100 KB guide" loading="lazy"></div>
-      <div class="g-body"><span class="g-tag">Compression</span><h3>How to reduce image size to 100 KB, 50 KB or 20 KB</h3><p>Hit any file-size target without ruining your photo quality.</p><span class="g-more">Read guide →</span></div>
-    </a></article></li>
-    <li><article class="g-card"><a href="/guides/are-online-image-editors-safe">
-      <div class="g-img"><img src="/sample-mountains.jpg" width="1080" height="720" alt="Mountains photo used in the safety guide" loading="lazy"></div>
-      <div class="g-body"><span class="g-tag">Privacy</span><h3>Are online image editors safe?</h3><p>Why browser-only processing matters — and how to check it yourself.</p><span class="g-more">Read guide →</span></div>
-    </a></article></li>
-    <li><article class="g-card"><a href="/guides/product-photo-white-background">
-      <div class="g-img"><img src="/sample-flowers-square.jpg" width="720" height="720" alt="Flowers photo used in the product photo guide" loading="lazy"></div>
-      <div class="g-body"><span class="g-tag">Selling</span><h3>Product photos for Amazon, Etsy and Daraz</h3><p>Background rules for shops and listings.</p><span class="g-more">Read guide →</span></div>
-    </a></article></li>
-  </ul>
-  <div style="text-align:center;margin-top:28px"><a class="btn" href="/guides">View all 21 guides →</a></div>
+  <div style="text-align:center;margin-top:28px"><a class="btn" href="/guides">View all guides →</a></div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
-  <div class="faq-list">
+  <div class="faq-split"><div class="faq-list">
     <details><summary>Are my images uploaded to a server?</summary><p>No. Your images are processed on your device and are not uploaded to our servers. The AI background remover downloads its model to your device, but your image itself is not uploaded.</p></details>
     <details><summary>How do I compress an image without losing quality?</summary><p>Export as WebP or JPEG and lower the quality slider a little. Around 75 to 85 percent usually looks the same while the file gets much smaller.</p></details>
     <details><summary>Which image formats can I export?</summary><p>WebP, JPEG and PNG. You can upload JPG, PNG, WebP, AVIF and GIF. Use PNG or WebP to keep a transparent background.</p></details>
@@ -325,7 +298,7 @@
     <details><summary>Do I need to install anything?</summary><p>No. ToolHubs runs entirely in your browser on phones and desktops, so there is nothing to download and no software to update.</p></details>
     <details><summary>What image sizes should I use for social media?</summary><p>The presets built into ToolHubs cover the common sizes for Instagram, YouTube, Facebook, X, LinkedIn, Pinterest and WhatsApp. See the full list in the <a href="/guides/social-media-image-sizes">social media image sizes guide for 2026</a>.</p></details>
     <details><summary>Can I edit the same image with more than one tool?</summary><p>Yes. Upload once, then switch between the eleven tools in the editor — resize, compress, crop, rotate, filters, watermark, background removal and format conversion.</p></details>
-  </div>
+  </div><figure class="faq-img"><img src="/sample-beach.webp" width="1080" height="720" alt="Beach at sunset" loading="lazy"></figure></div>
 </div></section>
 
 <section class="cta-sec" id="start">
@@ -489,8 +462,9 @@ document.querySelectorAll('.compare-slider').forEach(function(s){
   if(!r)return;
   var sizeEl=document.getElementById('compareSize'),pctEl=document.getElementById('comparePct');
   /* Real measured example: 118 KB JPG -> 67.9 KB WebP (42% smaller).
-     The live readout interpolates between those two real values with
-     slider position; it is not a separate measurement. */
+     The in-image pill numbers interpolate between those two real values
+     with slider position (left pill: current KB, right pill: % smaller);
+     they are not separate measurements. Real values stay in the caption. */
   var set=function(){
     var pos=Number(r.value);
     s.style.setProperty('--pos',pos+'%');
