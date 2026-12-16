@@ -780,3 +780,10 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-sec .sec-head{max-width:760px}
 .social-sec .sec-head h2.social-heading{font-size:min(64px,8.4cqw);line-height:1.1}
 @media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:8.4cqw;line-height:1.14}}
+
+/* Social cards image significantly larger; heading/table column unchanged */
+.social-wrap{max-width:1520px;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:32px}
+.social-cards{min-width:0;overflow:visible}
+.social-cards img{width:112%;max-width:none;height:auto;display:block;margin-left:-7%}
+@media(max-width:1030px){.social-wrap{grid-template-columns:1fr}.social-cards{max-width:820px;width:100%;margin:0 auto}.social-cards img{width:108%;margin-left:-4%}}
+@media(max-width:767px){.social-cards{max-width:none}.social-cards img{width:112%;margin-left:-6%}}
