@@ -753,3 +753,11 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-sec .sec-head h2.social-heading .social-em{display:inline;font-size:1em;line-height:inherit;letter-spacing:inherit;font-style:italic;margin-top:0}
 @media(max-width:1180px){.social-sec .sec-head h2.social-heading .sh2-line1{white-space:normal}}
 @media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:36px;line-height:1.16}}
+
+/* Social heading: larger, line 1 fills the full column width, both lines same size */
+.social-left{container-type:inline-size}
+.social-sec .sec-head{max-width:none}
+.social-sec .sec-head h2.social-heading{font-size:8.15cqw;line-height:1.12;width:100%}
+.social-sec .sec-head h2.social-heading .sh2-line1{white-space:nowrap}
+.social-sec .sec-head h2.social-heading .social-em{white-space:nowrap}
+@media(max-width:1180px){.social-sec .sec-head h2.social-heading .sh2-line1{white-space:nowrap}}
