@@ -152,6 +152,8 @@ input[type=range]{width:100%;accent-color:#3B3FDB;min-height:0}
 .tag-before{left:16px}
 .tag-after{right:16px}
 .compare-note{margin:12px 4px 0;color:#5B6270;font-size:13px}
+.compare-live{margin:14px 4px 0;color:#14161C;font-size:15px;font-variant-numeric:tabular-nums}
+.compare-live b{color:#3B3FDB}
 
 /* ---------- TOOLS GRID ---------- */
 .tools-list{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:0;padding:0}
@@ -172,8 +174,13 @@ input[type=range]{width:100%;accent-color:#3B3FDB;min-height:0}
 .size-table thead th{padding:12px 20px;font-size:13px;color:#B9C0D6;border-top:0}
 .size-table tbody th{font-weight:600}
 .size-table td.size{font-weight:600;white-space:nowrap}
+.social-sec .sec-head{max-width:800px}
+.social-sec .sec-head h2{text-wrap:balance}
+.nowrap{white-space:nowrap}
 .size-table tbody tr{cursor:pointer}
-.size-table tbody tr:hover{background:rgba(255,255,255,.05)}
+.size-table tbody tr:hover,.size-table tbody tr:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.size-table td.size::after{content:" \2192";color:#A9AEFF;font-weight:400}
+.size-table tbody tr:hover td.size::after{color:#fff}
 
 /* ---------- HOW IT WORKS ---------- */
 .steps-list{display:flex;flex-wrap:wrap;gap:32px;list-style:none;margin:0;padding:0}
