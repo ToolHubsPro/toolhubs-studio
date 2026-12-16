@@ -686,3 +686,61 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .social-sec .size-table th .plat-ic svg{display:block}
 .social-sec .row-go span{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 @media(max-width:767px){.social-sec .size-table th,.social-sec .size-table td{padding:10px 12px}}
+
+/* Image Tools bento redesign (scoped) */
+.it2-hidden{display:none!important}
+.it2{background:radial-gradient(900px 500px at 85% 0%,rgba(98,37,245,.10),transparent 60%),#FAF9F7;padding:80px 32px;color:#110E1C}
+.it2-wrap{max-width:1400px;margin:0 auto}
+.it2-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
+.it2-eyebrow{color:#6225F5;font-size:13px;font-weight:700;letter-spacing:.18em}
+.it2 h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,4.5vw,68px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
+.it2 h2 em{color:#6225F5;font-style:italic}
+.it2-head p{color:#525267;font-size:17px;margin:0}
+.it2-trust{list-style:none;display:flex;gap:22px;margin:0;padding:0 0 8px;color:#110E1C;font-weight:600;white-space:nowrap}
+.it2-trust span{color:#6225F5;margin-right:6px}
+.it2-featured{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.it2-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(20,15,40,.09);border-radius:20px;box-shadow:0 8px 30px rgba(30,20,60,.05);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease}
+.it2-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(30,20,60,.10)}
+.it2-card-link{position:absolute;inset:0;z-index:1}
+.it2-visual{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}
+.it2-v-lav{background:linear-gradient(145deg,#efe9ff,#e4dbff)}
+.it2-v-blue{background:linear-gradient(145deg,#e3edff,#d7e6ff)}
+.it2-photo{position:absolute;width:68%;aspect-ratio:4/3;object-fit:cover;border:6px solid #fff;border-radius:8px;box-shadow:0 14px 34px rgba(30,20,60,.22);transition:transform .25s ease}
+.it2-p1{left:8%;top:16%;transform:rotate(-6deg)}
+.it2-p2{right:7%;bottom:12%;transform:rotate(5deg)}
+.it2-card:hover .it2-p1{transform:rotate(-6deg) scale(1.04)}
+.it2-card:hover .it2-p2{transform:rotate(5deg) scale(1.04)}
+.it2-pill{position:absolute;left:18px;bottom:16px;background:#fff;color:#110E1C;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(30,20,60,.16);z-index:3}
+.it2-pill-r{left:auto;right:18px}
+.it2-ba{background:#f7c9a8}
+.it2-ba img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.it2-card:hover .it2-ba img{transform:scale(1.03)}
+.it2-checker{position:absolute;top:0;right:0;bottom:0;width:calc(100% - var(--pos));background:repeating-conic-gradient(#d9d9de 0% 25%,#fff 0% 50%) 0 0/22px 22px;opacity:.62;pointer-events:none}
+.it2-ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);z-index:3;pointer-events:none}
+.it2-ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#6225F5;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(30,20,60,.22);letter-spacing:2px}
+.it2-ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.it2-frame{position:absolute;inset:13% 11%;border:2px solid #6225F5;display:block}
+.it2-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.it2-card:hover .it2-frame img{transform:scale(1.04)}
+.it2-h{position:absolute;width:14px;height:14px;background:#fff;border:2px solid #6225F5;border-radius:3px}
+.it2-h.tl{left:-8px;top:-8px}.it2-h.tr{right:-8px;top:-8px}.it2-h.bl{left:-8px;bottom:-8px}.it2-h.br{right:-8px;bottom:-8px}
+.it2-card-tx{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px 24px}
+.it2-card h3{font-size:24px;margin:0 0 6px;color:#110E1C}
+.it2-card-tx>span>span{color:#525267;font-size:16px;line-height:1.45;display:block}
+.it2-go{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#efe9ff;color:#6225F5;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .25s ease}
+.it2-card:hover .it2-go{transform:translate(3px,-3px)}
+.it2-minis{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:20px 0 0;padding:0}
+.it2-mini{position:relative;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid rgba(20,15,40,.09);border-radius:16px;box-shadow:0 8px 30px rgba(30,20,60,.05);padding:18px;text-decoration:none;color:inherit;height:100%;box-sizing:border-box;transition:transform .25s ease,box-shadow .25s ease}
+.it2-mini:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(30,20,60,.10)}
+.it2-ic{flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.it2-ic svg{width:24px;height:24px}
+.it2-mini h3{font-size:18px;margin:0 0 3px;color:#110E1C}
+.it2-mini-tx>span{color:#525267;font-size:15px;line-height:1.4;display:block}
+.it2-arr{position:absolute;top:14px;right:16px;color:#8a8aa0;transition:transform .25s ease,color .25s ease}
+.it2-mini:hover .it2-arr{transform:translate(3px,-3px);color:#6225F5}
+.it2-cta{text-align:center;margin-top:40px}
+.it2-cta a{display:inline-block;background:#110E1C;color:#fff;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:14px;box-shadow:0 10px 26px rgba(17,14,28,.22);transition:transform .25s ease}
+.it2-cta a:hover{transform:translateY(-2px)}
+@media(max-width:1030px){.it2-minis{grid-template-columns:repeat(2,1fr)}.it2-featured{grid-template-columns:1fr 1fr}.it2-featured .it2-card:last-child{grid-column:span 2}}
+@media(max-width:767px){.it2{padding:56px 18px}.it2-head{flex-direction:column;align-items:flex-start}.it2-trust{padding:0}.it2-featured{grid-template-columns:1fr}.it2-featured .it2-card:last-child{grid-column:auto}.it2-minis{grid-template-columns:1fr}.it2-card h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.it2 *{transition:none!important}}
