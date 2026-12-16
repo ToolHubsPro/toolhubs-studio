@@ -746,3 +746,10 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 @media(prefers-reduced-motion:reduce){.it2 *{transition:none!important}}
 @media(max-width:767px){.social-sec .size-table,.social-sec .size-table tbody{display:block;width:100%}.social-sec .size-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;align-items:center;column-gap:8px}.social-sec .size-table th{display:flex;align-items:center;min-width:0;white-space:nowrap;font-size:13px;padding:10px 0 10px 12px;overflow:hidden}.social-sec .size-table th .plat-ic{flex:0 0 auto;margin-right:7px}.social-sec .size-table th .plat-ic svg{width:22px;height:22px}.social-sec .size-table td.size{white-space:nowrap;font-size:11px;padding:10px 0;text-align:right}.social-sec .size-table td.row-go{padding:10px 8px 10px 0}.social-sec .row-go span{width:28px;height:28px}.social-sec .row-go svg{width:13px;height:13px}}
 @media(max-width:380px){.social-sec .size-table tr{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:6px}.social-sec .size-table th{font-size:12px;padding-left:10px}.social-sec .size-table th .plat-ic{margin-right:6px}.social-sec .size-table th .plat-ic svg{width:20px;height:20px}.social-sec .size-table td.size{font-size:10.5px}}
+
+/* Social heading: both lines in one h2, identical font size */
+.social-sec .sec-head h2.social-heading{font-size:clamp(38px,3.5vw,54px);line-height:1.14;letter-spacing:.002em}
+.social-sec .sec-head h2.social-heading .sh2-line1{display:inline;font-size:1em;line-height:inherit;letter-spacing:inherit;font-style:normal;white-space:nowrap}
+.social-sec .sec-head h2.social-heading .social-em{display:inline;font-size:1em;line-height:inherit;letter-spacing:inherit;font-style:italic;margin-top:0}
+@media(max-width:1180px){.social-sec .sec-head h2.social-heading .sh2-line1{white-space:normal}}
+@media(max-width:767px){.social-sec .sec-head h2.social-heading{font-size:36px;line-height:1.16}}
