@@ -226,7 +226,35 @@
   <div style="text-align:center;margin-top:36px"><a class="btn" href="/tools">Browse all tools and presets</a></div>
 </div></section>
 
-<section class="sec sec-band social-sec" id="social-sizes">
+<section class="th-guide" id="social-sizes" aria-label="Social media image size guide">
+<div class="thg-stage"><div class="thg-content">
+<div class="thg-tag"><b aria-hidden="true">✦</b> IMAGE SIZE GUIDE — 2026</div>
+<h2 aria-label="Social media image sizes for 2026, one click away"><svg viewBox="0 0 784 296" aria-hidden="true">
+<g font-size="98" fill="#ffebce" letter-spacing="-3">
+<text x="3" y="84" textLength="486" lengthAdjust="spacingAndGlyphs">Social media</text>
+<text x="3" y="169" textLength="778" lengthAdjust="spacingAndGlyphs">image sizes for 2026,</text>
+<text x="3" y="254" textLength="525" lengthAdjust="spacingAndGlyphs" font-style="italic" fill="#cea6ed">one click away</text></g>
+<path d="M30 288Q278 253 540 286Q290 262 30 292Z" fill="#aa85dc"/>
+<path d="M0 -21Q1 0 18 0Q1 1 0 21Q-1 1 -18 0Q-1 0 0 -21" transform="translate(555 265)" fill="#f6d8d4"/>
+<text x="568" y="250" fill="#987ed2" font-size="18">✦</text></svg></h2>
+<p>Stop guessing, cropping and resizing. Every size you need for <span style="white-space:nowrap">every feed</span> — ready to copy and create in seconds.</p>
+<div class="thg-panel">
+<button type="button" class="thg-row selected" data-size="1080 × 1080" aria-label="Copy Instagram Post 1080 × 1080 pixels"><span class="thg-logo" style="--y:50.363967242948135%"></span><span class="thg-name">Instagram Post</span><span class="thg-size">1080 × 1080 px</span><span class="thg-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="thg-row" data-size="1080 × 1920" aria-label="Copy Instagram Story 1080 × 1920 pixels"><span class="thg-logo" style="--y:56.91537761601456%"></span><span class="thg-name">Instagram Story</span><span class="thg-size">1080 × 1920 px</span><span class="thg-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="thg-row" data-size="1280 × 720" aria-label="Copy YouTube Thumbnail 1280 × 720 pixels"><span class="thg-logo" style="--y:63.466787989080984%"></span><span class="thg-name">YouTube Thumbnail</span><span class="thg-size">1280 × 720 px</span><span class="thg-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="thg-row" data-size="1200 × 630" aria-label="Copy Facebook Post 1200 × 630 pixels"><span class="thg-logo" style="--y:70.01819836214742%"></span><span class="thg-name">Facebook Post</span><span class="thg-size">1200 × 630 px</span><span class="thg-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="thg-row" data-size="1600 × 900" aria-label="Copy X Post 1600 × 900 pixels"><span class="thg-logo" style="--y:76.66060054595086%"></span><span class="thg-name">X Post</span><span class="thg-size">1600 × 900 px</span><span class="thg-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="thg-row" data-size="1000 × 1500" aria-label="Copy Pinterest Pin 1000 × 1500 pixels"><span class="thg-logo" style="--y:83.21201091901729%"></span><span class="thg-name">Pinterest Pin</span><span class="thg-size">1000 × 1500 px</span><span class="thg-arrow" aria-hidden="true">↗</span></button>
+<div class="thg-bottom"><small>6 SIZES • UPDATED FOR 2026</small><button type="button" class="thg-copy">Copy size →</button></div>
+</div>
+<div class="thg-features"><span><i aria-hidden="true">✓</i>No cropping</span><hr><span><i aria-hidden="true">➤</i>Copy in 1 click</span><hr><span><i aria-hidden="true">↓</i>Free to use</span></div>
+</div>
+<div class="thg-art" role="img" aria-label="Instagram Post and Story alongside a YouTube travel thumbnail"></div>
+<output aria-live="polite"></output></div>
+</section>
+
+<!-- Previous social sizes section kept in DOM, hidden (duplicate) -->
+<section class="sec sec-band social-sec social-sec-hidden" id="social-sizes-previous" hidden aria-hidden="true" inert>
   <div class="social-deco" aria-hidden="true"><span class="sd-dots sd-dots-a"></span><span class="sd-dots sd-dots-b"></span><span class="sd-ring"></span><span class="sd-spark sd-spark-a">✦</span><span class="sd-spark sd-spark-b">✦</span></div>
   <div class="wrap social-wrap">
     <div class="social-left">
@@ -504,5 +532,25 @@ document.querySelectorAll('.compare-slider').forEach(function(s){
 </script>
 
 
+<script>
+(function(){
+var guide=document.querySelector('.th-guide'); if(!guide) return;
+var rows=guide.querySelectorAll('.thg-row'),status=guide.querySelector('output'),current=rows[0],timer;
+function copy(row){
+ current=row;
+ rows.forEach(function(item){item.classList.toggle('selected',item===row);});
+ var value=row.dataset.size;
+ function show(done){clearTimeout(timer);status.textContent=done?'Copied '+value+' px':'Copy manually — '+value;timer=setTimeout(function(){status.textContent='';},done?1800:8000);}
+ function fallback(){
+   var input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.top='0';guide.appendChild(input);input.select();
+   var done=false;try{done=document.execCommand('copy');}catch(e){}
+   input.remove();row.focus({preventScroll:true});show(done);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){show(true);}).catch(fallback);}else{fallback();}
+}
+rows.forEach(function(row){row.addEventListener('click',function(){copy(row);});});
+guide.querySelector('.thg-copy').addEventListener('click',function(){copy(current);});
+})();
+</script>
 </body>
 </html>
