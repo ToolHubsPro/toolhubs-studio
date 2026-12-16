@@ -315,7 +315,7 @@ a.card:hover{border-color:#3B3FDB;transform:translateY(-2px)}
   .nav-cta{display:none}
   .hero{padding:48px 20px 64px}
   .hero-inner{gap:32px}
-  .hero h1{font-size:40px}
+  .hero h1{font-size:35px}
   .hero-sub{font-size:17px}
   .hero-actions .btn-light,.hero-actions .btn-ghost-light{padding:0 20px}
   .sec{padding:64px 20px 0}
