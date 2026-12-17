@@ -355,8 +355,8 @@ function load(f){
 function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));hist.push(snap());if(hist.length>10)hist.shift();cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh();if(tool!=='ai-enhance'&&tool!=='compress')thEv('tool_success',tool)}
 function snap(){const c=mk(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);return c}
 function restore(c){cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);refresh()}
-$('#undo').onclick=()=>{if(hist.length){restore(hist.pop());if(typeof aeClear==='function')aeClear();if(typeof erClear==='function')erClear();}};
-$('#reset').onclick=()=>{if(orig){hist=[];restore(orig);if(typeof aeClear==='function')aeClear();if(typeof erClear==='function')erClear();}};
+$('#undo').onclick=()=>{if(hist.length){restore(hist.pop());if(typeof aeClear==='function')aeClear();if(tool=='ai-eraser'&&typeof erShow==='function')erShow();else if(typeof erClear==='function')erClear();}};
+$('#reset').onclick=()=>{if(orig){hist=[];restore(orig);if(typeof aeClear==='function')aeClear();if(tool=='ai-eraser'&&typeof erShow==='function')erShow();else if(typeof erClear==='function')erClear();}};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'&&!$('#ed').classList.contains('hidden')){e.preventDefault();$('#undo').click()}});
 function refresh(){wmBase=null;wmHist=false;$('#pk').classList.add('hidden');$('#w').value=cv.width;$('#h').value=cv.height;$('#dim').textContent=`${cv.width} × ${cv.height} px`;$('#sel').classList.add('hidden');if(tool=='crop'&&orig&&!$('#ed').classList.contains('hidden'))cropInit();stat()}
 
@@ -603,7 +603,7 @@ function erPaint(e){
   var y0=Math.max(0,Math.floor(p[1]-r)),y1=Math.min(erOv.height-1,Math.ceil(p[1]+r));
   for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var dx=x-p[0],dy=y-p[1];if(dx*dx+dy*dy<=r*r)erMask[y*erOv.width+x]=1}
 }
-erOv.addEventListener('pointerdown',function(e){if(!orig||!erMask)return;erPainting=true;try{erOv.setPointerCapture(e.pointerId)}catch(err){}erPaint(e);e.preventDefault()});
+erOv.addEventListener('pointerdown',function(e){if(!orig)return;if(!erMask)erShow();if(!erMask)return;erPainting=true;try{erOv.setPointerCapture(e.pointerId)}catch(err){}erPaint(e);e.preventDefault()});
 erOv.addEventListener('pointermove',function(e){if(erPainting)erPaint(e)});
 ['pointerup','pointercancel','pointerleave'].forEach(function(ev){erOv.addEventListener(ev,function(){erPainting=false})});
 function erErase(){
@@ -645,7 +645,7 @@ document.getElementById('er-brush').addEventListener('input',function(){document
 document.getElementById('er-run').addEventListener('click',erErase);
 document.getElementById('er-undo').addEventListener('click',function(){document.getElementById('undo').click()});
 document.getElementById('er-clear').addEventListener('click',function(){
-  if(!erMask){document.getElementById('er-status').textContent='Brush on the image to mark an area first.';return}
+  if(!erMask){erShow();return}
   erMask=new Uint8Array(erOv.width*erOv.height);erOx.clearRect(0,0,erOv.width,erOv.height);
   document.getElementById('er-status').textContent='Marks cleared. Brush again to mark a new area.';
 });
