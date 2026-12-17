@@ -200,3 +200,58 @@
 .ed-faq summary::after{content:"+";width:auto;height:auto;border:0;transform:none;margin:0;flex:0 0 auto;line-height:1}
 .ed-faq details[open] summary::after{content:"−";transform:none}
 @media(max-width:1023px){#main .rf-controls{width:auto;max-width:none;min-width:0}}
+
+/* --- Below-editor sections: homepage layout system, editor content --- */
+.ed-sec{padding:80px 20px}
+#main .ed-wrap{max-width:1400px;margin:0 auto;padding-left:0;padding-right:0}
+.ed-how,.ed-related,.ed-faq-sec{background:#FAF9F7}
+.ed-eyebrow{font-size:13px;font-weight:600;letter-spacing:2px;color:#6225F5;margin-bottom:16px}
+.ed-eyebrow-light{color:#D1A5FA}
+.ed-h2{font-size:clamp(40px,4.25vw,64px);line-height:1.1;letter-spacing:-1px;color:#110E1C;margin:0 0 40px}
+.ed-h2 em{color:#6225F5}
+.ed-h2-light{color:#FFF5E9}.ed-h2-light em{color:#D2A5FA}
+.ed-steps,.ed-cards,.ed-size-grid,.ed-rel-grid{gap:20px}
+.ed-steps h3,.ed-cards h3,.ed-rel-grid h3{font-size:20px;font-weight:700;color:#110E1C;line-height:1.3;letter-spacing:-.4px}
+.ed-steps p,.ed-cards p,.ed-rel-grid p{font-size:16px;line-height:1.6;color:#525267}
+/* Homepage icon set: purple line icons in pastel containers */
+.ed-step-ic,.ed-card-ic{width:56px;height:56px;border-radius:18px;background:#EFE8FF;color:#6225F5}
+.ed-step-ic svg,.ed-card-ic svg{width:26px;height:26px;stroke:currentColor}
+.ed-cards li:nth-child(2) .ed-card-ic{background:#EAF5FF;color:#2F7CF6}
+.ed-cards li:nth-child(3) .ed-card-ic{background:#ECFBF1;color:#10B956}
+.ed-cards li:nth-child(4) .ed-card-ic{background:#FFF1E6;color:#E07B2A}
+.ed-rel-grid .ed-card-ic{background:#EFE8FF;color:#6225F5}
+.ed-rel-grid li:nth-child(4n+2) .ed-card-ic{background:#EAF5FF;color:#2F7CF6}
+.ed-rel-grid li:nth-child(4n+3) .ed-card-ic{background:#ECFBF1;color:#10B956}
+.ed-rel-grid li:nth-child(4n) .ed-card-ic{background:#FFF1E6;color:#E07B2A}
+.ed-cards li,.ed-rel-grid a{border:1px solid rgba(20,15,40,.09);border-radius:22px;box-shadow:0 6px 20px rgba(30,20,60,.05)}
+.ed-rel-arrow{color:#6225F5}
+.ed-all{color:#6225F5;padding-bottom:44px}
+/* FAQ 60/40 homepage alignment */
+.ed-faq-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:start}
+.ed-faq details{background:#fff;border:1px solid #E7E2D9;border-radius:16px;padding:4px 22px;margin-bottom:12px}
+.ed-faq summary{font-size:18px;font-weight:600;color:#110E1C;padding:18px 0}
+.ed-faq summary::after{color:#6225F5;font-size:28px}
+.ed-faq details p{font-size:16px;line-height:1.7;color:#525267}
+.ed-faq-card{background:#0D0D21;background-image:radial-gradient(ellipse 90% 55% at 50% 18%,rgba(128,85,255,.38),rgba(13,13,33,0) 70%);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(20,15,60,.22)}
+.ed-faq-card h3{font-size:20px}
+.ed-faq-card p{font-size:16px;line-height:1.6;color:#D2CFDF}
+/* CTA homepage fc2 gradient layout */
+.ed-cta{background:radial-gradient(ellipse at 72% 55%,rgba(111,45,190,.52) 0%,rgba(74,27,132,.28) 36%,transparent 72%),#090B1B;overflow:hidden}
+.ed-cta-grid{grid-template-columns:43fr 57fr;gap:32px;align-items:center;min-height:470px}
+.ed-cta .ed-h2{margin-bottom:24px}
+.ed-cta-p{font-size:18px;line-height:1.6;color:#D5D3DF;max-width:520px;margin:0 0 32px}
+.ed-cta .ed-choose{background:#CBA2FA;color:#100D1C;border-radius:14px;padding:18px 30px;min-height:60px;font-size:18px;font-weight:600}
+.ed-cta .ed-choose:hover{background:#DFC1FF}
+.ed-king{width:100%;max-width:842px;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+@media(max-width:1030px){.ed-sec{padding:64px 20px}.ed-faq-grid{gap:28px}.ed-cta-grid{gap:24px;min-height:0}}
+@media(max-width:767px){
+ .ed-sec{padding:56px 20px;text-align:left}
+ .ed-h2{font-size:clamp(34px,9.75vw,42px);margin-bottom:28px}
+ .ed-eyebrow{font-size:12px;margin-bottom:12px}
+ .ed-steps,.ed-cards,.ed-size-grid,.ed-rel-grid{gap:16px}
+ .ed-faq-grid,.ed-cta-grid{grid-template-columns:1fr;gap:32px}
+ .ed-cta-p{font-size:16px;line-height:1.55}
+ .ed-cta .ed-choose{justify-content:flex-start}
+ .ed-faq summary{font-size:16px}
+ .ed-faq details p{font-size:15px}
+}
