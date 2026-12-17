@@ -473,3 +473,22 @@
  .ed-filebar{width:100%}
  #main [data-p="filters"],#main [data-p="watermark"]{grid-template-columns:150px minmax(0,1fr)}
 }
+
+/* Owner fix: toolbar icon/text overlap — equal flex squeeze khatam,
+   har tab apni natural width, full width distribute */
+#main .tabs{justify-content:space-between;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#main .tabs button,#main .tabs a{flex:0 0 auto;width:auto;min-width:max-content;white-space:nowrap;overflow:visible}
+#main .tabs svg{flex:0 0 auto;flex-shrink:0}
+@media(min-width:1280px){
+ #main .tabs button,#main .tabs a{font-size:13.5px;padding:9px 12px;gap:7px}
+ #main .tabs svg{width:16px;height:16px}
+}
+@media(min-width:1024px) and (max-width:1279px){
+ #main .tabs{gap:2px}
+ #main .tabs button,#main .tabs a{font-size:12px;padding:8px 7px;gap:5px}
+ #main .tabs svg{width:14px;height:14px}
+}
+@media(max-width:1023px){
+ #main .tabs{justify-content:flex-start}
+ #main .tabs button,#main .tabs a{font-size:13px;padding:8px 11px;gap:6px}
+}
