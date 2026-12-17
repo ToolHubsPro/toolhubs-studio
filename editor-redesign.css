@@ -756,3 +756,113 @@
  #main #ed .ed-panel-head{height:32px}
  #main #ed .rf-export{gap:5px;padding-top:6px}
 }
+
+/* The inspector and preview have independent height budgets. */
+#main #ed{--ink:#101226;--accent:#6332df;--line:#e4e4ed;--tone:#e9e3ff;--control:clamp(36px,5dvh,52px);--space:clamp(10px,1.9dvh,24px)}
+#main #ed .stage{background:repeating-conic-gradient(#ebebf0 0 25%,#fcfcfd 0 50%) 0 0/24px 24px}
+#main #ed .ed-prevbar .ed-swatch{border-radius:7px;width:32px;height:32px}
+#main #ed .ed-topbar,#main #ed .ed-prevbar{color:var(--ink);font-size:15px}
+#main #ed .ed-prevbar{gap:14px}
+#main #ed .ed-prevbar em{font-style:normal}
+#main #ed .ed-zoombar{border-radius:17px;padding-inline:13px}
+#main #ed #edCompare{border-radius:14px;font-size:15px}
+#main #ed .ed-controls-h{font-size:clamp(21px,1.46vw,27px);font-weight:700;letter-spacing:-.6px}
+#main #ed #dl{font-size:17px;min-height:clamp(44px,6.2dvh,60px)}
+#main #ed #dl::before{content:'';width:21px;height:21px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5'/%3E%3C/svg%3E")}
+#main #ed .download-dock{padding:clamp(10px,1.75dvh,20px) 20px}
+#main #ed #bgOutput,#main #ed #bgTitle,#main #ed #bgResult[hidden]{display:none}
+#main #ed.bg-mode .inspector-body{padding:var(--space) 20px 0;gap:var(--space);overflow:visible;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#main #ed.bg-mode .ed-panel-head{grid-row:1}
+#main #ed.bg-mode [data-p=bg]{grid-row:2;overflow:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#cac5df transparent;gap:var(--space);height:100%;overscroll-behavior:contain}
+#main #ed.bg-mode [data-p=bg]>.rf-field:first-child{position:sticky!important;top:0;z-index:2;background:white;box-shadow:0 4px 0 white}
+#main #ed.bg-mode [data-p=bg]>.rf-field:first-child>.rf-lab,#main #ed #colorBlock>p:first-child,#main #ed #bgBrushBlock>.hint,#main #ed #bgBrushBlock>.row{display:none}
+#main #ed.bg-mode .rf-seg{padding:0;gap:0;background:#f3f3f8;border-radius:11px}
+#main #ed.bg-mode .rf-seg button{font-size:16px;padding:4px 6px;min-height:var(--control);color:var(--ink);display:inline-flex;justify-content:center;align-items:center;gap:7px;font-weight:500}
+#main #ed.bg-mode .rf-seg button.on{background:var(--tone);color:#5726cc;font-weight:600}
+#main #ed #bgResult{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:16px;line-height:1.3}
+#ed #bgResult i{color:#16924d;border:2px solid;border-radius:50%;display:inline-grid;place-items:center;width:23px;height:23px;font:600 15px Arial}
+#main #ed.cutout #aiBlock:not(.hidden){display:flex;align-items:center;flex-direction:row;justify-content:space-between;min-height:34px;flex-wrap:wrap}
+#main #ed.cutout #doAi{width:auto;background:none;color:var(--accent);padding:0 3px;min-height:32px;font-size:16px}
+#main #ed.cutout #doAi svg,#main #ed.cutout #aiMsg:not(.issue){display:none}
+#main #ed #aiMsg.issue{display:block;flex-basis:100%}
+#main #ed #bgBrushBlock:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) 66px;grid-template-rows:auto auto auto auto auto auto;gap:0 18px;padding-top:var(--space);border-top:1px solid var(--line);align-items:center}
+#main #ed #bgBrushBlock h3,#main #ed.bg-mode #bgTitle{display:block;margin:0;font:700 clamp(18px,1.24vw,23px)/1.2 Inter,Arial,sans-serif;color:var(--ink);letter-spacing:-.45px;grid-column:1/-1}
+#main #ed #bgBrushSeg{grid-column:1/-1;margin:var(--space) 0 0!important;border:1px solid var(--line);background:white;overflow:hidden}
+#main #ed #bgBrushSeg button{border-radius:0}
+#main #ed #bgBrushBlock label{position:relative;display:block;grid-column:1/-1;margin:var(--space) 0 0;color:var(--ink);font-size:15px}
+#main #ed #bgBrushBlock label b{position:absolute;right:0;top:4px;display:block;text-align:center;width:66px;border:1px solid var(--line);border-radius:8px;color:var(--ink);line-height:32px;font-weight:500;background:white}
+#bg-brushv:after{content:" px"}#bg-softv:after{content:"%"}
+#main #ed #bgBrushBlock input{grid-column:1;width:100%;appearance:none;background:linear-gradient(to right,#6742ed var(--fill),#e1e1e9 var(--fill)) center/100% 5px no-repeat;height:22px;cursor:pointer}
+#ed #bgBrushBlock input::-webkit-slider-thumb{appearance:none;background:#714aff;width:17px;height:17px;border-radius:50%}
+#main #ed.bg-mode .rf-export{grid-row:3;display:grid;grid-template-columns:1fr auto;gap:calc(var(--space)*.75);padding:var(--space) 0;margin:0;align-items:center}
+#main #ed.bg-mode #bgTitle{grid-area:1/1}
+#main #ed.bg-mode .rf-export .rf-field:has(#fmt){display:contents}
+#main #ed.bg-mode .rf-export .rf-field:has(#fmt)>.rf-lab,#main #ed.bg-mode #cs,#main #ed.bg-mode .rf-field:has(#cs),#main #ed.bg-mode #pngReduceWrap{display:none!important}
+#main #ed.bg-mode #fmtSeg{display:flex!important;grid-area:2/1/3/-1;width:100%}
+#main #ed.bg-mode #fmtSeg [data-fmt="image/jpeg"],#main #ed.bg-mode #fmtSeg [data-fmt="application/pdf"]{display:none}
+#main #ed.bg-mode #fmtSeg [data-fmt="image/png"]{order:-1}
+#main #ed.bg-mode #fmt{width:24px;grid-area:1/2;min-height:24px;height:24px;padding:0;opacity:0;cursor:pointer;z-index:1}
+#main #ed.bg-mode .rf-export:after{content:"•••";grid-area:1/2;text-align:center;color:#676783}
+#main #ed.bg-mode .rf-export:has(#fmt:focus-visible):after{outline:2px solid var(--accent)}
+#main #ed.bg-mode #bgOutput{display:flex;align-items:center;justify-content:space-between;color:#727385;font-size:15px;grid-column:1/-1}
+#main #ed.bg-mode #bgSize{color:#363951;font-weight:500}
+#main #ed.bg-mode .rf-export>label,#main #ed.bg-mode #fmtNote{grid-column:1/-1}
+#main #ed #colorBlock{gap:10px}
+#main #ed #colorBlock>.row{margin-top:0!important;min-width:0}
+#main #ed #colorBlock .cpk{font-size:14px}
+#main #ed #tolWrap{width:100%;display:block}
+@media(min-width:768px){
+ #main #ed .main{grid-template-columns:minmax(0,1fr) clamp(350px,31.5%,540px)}
+ #main #ed #tabs button{font-size:clamp(13px,1vw,17px)}
+ #main #ed .ed-zoombar{bottom:68px}
+ #main #ed .ed-prevbar{min-height:54px}
+ #main #ed #edCompare{top:72px!important;left:20px!important}
+}
+@media(min-width:1450px) and (min-height:850px){
+ #main #ed .ed-toolbar-row{padding:11px 20px!important}
+ #main #ed .ed-topbar{padding-block:8px!important}
+ #main #ed .ed-topbar,#main #ed .ed-top-actions button,#main #ed .ed-prevbar,#main #ed #edCompare{font-size:17px}
+ #main #ed .ed-topbar svg,#main #ed #tabs svg{height:21px;width:21px}
+ #main #ed .ed-prevbar{min-height:60px}
+ #main #ed .ed-zoombar{bottom:76px}
+ #main #ed #edCompare{min-height:42px;padding:8px 16px;top:80px!important}
+}
+@media(max-height:815px),(max-width:1024px){
+ #main #ed.bg-mode{--space:9px;--control:36px}
+ #main #ed.bg-mode .rf-seg button,#main #ed #bgResult,#main #ed.cutout #doAi{font-size:14px}
+ #main #ed.bg-mode .inspector-body{padding-inline:14px}
+}
+@media(max-width:767px){
+ #main #ed.bg-mode .inspector-body{display:flex;flex:auto;padding:12px;gap:12px}
+ #main #ed.bg-mode [data-p=bg]{height:auto;min-height:337px;overflow:visible}
+ #main #ed.bg-mode [data-p=bg]>.rf-field:first-child{position:static!important}
+ #main #ed.bg-mode .rf-seg button{min-height:44px;font-size:13px;gap:3px;padding-inline:3px}
+ #main #ed.bg-mode #bgBrushSeg button svg{width:14px}
+ #main #ed .ed-prevbar{gap:6px}
+ #main #ed .ed-prevbar .ed-swatch{width:27px;height:27px}
+}
+#main #ed [data-p=bg]:has([data-mode=colour].on) #bgBrushBlock{display:none!important}
+#ed #colourRefine{border:0;background:none;font:600 14px Inter,sans-serif;color:#5832ca;cursor:pointer;padding:6px 0;align-self:flex-start}
+#ed:not(.cutout) #colourRefine{display:none}
+#main #ed #colorBlock #bgmsg{line-height:1.28}
+#main #ed #colorBlock .row{flex-wrap:nowrap}
+#main #ed #pickBtn{min-width:0}
+#main #ed.bg-mode #bgOutput{min-height:20px}
+#main #ed .ed-fdims{margin-left:8px}
+#main #ed #edFname{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#main #ed #bgBrushBlock #bgBrushMsg{position:absolute;clip-path:inset(50%)}
+#main #ed.bg-mode .inspector-body:has(#colorBlock:not(.hidden)) [data-p=bg]{gap:11px}
+@media(max-height:800px) and (min-width:768px){
+ #main #ed #colorBlock{gap:6px}
+ #main #ed #colorBlock #doBg{min-height:37px}
+ #main #ed #colorBlock #bgsw{height:26px!important;flex-basis:26px!important}
+}
+@media(max-width:767px){
+ #main #ed.bg-mode [data-p=bg]{min-height:0;height:344px;overflow:auto}
+ #main #ed #colorBlock{gap:5px}
+ #main #ed #bgResult,#main #ed.cutout #doAi{font-size:13px}
+ #main #ed #bgResult{gap:5px}
+ #main #ed #bgResult i{width:18px;height:18px}
+ #main #ed .ed-zoombar{padding:1px 5px}
+ #main #ed #edFname{max-width:none}
+}
