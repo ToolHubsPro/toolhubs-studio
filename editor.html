@@ -157,6 +157,22 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 #main #ed.bg-mode #empty::before,
 #main #ed.bg-mode .stage:has(#empty:not(.hidden)) #edTopDim {display:none!important}
 </style>
+<style>
+#aiSteps{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}
+#aiSteps span{font:600 11.5px Inter,sans-serif;color:#686B7D;border:1px solid #E5E5ED;border-radius:99px;padding:4px 10px;background:#fff}
+#aiSteps span.on{color:#fff;background:#7047FF;border-color:#7047FF}
+#aiSteps span.done{color:#16A34A;border-color:#16A34A}
+#objDetect{margin-top:14px;border:1px solid #E5E5ED;border-radius:12px;background:#fff}
+#objDetect summary{cursor:pointer;font:700 15px Inter,sans-serif;color:#101226;padding:13px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;box-sizing:border-box}
+#objDetect summary::-webkit-details-marker{display:none}
+#objDetect summary::after{content:"+";font-size:20px;color:#7047FF;font-weight:400}
+#objDetect[open ] summary::after{content:"\2212"}
+#objDetect .obj-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+#objList{display:flex;flex-direction:column;gap:6px}
+#objList .obj-item{display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#101226;border:1px solid #E5E5ED;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;box-sizing:border-box}
+#objList .obj-item span{margin-left:auto;color:#686B7D;font-size:12.5px}
+#objList input{width:18px;height:18px;accent-color:#7047FF}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -211,7 +227,7 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
           <div data-p="rotate" class="rf-panel"><div class="row"><button id="rl" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
           <div data-p="filters" class="rf-panel"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset" type="button">Reset</button><button class="btn" id="doFilter" type="button">Save filters</button></div></div>
           <div data-p="watermark" class="rf-panel"><p class="hint" style="margin:0">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><label for="wlogo">Logo image (optional)</label><input type="file" id="wlogo" accept="image/*"><label>Logo size</label><input type="range" id="wls" min="5" max="60" value="20"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="wtile"> Tile logo across the image</label><label>Rotation</label><input type="range" id="wrot" min="-45" max="45" value="0"><button class="rf-act" id="doWm" type="button">Apply watermark</button></div>
-          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box" id="bgOutNote">Transparent PNG or WebP</div></div><div id="aiBlock"><span id="bgResult" hidden><i aria-hidden="true">✓</i> Background removed</span><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Remove Background</button><p class="hint" id="aiMsg" role="status" style="margin:6px 0 0">First use downloads the model. Your photo stays on this device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" aria-label="Choose a background colour" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Colour</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" role="status" style="flex:1">Pick on the photo or use the corner colour.</span></div><label class="rf-lab" id="tolWrap"><span style="white-space:nowrap">Tolerance <b id="tv">20</b></span><input type="range" id="tol" min="0" max="60" value="20"></label><label><input type="checkbox" id="bgall"> Match all areas of this colour</label><button class="rf-act" id="doBg" type="button">Remove background</button></div><div class="rf-field"><span class="rf-lab">Preview background (not exported)</span><div class="rf-seg" id="bgPrevSeg"><button type="button" data-prev="checker" class="on">Checkerboard</button><button type="button" data-prev="white">White</button><button type="button" data-prev="dark">Dark</button></div></div><div id="bgBrushBlock" class="hidden"><h3>Refine edges</h3><p class="hint" style="margin:0"><b>Refine edges:</b> brush to restore original pixels (a phone, fingers, hair) or remove leftover background.</p><div class="rf-seg" id="bgBrushSeg" style="margin-top:8px"><button type="button" data-bgbrush="off" class="on">Pan</button><button type="button" data-bgbrush="restore">Restore</button><button type="button" data-bgbrush="remove">Erase</button></div><label>Brush size <b id="bg-brushv">48</b></label><input type="range" aria-label="Brush size" id="bg-brush" min="8" max="180" value="48"><label>Softness <b id="bg-softv">65</b></label><input type="range" aria-label="Softness" id="bg-soft" min="0" max="100" value="65"><div class="row"><button id="bg-brush-undo" type="button">Undo brush</button></div><p class="hint" id="bgBrushMsg" style="margin:6px 0 0" role="status">Run AI remove or Colour mode first, then brush here to fix the edges.</p></div></div>
+          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box" id="bgOutNote">Transparent PNG or WebP</div></div><div id="aiBlock"><span id="bgResult" hidden><i aria-hidden="true">✓</i> Background removed</span><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Remove Background</button><p class="hint" id="aiMsg" role="status" style="margin:6px 0 0">First use downloads the model. Your photo stays on this device.</p><label for="aiQuality">AI speed</label><select id="aiQuality" class="ed-select"><option value="best" selected>Best quality (512)</option><option value="fast">Fast — smaller model (320)</option></select><div id="aiSteps" aria-hidden="true"><span data-step="download">1 · Download model</span><span data-step="prepare">2 · Prepare</span><span data-step="remove">3 · Remove</span></div><p class="hint" id="aiGpu" style="margin:6px 0 0"></p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" aria-label="Choose a background colour" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Colour</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" role="status" style="flex:1">Pick on the photo or use the corner colour.</span></div><label class="rf-lab" id="tolWrap"><span style="white-space:nowrap">Tolerance <b id="tv">20</b></span><input type="range" id="tol" min="0" max="60" value="20"></label><label><input type="checkbox" id="bgall"> Match all areas of this colour</label><button class="rf-act" id="doBg" type="button">Remove background</button></div><div class="rf-field"><span class="rf-lab">Preview background (not exported)</span><div class="rf-seg" id="bgPrevSeg"><button type="button" data-prev="checker" class="on">Checkerboard</button><button type="button" data-prev="white">White</button><button type="button" data-prev="dark">Dark</button></div></div><div id="bgBrushBlock" class="hidden"><h3>Refine edges</h3><p class="hint" style="margin:0"><b>Refine edges:</b> brush to restore original pixels (a phone, fingers, hair) or remove leftover background.</p><div class="rf-seg" id="bgBrushSeg" style="margin-top:8px"><button type="button" data-bgbrush="off" class="on">Pan</button><button type="button" data-bgbrush="restore">Restore</button><button type="button" data-bgbrush="remove">Erase</button></div><label>Brush size <b id="bg-brushv">48</b></label><input type="range" aria-label="Brush size" id="bg-brush" min="8" max="180" value="48"><label>Softness <b id="bg-softv">65</b></label><input type="range" aria-label="Softness" id="bg-soft" min="0" max="100" value="65"><details id="objDetect"><summary>Detect objects</summary><div class="obj-body"><p class="hint" style="margin:0">AI lists the objects it recognises — cat, laptop, mouse and more. Tick what to remove. First use downloads the detection models; your photo stays on this device.</p><button class="rf-act" id="objRun" type="button">Detect objects</button><div id="objList"></div><div id="objActions" class="hidden"><span class="rf-lab">Remove as</span><div class="rf-seg" id="objModeSeg"><button type="button" data-objmode="fill" class="on">Fill background</button><button type="button" data-objmode="transparent">Transparent</button></div><button class="rf-act" id="objRemove" type="button" style="margin-top:10px">Remove selected</button></div><p class="hint" id="objStatus" role="status" style="margin:0"></p><p class="hint" style="margin:0">Not listed? <button type="button" id="objEraserLink" style="background:none;border:0;padding:0;color:#7047FF;font:inherit;cursor:pointer;text-decoration:underline">Use the Object Eraser brush</button></p></div></details><div class="row"><button id="bg-brush-undo" type="button">Undo brush</button></div><p class="hint" id="bgBrushMsg" style="margin:6px 0 0" role="status">Run AI remove or Colour mode first, then brush here to fix the edges.</p></div></div>
           <div data-p="convert" class="rf-panel hint">Choose the output format below, then download.</div>
           <div data-p="ai-enhance" class="rf-panel"><p class="hint" style="margin:0">Smart auto-enhance — auto levels, colour and sharpening in your browser. It is not a generative AI model, so it cannot invent detail that is not in the photo.</p><label for="ae-effect">Photo effect</label><select id="ae-effect" class="ed-select"><option value="none" selected>None</option><option value="vivid">Vivid</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="bw">Black &amp; white</option><option value="vintage">Vintage</option><option value="dramatic">Dramatic</option><option value="glow">Soft glow</option><option value="clarity">Clarity</option></select><label>Strength <b id="ae-strengthv">60</b></label><input type="range" id="ae-strength" min="0" max="100" value="60"><label>Sharpen <b id="ae-sharpv">50</b></label><input type="range" id="ae-sharp" min="0" max="100" value="50"><label for="ae-up">Upscale</label><select id="ae-up"><option value="1">1x (same size)</option><option value="2">2x (double size)</option></select><button class="rf-act" id="ae-run" type="button">Enhance</button><div class="row"><button id="ae-cmp" type="button">Hold to compare</button><button id="ae-reset" type="button">Reset</button></div><p class="hint" id="ae-status" style="margin:0">Set the sliders and press Enhance.</p></div>
           <div data-p="ai-eraser" class="rf-panel"><p class="hint" style="margin:0">Brush over the thing you want to remove, then press Erase to preview the fill. Smaller marks work better.</p><label>Brush size <b id="er-brushv">40</b></label><input type="range" id="er-brush" min="10" max="120" value="40"><label for="er-mode">Fill method</label><select id="er-mode" class="ed-select"><option value="smart" selected>Smart fill (patch + edge blend)</option><option value="quick">Quick fill (neighbour colours)</option></select><button class="rf-act" id="er-run" type="button">Erase</button><div class="row hidden" id="er-preview-row"><button id="er-apply" type="button">Apply fill</button><button id="er-cancel" type="button">Cancel</button><button id="er-hold" type="button">Hold: before</button></div><div class="row"><button id="er-undo" type="button">Undo</button><button id="er-clear" type="button">Clear marks</button></div><p class="hint" id="er-status" style="margin:0" role="status">Brush on the image to mark an area.</p></div>
@@ -818,7 +834,7 @@ $('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig){file
   btn.disabled=true;msg.textContent='Removing background…';
   const errs=[];let res=null,bmp=null;
   try{
-    try{if(await liteRemove(msg,active))return;if(!active())return}catch(e){if(!active())return;console.warn('BiRefNet Lite failed, fallback',e);errs.push('lite: '+((e&&e.message)||e));msg.textContent='Trying backup remover…'}
+    try{if(await (window.__thFast&&window.__thFast()?thU2Remove(msg,active):liteRemove(msg,active)))return;if(!active())return}catch(e){if(!active())return;console.warn('BiRefNet Lite failed, fallback',e);errs.push('lite: '+((e&&e.message)||e));msg.textContent='Trying backup remover…'}
     const src=await new Promise(r=>(bgBrushValid()?bgSource:cv).toBlob(r,'image/png'));
     if(!active())return;
     if(!src)throw new Error('encode-failed');
@@ -891,6 +907,323 @@ $('#bg-brush-undo').addEventListener('click',function(){$('#undo').click()});
     var m=$('#bgBrushMsg');if(m)m.textContent=(bgBrushMode==='restore'?'Restored. ':'Removed. ')+'Keep brushing, switch brush, or Undo brush to go back.'}
   ['pointerup','pointercancel'].forEach(function(ev){ov.addEventListener(ev,endStroke)});
   ov.addEventListener('pointerleave',function(){if(!painting)ring(null)});
+})();
+
+
+/* ===== OBJECT DETECT + REMOVE (RT-DETRv2 + MobileSAM + MI-GAN, HF CDN + Cache API) =====
+   Also: AI speed option (Fast = U2Netp 320), model preload, WebGPU check, progress steps. */
+const TH_MODELS={
+ rtdetr:{url:'https://huggingface.co/onnx-community/rtdetr_v2_r18vd-ONNX/resolve/936f90b6a476c6da4dfe053fc521af55285976ba/onnx/model_quantized.onnx',mb:21,eps:['wasm','webgpu']},
+ samEnc:{url:'https://huggingface.co/Acly/MobileSAM/resolve/0d3b403339b4674a82493d5e97964dd78089ddc8/mobile_sam_image_encoder.onnx',mb:28,eps:['webgpu','wasm']},
+ samDec:{url:'https://huggingface.co/Acly/MobileSAM/resolve/0d3b403339b4674a82493d5e97964dd78089ddc8/sam_mask_decoder_single.onnx',mb:17,eps:['webgpu','wasm']},
+ migan:{url:'https://huggingface.co/andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/migan_pipeline_v2.onnx',mb:28,eps:['wasm','webgpu']},
+ u2netp:{url:'https://huggingface.co/skillsafe-ai/u2netp/resolve/33f0c8b5c2429bcf0cfd62bbf48669eeec80c2a2/u2netp.onnx',mb:5,eps:['webgpu','wasm']}
+};
+const thSess={},thSessP={};
+let thOrtP=null;
+function thOrt(){
+ if(window.ort)return Promise.resolve(window.ort);
+ if(thOrtP)return thOrtP;
+ thOrtP=new Promise((res,rej)=>{const sc=document.createElement('script');
+  sc.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.webgpu.min.js';
+  sc.onload=()=>res(window.ort);sc.onerror=()=>{thOrtP=null;rej(new Error('engine-load'))};
+  document.head.appendChild(sc)});
+ return thOrtP;
+}
+async function thModelBuf(m,label,onp){
+ try{const cache=await caches.open('toolhubs-models-v1');const hit=await cache.match(m.url);
+  if(hit){if(onp)onp(100,true);return await hit.arrayBuffer()}
+ }catch(e){}
+ if(onp)onp(0,false);
+ const r=await fetch(m.url);if(!r.ok)throw new Error(label+' download '+r.status);
+ const total=+r.headers.get('content-length')||m.mb*1048576;
+ let buf;
+ if(r.body&&r.body.getReader){const reader=r.body.getReader(),chunks=[];let got=0;
+  while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+   if(onp)onp(Math.min(99,Math.round(got/total*100)),false)}
+  buf=await new Blob(chunks).arrayBuffer();
+ }else buf=await r.arrayBuffer();
+ try{const cache=await caches.open('toolhubs-models-v1');await cache.put(m.url,new Response(buf.slice(0)));
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+ }catch(e){}
+ if(onp)onp(100,false);
+ return buf;
+}
+function thSession(key,label,onp){
+ if(thSess[key])return Promise.resolve(thSess[key]);
+ if(thSessP[key])return thSessP[key];
+ const m=TH_MODELS[key];
+ thSessP[key]=(async()=>{
+  await thOrt();
+  const buf=await thModelBuf(m,label,onp);
+  ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+  let last=null;
+  for(const ep of m.eps){try{thSess[key]=await ort.InferenceSession.create(buf,{executionProviders:[ep]});
+    thSess[key].__ep=ep;return thSess[key]}catch(e){last=e;console.warn(label,ep,e)}}
+  throw last||new Error(label+'-no-backend');
+ })().catch(e=>{thSessP[key]=null;throw e});
+ return thSessP[key];
+}
+/* ---- AI speed / steps / WebGPU / preload ---- */
+function thAiStep(step){
+ $$('#aiSteps span').forEach(function(s){
+  var order={download:0,prepare:1,remove:2,done:3};
+  var mine=order[s.dataset.step],cur=order[step];
+  s.classList.toggle('on',mine===cur);
+  s.classList.toggle('done',mine<cur);
+ });
+}
+window.__thFast=function(){var q=$('#aiQuality');return !!(q&&q.value==='fast')};
+async function thU2Remove(msg,active){
+ thAiStep('download');
+ const sess=await thSession('u2netp','Fast model',function(p,cached){
+  if(active())msg.textContent=cached?'Fast model ready (cached). Preparing…':'Downloading fast model (5 MB, first time only)… '+p+'%'});
+ if(!active())return false;
+ thAiStep('remove');msg.textContent='Removing background (fast)…';
+ const source=bgBrushValid()?bgSource:cv,c=mk(320,320),x=c.getContext('2d');
+ x.drawImage(source,0,0,320,320);
+ const d=x.getImageData(0,0,320,320).data,mean=[.485,.456,.406],std=[.229,.224,.225],
+       inp=new Float32Array(3*320*320);
+ for(let i=0;i<102400;i++)for(let ch=0;ch<3;ch++)inp[ch*102400+i]=(d[i*4+ch]/255-mean[ch])/std[ch];
+ const out=await sess.run({'input.1':new ort.Tensor('float32',inp,[1,3,320,320])});
+ if(!active())return false;
+ const lg=out['1959'].data;let mn=1e9,mx=-1e9;
+ for(let i=0;i<lg.length;i++){if(lg[i]<mn)mn=lg[i];if(lg[i]>mx)mx=lg[i]}
+ const mc=mk(320,320),mxc=mc.getContext('2d'),md=mxc.createImageData(320,320),rg=(mx-mn)||1;
+ for(let i=0;i<102400;i++)md.data[i*4+3]=Math.max(0,Math.min(1,(lg[i]-mn)/rg))*255;
+ mxc.putImageData(md,0,0);
+ const pre=snap();checkpoint(pre);
+ if(!bgBrushValid())bgSource=pre;
+ cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(bgSource,0,0,cv.width,cv.height);
+ cx.save();cx.globalCompositeOperation='destination-in';cx.imageSmoothingEnabled=true;
+ cx.imageSmoothingQuality='high';cx.drawImage(mc,0,0,cv.width,cv.height);cx.restore();
+ hasTransparency=true;defaultPngFmt();refresh();detectTransparency();
+ thAiStep('done');msg.textContent='Background removed';
+ var bm=$('#bgBrushMsg');if(bm)bm.textContent='Brush ready: choose Restore to bring back original pixels (a phone, fingers, hair), or Remove to erase leftover background.';
+ setBgBrush('restore');thEv('tool_success','bg');return true;
+}
+(function(){
+ var q=$('#aiQuality'),gpuEl=$('#aiGpu'),msg=$('#aiMsg');
+ if(!q)return;
+ try{var saved=localStorage.getItem('th-bg-quality');if(saved)q.value=saved}catch(e){}
+ q.addEventListener('change',function(){q.dataset.manual='1';
+  try{localStorage.setItem('th-bg-quality',q.value)}catch(e){}
+  thPreload(true);});
+ /* steps follow the existing status text */
+ if(msg)new MutationObserver(function(){
+  var t=msg.textContent||'';
+  if(/Downloading/.test(t))thAiStep('download');
+  else if(/Preparing|Loading AI engine/.test(t))thAiStep('prepare');
+  else if(/Removing|Trying backup/.test(t))thAiStep('remove');
+  else if(/^Background removed/.test(t))thAiStep('done');
+ }).observe(msg,{childList:true,characterData:true,subtree:true});
+ var gpuChecked=false,preloadedFor='';
+ window.thPreload=function(force){
+  if(tool!=='bg')return;
+  var mode=q.value;
+  if(!force&&preloadedFor===mode)return;
+  preloadedFor=mode;
+  var run=function(){
+   if(tool!=='bg')return;
+   var idleText=msg&&(msg.textContent===AI_READY||/model ready/i.test(msg.textContent));
+   if(idleText)msg.textContent='Preparing AI model in the background…';
+   var done=function(){if(msg&&/Preparing AI model in the background/.test(msg.textContent))
+     msg.textContent='AI model ready — press Remove Background. Your photo stays on this device.'};
+   if(mode==='fast')thSession('u2netp','Fast model').then(done).catch(function(){});
+   else if(typeof liteLoad==='function')liteLoad({set textContent(v){}},function(){return true}).then(done).catch(function(){});
+  };
+  if(window.requestIdleCallback)requestIdleCallback(run,{timeout:2500});else setTimeout(run,600);
+ };
+ setInterval(function(){
+  if(tool!=='bg')return;
+  if(!gpuChecked){gpuChecked=true;
+   (async function(){
+    var ok=false;
+    try{if(navigator.gpu){var ad=await navigator.gpu.requestAdapter();ok=!!ad}}catch(e){}
+    if(gpuEl)gpuEl.textContent=ok?'WebGPU available — AI runs on your GPU.'
+      :'WebGPU not available — AI runs on CPU (slower). Fast mode is recommended.';
+    if(!ok&&!q.dataset.manual&&!localStorage.getItem('th-bg-quality'))q.value='fast';
+    thPreload(true);
+   })();
+  }else thPreload(false);
+ },900);
+})();
+/* ---- Detect objects dropdown ---- */
+const TH_COCO=["person","bicycle","car","motorbike","aeroplane","bus","train","truck","boat","traffic light","fire hydrant","stop sign","parking meter","bench","bird","cat","dog","horse","sheep","cow","elephant","bear","zebra","giraffe","backpack","umbrella","handbag","tie","suitcase","frisbee","skis","snowboard","sports ball","kite","baseball bat","baseball glove","skateboard","surfboard","tennis racket","bottle","wine glass","cup","fork","knife","spoon","bowl","banana","apple","sandwich","orange","broccoli","carrot","hot dog","pizza","donut","cake","chair","sofa","pottedplant","bed","diningtable","toilet","tvmonitor","laptop","mouse","remote","keyboard","cell phone","microwave","oven","toaster","sink","refrigerator","book","clock","vase","scissors","teddy bear","hair drier","toothbrush"];
+const TH_PRETTY={tvmonitor:'TV / monitor',pottedplant:'Potted plant',diningtable:'Table',aeroplane:'Airplane','cell phone':'Cell phone'};
+let objDets=[],objSrc=null,objRev=-1,objBusy=false;
+function objStatus(t){var s=$('#objStatus');if(s)s.textContent=t}
+function objPlace(){
+ var box=$('#objDetect');if(!box)return;
+ var brush=$('#bgBrushBlock'),soft=$('#bg-soft');
+ if(brush&&!brush.classList.contains('hidden')&&soft){
+  /* owner placement: directly below Softness */
+  if(box.previousElementSibling!==soft)soft.after(box);
+ }else{
+  var panel=document.querySelector('[data-p="bg"]');
+  if(panel&&box.parentElement!==panel)panel.appendChild(box);
+ }
+}
+setInterval(objPlace,700);
+function objIoU(a,b){
+ var x0=Math.max(a[0],b[0]),y0=Math.max(a[1],b[1]),x1=Math.min(a[2],b[2]),y1=Math.min(a[3],b[3]);
+ var inter=Math.max(0,x1-x0)*Math.max(0,y1-y0);
+ var uni=(a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-inter;
+ return uni>0?inter/uni:0;
+}
+async function objDetectRun(){
+ if(objBusy)return;
+ if(!orig){file.click();return}
+ objBusy=true;var btn=$('#objRun');btn.disabled=true;
+ var rev=imgRev;
+ try{
+  objSrc=bgBrushValid()?bgSource:snap();
+  objStatus('Downloading detection model (21 MB, first time only)…');
+  var sess=await thSession('rtdetr','Detection model',function(p,cached){
+   objStatus(cached?'Detection model ready (cached). Detecting…'
+    :'Downloading detection model (21 MB, first time only)… '+p+'%')});
+  if(imgRev!==rev)return;
+  objStatus('Detecting objects…');
+  var c=mk(640,640),x=c.getContext('2d');x.drawImage(objSrc,0,0,640,640);
+  var d=x.getImageData(0,0,640,640).data,inp=new Float32Array(3*640*640);
+  for(var i=0;i<409600;i++)for(var ch=0;ch<3;ch++)inp[ch*409600+i]=d[i*4+ch]/255;
+  var out=await sess.run({pixel_values:new ort.Tensor('float32',inp,[1,3,640,640])});
+  if(imgRev!==rev)return;
+  var logits=out.logits.data,boxes=out.pred_boxes.data,W=objSrc.width,H=objSrc.height,found=[];
+  for(var q=0;q<300;q++){
+   var best=-1,bc=-1;
+   for(var k=0;k<80;k++){var v=1/(1+Math.exp(-logits[q*80+k]));if(v>best){best=v;bc=k}}
+   if(best<0.45)continue;
+   var cxb=boxes[q*4],cyb=boxes[q*4+1],bw=boxes[q*4+2],bh=boxes[q*4+3];
+   var box=[Math.max(0,(cxb-bw/2)*W),Math.max(0,(cyb-bh/2)*H),
+            Math.min(W,(cxb+bw/2)*W),Math.min(H,(cyb+bh/2)*H)];
+   if(box[2]-box[0]<8||box[3]-box[1]<8)continue;
+   found.push({label:TH_COCO[bc],score:best,box:box});
+  }
+  found.sort(function(a,b){return b.score-a.score});
+  objDets=[];
+  for(var f=0;f<found.length&&objDets.length<12;f++){
+   var dup=objDets.some(function(o){return o.label===found[f].label&&objIoU(o.box,found[f].box)>0.6});
+   if(!dup)objDets.push(found[f]);
+  }
+  objRev=rev;
+  var list=$('#objList');list.innerHTML='';
+  if(!objDets.length){objStatus('No objects recognised in this photo. Use the Restore / Erase brush below, or the Object Eraser tool.');return}
+  objDets.forEach(function(o,idx){
+   var lab=document.createElement('label');lab.className='obj-item';
+   var cb=document.createElement('input');cb.type='checkbox';cb.value=idx;
+   var name=TH_PRETTY[o.label]||(o.label.charAt(0).toUpperCase()+o.label.slice(1));
+   lab.appendChild(cb);
+   lab.appendChild(document.createTextNode(' '+name+' '));
+   var pct=document.createElement('span');pct.textContent=Math.round(o.score*100)+'%';
+   lab.appendChild(pct);list.appendChild(lab);
+  });
+  $('#objActions').classList.remove('hidden');
+  objStatus('Tick what to remove, choose Fill or Transparent, then press Remove selected.');
+ }catch(e){
+  console.warn('detect',e);
+  objStatus('Detection could not run. Check your connection and try again, or use the brush / Object Eraser.');
+  thEv('tool_error','bg');
+ }finally{objBusy=false;btn.disabled=false}
+}
+async function objMaskUnion(selected){
+ var W=objSrc.width,H=objSrc.height,scale=1024/Math.max(W,H);
+ var nw=Math.max(1,Math.round(W*scale)),nh=Math.max(1,Math.round(H*scale));
+ objStatus('Downloading selection model (45 MB, first time only)…');
+ var enc=await thSession('samEnc','Selection model',function(p,cached){
+  objStatus(cached?'Selection model ready (cached). Selecting…':'Downloading selection model… '+p+'%')});
+ var dec=await thSession('samDec','Selection model');
+ var c=mk(nw,nh),x=c.getContext('2d');x.drawImage(objSrc,0,0,nw,nh);
+ var d=x.getImageData(0,0,nw,nh).data,arr=new Float32Array(nw*nh*3);
+ for(var i=0;i<nw*nh;i++){arr[i*3]=d[i*4];arr[i*3+1]=d[i*4+1];arr[i*3+2]=d[i*4+2]}
+ objStatus('Selecting the object…');
+ var emb=(await enc.run({input_image:new ort.Tensor('float32',arr,[nh,nw,3])})).image_embeddings;
+ var maskC=mk(W,H),mx=maskC.getContext('2d');
+ for(var s=0;s<selected.length;s++){
+  var b=selected[s].box;
+  var pts=new Float32Array([b[0]*scale,b[1]*scale,b[2]*scale,b[3]*scale,0,0]);
+  var out=await dec.run({
+   image_embeddings:emb,
+   point_coords:new ort.Tensor('float32',pts,[1,3,2]),
+   point_labels:new ort.Tensor('float32',new Float32Array([2,3,-1]),[1,3]),
+   mask_input:new ort.Tensor('float32',new Float32Array(256*256),[1,1,256,256]),
+   has_mask_input:new ort.Tensor('float32',new Float32Array([0]),[1]),
+   orig_im_size:new ort.Tensor('float32',new Float32Array([H,W]),[2])
+  });
+  var lg=out.masks.data,one=mk(W,H),ox=one.getContext('2d'),od=ox.createImageData(W,H);
+  for(var p=0;p<W*H;p++)if(lg[p]>0)od.data[p*4+3]=255;
+  ox.putImageData(od,0,0);mx.drawImage(one,0,0);
+ }
+ /* dilate a little so no edge fringe survives */
+ var r=Math.max(2,Math.round(Math.min(W,H)/160)),dil=mk(W,H),dx=dil.getContext('2d');
+ for(var oy=-r;oy<=r;oy+=Math.max(1,Math.round(r/2)))
+  for(var ox2=-r;ox2<=r;ox2+=Math.max(1,Math.round(r/2)))dx.drawImage(maskC,ox2,oy);
+ return dil;
+}
+async function objRemoveRun(){
+ if(objBusy)return;
+ var checked=$$('#objList input:checked').map(function(cb){return objDets[+cb.value]});
+ if(!checked.length){objStatus('Tick at least one object first.');return}
+ if(!objSrc||objRev!==imgRev){objStatus('The image changed — press Detect objects again.');return}
+ var mode=($('#objModeSeg button.on')||{}).dataset?$('#objModeSeg button.on').dataset.objmode:'fill';
+ objBusy=true;var btn=$('#objRemove');btn.disabled=true;
+ var rev=imgRev;
+ try{
+  var mask=await objMaskUnion(checked);
+  if(imgRev!==rev)return;
+  var W=objSrc.width,H=objSrc.height;
+  if(mode==='transparent'){
+   objStatus('Removing…');
+   checkpoint(snap());
+   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.drawImage(objSrc,0,0)}
+   cx.save();cx.globalCompositeOperation='destination-out';cx.drawImage(mask,0,0);cx.restore();
+   hasTransparency=true;defaultPngFmt();
+  }else{
+   objStatus('Downloading fill model (28 MB, first time only)…');
+   var mg=await thSession('migan','Fill model',function(p,cached){
+    objStatus(cached?'Fill model ready (cached). Filling…':'Downloading fill model (28 MB, first time only)… '+p+'%')});
+   if(imgRev!==rev)return;
+   objStatus('Filling the background…');
+   var sc=Math.min(1600/Math.max(W,H),Math.max(1,1024/Math.max(W,H)));
+   var fw=Math.max(1,Math.round(W*sc)),fh=Math.max(1,Math.round(H*sc));
+   var fc=mk(fw,fh),fx=fc.getContext('2d');fx.drawImage(objSrc,0,0,fw,fh);
+   var fd=fx.getImageData(0,0,fw,fh).data;
+   var mc=mk(fw,fh),mcx=mc.getContext('2d');mcx.drawImage(mask,0,0,fw,fh);
+   var md=mcx.getImageData(0,0,fw,fh).data;
+   var im=new Uint8Array(3*fw*fh),mkArr=new Uint8Array(fw*fh);
+   for(var i=0;i<fw*fh;i++){im[i]=fd[i*4];im[fw*fh+i]=fd[i*4+1];im[2*fw*fh+i]=fd[i*4+2];
+    mkArr[i]=md[i*4+3]>40?0:255}
+   var out=await mg.run({image:new ort.Tensor('uint8',im,[1,3,fh,fw]),
+                         mask:new ort.Tensor('uint8',mkArr,[1,1,fh,fw])});
+   if(imgRev!==rev)return;
+   var res=out.result.data,rc=mk(fw,fh),rx=rc.getContext('2d'),rd=rx.createImageData(fw,fh);
+   for(var j=0;j<fw*fh;j++){rd.data[j*4]=res[j];rd.data[j*4+1]=res[fw*fh+j];
+    rd.data[j*4+2]=res[2*fw*fh+j];rd.data[j*4+3]=255}
+   rx.putImageData(rd,0,0);
+   checkpoint(snap());
+   cv.width=W;cv.height=H;cx.drawImage(rc,0,0,W,H);
+   if(!bgBrushValid())bgSource=snap();
+  }
+  refresh();detectTransparency();bgBrushUI();
+  objDets=[];objSrc=null;objRev=-1;
+  $('#objList').innerHTML='';$('#objActions').classList.add('hidden');
+  objStatus('Removed. Press Detect objects again for more, or fix edges with the brush.');
+  thEv('tool_success','bg');
+ }catch(e){
+  console.warn('obj remove',e);
+  objStatus('Could not remove that. Try again, or use the brush / Object Eraser.');
+  thEv('tool_error','bg');
+ }finally{objBusy=false;btn.disabled=false}
+}
+(function(){
+ var run=$('#objRun'),rem=$('#objRemove');
+ if(run)run.addEventListener('click',objDetectRun);
+ if(rem)rem.addEventListener('click',objRemoveRun);
+ $$('#objModeSeg button').forEach(function(b){b.addEventListener('click',function(){
+  $$('#objModeSeg button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+ var er=$('#objEraserLink');
+ if(er)er.addEventListener('click',function(){setTool('ai-eraser')});
+ objPlace();
 })();
 
 /* ===== EXPORT: real size, download, base64 ===== */
