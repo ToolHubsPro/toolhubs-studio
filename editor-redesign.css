@@ -559,7 +559,7 @@
 #main .ed-topbar .ed-fdims{color:#686B7D;font-size:13px}
 #main .ed-top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
 #main .ed-top-actions button{min-height:44px;min-width:44px;border:0;background:transparent;border-radius:10px;color:#101226;font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
-#main .ed-top-actions button:hover{background:#EEE8FF}
+#main .ed-top-actions #edNew2,#main .ed-top-actions button:hover{background:#EEE8FF}
 #main .ed-vdiv{width:1px;height:24px;background:#E5E5ED;display:inline-block}
 #main .stage #box,#main .stage #empty{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
 #main #cvwrap{transition:transform .18s ease;max-width:100%}
