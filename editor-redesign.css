@@ -107,7 +107,7 @@
 .ed-king{width:100%;height:auto;display:block}
 @media(max-width:1023px){.ed-sec{padding:64px 0}#main .hero{padding:64px 20px}.ed-h1{font-size:60px}.ed-cards,.ed-size-grid,.ed-rel-grid{grid-template-columns:repeat(2,1fr)}#main .hero-editor .main{grid-template-columns:1fr}}
 @media(max-width:767px){
-.ed-sec{padding:56px 0}#main .hero{padding:56px 20px}
+.ed-sec{padding:30px 0}#main .hero{padding:30px 20px}
 #main .hero .w,#main .ed-wrap{padding-left:20px;padding-right:20px}
 .ed-h1{font-size:44px;letter-spacing:-.5px}.ed-h2{font-size:37px;margin-bottom:30px}
 .ed-hero-copy{grid-template-columns:1fr}.ed-hero-actions{padding-top:0}.ed-h1{white-space:normal}.ed-hero-copy,.ed-sec,.ed-cta{text-align:left}
@@ -245,7 +245,7 @@
 .ed-king{width:100%;max-width:842px;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
 @media(max-width:1030px){.ed-sec{padding:64px 20px}.ed-faq-grid{gap:28px}.ed-cta-grid{gap:24px;min-height:0}}
 @media(max-width:767px){
- .ed-sec{padding:56px 20px;text-align:left}
+ .ed-sec{padding:30px 20px;text-align:left}
  .ed-h2{font-size:clamp(34px,9.75vw,42px);margin-bottom:28px}
  .ed-eyebrow{font-size:12px;margin-bottom:12px}
  .ed-steps,.ed-cards,.ed-size-grid,.ed-rel-grid{gap:16px}

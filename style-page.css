@@ -49,15 +49,15 @@
   .th-hero{padding:48px 24px 80px!important}
 }
 @media (max-width:767px){
-  .th-hero{padding:40px 20px 64px!important}
+  .th-hero{padding:30px 20px!important}
   .th-h1{font-size:40px!important}
   .th-h2{font-size:34px!important}
   .th-cta-h{font-size:38px!important}
-  .th-sec{padding:64px 20px 0!important}
-  .th-cta{padding:80px 20px!important}
-  .th-why{padding:64px 20px!important}
+  .th-sec{padding:30px 20px!important}
+  .th-cta{padding:30px 20px!important}
+  .th-why{padding:30px 20px!important}
   #editor{padding:16px}
-  .th-foot{padding:48px 20px 32px!important}
+  .th-foot{padding:30px 20px!important}
   #editor~#th-actions{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,14,26,.95);border-top:1px solid var(--navy-line);backdrop-filter:blur(10px)}
   #editor~#th-actions button{flex:1;min-height:48px;white-space:nowrap}
   #editor~#th-actions .btn{padding:10px 8px}

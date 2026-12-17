@@ -31,7 +31,7 @@
 .rf-cta-in .rf-btn-w:hover,.rf-cta-in a:hover{background:#DFC1FF}
 @media(max-width:1030px){.rf-sec#faq,.rf-cta-sec{padding:64px 20px}.faq-split{gap:28px}}
 @media(max-width:767px){
- .rf-sec#faq,.rf-cta-sec{padding:56px 20px;text-align:left}
+ .rf-sec#faq,.rf-cta-sec{padding:30px 20px;text-align:left}
  .faq-split{grid-template-columns:1fr;gap:32px}
  .faq-split .faq-img{order:2}
  .rf-faq-in summary,.faq-list summary{font-size:16px}
@@ -41,7 +41,7 @@
  .rf-cta-in p{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.rf-faq-in details::details-content,.faq-list details::details-content{transition:none}}
-/* Spacing unify 2026-12-17: CTA + footer same har page (80/64/56, 1400/20) */
+/* Spacing unify 2026-12-17: CTA + footer same har page (80/64/30, 1400/20) */
 .rf-cta-sec{min-height:540px;display:flex;align-items:center;box-sizing:border-box}
 .rf-cta-sec::after{width:min(560px,50%);aspect-ratio:1100/899}
 .rf-cta-in{width:100%}
@@ -49,7 +49,7 @@
 .ft2-inner{max-width:1400px;margin:0 auto}
 .ft2-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;align-items:start}
 @media(max-width:1030px){.rf-cta-sec{min-height:500px}.site-footer.ft2{padding:64px 20px}.ft2-grid{grid-template-columns:1fr 1fr;gap:36px}}
-@media(max-width:767px){.rf-cta-sec{min-height:0;padding-bottom:400px}.rf-cta-sec::after{width:min(400px,calc(100% - 40px));bottom:24px}.site-footer.ft2{padding:56px 20px}.ft2-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.ft2-brand{grid-column:1/-1}}
+@media(max-width:767px){.rf-cta-sec{min-height:0;padding-bottom:400px}.rf-cta-sec::after{width:min(400px,calc(100% - 40px));bottom:24px}.site-footer.ft2{padding:30px 20px}.ft2-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.ft2-brand{grid-column:1/-1}}
 /* FAQ preview fix: image strip crop khatam, editor jaisa dark card */
 .faq-split{align-items:start}
 .faq-split .faq-img{padding:22px;min-height:0;height:auto}

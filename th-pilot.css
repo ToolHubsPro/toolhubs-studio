@@ -32,12 +32,12 @@ body.th-pilot .note{border-radius:16px;margin:0 0 20px}
 .th-related{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .th-related a{background:#fff;border:1px solid #D9D2EE;color:#714AC3;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
 @media(max-width:767px){
- body.th-pilot section.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:56px 20px}
+ body.th-pilot section.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:30px 20px}
  body.th-pilot section.hero .hero-photo{order:2}
  body.th-pilot .rf-h1{font-size:40px}
  body.th-pilot .hero-sub{font-size:16px}
  body.th-pilot .hero-copy,body.th-pilot .hero-actions{text-align:left;justify-content:flex-start}
- .th-pilot-sec{padding:56px 20px}
+ .th-pilot-sec{padding:30px 20px}
  .th-steps{grid-template-columns:minmax(0,1fr)}
  .th-pilot-sec h2{font-size:34px}
  .th-pilot-sec .th-lead{font-size:16px}
