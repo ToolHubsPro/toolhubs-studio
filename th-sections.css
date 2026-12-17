@@ -71,3 +71,17 @@
 .rf-rel .rf-go{color:#714AC3;font-weight:700}
 @media(max-width:1030px){.rf-rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.rf-rel{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* 2026-12-17 fixes: FAQ overlay image ke andar, section bottom padding, caption saaf */
+.faq-split .faq-img>img{position:relative;z-index:1}
+.faq-split .faq-crop{position:absolute;top:40px;left:40px;right:40px;bottom:auto;aspect-ratio:16/9;z-index:3;pointer-events:none}
+.faq-split .faq-dims{position:absolute;top:36px;left:36px;right:36px;bottom:auto;aspect-ratio:4/3;z-index:3}
+.faq-split .faq-phone{top:40px;right:40px;z-index:3}
+.faq-split .faq-blurbox,.faq-split .faq-pixelbox{top:64px;height:34%;max-height:150px;z-index:3}
+.faq-split .faq-brush{top:64px;height:130px;z-index:3}
+.faq-split .faq-wm{top:170px;z-index:3}
+.faq-split .faq-textov{top:40px;left:40px;z-index:3}
+.faq-split .faq-sliders{top:44px;left:44px;right:44px;z-index:3}
+.faq-split .faq-cap{position:static;clear:both}
+section.rf-sec{padding-top:80px;padding-bottom:80px}
+@media(max-width:1030px){section.rf-sec{padding-top:64px;padding-bottom:64px}}
+@media(max-width:767px){section.rf-sec{padding-top:30px;padding-bottom:30px}.faq-split .faq-crop{top:36px;left:36px;right:36px}}
