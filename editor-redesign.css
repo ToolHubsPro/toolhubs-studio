@@ -362,3 +362,8 @@
  #main #cv{max-width:none;max-height:none}
  .ed-size-compare{flex-wrap:nowrap;white-space:nowrap}
 }
+/* Related cards: homepage jaisay, upar image */
+.ed-rel-grid a{padding:0 0 20px;overflow:hidden}
+.ed-rel-thumb{display:block;margin-bottom:16px}
+.ed-rel-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.ed-rel-grid h3,.ed-rel-grid p,.ed-rel-arrow{padding-left:20px;padding-right:20px}

@@ -58,3 +58,16 @@
 .faq-split .faq-motif svg{max-width:180px;max-height:220px;width:auto;height:auto}
 .faq-split .faq-cap{padding:18px 4px 4px}
 @media(max-width:767px){.faq-split .faq-img{order:2;height:auto;min-height:0}}
+/* Related/other tools + guides cards: homepage jaisay, upar relevant image */
+.rf-rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rf-rel li{display:flex}
+.rf-rel a{flex:1;padding:0 0 20px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #E7E2D9;box-shadow:0 10px 30px rgba(9,12,32,.05);transition:transform .25s,box-shadow .25s}
+.rf-rel a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(80,55,160,.13)}
+.rf-rel-thumb{display:block;margin-bottom:16px}
+.rf-rel-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rf-rel strong,.rf-rel .rf-d,.rf-rel .rf-go{padding-left:20px;padding-right:20px}
+.rf-rel strong{font-size:18px;line-height:1.35;color:#17172b}
+.rf-rel .rf-d{font-size:15px;line-height:1.55;color:#55536e;flex:1}
+.rf-rel .rf-go{color:#714AC3;font-weight:700}
+@media(max-width:1030px){.rf-rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.rf-rel{grid-template-columns:minmax(0,1fr);gap:16px}}
