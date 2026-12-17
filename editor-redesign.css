@@ -288,3 +288,14 @@
  #stat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
  .ed-trust{text-align:center;overflow-wrap:anywhere}
 }
+
+/* --- FAQ alignment + smooth accordion (homepage style) --- */
+.ed-faq-card{margin-top:calc(34px + clamp(44px,4.675vw,70px) + 40px)}
+.ed-faq details{interpolate-size:allow-keywords}
+.ed-faq details::details-content{height:0;overflow:hidden;transition:height .38s ease,content-visibility .38s allow-discrete}
+.ed-faq details[open]::details-content{height:auto}
+.ed-faq summary::after{content:"+";transition:transform .3s ease}
+.ed-faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+.ed-faq details p{margin:0 0 20px}
+@media(max-width:767px){.ed-faq-card{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.ed-faq details::details-content{transition:none}.ed-faq summary::after{transition:none}}
