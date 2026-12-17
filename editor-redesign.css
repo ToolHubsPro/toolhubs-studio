@@ -16,10 +16,10 @@
 #main .ed-wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
 #main .hero-inner{display:block}
 #main .hero-side{flex:none;width:100%}
-.ed-hero-copy{max-width:820px}
+.ed-hero-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start}.ed-hero-actions{padding-top:52px}
 .ed-eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--ed-acc);margin:0 0 16px;display:flex;align-items:center;gap:10px}
 .ed-eyebrow-light{color:var(--ed-lil)}
-.ed-h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1.04;letter-spacing:-1px;color:#fff;margin:0 0 18px}
+ .ed-h1{white-space:nowrap;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1.04;letter-spacing:-1px;color:#fff;margin:0 0 18px}
 .ed-h1 em,.ed-h2 em{font-style:italic;color:var(--ed-lil)}
 .ed-h2 em{color:var(--ed-acc)}
 .ed-h2-light em{color:var(--ed-lil)}
@@ -27,7 +27,7 @@
 .ed-choose{display:inline-flex;align-items:center;gap:10px;background:var(--ed-lil);color:var(--ed-navy);border:0;border-radius:999px;padding:15px 26px;font:700 16px Inter,sans-serif;cursor:pointer;min-height:52px}
 .ed-choose svg{width:19px;height:19px}
 .ed-choose:hover{filter:brightness(1.06)}
-#main .hero-editor{background:#fff;border-radius:24px;padding:18px;margin-top:44px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#main .hero-editor{background:#fff;border-radius:24px;padding:18px;margin-top:36px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 #main .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
 #main .tabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid #e6e2f2;background:#fbfaff;color:#2a2a44;border-radius:999px;padding:10px 15px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px;text-decoration:none}
 #main .tabs button svg{width:16px;height:16px}
@@ -110,7 +110,7 @@
 .ed-sec{padding:56px 0}#main .hero{padding:56px 20px}
 #main .hero .w,#main .ed-wrap{padding-left:20px;padding-right:20px}
 .ed-h1{font-size:44px;letter-spacing:-.5px}.ed-h2{font-size:37px;margin-bottom:30px}
-.ed-hero-copy,.ed-sec,.ed-cta{text-align:left}
+.ed-hero-copy{grid-template-columns:1fr}.ed-hero-actions{padding-top:0}.ed-h1{white-space:normal}.ed-hero-copy,.ed-sec,.ed-cta{text-align:left}
 #main .hero-editor{padding:12px;border-radius:20px;margin-top:34px}
 #main .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
 #main .stage{min-height:0;padding:12px}
