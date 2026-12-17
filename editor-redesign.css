@@ -299,3 +299,7 @@
 .ed-faq details p{margin:0 0 20px}
 @media(max-width:767px){.ed-faq-card{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.ed-faq details::details-content{transition:none}.ed-faq summary::after{transition:none}}
+
+/* --- Hero inner: single 20px gutter, no double padding --- */
+#main .hero{padding-left:0!important;padding-right:0!important}
+#main .w.hero-inner{max-width:1440px;margin-left:auto;margin-right:auto;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box;width:100%}
