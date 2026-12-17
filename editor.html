@@ -75,7 +75,7 @@
           "name": "Which tools does the editor include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Resize, compress, crop, rotate, filters, watermark, background removal and format conversion, plus AI Enhance, AI Eraser and image-to-text OCR."
+            "text": "Resize, compress, crop, rotate, filters, watermark, background removal and format conversion, plus Auto Enhance, Object Eraser and image-to-text OCR."
           }
         },
         {
@@ -202,7 +202,7 @@
 <section class="rf-feat-sec" id="features"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Why ToolHubs</span><h2 class="rf-h2" id="features-h">A free, private way to edit an image</h2></div>
   <ul class="rf-feat">
-    <li><span class="rf-n" aria-hidden="true">01</span><h3>Ten tools in one editor</h3><p>Resize, compress, crop, rotate, filters, watermark, background removal, format conversion, AI enhance and AI eraser.</p></li>
+    <li><span class="rf-n" aria-hidden="true">01</span><h3>Ten tools in one editor</h3><p>Resize, compress, crop, rotate, filters, watermark, background removal, format conversion, Auto Enhance and Object Eraser.</p></li>
     <li><span class="rf-n" aria-hidden="true">02</span><h3>Live size preview</h3><p>See your original size next to the real output size before you download.</p></li>
     <li><span class="rf-n" aria-hidden="true">03</span><h3>Private by design</h3><p>Compression runs on your device, so your photos are not uploaded.</p></li>
     <li><span class="rf-n" aria-hidden="true">04</span><h3>No signup or limits</h3><p>Free to use with no account and no upload limit.</p></li>
@@ -237,7 +237,7 @@
   <div class="rf-faq-in">
     <details><summary>Is the image editor free?</summary><p>Yes. Every tool in the editor is free to use with no signup and no account needed.</p></details>
     <details><summary>Are my images uploaded to a server?</summary><p>No. Your images are processed on your device and are not uploaded to our servers.</p></details>
-    <details><summary>Which tools does the editor include?</summary><p>Resize, compress, crop, rotate, filters, watermark, background removal and format conversion, plus AI Enhance, AI Eraser and image-to-text OCR.</p></details>
+    <details><summary>Which tools does the editor include?</summary><p>Resize, compress, crop, rotate, filters, watermark, background removal and format conversion, plus Auto Enhance, Object Eraser and image-to-text OCR.</p></details>
     <details><summary>Which formats can I export?</summary><p>WebP, JPEG, PNG and PDF. You can upload JPG, PNG, WebP, AVIF and GIF.</p></details>
   </div>
 </div></section>
@@ -311,13 +311,13 @@ const cv=$('#cv'),cx=cv.getContext('2d',{willReadFrequently:true});
 let tool='resize',hist=[],orig=null,origSize=0,fname='image',sel=null,ratio=0,st=null,tm;
 const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
-const TOOLS={resize:'Resize',compress:'Compress',crop:'Crop',rotate:'Rotate',filters:'Filters',watermark:'Watermark',bg:'Remove BG',convert:'Convert','ai-enhance':'AI Enhance','ai-eraser':'AI Eraser'};
+const TOOLS={resize:'Resize',compress:'Compress',crop:'Crop',rotate:'Rotate',filters:'Filters',watermark:'Watermark',bg:'Remove BG',convert:'Convert','ai-enhance':'Auto Enhance','ai-eraser':'Object Eraser'};
 
 /* ===== ROUTING + PER-PAGE SEO ===== */
 const PATHS={resize:'/resize-image',compress:'/compress-image',crop:'/crop-image',rotate:'/rotate-flip-image',filters:'/image-filters',watermark:'/add-watermark-to-image',bg:'/remove-background',convert:'/convert-image-format'};
 const HP={home:'/',tp:'/tools'};
 const HOME_D='Resize, compress, crop, convert and remove backgrounds from images free. Everything runs in your browser — your photos never leave your device.';
-const TOOLS_D='Eleven free browser-based tools: resize, compress, crop, rotate, filters, watermark, background remover, format converter, AI enhance, AI eraser and image to text OCR. Your images are processed on your device and are not uploaded to our servers.';
+const TOOLS_D='Ten free browser-based editing tools in one editor: resize, compress, crop, rotate, filters, watermark, background remover, format converter, Auto Enhance and Object Eraser. Image to Text OCR opens on its own page. Your images are processed on your device and are not uploaded to our servers.';
 /* [title, meta description, intro, steps, faqs] */
 const T={
 resize:["Resize Image Online Free – Exact Pixels | ToolHubs","Resize JPG, PNG and WebP to exact pixels or percentage. Presets for Instagram, YouTube, Facebook. Free, private, no upload, no signup. No account needed.","Change the width and height of any JPG, PNG or WebP image to exact pixels, or scale it by percentage. Everything runs in your browser, so your photo is never uploaded.",["Upload your image.","Enter a new width and height or tap a percentage. Keep the aspect ratio locked to avoid stretching.","Pick Fill & crop, Fit or Stretch, press Apply resize, then download."],[["How do I resize an image without losing quality?","Scale down rather than up, keep the aspect ratio locked and export as WebP or PNG at high quality. Enlarging a small image always softens it."],["What size should I use for Instagram?","Use 1080 × 1080 px for square posts and 1080 × 1920 px for Stories. The social size buttons on the home page set these for you."]]],
@@ -534,10 +534,10 @@ resetEd();route();
 </script>
 <script>
 /* ===== AI ENHANCE + AI ERASER (in-editor panels) ===== */
-/* AI Enhance is honest canvas auto-enhance (auto levels, colour, sharpening),
+/* Auto Enhance is honest canvas auto-enhance (auto levels, colour, sharpening),
    adapted from ai-enhance.html. The result is baked into the editor canvas
    with edit(), so it flows into Export format / Quality / Download and Undo.
-   AI Eraser is brush + neighbour-fill, adapted from ai-eraser.html. The brush
+   Object Eraser is brush + neighbour-fill, adapted from ai-eraser.html. The brush
    paints on an overlay canvas over #cv; Erase fills the marked area from the
    surrounding pixels and is baked into the editor canvas (Undo works). */
 function aeClamp(v){return v<0?0:v>255?255:v}
@@ -670,7 +670,7 @@ document.getElementById('er-clear').addEventListener('click',function(){
   var AI_NAMES={'image-to-text':'Image to Text'};
   var ALL_TOOLS=EDITOR_TOOLS.concat(['ai-enhance','ai-eraser'],Object.keys(AI_TOOLS));
   function validTool(t){ return t && ALL_TOOLS.indexOf(t)>=0 ? t : null; }
-  /* --- Image to Text stays a real link to its own page; AI Enhance and AI Eraser are in-editor panels now. --- */
+  /* --- Image to Text stays a real link to its own page; Auto Enhance and Object Eraser are in-editor panels now. --- */
   var tabs=document.getElementById('tabs');
   if(tabs){
     Object.keys(AI_TOOLS).forEach(function(k){

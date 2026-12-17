@@ -1109,6 +1109,7 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .hr2-ctl-q input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #8048F3;box-shadow:0 2px 8px rgba(98,37,245,.4);cursor:pointer}
 .hr2-ctl-q input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 .hr2-qnote{display:block;font-size:13px;color:#68617D}
+.hr2-qnote[hidden]{display:none}
 @media(max-width:1180px){.hd2 .main-nav a{padding:12px 9px}.hr2-inner{gap:32px}}
 @media(max-width:1030px){
   .hd2 .main-nav{display:none}
@@ -1338,3 +1339,11 @@ a:hover>.arr-circ,button:hover>.arr-circ,.gd2-card:hover .arr-circ,.gd2-feat:hov
   .fc2-grid{padding-top:56px;padding-bottom:56px}
   .site-footer.ft2{padding-top:56px;padding-bottom:56px}
 }
+
+/* SEO brief 2026-12-17: visible guides heading */
+.gd2-head{margin-bottom:40px}
+.gd2-eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:2px;color:#6225F5;margin-bottom:16px}
+.gd2-head h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,4.25vw,64px);line-height:1.1;letter-spacing:-1px;color:#110E1C;margin:0 0 16px}
+.gd2-head h2 em{font-style:italic;color:#6225F5}
+.gd2-head p{font-size:18px;line-height:1.6;color:#444454;margin:0;max-width:640px}
+@media(max-width:767px){.gd2-head{margin-bottom:28px}.gd2-head h2{font-size:clamp(34px,9.75vw,42px)}.gd2-head p{font-size:16px}}
