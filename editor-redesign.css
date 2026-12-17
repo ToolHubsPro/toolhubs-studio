@@ -493,6 +493,7 @@
  #main .tabs button,#main .tabs a{font-size:13px;padding:8px 11px;gap:6px}
 }
 
-/* Owner: header ke neeche space kam — gap sirf 8px har breakpoint */
-#main .hero{padding-top:calc(var(--hh,76px) + 8px)!important}
+/* Header relative hai (overrides), fixed nahi — gap sirf 8px */
+#main .hero{padding-top:8px!important;margin-top:0!important}
 #main .hero-editor{margin-top:0!important}
+@media(min-width:1024px){#main .hero{height:calc(100dvh - var(--hh,76px));max-height:calc(100dvh - var(--hh,76px))}}
