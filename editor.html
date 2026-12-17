@@ -162,13 +162,13 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 #aiSteps span{font:600 11.5px Inter,sans-serif;color:#686B7D;border:1px solid #E5E5ED;border-radius:99px;padding:4px 10px;background:#fff}
 #aiSteps span.on{color:#fff;background:#7047FF;border-color:#7047FF}
 #aiSteps span.done{color:#16A34A;border-color:#16A34A}
-#objDetect{margin-top:14px;border:1px solid #E5E5ED;border-radius:12px;background:#fff}
-#objDetect summary{cursor:pointer;font:700 15px Inter,sans-serif;color:#101226;padding:13px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;box-sizing:border-box}
+#objDetect{grid-column:1/-1;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:14px;border:1px solid #E5E5ED;border-radius:12px;background:#fff}
+#objDetect summary{width:100%;max-width:100%;min-width:0;cursor:pointer;font:700 15px Inter,sans-serif;color:#101226;padding:13px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;box-sizing:border-box;white-space:nowrap}
 #objDetect summary::-webkit-details-marker{display:none}
 #objDetect summary::after{content:"+";font-size:20px;color:#7047FF;font-weight:400}
 #objDetect[open ] summary::after{content:"\2212"}
-#objDetect .obj-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
-#objList{display:flex;flex-direction:column;gap:6px}
+#objDetect .obj-body{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+#objList{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
 #objList .obj-item{display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#101226;border:1px solid #E5E5ED;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;box-sizing:border-box}
 #objList .obj-item span{margin-left:auto;color:#686B7D;font-size:12.5px}
 #objList input{width:18px;height:18px;accent-color:#7047FF}
