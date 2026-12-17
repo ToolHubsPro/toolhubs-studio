@@ -1212,26 +1212,18 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 @media (max-width:767px){.site-footer.ft2{padding:48px 20px 80px}.ft2-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.ft2-brand{grid-column:1/-1}.ft2-desc{max-width:100%}.ft2-col h2{font-size:17px;margin-bottom:16px}.ft2-col a{font-size:15px;padding:3px 0}.ft2-bottom{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.ft2 *{transition:none!important}.ft2-social a:hover,.ft2-col a:hover{transform:none}}
 
-/* Circular diagonal-arrow icon (owner reference) */
-.arr-circ{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;background:rgba(255,255,255,.08);transition:transform .25s ease,background .25s ease}
-.arr-circ svg{width:14px;height:14px;display:block}
-.hd2 .nav-cta{display:inline-flex;align-items:center;gap:10px}
-.hd2 .nav-cta .arr-circ{width:26px;height:26px;border-color:rgba(16,17,28,.35);background:transparent}
-.hr2-btn-ghost .arr-circ,.sd2-cta .arr-circ{width:30px;height:30px;border-color:rgba(255,255,255,.55)}
-.pv2-cta .arr-circ,.fq2-cta .arr-circ{border-color:rgba(16,16,32,.4);background:rgba(255,255,255,.25)}
-.it2-cta a,.gd2-cta a{display:inline-flex;align-items:center;gap:12px}
-.it2-cta .arr-circ,.gd2-cta .arr-circ{border-color:rgba(255,255,255,.55)}
-.gd2-more{display:inline-flex;align-items:center;gap:9px}
-.gd2-more .arr-circ{width:24px;height:24px;border-width:1.3px}
-.gd2-more .arr-circ svg{width:12px;height:12px}
-.mj2-cta .arr-circ{border-color:rgba(98,37,245,.45);background:#efe9ff}
+/* Plain diagonal-arrow icon inside buttons (no circle border, owner request) */
+.arr-circ{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;border:none;border-radius:0;background:none;transition:transform .25s ease}
+.arr-circ svg{width:18px;height:18px;display:block}
+.hd2 .nav-cta{display:inline-flex;align-items:center;gap:8px}
+.it2-cta a,.gd2-cta a{display:inline-flex;align-items:center;gap:10px}
+.gd2-more{display:inline-flex;align-items:center;gap:7px}
+.gd2-more .arr-circ svg{width:16px;height:16px}
 .mj2-card:hover .mj2-cta .arr-circ{transform:translate(3px,-3px)}
-.ft2-col a.ft2-all{display:inline-flex;align-items:center;gap:9px}
-.ft2-all .arr-circ{width:24px;height:24px;border-color:rgba(200,154,255,.6)}
-.ft2-all .arr-circ svg{width:12px;height:12px}
-.copy-sizes{display:inline-flex;align-items:center;gap:9px}
-.copy-sizes .arr-circ{width:24px;height:24px}
-.copy-sizes .arr-circ svg{width:12px;height:12px}
+.ft2-col a.ft2-all{display:inline-flex;align-items:center;gap:7px}
+.ft2-all .arr-circ svg{width:16px;height:16px}
+.copy-sizes{display:inline-flex;align-items:center;gap:7px}
+.copy-sizes .arr-circ svg{width:16px;height:16px}
 .it2-go svg{width:20px;height:20px;display:block}
 .it2-arr{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(98,37,245,.4);background:#fff;display:flex;align-items:center;justify-content:center;color:#6225F5}
 .it2-arr svg{width:15px;height:15px;display:block}
@@ -1239,4 +1231,3 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .ft2-top-arrow svg{width:16px;height:16px;display:block}
 a:hover>.arr-circ,button:hover>.arr-circ,.gd2-card:hover .arr-circ,.gd2-feat:hover .arr-circ{transform:translate(2px,-2px)}
 @media(prefers-reduced-motion:reduce){.arr-circ{transition:none}a:hover>.arr-circ,button:hover>.arr-circ{transform:none}}
-.mj2-cta .arr-circ svg{width:14px;height:14px}
