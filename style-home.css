@@ -1347,3 +1347,6 @@ a:hover>.arr-circ,button:hover>.arr-circ,.gd2-card:hover .arr-circ,.gd2-feat:hov
 .gd2-head h2 em{font-style:italic;color:#6225F5}
 .gd2-head p{font-size:18px;line-height:1.6;color:#444454;margin:0;max-width:640px}
 @media(max-width:767px){.gd2-head{margin-bottom:28px}.gd2-head h2{font-size:clamp(34px,9.75vw,42px)}.gd2-head p{font-size:16px}}
+/* Spacing unify: CTA bird fully visible, balanced height */
+.fc2-art img{width:100%;max-width:640px;margin:0 auto}
+.fc2-grid{min-height:0}

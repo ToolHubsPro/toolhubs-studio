@@ -303,3 +303,7 @@
 /* --- Hero inner: single 20px gutter, no double padding --- */
 #main .hero{padding-left:0!important;padding-right:0!important}
 #main .w.hero-inner{max-width:1440px;margin-left:auto;margin-right:auto;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box;width:100%}
+/* Spacing unify: sections 1400/20, CTA bird fully visible */
+#main .ed-wrap{max-width:1400px}
+.ed-cta-grid{min-height:0}
+.ed-king{max-width:640px;width:100%;height:auto;display:block}
