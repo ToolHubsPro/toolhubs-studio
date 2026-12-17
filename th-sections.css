@@ -50,3 +50,11 @@
 .ft2-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;align-items:start}
 @media(max-width:1030px){.rf-cta-sec{min-height:500px}.site-footer.ft2{padding:64px 20px}.ft2-grid{grid-template-columns:1fr 1fr;gap:36px}}
 @media(max-width:767px){.rf-cta-sec{min-height:0;padding-bottom:400px}.rf-cta-sec::after{width:min(400px,calc(100% - 40px));bottom:24px}.site-footer.ft2{padding:56px 20px}.ft2-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.ft2-brand{grid-column:1/-1}}
+/* FAQ preview fix: image strip crop khatam, editor jaisa dark card */
+.faq-split{align-items:start}
+.faq-split .faq-img{padding:22px;min-height:0;height:auto}
+.faq-split .faq-img>img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:16px;display:block}
+.faq-split .faq-motif{position:static;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:24px;background:radial-gradient(ellipse 90% 70% at 50% 30%,rgba(128,85,255,.35),rgba(13,13,33,0) 75%);border-radius:16px;box-sizing:border-box}
+.faq-split .faq-motif svg{max-width:180px;max-height:220px;width:auto;height:auto}
+.faq-split .faq-cap{padding:18px 4px 4px}
+@media(max-width:767px){.faq-split .faq-img{order:2;height:auto;min-height:0}}
