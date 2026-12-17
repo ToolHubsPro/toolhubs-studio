@@ -39,6 +39,12 @@
 .th-new .rel span{display:block;padding:14px;font-weight:700}
 @media(max-width:900px){.th-new section,.th-new .hero{padding:64px 0}.th-new .hero-grid,.th-new .tool-grid{grid-template-columns:1fr}.th-new .rel{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:767px){.th-new section,.th-new .hero{padding:30px 0}.th-new .steps,.th-new .rel{grid-template-columns:1fr}.th-new{text-align:left}}
+
+body.th-pilot.th-new section.hero{display:block;padding:80px 0;background:radial-gradient(900px 520px at 85% 0%,rgba(113,74,195,.45),transparent 60%),#090C20}
+body.th-pilot.th-new .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;width:100%}
+body.th-pilot.th-new .hero-grid>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:block}
+@media(max-width:900px){body.th-pilot.th-new section.hero{padding:64px 0}body.th-pilot.th-new .hero-grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:767px){body.th-pilot.th-new section.hero{padding:30px 0}}
 </style>
 <script>
 /* Analytics consent gate: Google Tag Manager / Google Analytics load only
@@ -71,7 +77,7 @@ try {
     <a href="/pdf-tools">PDF tools</a>
     <a href="/tools">All tools</a>
   </nav>
-  <a class="nav-cta" href="/tools">Upload image</a>
+  <a class="nav-cta" href="/editor?tool=dp-maker">Open editor</a>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid"><div><p class="cat">Create</p><h1>Make a perfect <em>DP</em> from any photo</h1><p class="lead">Turn any photo into a clean profile picture. Pick the size for WhatsApp, Instagram or Facebook, drag to position, add a frame if you like, and download — free and private.</p><p><a class="btn" href="/editor?tool=dp-maker">Open in editor ↗</a></p><p>Free · No signup · Photos stay on your device</p></div><img src="/assets/hero/hero-social-v3.webp" alt="DP Maker Online Free – Profile Picture Maker | ToolHubs"></div></section>

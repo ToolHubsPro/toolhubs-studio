@@ -488,8 +488,8 @@ filters:["Free Online Image Filters & Adjustments | ToolHubs","Adjust brightness
 watermark:["Add Watermark to Image Online Free | ToolHubs","Add a text watermark with custom size, opacity and position. Protect your photos for free — no upload needed. Free, private, no signup. No account needed.","Stamp your own text on a photo with custom size, opacity and position to protect product shots and artwork. Everything runs locally.",["Upload your image.","Type your text and adjust size, opacity and position.","Press Apply watermark and download."],[["How do I add a text watermark to a photo?","Type your text, adjust the size, opacity and position, press Apply watermark and download."],["Can I change the watermark afterwards?","Yes. Until you apply another edit, changing the settings replaces the watermark instead of stacking a new one."]]],
 bg:["Remove Image Background Free – AI, No Upload | ToolHubs","Remove backgrounds from photos with AI and save a transparent PNG. Runs in your browser, so your images stay private. Free, no signup. No account needed.","Cut out people, products and pets with AI, or remove a solid background color. Save the result as a transparent PNG or WebP.",["Upload your image.","Press AI remove, or pick a background color and press Remove background. The AI model downloads once on first use.","Export as PNG or WebP to keep transparency."],[["Is my photo uploaded to remove the background?","No. The AI model is downloaded to your browser and your image is processed on your device."],["How do I get a transparent background?","Export as PNG or WebP. JPEG cannot store transparency."]]],
 'image-to-text':["Image to Text Converter (OCR) Online Free | ToolHubs","Extract text from photos and screenshots with OCR in English, Urdu, Spanish, French and German. Free, private, no signup. Works in your browser.","Read the words out of a photo, scan or screenshot with real OCR in five languages, then copy the text or download it as a .txt file. Everything runs in your browser.",["Upload your image, or use the current image in the editor.","Pick the language of the text and press Extract text. The OCR engine downloads once on first use.","Copy the recognized text or download it as a .txt file."],[["Is my image uploaded for OCR?","No. The OCR engine runs in your browser and your image never leaves your device."],["Which languages does OCR support?","English, Urdu, Spanish, French and German. Pick the language that matches the text in the image."],["Can it read handwriting?","Not reliably. OCR is trained on printed text; clear pages, signs, receipts and screenshots work best."]]],
-collage:["Photo Collage Maker Online Free | ToolHubs","Combine up to 9 photos into a grid collage free in your browser. No signup, no upload.", "Combine up to 9 photos into a clean grid collage. Everything runs in your browser.",["Add your photos.","Pick layout, gap and background.","Press Make collage, then download."],[["How many photos can I add?","Up to 9 photos in one collage."],["Are my photos uploaded?","No. Your images are processed on your device."]]],
-'dp-maker':["DP Maker Online Free – Profile Picture | ToolHubs","Make a profile picture for WhatsApp, Instagram and Facebook free in your browser. No signup, no upload.", "Crop your photo into a circle, square or rounded profile picture at the right size.",["Upload your photo.","Pick size and shape.","Press Make DP, then download."],[["Which size for WhatsApp?","WhatsApp asks for at least 192 x 192 px; our 640 x 640 preset stays sharp."],["Which size for Facebook?","Facebook recommends 320 x 320 px for best quality."]]],
+collage:["Photo Collage Maker Online Free | ToolHubs","Combine up to 9 photos into a grid collage free in your browser. No signup, no upload.", "Combine up to 9 photos into a clean grid collage. Everything runs in your browser.",["Add your photos.","Pick layout, gap and background.","It updates automatically — then download."],[["How many photos can I add?","Up to 9 photos in one collage."],["Are my photos uploaded?","No. Your images are processed on your device."]]],
+'dp-maker':["DP Maker Online Free – Profile Picture | ToolHubs","Make a profile picture for WhatsApp, Instagram and Facebook free in your browser. No signup, no upload.", "Crop your photo into a circle, square or rounded profile picture at the right size.",["Upload your photo.","Pick size and shape.","It updates automatically — then download."],[["Which size for WhatsApp?","WhatsApp asks for at least 192 x 192 px; our 640 x 640 preset stays sharp."],["Which size for Facebook?","Facebook recommends 320 x 320 px for best quality."]]],
 convert:["Convert Image Format: PNG to WebP, JPG to PNG | ToolHubs","Convert images between WebP, JPG and PNG with quality control and a real file-size preview. Free, private, no signup. Works in your browser.","Convert PNG to WebP, WebP to JPG and more, with adjustable quality and a live file size preview. No upload.",["Upload your image.","Choose JPEG, PNG, WebP or PDF as the export format.","Set the quality and press Download."],[["How do I convert WebP to JPG?","Upload the WebP file, set Export format to JPEG and press Download."],["Which format is best for websites?","WebP usually gives the smallest files at similar quality. Use PNG for lossless graphics or when you need transparency in older software."]]]
 };
 function metaSet(title,desc,path){document.title=title;$('meta[name=description]').content=desc;const u=location.origin+path;$('link[rel=canonical]').href=u;$('meta[property="og:url"]').content=u;$('meta[property="og:title"]').content=title;$('meta[property="og:description"]').content=desc}
@@ -1418,29 +1418,71 @@ document.getElementById('ocr-dl').addEventListener('click',function(){
 <script>
 (function(){
 function cover(x,im,dx,dy,w,h){var sc=Math.max(w/im.width,h/im.height),sw=w/sc,sh=h/sc;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,dx,dy,w,h)}
-var cf=document.getElementById('col-files');
-if(cf){cf.addEventListener('change',function(){document.getElementById('col-status').textContent=cf.files.length+' photo(s) chosen. Press Make collage.'});
-document.getElementById('col-gap').oninput=function(){document.getElementById('col-gapv').textContent=this.value};
-document.getElementById('col-run').onclick=function(){
- var files=[].slice.call(cf.files||[]).slice(0,9);
- if(!files.length){alert('Add photos first.');return}
- Promise.all(files.map(function(f){return createImageBitmap(f)})).then(function(imgs){
-  var wh=document.getElementById('col-size').value.split('x'),W=+wh[0],H=+wh[1],gap=+document.getElementById('col-gap').value,lay=document.getElementById('col-layout').value;
-  var cols,rows;if(lay==='strip'){cols=imgs.length;rows=1}else if(lay==='stack'){cols=1;rows=imgs.length}else{cols=Math.ceil(Math.sqrt(imgs.length));rows=Math.ceil(imgs.length/cols)}
-  edit(W,H,function(x){x.fillStyle=document.getElementById('col-bg').value;x.fillRect(0,0,W,H);var cw=(W-gap*(cols+1))/cols,ch=(H-gap*(rows+1))/rows;imgs.forEach(function(im,i){cover(x,im,gap+(i%cols)*(cw+gap),gap+Math.floor(i/cols)*(ch+gap),cw,ch)})});
-  document.getElementById('col-status').textContent='Collage ready. Download below.';thEv('tool_success','collage');
- }).catch(function(){alert('Those photos could not be read.')});
-};}
-var dr=document.getElementById('dp-run');
-if(dr){document.getElementById('dp-zoom').oninput=function(){document.getElementById('dp-zoomv').textContent=this.value};
-document.getElementById('dp-fw').oninput=function(){document.getElementById('dp-fwv').textContent=this.value};
-dr.onclick=function(){if(!orig){alert('Upload an image first.');return}
+function debounce(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms)}}
+/* ===== Collage: auto-update on any change ===== */
+var cf=document.getElementById('col-files'),colImgs=[],colSeq=0,colCheckpointed=false;
+function renderCollage(manual){
+ if(!colImgs.length){if(manual)alert('Add photos first.');return}
+ var wh=document.getElementById('col-size').value.split('x'),W=+wh[0],H=+wh[1],gap=+document.getElementById('col-gap').value,lay=document.getElementById('col-layout').value;
+ var cols,rows;if(lay==='strip'){cols=colImgs.length;rows=1}else if(lay==='stack'){cols=1;rows=colImgs.length}else{cols=Math.ceil(Math.sqrt(colImgs.length));rows=Math.ceil(colImgs.length/cols)}
+ if(!orig&&typeof ensureSample==='function')ensureSample();
+ if(!colCheckpointed&&orig){checkpoint(snap());colCheckpointed=true}
+ var t=mk(W,H),x=t.getContext('2d');
+ x.fillStyle=document.getElementById('col-bg').value;x.fillRect(0,0,W,H);
+ var cw=(W-gap*(cols+1))/cols,ch=(H-gap*(rows+1))/rows;
+ colImgs.forEach(function(im,i){cover(x,im,gap+(i%cols)*(cw+gap),gap+Math.floor(i/cols)*(ch+gap),cw,ch)});
+ cv.width=W;cv.height=H;cx.drawImage(t,0,0);
+ document.getElementById('empty').classList.add('hidden');document.getElementById('box').classList.remove('hidden');
+ hasTransparency=false;refresh();
+ document.getElementById('col-status').textContent='Collage ready. Change layout, size, gap or background — it updates automatically. Download below.';
+ thEv('tool_success','collage');
+}
+var autoCollage=debounce(function(){renderCollage(false)},120);
+if(cf){
+ cf.addEventListener('change',function(){
+  var files=[].slice.call(cf.files||[]).slice(0,9),seq=++colSeq;
+  if(!files.length){colImgs=[];document.getElementById('col-status').textContent='Choose photos to start.';return}
+  document.getElementById('col-status').textContent='Loading '+files.length+' photo(s)…';
+  Promise.all(files.map(function(f){return createImageBitmap(f)})).then(function(imgs){
+   if(seq!==colSeq)return;colImgs=imgs;colCheckpointed=false;renderCollage(false);
+  }).catch(function(){if(seq===colSeq)alert('Those photos could not be read.')});
+ });
+ ['col-layout','col-size','col-bg'].forEach(function(id){document.getElementById(id).addEventListener('input',autoCollage);document.getElementById(id).addEventListener('change',autoCollage)});
+ document.getElementById('col-gap').addEventListener('input',function(){document.getElementById('col-gapv').textContent=this.value;autoCollage()});
+ document.getElementById('col-run').onclick=function(){renderCollage(true)};
+}
+/* ===== DP Maker: auto-update, no compounding ===== */
+var dr=document.getElementById('dp-run'),dpSrc=null,dpCheckpointed=false;
+function renderDP(manual){
+ if(!orig){if(manual)alert('Upload an image first.');return}
+ if(!dpSrc){dpSrc=snap();dpCheckpointed=false}
  var S=+document.getElementById('dp-size').value,shape=document.getElementById('dp-shape').value,fw=+document.getElementById('dp-fw').value,z=+document.getElementById('dp-zoom').value/100;
- var src=snap();
- edit(S,S,function(x){x.clearRect(0,0,S,S);x.save();x.beginPath();if(shape==='circle')x.arc(S/2,S/2,S/2-fw,0,7);else if(shape==='rounded'&&x.roundRect)x.roundRect(fw,fw,S-2*fw,S-2*fw,S*0.16);else x.rect(fw,fw,S-2*fw,S-2*fw);x.clip();
- var sc=Math.max(S/src.width,S/src.height)*z,w=src.width*sc,h=src.height*sc;x.drawImage(src,(S-w)/2,(S-h)/2,w,h);x.restore();
+ var src=dpSrc;
+ if(!dpCheckpointed){checkpoint(snap());dpCheckpointed=true}
+ var t=mk(S,S),x=t.getContext('2d');
+ x.clearRect(0,0,S,S);x.save();x.beginPath();
+ if(shape==='circle')x.arc(S/2,S/2,S/2-fw,0,7);
+ else if(shape==='rounded'&&x.roundRect)x.roundRect(fw,fw,S-2*fw,S-2*fw,S*0.16);
+ else x.rect(fw,fw,S-2*fw,S-2*fw);
+ x.clip();
+ var sc=Math.max(S/src.width,S/src.height)*z,w=src.width*sc,h=src.height*sc;
+ x.drawImage(src,(S-w)/2,(S-h)/2,w,h);x.restore();
  if(fw>0){x.beginPath();if(shape==='circle')x.arc(S/2,S/2,S/2-fw/2,0,7);else if(shape==='rounded'&&x.roundRect)x.roundRect(fw/2,fw/2,S-fw,S-fw,S*0.16);else x.rect(fw/2,fw/2,S-fw,S-fw);x.strokeStyle=document.getElementById('dp-frame').value;x.lineWidth=fw;x.stroke();}
- });thEv('tool_success','dp-maker');};}
+ cv.width=S;cv.height=S;cx.drawImage(t,0,0);
+ hasTransparency=(shape!=='square');refresh();
+ thEv('tool_success','dp-maker');
+}
+var autoDP=debounce(function(){renderDP(false)},100);
+if(dr){
+ ['dp-size','dp-shape','dp-frame'].forEach(function(id){document.getElementById(id).addEventListener('input',autoDP);document.getElementById(id).addEventListener('change',autoDP)});
+ document.getElementById('dp-zoom').addEventListener('input',function(){document.getElementById('dp-zoomv').textContent=this.value;autoDP()});
+ document.getElementById('dp-fw').addEventListener('input',function(){document.getElementById('dp-fwv').textContent=this.value;autoDP()});
+ dr.onclick=function(){renderDP(true)};
+ /* new image or re-entering DP tool: recapture source so edits never compound */
+ var ed=document.getElementById('ed');
+ if(ed)ed.addEventListener('workspace-load',function(){dpSrc=null;dpCheckpointed=false;colCheckpointed=false});
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tab="dp-maker"]');if(b){dpSrc=null;dpCheckpointed=false}});
+}
 })();
 </script>
 <script>
