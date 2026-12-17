@@ -389,7 +389,7 @@
  #main .hero-editor{padding:10px 16px 12px}
  .ed-toolbar-row{padding-bottom:8px}
  #main .tabs{overflow:visible;gap:2px}
- #main .tabs button,#main .tabs a{flex:1 1 0;min-width:0;padding:8px 4px;font-size:12.5px;min-height:38px;gap:5px}
+ #main .tabs button,#main .tabs a{flex:1 1 0;min-width:0;padding:8px 2px;font-size:12px;min-height:38px;gap:4px}
  #main .tabs svg{width:16px;height:16px;flex:none}
  #main .hero-editor .main{gap:18px;grid-template-columns:minmax(0,1fr) 350px}
  #main .rf-controls{width:350px;padding:0;gap:7px;overflow:hidden}

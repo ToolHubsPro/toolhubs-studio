@@ -113,7 +113,7 @@
 <link rel="stylesheet" href="/style-editor.css?v=20261217-footer">
 <style>.tabs a{min-height:44px;padding:0 14px;border-radius:10px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;border:0;display:inline-flex;align-items:center;text-decoration:none}.tabs a:hover{background:#E7E2D9}</style>
 <link rel="stylesheet" href="/style-overrides-editor.css">
-<link rel="stylesheet" href="/editor-redesign.css?v=portrait5lite1">
+<link rel="stylesheet" href="/editor-redesign.css?v=collagedp1">
 <style>
 /* ToolHubs per-page variation: editor — subtle color + layout (palette only) */
 .rf-feat-sec{background:#E6E9F5}
@@ -503,7 +503,7 @@ function route(){}
 addEventListener('popstate',route);
 
 /* ===== NAVIGATION ===== */
-$('#tabs').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
+$('#tabs').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('')+'<a href="/photo-collage-maker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Collage</a><a href="/dp-maker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-1.6 3.1-2.4 5.5-2.4s4.3.8 5.5 2.4"/></svg>DP Maker</a>';
 const TT={home:'ToolHubs: Free Online Image Tools (No Upload)',tp:'All Image Tools – Resize, Compress, Crop | ToolHubs',ed:'Image Editor | ToolHubs'};
 function show(id){['home','tp','ed'].forEach(p=>$('#'+p).classList.toggle('hidden',p!=id));$('#info').classList.toggle('hidden',id!='ed');if(id!='ed'){const p=HP[id];if(location.pathname!=p)history.pushState(null,'',p);metaSet(TT[id],id=='home'?HOME_D:TOOLS_D,p)}scrollTo(0,0)}
 function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}

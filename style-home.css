@@ -1078,7 +1078,7 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .hr2-trust svg{width:20px;height:20px;color:#D4A7FF}
 .hr2-side{min-width:0;display:flex;justify-content:flex-end}
 .hr2-panel{width:100%;max-width:740px;background:#fff;color:#171321;border:1px solid rgba(255,255,255,.6);border-radius:26px;padding:22px;box-shadow:0 25px 70px rgba(0,0,0,.25),0 0 90px rgba(121,81,215,.35);display:flex;flex-direction:column;gap:18px}
-.hr2-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hr2-quick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.hr2-quick a{grid-column:span 2}.hr2-quick a:nth-child(n+4){grid-column:span 3}
 .hr2-quick a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 14px;border-radius:11px;background:#F1EAFF;color:#171321;font-size:14px;font-weight:600;text-align:center;transition:background .2s ease,transform .2s ease}
 .hr2-quick a:hover{background:#E8DCFF;transform:translateY(-1px)}
 .hr2-quick svg{width:22px;height:22px;flex:none;color:#7945F5}
