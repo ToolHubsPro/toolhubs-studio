@@ -211,7 +211,7 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
           <div data-p="rotate" class="rf-panel"><div class="row"><button id="rl" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
           <div data-p="filters" class="rf-panel"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset" type="button">Reset</button><button class="btn" id="doFilter" type="button">Save filters</button></div></div>
           <div data-p="watermark" class="rf-panel"><p class="hint" style="margin:0">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><label for="wlogo">Logo image (optional)</label><input type="file" id="wlogo" accept="image/*"><label>Logo size</label><input type="range" id="wls" min="5" max="60" value="20"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="wtile"> Tile logo across the image</label><label>Rotation</label><input type="range" id="wrot" min="-45" max="45" value="0"><button class="rf-act" id="doWm" type="button">Apply watermark</button></div>
-          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box" id="bgOutNote">Transparent PNG or WebP</div></div><div id="aiBlock"><span id="bgResult" hidden><i aria-hidden="true">✓</i> Background removed</span><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Remove Background</button><p class="hint" id="aiMsg" role="status" style="margin:6px 0 0">First use downloads the model. Your photo stays on this device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Colour</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">Pick a colour or use the corner pixel.</span></div><label class="rf-lab" id="tolWrap"><span style="white-space:nowrap">Tolerance <b id="tv">20</b></span><input type="range" id="tol" min="1" max="60" value="20"></label><label><input type="checkbox" id="bgall"> Match all areas of this colour</label><button class="rf-act" id="doBg" type="button">Remove background</button></div><div class="rf-field"><span class="rf-lab">Preview background (not exported)</span><div class="rf-seg" id="bgPrevSeg"><button type="button" data-prev="checker" class="on">Checkerboard</button><button type="button" data-prev="white">White</button><button type="button" data-prev="dark">Dark</button></div></div><div id="bgBrushBlock" class="hidden"><h3>Refine edges</h3><p class="hint" style="margin:0"><b>Refine edges:</b> brush to restore original pixels (a phone, fingers, hair) or remove leftover background.</p><div class="rf-seg" id="bgBrushSeg" style="margin-top:8px"><button type="button" data-bgbrush="off" class="on">Pan</button><button type="button" data-bgbrush="restore">Restore</button><button type="button" data-bgbrush="remove">Erase</button></div><label>Brush size <b id="bg-brushv">48</b></label><input type="range" aria-label="Brush size" id="bg-brush" min="8" max="180" value="48"><label>Softness <b id="bg-softv">65</b></label><input type="range" aria-label="Softness" id="bg-soft" min="0" max="100" value="65"><div class="row"><button id="bg-brush-undo" type="button">Undo brush</button></div><p class="hint" id="bgBrushMsg" style="margin:6px 0 0" role="status">Run AI remove or Colour mode first, then brush here to fix the edges.</p></div></div>
+          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box" id="bgOutNote">Transparent PNG or WebP</div></div><div id="aiBlock"><span id="bgResult" hidden><i aria-hidden="true">✓</i> Background removed</span><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Remove Background</button><p class="hint" id="aiMsg" role="status" style="margin:6px 0 0">First use downloads the model. Your photo stays on this device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" aria-label="Choose a background colour" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Colour</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" role="status" style="flex:1">Pick on the photo or use the corner colour.</span></div><label class="rf-lab" id="tolWrap"><span style="white-space:nowrap">Tolerance <b id="tv">20</b></span><input type="range" id="tol" min="0" max="60" value="20"></label><label><input type="checkbox" id="bgall"> Match all areas of this colour</label><button class="rf-act" id="doBg" type="button">Remove background</button></div><div class="rf-field"><span class="rf-lab">Preview background (not exported)</span><div class="rf-seg" id="bgPrevSeg"><button type="button" data-prev="checker" class="on">Checkerboard</button><button type="button" data-prev="white">White</button><button type="button" data-prev="dark">Dark</button></div></div><div id="bgBrushBlock" class="hidden"><h3>Refine edges</h3><p class="hint" style="margin:0"><b>Refine edges:</b> brush to restore original pixels (a phone, fingers, hair) or remove leftover background.</p><div class="rf-seg" id="bgBrushSeg" style="margin-top:8px"><button type="button" data-bgbrush="off" class="on">Pan</button><button type="button" data-bgbrush="restore">Restore</button><button type="button" data-bgbrush="remove">Erase</button></div><label>Brush size <b id="bg-brushv">48</b></label><input type="range" aria-label="Brush size" id="bg-brush" min="8" max="180" value="48"><label>Softness <b id="bg-softv">65</b></label><input type="range" aria-label="Softness" id="bg-soft" min="0" max="100" value="65"><div class="row"><button id="bg-brush-undo" type="button">Undo brush</button></div><p class="hint" id="bgBrushMsg" style="margin:6px 0 0" role="status">Run AI remove or Colour mode first, then brush here to fix the edges.</p></div></div>
           <div data-p="convert" class="rf-panel hint">Choose the output format below, then download.</div>
           <div data-p="ai-enhance" class="rf-panel"><p class="hint" style="margin:0">Smart auto-enhance — auto levels, colour and sharpening in your browser. It is not a generative AI model, so it cannot invent detail that is not in the photo.</p><label>Strength <b id="ae-strengthv">60</b></label><input type="range" id="ae-strength" min="0" max="100" value="60"><label>Sharpen <b id="ae-sharpv">50</b></label><input type="range" id="ae-sharp" min="0" max="100" value="50"><label for="ae-up">Upscale</label><select id="ae-up"><option value="1">1x (same size)</option><option value="2">2x (double size)</option></select><button class="rf-act" id="ae-run" type="button">Enhance</button><div class="row"><button id="ae-cmp" type="button">Hold to compare</button><button id="ae-reset" type="button">Reset</button></div><p class="hint" id="ae-status" style="margin:0">Set the sliders and press Enhance.</p></div>
           <div data-p="ai-eraser" class="rf-panel"><p class="hint" style="margin:0">Brush over the thing you want to remove, then press Erase to preview the fill. Smaller marks work better.</p><label>Brush size <b id="er-brushv">40</b></label><input type="range" id="er-brush" min="10" max="120" value="40"><label for="er-mode">Fill method</label><select id="er-mode" class="ed-select"><option value="smart" selected>Smart fill (patch + edge blend)</option><option value="quick">Quick fill (neighbour colours)</option></select><button class="rf-act" id="er-run" type="button">Erase</button><div class="row hidden" id="er-preview-row"><button id="er-apply" type="button">Apply fill</button><button id="er-cancel" type="button">Cancel</button><button id="er-hold" type="button">Hold: before</button></div><div class="row"><button id="er-undo" type="button">Undo</button><button id="er-clear" type="button">Clear marks</button></div><p class="hint" id="er-status" style="margin:0" role="status">Brush on the image to mark an area.</p></div>
@@ -317,7 +317,7 @@ const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
 /* ===== REMOVAL FIXES: state, pure helpers, stale-state clearing ===== */
 let imgRev=0,aiJobSeq=0,aiActiveJob=0,ocrJobSeq=0,ocrActiveJob=0,bgSource=null,bgBrushMode='off',hasTransparency=false,encodedCache=null,statSeq=0;
 const AI_READY='First use downloads the model. Your photo stays on this device.';
-const BG_READY='Pick a colour or use the corner pixel.';
+const BG_READY='Pick on the photo or use the corner colour.';
 function bumpRev(){imgRev++;encodedCache=null}
 function thAlphaScan(data,w,h){var n=w*h,step=Math.max(1,Math.floor(Math.sqrt(n/200000))||1);
   for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step)if(data[(y*w+x)*4+3]<250)return true;return false}
@@ -448,7 +448,7 @@ function clearTransient(mode,clearSource){
   if(typeof erClear==='function')erClear();
   var eo=$('#erov');if(eo)eo.classList.add('hidden');
   if(typeof aeClear==='function')aeClear();
-  bgPick=null;fitBase=null;bgBrushMode='off';
+  bgPick=null;colourPass=null;allAreas.checked=false;$('#bgcol').value='#ffffff';fitBase=null;bgBrushMode='off';
   if(clearSource)bgSource=null;
   var ai=$('#aiMsg');if(ai)ai.textContent=AI_READY;
   var bg=$('#bgmsg');if(bg)bg.textContent=BG_READY;
@@ -623,25 +623,115 @@ function endWm(){if(wmBase&&!wmHist)restore(wmBase);wmBase=null;wmHist=false}
 let wmRaf=0;const wmDrawRaf=()=>{if(wmRaf)return;wmRaf=requestAnimationFrame(()=>{wmRaf=0;wmDraw()})};['wt','ws','wo','wp','wc','wls','wtile','wrot'].forEach(i=>['input','change'].forEach(ev=>$('#'+i).addEventListener(ev,wmDrawRaf)));
 $('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){checkpoint(wmBase);wmHist=true}$('#dim').textContent='Watermark saved';thEv('tool_success','watermark')};
 
-/* ===== REMOVE BACKGROUND: click to pick a color, then remove ===== */
-let bgPick=null;$('#tol').oninput=e=>$('#tv').textContent=e.target.value;
-cv.addEventListener('pointerdown',e=>{if(tool!='bg'||!orig||bgBrushMode!=='off')return;var _on=document.querySelector('#modeSeg button.on');if(_on&&_on.dataset.mode!=='colour')return;const[X,Y]=pt(e),x=cl(X|0,0,cv.width-1),y=cl(Y|0,0,cv.height-1),d=cx.getImageData(x,y,1,1).data;
-  if(!d[3]){$('#bgmsg').textContent='That area is already transparent.';return}
-  bgPick={x,y,c:[d[0],d[1],d[2]]};setSw(bgPick.c,`Picked rgb(${d[0]}, ${d[1]}, ${d[2]}). Now press Remove.`);const k=cv.clientWidth/cv.width;$('#pk').style.left=x*k+'px';$('#pk').style.top=y*k+'px';$('#pk').classList.remove('hidden');$('#bgcol').value=hex(bgPick.c)});
+/* Colour removal. Refine the last selection from its pre-edit pixels. */
+let bgPick=null, colourPass=null;
+const colourMessage=$('#bgmsg'), allAreas=$('#bgall'), tolerance=$('#tol');
 const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-const setSw=(c,m)=>{$('#bgsw').style.background=`rgb(${c.join(',')})`;$('#bgmsg').textContent=m};
-$('#bgcol').oninput=e=>{const v=e.target.value,c=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));bgPick={x:null,y:null,c};$('#pk').classList.add('hidden');$('#bgall').checked=true;setSw(c,'Color chosen. Now press Remove.')};
-$('#pickBtn').onclick=()=>{setBgBrush('off');if(!orig)return alert('Upload an image first.');cv.style.cursor='crosshair';$('#bgmsg').textContent='Now click the background color on the image.'};
-$('#doBg').onclick=()=>{if(!orig)return alert('Upload an image first.');
-  const w=cv.width,h=cv.height,d=cx.getImageData(0,0,w,h),p=d.data,tl=765*Math.pow($('#tol').value/100,2)*.5;let sd=bgPick;
-  if(!sd)for(const[ax,ay,dx,dy]of[[0,0,1,1],[w-1,0,-1,1],[0,h-1,1,-1],[w-1,h-1,-1,-1]]){for(let k=0;k<Math.min(w,h)/2&&!sd;k++){const x=ax+dx*k,y=ay+dy*k,i=(y*w+x)*4;if(p[i+3])sd={x,y,c:[p[i],p[i+1],p[i+2]]}}if(sd)break}
-  if(!sd)return $('#bgmsg').textContent='Nothing left to remove near the edges. Click a color on the image to pick it.';
-  const c=sd.c;
-  const m=i=>Math.abs(p[i]-c[0])+Math.abs(p[i+1]-c[1])+Math.abs(p[i+2]-c[2])<=tl,ok=i=>!p[i+3]||m(i),before=(()=>{let n=0;for(let i=3;i<p.length;i+=4)if(p[i])n++;return n})();
-  if($('#bgall').checked){for(let i=0;i<p.length;i+=4)if(p[i+3]&&m(i))p[i+3]=0}
-  else{const seen=new Uint8Array(w*h),s=[];if(bgPick&&bgPick.x!=null)s.push(bgPick.y*w+bgPick.x);else{if(sd.x!=null)s.push(sd.y*w+sd.x);for(let x=0;x<w;x++)s.push(x,x+(h-1)*w);for(let y=0;y<h;y++)s.push(y*w,y*w+w-1)}
-    while(s.length){const n=s.pop();if(seen[n])continue;seen[n]=1;const i=n*4;if(!ok(i))continue;p[i+3]=0;const x=n%w;if(x>0)s.push(n-1);if(x<w-1)s.push(n+1);if(n>=w)s.push(n-w);if(n<w*(h-1))s.push(n+w)}}
-  let after=0;for(let i=3;i<p.length;i+=4)if(p[i])after++;if(after<before*.01){thEv('tool_error','bg');return $('#bgmsg').textContent='Tolerance is too high, it would erase almost the whole image. Lower it and try again.';}const _pre=snap();checkpoint(_pre);if(!bgBrushValid())bgSource=_pre;cx.putImageData(d,0,0);hasTransparency=true;defaultPngFmt();refresh();detectTransparency();bgPick=null;$('#bgsw').style.background='';$('#pk').classList.add('hidden');$('#bgmsg').textContent='Background removed. Check the edges before saving — use Restore/Remove brushes below to fix the cutout, or Undo to go back.';var _bm=$('#bgBrushMsg');if(_bm)_bm.textContent='Brush ready: choose Restore to bring back original pixels, or Remove to erase leftover background.';bgBrushUI();thEv('tool_success','bg')};
+function selectColour(c,x=null,y=null){
+  bgPick={c,x,y};colourPass=null;
+  $('#bgcol').value=hex(c);$('#bgsw').style.background=hex(c);
+  $('#pk').classList.toggle('hidden',x===null);
+  if(x!==null){
+    $('#pk').style.left=(x+.5)/cv.width*100+'%';
+    $('#pk').style.top=(y+.5)/cv.height*100+'%';
+  }
+  colourHint();
+}
+function colourHint(){
+  const area=allAreas.checked?'All matching areas':bgPick?.x!=null?'Connected area':'Matching edges';
+  colourMessage.textContent=(bgPick?hex(bgPick.c).toUpperCase()+' · ':'')+area;
+}
+tolerance.oninput=()=>{$('#tv').textContent=tolerance.value;colourHint()};
+allAreas.onchange=colourHint;
+cv.addEventListener('click',e=>{
+  if(tool!=='bg'||!orig||bgBrushMode!=='off'||!$('#modeSeg [data-mode=colour]').classList.contains('on'))return;
+  const r=cv.getBoundingClientRect();
+  const x=cl(Math.floor((e.clientX-r.left)*cv.width/r.width),0,cv.width-1);
+  const y=cl(Math.floor((e.clientY-r.top)*cv.height/r.height),0,cv.height-1);
+  const d=cx.getImageData(x,y,1,1).data;
+  if(!d[3]){colourMessage.textContent='Already transparent. Pick a visible colour.';return}
+  selectColour([d[0],d[1],d[2]],x,y);
+});
+$('#bgcol').oninput=e=>selectColour([1,3,5].map(i=>parseInt(e.target.value.slice(i,i+2),16)));
+$('#pickBtn').onclick=()=>{
+  if(!orig)return file.click();
+  setBgBrush('off');cv.style.cursor='crosshair';
+  colourMessage.textContent='Click the background on your photo.';
+};
+function removeColour(){
+  if(!orig)return file.click();
+  const w=cv.width,h=cv.height,n=w*h;
+  const repeat=colourPass&&colourPass.rev===imgRev&&colourPass.pick===bgPick;
+  const base=repeat?colourPass.base:cv;
+  const d=base.getContext('2d').getImageData(0,0,w,h),p=d.data;
+  let sample=bgPick;
+  if(!sample){
+    // Only auto-sample a visible corner. Never walk through a cutout into the subject.
+    for(const pos of [0,w-1,n-w,n-1]){
+      const i=pos*4;
+      if(p[i+3]){sample={c:[p[i],p[i+1],p[i+2]],x:null,y:null};break}
+    }
+    if(!sample){colourMessage.textContent='Pick a visible colour on your photo.';return}
+  }
+  const [red,green,blue]=sample.c;
+  const limit=Math.round(765*.5*Math.pow(+tolerance.value/100,2));
+  let before=0,removed=0;
+  for(let i=3;i<p.length;i+=4)if(p[i])before++;
+  function erase(pos){
+    const i=pos*4;
+    if(!p[i+3]||Math.abs(p[i]-red)+Math.abs(p[i+1]-green)+Math.abs(p[i+2]-blue)>limit)return false;
+    p[i+3]=0;removed++;return true;
+  }
+  if(allAreas.checked){
+    for(let pos=0;pos<n;pos++)erase(pos);
+  }else{
+    // Mark on enqueue, so each matched pixel enters the worklist at most once.
+    let stack=new Uint32Array(Math.min(n,8192)),end=0;
+    function add(pos){
+      if(!erase(pos))return;
+      if(end===stack.length){
+        const larger=new Uint32Array(Math.min(n,end*2));larger.set(stack);stack=larger;
+      }
+      stack[end++]=pos;
+    }
+    if(sample.x!==null)add(sample.y*w+sample.x);
+    else{
+      for(let x=0;x<w;x++){add(x);add(n-w+x)}
+      for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+    }
+    while(end){
+      const pos=stack[--end],x=pos%w;
+      if(x)add(pos-1);
+      if(x<w-1)add(pos+1);
+      if(pos>=w)add(pos-w);
+      if(pos<n-w)add(pos+w);
+    }
+  }
+  if(!removed){
+    colourMessage.textContent=allAreas.checked?'No match. Pick another colour or raise tolerance.':'No match. Pick on the photo or enable all areas.';
+    return;
+  }
+  if(removed>before*.99){
+    colourMessage.textContent='Almost the whole photo matches. Lower tolerance or pick a different colour.';
+    return;
+  }
+  if(repeat&&removed===colourPass.count&&colourPass.all===allAreas.checked){
+    colourMessage.textContent='Same result. Adjust tolerance or pick another colour.';return;
+  }
+  const prior=snap(),source=repeat?base:prior;
+  checkpoint(prior);
+  if(!bgBrushValid())bgSource=prior;
+  cx.putImageData(d,0,0);
+  $('#pk').classList.add('hidden');
+  hasTransparency=true;defaultPngFmt();refresh();
+  colourPass={base:source,rev:imgRev,pick:bgPick,count:removed,all:allAreas.checked};
+  $('#bgsw').style.background=hex(sample.c);$('#bgcol').value=hex(sample.c);
+  colourMessage.textContent=removed.toLocaleString()+' pixels removed · '+hex(sample.c).toUpperCase();
+  bgBrushUI();thEv('tool_success','bg');
+}
+$('#doBg').onclick=()=>{
+  try{removeColour()}catch(e){colourMessage.textContent='Could not process this photo. Try a smaller copy.';console.error(e)}
+};
 
 /* ===== AI BACKGROUND REMOVAL (library loads only when clicked; runs in the browser) ===== */
 const RB=[['https://esm.sh/@imgly/background-removal@1.5.5',null],['https://esm.sh/@imgly/background-removal@1.5.5','https://unpkg.com/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.5.5','https://cdn.jsdelivr.net/npm/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.6.0',null]];
@@ -1296,9 +1386,17 @@ $('#edZoomOut').onclick=()=>zoom(z/1.25);
 $('#edZoomFit').onclick=()=>zoom(1);
 box.addEventListener('pointerdown',e=>{
  if(z<=1||e.target.closest('#sel,#erov,#bgov')||box.classList.contains('comparing'))return;
- drag=[e.clientX-x,e.clientY-y];box.setPointerCapture(e.pointerId);
+ drag=[e.clientX-x,e.clientY-y,e.clientX,e.clientY];
 });
-box.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];zoom(z)}};
+box.addEventListener('pointerup',()=>drag=null);box.addEventListener('pointercancel',()=>drag=null);
+box.onpointermove=e=>{
+ if(!drag||!e.buttons)return;
+ if(!box.hasPointerCapture(e.pointerId)){
+  if(Math.hypot(e.clientX-drag[2],e.clientY-drag[3])<5)return;
+  box.setPointerCapture(e.pointerId);
+ }
+ x=e.clientX-drag[0];y=e.clientY-drag[1];zoom(z);
+};
 box.onlostpointercapture=()=>{drag=null};
 box.addEventListener('wheel',e=>{
  if(!e.ctrlKey||!orig)return;
