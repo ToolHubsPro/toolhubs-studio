@@ -367,3 +367,13 @@
 .ed-rel-thumb{display:block;margin-bottom:16px}
 .ed-rel-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .ed-rel-grid h3,.ed-rel-grid p,.ed-rel-arrow{padding-left:20px;padding-right:20px}
+/* Owner: filename row remove, actions toolbar row mein, inner scrollbar hide */
+.ed-toolbar-row{flex:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid #eceaf4;padding-bottom:8px}
+.ed-toolbar-row .tabs{flex:1;min-width:0;border-bottom:0;padding-bottom:0}
+.ed-toolbar-row .ed-top-actions{flex:none;gap:2px}
+.ed-toolbar-row .ed-top-actions button{min-height:34px;padding:6px 9px;font-size:13px;white-space:nowrap}
+.ed-toolbar-row #new{padding:6px 12px}
+#main .rf-controls,#main .rf-controls>.rf-panel{scrollbar-width:none;-ms-overflow-style:none}
+#main .rf-controls::-webkit-scrollbar,#main .rf-controls>.rf-panel::-webkit-scrollbar{display:none;width:0;height:0}
+@media(min-width:1024px){#main .rf-controls{padding-top:12px}.ed-controls-h{margin-bottom:12px}}
+@media(max-width:767px){.ed-toolbar-row{gap:6px}.ed-toolbar-row .ed-top-actions button{min-height:32px;padding:5px 6px;font-size:12.5px}.ed-toolbar-row #new{padding:5px 9px}}
