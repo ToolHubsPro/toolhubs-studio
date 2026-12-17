@@ -876,7 +876,7 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .sd2-badge{position:absolute;bottom:16px;z-index:2;background:rgba(12,12,20,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:600;border-radius:100px;padding:10px 16px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sd2-badge-before{left:16px}.sd2-badge-after{right:16px}
 .sd2-info{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:#606070}
-.sd2-pill{background:#E1F7E5;color:#087A39;font-weight:600;font-size:15px;border-radius:100px;padding:7px 14px;white-space:nowrap}
+.sd2-pill{font-variant-numeric:tabular-nums;background:#E1F7E5;color:#087A39;font-weight:600;font-size:15px;border-radius:100px;padding:7px 14px;white-space:nowrap}
 @media(max-width:1030px){.sd2{padding:72px 28px}.sd2-wrap{gap:32px}.sd2-copy h2{font-size:clamp(40px,5vw,56px)}}
 @media(max-width:767px){.sd2{padding:56px 20px}.sd2-wrap{grid-template-columns:1fr;gap:32px}.sd2-copy h2{font-size:42px}.sd2-desc{font-size:16px}.sd2 .sd2-slider{aspect-ratio:4/3;border-radius:16px}.sd2 .sd2-handle::after{width:44px;height:44px}.sd2-badge{font-size:12px;padding:7px 11px;bottom:12px}.sd2-badge-before{left:12px}.sd2-badge-after{right:12px}}
 @media(prefers-reduced-motion:reduce){.sd2-cta,.sd2-cta span{transition:none}.sd2-cta:hover{transform:none}}
