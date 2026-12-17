@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
 <title>Remove Background to Transparent PNG Free | ToolHubs</title>
-<meta name="description" content="Remove the background from any image in your browser and download a transparent PNG. Check the cutout on the checkerboard preview. No upload, no signup.">
+<meta name="description" content="Remove the backdrop and keep transparent pixels in your PNG. Check the saved result before sharing — free, no upload, no signup.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/remove-background-transparent-png">
@@ -82,7 +82,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "Why does my viewer show white?", "acceptedAnswer": {"@type": "Answer", "text": "Some viewers use a white canvas. Test over a coloured layer. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "Does saving as PNG erase the background?", "acceptedAnswer": {"@type": "Answer", "text": "Remove it first. PNG preserves the transparency you create. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
         {
           "@type": "Question",
           "name": "Which format keeps the transparent background?",
@@ -175,8 +175,9 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261217t">
+<link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 </head>
-<body>
+<body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
@@ -199,10 +200,10 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">All tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Remove background to transparent PNG</span></nav>
-      <h1 class="rf-h1">Remove background to a transparent PNG</h1>
-      <p class="hero-sub">Cut out the subject of any photo and save it as a PNG with a transparent background: no box around it, ready to sit on any background. The AI runs in your browser, so your image is never uploaded. Check the cutout against the checkerboard preview before you download it: the checkerboard shows exactly what is transparent. Fine hair, glass and backgrounds a similar colour to the subject are the hardest cases.</p>
+      <span class="th-cat">Backgrounds</span><h1 class="rf-h1">Make a transparent <em>PNG</em></h1>
+      <p class="hero-sub">Remove the backdrop and keep transparent pixels in your PNG. Free in your browser — no upload, no signup.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="file.click()">Make a transparent PNG now</button>
+        <button class="btn" type="button" onclick="file.click()">Choose an image</button>
         <a class="btn-ghost" href="/tools">All tools</a>
       </div>
       <div class="hero-note"><b>First use downloads the AI model</b> to your device, so allow extra time once. Your image is never uploaded. Export as PNG or WebP to keep the transparency. JPG cannot store it.</div>
@@ -212,6 +213,9 @@ try {
     
   </div>
 </section>
+<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><b>01</b><h3>Choose a source</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><b>02</b><h3>Clear the background</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><b>03</b><h3>Export a transparent PNG</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
+<section class="th-pilot-sec th-guide"><p class="th-pilot-eyebrow">Backgrounds</p><h2>Check that the background is <em>clear</em></h2><p class="th-lead">Place the cutout over two colours. If the same squares appear in both views, the checkerboard may be part of the source picture. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/remove-background">Remove Background →</a><a href="/png-to-webp">PNG To WebP →</a><a href="/remove-background">Remove Background →</a></div></section>
+
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to make a transparent PNG in 3 steps</h2></div>
   <ol class="rf-steps">
@@ -245,6 +249,9 @@ try {
 <section class="rf-sec" id="troubleshooting"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Troubleshooting</span><h2 class="rf-h2" id="trouble-h">If the transparent PNG does not look right</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
+<details><summary>Does saving as PNG erase the background?</summary><p>Remove it first. PNG preserves the transparency you create. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>Why does my viewer show white?</summary><p>Some viewers use a white canvas. Test over a coloured layer. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+
     <details><summary>The first cutout is slow</summary><p>That is the one-time model download. Later cutouts start straight away.</p></details>
     <details><summary>The PNG still has a background</summary><p>Check the checkerboard preview: if the background shows as a solid colour there, it was not removed. Try AI remove again on a clearer photo, or colour mode with a carefully picked colour and a low tolerance.</p></details>
     <details><summary>The downloaded JPG has a white background</summary><p>JPEG cannot store transparency. Re-export as PNG or WebP.</p></details>

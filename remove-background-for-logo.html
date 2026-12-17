@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
 <title>Logo Background Remover — Transparent PNG | ToolHubs</title>
-<meta name="description" content="Remove the background from a logo online and download a transparent PNG. Works for white-background logos too — free, no upload, no signup.">
+<meta name="description" content="Isolate your mark and check small gaps before exporting it. Check the saved result before sharing — free, no upload, no signup.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/remove-background-for-logo">
@@ -84,7 +84,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "How can I check a logo halo?", "acceptedAnswer": {"@type": "Answer", "text": "Place the export over a contrasting colour and inspect the outline. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "Why are the inner loops still white?", "acceptedAnswer": {"@type": "Answer", "text": "Enclosed areas may need separate colour selection. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
         {
           "@type": "Question",
           "name": "Can I remove a white background from a logo?",
@@ -193,8 +193,9 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261217t">
+<link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 </head>
-<body>
+<body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
@@ -217,10 +218,10 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">All tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Remove background from logo</span></nav>
-      <h1 class="rf-h1">Remove the background from a logo</h1>
-      <p class="hero-sub">Turn a logo on a solid background into a transparent PNG you can place on any background: a website header, a slide, a document or a photo. The AI runs in your browser, so your logo is never uploaded. Logos with clear edges and solid backgrounds work best. Fine detail, thin lines and colours close to the background are the hardest cases, so check the cutout before you download it.</p>
+      <span class="th-cat">Backgrounds</span><h1 class="rf-h1">Remove a logo <em>background</em></h1>
+      <p class="hero-sub">Isolate your mark and check small gaps before exporting it. Free in your browser — no upload, no signup.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="file.click()">Remove a logo background now</button>
+        <button class="btn" type="button" onclick="file.click()">Choose a logo</button>
         <a class="btn-ghost" href="/tools">All tools</a>
       </div>
       <div class="hero-note"><b>First use downloads the AI model</b> to your device, so allow extra time once. Your logo is never uploaded. Export as PNG or WebP to keep the transparency. JPG cannot store it.</div>
@@ -230,6 +231,9 @@ try {
     
   </div>
 </section>
+<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><b>01</b><h3>Choose the clearest mark</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><b>02</b><h3>Remove the backdrop</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><b>03</b><h3>Inspect inner holes</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
+<section class="th-pilot-sec th-guide"><p class="th-pilot-eyebrow">Backgrounds</p><h2>Protect the gaps in a <em>logo</em></h2><p class="th-lead">Look inside closed letters and loops. A leftover patch can blend into a white screen and become obvious on a dark header. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/remove-white-background">Remove White Background →</a><a href="/favicon-generator">Favicon Generator →</a><a href="/remove-background">Remove Background →</a></div></section>
+
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to remove a background from a logo in 3 steps</h2></div>
   <ol class="rf-steps">
@@ -263,6 +267,9 @@ try {
 <section class="rf-sec" id="troubleshooting"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Troubleshooting</span><h2 class="rf-h2" id="trouble-h">If the logo cutout does not look right</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
+<details><summary>Why are the inner loops still white?</summary><p>Enclosed areas may need separate colour selection. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>How can I check a logo halo?</summary><p>Place the export over a contrasting colour and inspect the outline. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+
     <details><summary>The first cutout is slow</summary><p>That is the one-time model download. Later cutouts start straight away.</p></details>
     <details><summary>A white background is left in the logo</summary><p>Use colour mode, pick the white background with <b>Pick from image</b>, set a Tolerance that catches the shading without eating into the logo, and press <b>Remove background</b>. Export as PNG.</p></details>
     <details><summary>Thin lines or small text look eaten away</summary><p>The tolerance is too high, or the logo copy is too small. Use a larger, clearer copy of the logo and a lower tolerance, and check the edges against the checkerboard preview.</p></details>

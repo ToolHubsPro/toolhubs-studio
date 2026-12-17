@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
 <title>Remove Background from Product Photo Free | ToolHubs</title>
-<meta name="description" content="Remove the background from a product photo in your browser and download a clean transparent PNG for your listings. Free, no upload, no signup.">
+<meta name="description" content="Cut out a product photo for a clean listing or catalogue. Check the saved result before sharing — free, no upload, no signup.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/remove-background-product-photo">
@@ -82,7 +82,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "What if a lace disappears?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a sharper photo against a contrasting surface. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "Do I need to remove the shadow?", "acceptedAnswer": {"@type": "Answer", "text": "Keep natural grounding if the listing permits it. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
         {
           "@type": "Question",
           "name": "What makes a good product photo for background removal?",
@@ -175,8 +175,9 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261217t">
+<link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 </head>
-<body>
+<body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
@@ -199,10 +200,10 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">All tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Remove background from product photo</span></nav>
-      <h1 class="rf-h1">Remove the background from a product photo</h1>
-      <p class="hero-sub">Turn a product photo into a clean cutout for your shop listing: one product, no messy background, ready to sit on any listing background. The AI runs in your browser, so your photo is never uploaded. It works best on a single product with clear separation from its background. Fine hair, glass and colours similar to the background are the hardest cases.</p>
+      <span class="th-cat">Backgrounds</span><h1 class="rf-h1">Remove a product <em>background</em></h1>
+      <p class="hero-sub">Cut out a product photo for a clean listing or catalogue. Free in your browser — no upload, no signup.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="file.click()">Clean up a product photo now</button>
+        <button class="btn" type="button" onclick="file.click()">Choose a product photo</button>
         <a class="btn-ghost" href="/tools">All tools</a>
       </div>
       <div class="hero-note"><b>First use downloads the AI model</b> to your device, so allow extra time once. Your photo is never uploaded. Export as PNG or WebP to keep the transparency. JPG cannot store it.</div>
@@ -212,6 +213,9 @@ try {
     
   </div>
 </section>
+<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><b>01</b><h3>Choose a product shot</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><b>02</b><h3>Run the cutout</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><b>03</b><h3>Check the edges and save</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
+<section class="th-pilot-sec th-guide"><p class="th-pilot-eyebrow">Backgrounds</p><h2>Keep the whole product in <em>view</em></h2><p class="th-lead">Inspect straps, handles and edges around the base. Compare the cutout with the original before placing it on a catalogue background. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/remove-background-transparent-png">Remove Background Transparent PNG →</a><a href="/crop-image-to-square">Crop Image To Square →</a><a href="/remove-background">Remove Background →</a></div></section>
+
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to clean up a product photo in 3 steps</h2></div>
   <ol class="rf-steps">
@@ -245,6 +249,9 @@ try {
 <section class="rf-sec" id="troubleshooting"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Troubleshooting</span><h2 class="rf-h2" id="trouble-h">If the product cutout does not look right</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
+<details><summary>Do I need to remove the shadow?</summary><p>Keep natural grounding if the listing permits it. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>What if a lace disappears?</summary><p>Start with a sharper photo against a contrasting surface. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+
     <details><summary>The first cutout is slow</summary><p>That is the one-time model download. Later cutouts start straight away.</p></details>
     <details><summary>The product and the background are a similar colour</summary><p>That is the hardest case for any background remover. Photograph the product against a background it stands out from, or try colour mode with a carefully picked colour and a low tolerance.</p></details>
     <details><summary>Shadows are left around the product</summary><p>A soft shadow is part of the photo, not the background. Use a photo with even light and a plain background, or clean up small leftover spots with the <a href="/ai-eraser">AI Eraser</a>.</p></details>
