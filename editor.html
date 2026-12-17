@@ -113,6 +113,7 @@
 <link rel="stylesheet" href="/style-editor.css?v=20261217-footer">
 <style>.tabs a{min-height:44px;padding:0 14px;border-radius:10px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;border:0;display:inline-flex;align-items:center;text-decoration:none}.tabs a:hover{background:#E7E2D9}</style>
 <link rel="stylesheet" href="/style-overrides-editor.css">
+<link rel="stylesheet" href="/editor-redesign.css?v=20261217">
 <style>
 /* ToolHubs per-page variation: editor — subtle color + layout (palette only) */
 .rf-feat-sec{background:#E6E9F5}
@@ -162,17 +163,17 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 <section class="hero">
   <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="compress-image-hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".20" stop-color="#3B3FDB"/><stop offset=".55" stop-color="#3B3FDB"/><stop offset=".80" stop-color="#AEB5CC"/><stop offset="1" stop-color="#AEB5CC"/></linearGradient><radialGradient id="compress-image-hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#AEB5CC" stop-opacity="1"/><stop offset="1" stop-color="#AEB5CC" stop-opacity="0"/></radialGradient><linearGradient id="compress-image-hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".55"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".18"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#compress-image-hs)"/><circle cx="1040" cy="470" r="220" fill="url(#compress-image-hg)"/><circle cx="1040" cy="470" r="110" fill="#AEB5CC"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#compress-image-hv)"/></svg>
   <div class="w hero-inner">
-    <h1 class="rf-h1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Image editor online free</h1>
+    <div class="ed-hero-copy"><p class="ed-eyebrow ed-eyebrow-light" id="edEyebrow">FREE ONLINE IMAGE EDITOR</p><h1 class="ed-h1" id="edH1">Resize your image <em>in seconds.</em></h1><p class="ed-hero-desc" id="edDesc">Set exact dimensions or scale by percentage. Preview the result before you save.</p><button class="ed-choose" type="button" onclick="document.getElementById('file').click()">Choose an image <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button></div>
     <div class="hero-side">
       <div id="ed" class="hero-editor">
         <div class="tabs" id="tabs"></div>
         <div class="main">
           <div class="stage">
-            <div id="empty"><div class="empty-card"><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b>Choose an image to use <span id="et"></span></b><p class="sub">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" type="button" onclick="file.click()">Choose an image</button></div></div>
+            <div id="empty"><div class="empty-card"><img class="ed-sample" id="edSample" src="/sample-landscape.webp" width="1200" height="800" alt="Mountain lake landscape sample image" fetchpriority="high"><span class="ed-sample-badge">Sample image</span><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b>Choose an image to use <span id="et"></span></b><p class="sub">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" type="button" onclick="file.click()">Choose an image</button></div></div>
             <div id="box"><canvas id="cv"></canvas><canvas id="erov" class="hidden"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
-          </div>
+          <div class="ed-filebar"><span class="ed-fname" id="edFname">sample-landscape.webp</span><span class="ed-fdims" id="edFdim">Original · sample</span></div></div>
         <div class="rf-controls">
-          <div class="rf-undo"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">New image</button><span id="dim" class="hint"></span></div>
+          <h2 class="ed-controls-h" id="edControlsH">Dimensions</h2><div class="rf-undo"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">New image</button><span id="dim" class="hint"></span></div>
           <div data-p="resize" class="rf-panel"><div class="rf-whrow"><div class="rf-field"><span class="rf-lab">Width</span><div class="rf-box"><input type="number" id="w" min="1" placeholder="1080" aria-label="Width in pixels"><span class="rf-px">px</span></div></div><div class="rf-field"><span class="rf-lab">Height</span><div class="rf-box"><input type="number" id="h" min="1" placeholder="1080" aria-label="Height in pixels"><span class="rf-px">px</span></div></div></div>
             <label class="rf-check"><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
             <div class="rf-field"><span class="rf-lab">Scale</span><div class="rf-seg"><button type="button" data-s=".25">25%</button><button type="button" data-s=".5">50%</button><button type="button" data-s=".75">75%</button><button type="button" data-s="2">200%</button></div></div>
@@ -201,69 +202,31 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
           </div>
         </div>
         </div>
-      </div>
+      </div><p class="ed-trust">Edited on your device <span>•</span> No sign-up <span>•</span> No added watermark</p>
     </div>
   </div>
 </section>
-<section class="rf-sec" id="how-it-works"><div class="w">
-  <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to edit an image in 3 steps</h2></div>
-  <ol class="rf-steps">
-    <li><span class="rf-st">STEP 1</span><h3>Add your image</h3><p>Drag and drop, browse for a file, or paste with Ctrl+V.</p></li>
-    <li><span class="rf-st">STEP 2</span><h3>Choose a tool</h3><p>Resize, compress, crop, rotate, add filters or a watermark, or remove the background.</p></li>
-    <li><span class="rf-st">STEP 3</span><h3>Download</h3><p>Pick WebP, JPG, PNG or PDF and save the finished file.</p></li>
-  </ol>
+
+<section class="ed-sec ed-how" id="how-it-works"><div class="ed-wrap">
+<p class="ed-eyebrow">HOW IT WORKS</p><h2 class="ed-h2" id="edHowH">Resize a photo in <em>three steps.</em></h2>
+<ol class="ed-steps" id="edSteps"></ol></div></section>
+<section class="ed-sec ed-why" id="features"><div class="ed-wrap">
+<p class="ed-eyebrow">WHY TOOLHUBS</p><h2 class="ed-h2" id="edWhyH">Keep your photo in <em>proportion.</em></h2>
+<ul class="ed-cards" id="edWhy"></ul></div></section>
+<section class="ed-sec ed-common" id="use-cases"><div class="ed-wrap">
+<p class="ed-eyebrow ed-eyebrow-light">COMMON SIZES</p><h2 class="ed-h2 ed-h2-light" id="edCommonH">One photo, <em>different destinations.</em></h2>
+<div class="ed-size-grid" id="edSizes"></div></div></section>
+<section class="ed-sec ed-related" id="related"><div class="ed-wrap">
+<div class="ed-rel-head"><div><p class="ed-eyebrow">MORE IMAGE TOOLS</p><h2 class="ed-h2">What would you like to do <em>next?</em></h2></div><a class="ed-all" href="/tools">All tools <span aria-hidden="true">→</span></a></div>
+<ul class="ed-rel-grid" id="edRelated"></ul></div></section>
+<section class="ed-sec ed-faq-sec" id="faq"><div class="ed-wrap ed-faq-grid">
+<div><p class="ed-eyebrow">FAQ</p><h2 class="ed-h2" id="edFaqH">Questions about <em>resizing.</em></h2><div class="ed-faq" id="edFaq"></div></div>
+<aside class="ed-faq-card"><div class="ed-faq-imgwrap"><img id="edFaqImg" src="/sample-landscape.webp" width="800" height="800" alt="Square crop preview of the sample mountain lake image" loading="lazy"><span class="ed-faq-badge" id="edFaqBadge">Square crop • 1:1</span></div><h3 id="edFaqCardH">Square crop preview</h3><p id="edFaqCardP">See which edges a square crop removes from your photo.</p></aside>
 </div></section>
-<section class="rf-feat-sec" id="features"><div class="w">
-  <div class="rf-head"><span class="rf-eyebrow">Why ToolHubs</span><h2 class="rf-h2" id="features-h">A free, private way to edit an image</h2></div>
-  <ul class="rf-feat">
-    <li><span class="rf-n" aria-hidden="true">01</span><h3>Ten tools in one editor</h3><p>Resize, compress, crop, rotate, filters, watermark, background removal, format conversion, Auto Enhance and Object Eraser.</p></li>
-    <li><span class="rf-n" aria-hidden="true">02</span><h3>Live size preview</h3><p>See your original size next to the real output size before you download.</p></li>
-    <li><span class="rf-n" aria-hidden="true">03</span><h3>Private by design</h3><p>Compression runs on your device, so your photos are not uploaded.</p></li>
-    <li><span class="rf-n" aria-hidden="true">04</span><h3>No signup or limits</h3><p>Free to use with no account and no upload limit.</p></li>
-  </ul>
+<section class="ed-sec ed-cta" id="start"><div class="ed-wrap ed-cta-grid">
+<div><p class="ed-eyebrow ed-eyebrow-light">FREE • NO SIGN-UP</p><h2 class="ed-h2 ed-h2-light" id="edCtaH">Ready to resize your photo?</h2><p class="ed-cta-p" id="edCtaP">Set your dimensions, check the preview and save a copy.</p><button class="ed-choose" type="button" onclick="document.getElementById('file').click()">Choose an image <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button></div>
+<img class="ed-king" src="/assets/hero/kingfisher-cta.webp" width="900" height="700" alt="Kingfisher emerging from a tilted photograph with water splashes" loading="lazy">
 </div></section>
-<section class="rf-uses-sec" id="use-cases">
-  <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1440 760"><defs><radialGradient id="compress-image-zg" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#3B3FDB" stop-opacity=".45"/><stop offset="1" stop-color="#3B3FDB" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="760" fill="url(#compress-image-zg)"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"><rect x="1010" y="70" width="220" height="220" rx="10"/><rect x="1270" y="40" width="120" height="213" rx="10" stroke-dasharray="8 7"/><rect x="1030" y="340" width="320" height="180" rx="10"/><rect x="1300" y="300" width="100" height="150" rx="10" stroke-dasharray="8 7"/><rect x="1040" y="560" width="200" height="160" rx="10" stroke-dasharray="8 7"/></g></svg>
-  <div class="w" style="position:relative">
-  <div class="rf-head"><span class="rf-eyebrow">Best for</span><h2 class="rf-h2" id="uses-h">What people use the image editor for</h2></div>
-  <ul class="rf-uses">
-    <li><h3>Faster websites</h3><p>Shrink images so pages load quickly.</p></li>
-    <li><h3>Social media</h3><p>Resize photos to the exact size for each platform.</p></li>
-    <li><h3>Online stores</h3><p>Clean up product photos and remove backgrounds.</p></li>
-    <li><h3>Everyday fixes</h3><p>Straighten a sideways photo, crop out clutter or add a watermark.</p></li>
-  </ul>
-  </div>
-</section>
-<section class="rf-sec" id="related"><div class="w">
-  <div class="rf-head"><span class="rf-eyebrow">More tools</span><h2 class="rf-h2" id="related-h">Other free image tools</h2></div>
-  <ul class="rf-rel">
-    <li><a href="/resize-image"><strong>Resize image</strong><span class="rf-d">Set the width and height you need, or scale by percentage.</span><span class="rf-go">Open tool →</span></a></li>
-    <li><a href="/crop-image"><strong>Crop image</strong><span class="rf-d">Drag a box over your photo, choose a ratio such as 1:1 or 16:9 and crop.</span><span class="rf-go">Open tool →</span></a></li>
-    <li><a href="/remove-background"><strong>Remove background</strong><span class="rf-d">Cut out people, products and pets and save a transparent PNG.</span><span class="rf-go">Open tool →</span></a></li>
-    <li><a href="/convert-image-format"><strong>Convert image format</strong><span class="rf-d">Turn PNG into WebP or WebP into JPG with adjustable quality and a live size preview.</span><span class="rf-go">Open tool →</span></a></li>
-    <li><a href="/rotate-flip-image"><strong>Rotate and flip</strong><span class="rf-d">Turn your image 90 degrees left or right, or mirror it horizontally and vertically.</span><span class="rf-go">Open tool →</span></a></li>
-    <li><a href="/image-filters"><strong>Image filters</strong><span class="rf-d">Adjust brightness, contrast, saturation and blur, or turn a photo grayscale.</span><span class="rf-go">Open tool →</span></a></li>
-    <li><a href="/add-watermark-to-image"><strong>Add watermark</strong><span class="rf-d">Stamp your text on a photo with custom size, opacity and position.</span><span class="rf-go">Open tool →</span></a></li>
-  </ul>
-</div></section>
-<section class="rf-sec" id="faq"><div class="w">
-  <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Image editor: frequently asked questions</h2></div>
-  <div class="rf-faq-in">
-    <details><summary>Is the image editor free?</summary><p>Yes. Every tool in the editor is free to use with no signup and no account needed.</p></details>
-    <details><summary>Are my images uploaded to a server?</summary><p>No. Your images are processed on your device and are not uploaded to our servers.</p></details>
-    <details><summary>Which tools does the editor include?</summary><p>Resize, compress, crop, rotate, filters, watermark, background removal and format conversion, plus Auto Enhance, Object Eraser and image-to-text OCR.</p></details>
-    <details><summary>Which formats can I export?</summary><p>WebP, JPEG, PNG and PDF. You can upload JPG, PNG, WebP, AVIF and GIF.</p></details>
-  </div>
-</div></section>
-<section class="rf-cta-sec" id="start">
-  <img class="rf-cta-bg" src="/sample-beach.webp" width="1080" height="720" alt="Beach at sunset" loading="lazy">
-  <div class="rf-cta-ov" aria-hidden="true"></div>
-  <div class="w rf-cta-in">
-    <h2 class="rf-cta-h2" id="cta-h">Ready to edit an image?</h2>
-    <p>No account, no watermark, no upload.</p>
-    <button class="rf-btn-w" type="button" onclick="file.click()">Choose an image</button>
-  </div>
-</section>
 </main>
 <main id="home" class="hidden" hidden></main>
 <main id="tp" class="hidden" hidden></main>
@@ -857,5 +820,6 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
 </script>
+<script src="/editor-redesign.js?v=20261217" defer></script>
 </body>
 </html>
