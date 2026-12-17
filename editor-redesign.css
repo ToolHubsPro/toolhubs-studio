@@ -174,3 +174,29 @@
  .ed-topbar{padding:10px 0 8px}
  .ed-trust{text-align:center}
 }
+
+/* --- Editor refinement: width, spacing, size comparison, FAQ icon --- */
+#main .hero .w{max-width:1400px}
+#main .hero-editor .main{grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+#main .stage{padding:8px}
+.ed-sample{object-fit:contain}
+#main #cv{object-fit:contain}
+#main .rf-controls{width:340px;max-width:360px;min-width:320px;gap:12px;padding-top:12px}
+#main .rf-panel,#main .rf-export{gap:12px}
+#main .rf-field{margin:0}
+.ed-controls-h{margin-bottom:0}
+#main .rf-export{padding-top:12px}
+#cs{display:block;white-space:normal}
+.ed-size-compare{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+.ed-size-val{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-size-val b{font-size:20px;white-space:nowrap}
+.ed-size-arrow{flex:0 0 auto;color:#714AC3}
+.ed-size-bar{height:8px;border-radius:99px;background:#ece8f6;overflow:hidden;margin:10px 0 8px}
+.ed-size-bar em{display:block;height:100%;border-radius:99px}
+.ed-size-pct{font-weight:800;white-space:nowrap}
+.ed-size-warning{margin-top:8px;line-height:1.45}
+#stat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stat b{white-space:nowrap}
+.ed-faq summary::after{content:"+";width:auto;height:auto;border:0;transform:none;margin:0;flex:0 0 auto;line-height:1}
+.ed-faq details[open] summary::after{content:"−";transform:none}
+@media(max-width:1023px){#main .rf-controls{width:auto;max-width:none;min-width:0}}
