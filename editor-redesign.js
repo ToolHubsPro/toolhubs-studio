@@ -21,6 +21,9 @@ $('#edWhyH').innerHTML=esc(d.why[0])+' <em>'+esc(d.why[1])+'</em>';
 $('#edWhy').innerHTML=d.cards.map(function(c,i){var p=PASTEL[i%4];return '<li><span class="ed-card-ic" style="background:'+p[0]+';color:'+p[1]+'">'+svg(tool)+'</span><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></li>'}).join('');
 $('#edFaqH').innerHTML=esc(d.faq[0])+' <em>'+esc(d.faq[1])+'</em>';
 $('#edFaq').innerHTML=d.faqs.map(function(f,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join('');
+var example=$('#edFaqImg');
+example.src=RELIMG[tool]||'/sample-landscape.webp';
+example.alt=d.fc[1];
 $('#edFaqBadge').textContent=d.fc[0];$('#edFaqCardH').textContent=d.fc[1];$('#edFaqCardP').textContent=d.fc[2];
 $('#edCtaH').textContent=d.cta[0];$('#edCtaP').textContent=d.cta[1];setFaqSchema(d.faqs)}
 function currentTool(){var q=new URLSearchParams(location.search).get('tool');if(q&&D[q])return q;var on=document.querySelector('[data-tab].on');return on?on.dataset.tab:'resize'}
@@ -28,12 +31,12 @@ function decorateTabs(){document.querySelectorAll('[data-tab]').forEach(function
 document.querySelectorAll('.ed-ocr-tab').forEach(function(x){x.remove()})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tab]');if(b)setTimeout(function(){render(b.dataset.tab)},0)});
 var file=$('#file');
-if(file)file.addEventListener('change',function(){var f=file.files&&file.files[0];if(f){var fnEl=$('#edFname');if(fnEl)fnEl.textContent=f.name;var og2=$('#edOrig');if(og2)delete og2.dataset.set;lastSync='';setTimeout(function(){syncPreview();if(pendingPreset)applyPreset(pendingPreset[0],pendingPreset[1])},600);setTimeout(syncPreview,1600)}});
-var lastSync='';
-function syncPreview(){var cv=$('#cv'),empty=$('#empty');if(!cv||!empty||!empty.classList.contains('hidden'))return;var key=cv.width+'x'+cv.height;$('#edFdim').textContent='Preview · '+key.replace('x',' × ')+' px';var og=$('#edOrig');if(og&&!og.dataset.set){og.textContent='Original '+key.replace('x',' × ');og.dataset.set='1'}if(key===lastSync)return;lastSync=key;try{var c=document.createElement('canvas');var s=Math.min(1,800/Math.max(cv.width,cv.height));c.width=Math.max(1,Math.round(cv.width*s));c.height=Math.max(1,Math.round(cv.height*s));c.getContext('2d').drawImage(cv,0,0,c.width,c.height);$('#edFaqImg').src=c.toDataURL('image/jpeg',.85)}catch(e){}}
+if(file)file.addEventListener('change',function(){var f=file.files&&file.files[0];if(f){var og2=$('#edOrig');if(og2)delete og2.dataset.set;setTimeout(function(){syncPreview();if(pendingPreset)applyPreset(pendingPreset[0],pendingPreset[1])},600);setTimeout(syncPreview,1600)}});
+
+function syncPreview(){var cv=$('#cv'),empty=$('#empty');if(!cv||!empty||!empty.classList.contains('hidden'))return;var key=cv.width+'x'+cv.height;$('#edFdim').textContent='Preview · '+key.replace('x',' × ')+' px';var og=$('#edOrig');if(og&&!og.dataset.set){og.textContent='Original '+key.replace('x',' × ');og.dataset.set='1'}}
 var dim=$('#dim');if(dim&&window.MutationObserver)new MutationObserver(function(){setTimeout(syncPreview,50)}).observe(dim,{childList:true,characterData:true,subtree:true});
 var empty=$('#empty');if(empty){empty.addEventListener('click',function(){var f=$('#file');if(f)f.click()});empty.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var f=$('#file');if(f)f.click()}})}
 var rm=$('#rm');if(rm){var syncRm=function(){document.querySelectorAll('#rmSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.rm===rm.value)})};rm.addEventListener('change',syncRm);syncRm()}
-var fmt=$('#fmt');function syncDl(){var dl=$('#dl');if(dl&&fmt)dl.textContent='Download '+fmt.options[fmt.selectedIndex].text}if(fmt){fmt.addEventListener('change',syncDl);syncDl();setInterval(syncDl,900)}
+var fmt=$('#fmt');function syncDl(){var dl=$('#dl');if(dl&&fmt)dl.textContent='Download '+fmt.options[fmt.selectedIndex].text}if(fmt){fmt.addEventListener('change',syncDl);syncDl()}
 decorateTabs();renderSizes();renderRelated();render(currentTool());
 })();
