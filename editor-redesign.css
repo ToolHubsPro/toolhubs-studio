@@ -646,3 +646,19 @@
 #main [data-p="bg"]>.rf-field:has(#bgPrevSeg),#main [data-p="bg"]>.rf-field:has(#bgOutNote){flex-direction:column!important;align-items:stretch!important}
 #aiBlock,#colorBlock,#bgBrushBlock{flex:none!important}
 @media(max-width:767px){#edCompare{left:12px!important;top:70px!important}}
+
+/* ===== Left-clip root fix: container kabhi viewport se bara nahi =====
+   width:100% + flex parent + padding se editor left shift ho raha tha.
+   Ab width auto, dono taraf 20px margin, max-width viewport-40. */
+#main .hero{display:block!important;overflow:hidden!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;width:100%!important;max-width:100vw!important}
+#main .w.hero-inner{width:auto!important;max-width:calc(100vw - 40px)!important;margin-left:20px!important;margin-right:20px!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;min-width:0!important;transform:none!important}
+#main .hero-side{width:auto!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;min-width:0!important;transform:none!important}
+#main .hero-editor{width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;min-width:0!important;transform:none!important}
+#main .ed-toolbar-row{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:10px 16px!important;overflow:hidden!important}
+#main .tabs{width:100%!important;max-width:100%!important;box-sizing:border-box!important;min-width:0!important;justify-content:flex-start!important}
+#main .hero-editor .main{width:100%!important;max-width:100%!important;box-sizing:border-box!important;min-width:0!important}
+#main .stage,#main .rf-controls{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#main .ed-topbar,#main .ed-prevbar{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-left:16px!important;padding-right:16px!important}
+#edCompare{left:16px!important}
+@media(max-width:767px){#edCompare{left:12px!important}}
+@media(min-width:1280px){#main .tabs{justify-content:space-between!important;overflow:visible!important}}
