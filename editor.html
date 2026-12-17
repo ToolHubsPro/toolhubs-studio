@@ -113,7 +113,7 @@
 <link rel="stylesheet" href="/style-editor.css?v=20261217-footer">
 <style>.tabs a{min-height:44px;padding:0 14px;border-radius:10px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;border:0;display:inline-flex;align-items:center;text-decoration:none}.tabs a:hover{background:#E7E2D9}</style>
 <link rel="stylesheet" href="/style-overrides-editor.css">
-<link rel="stylesheet" href="/editor-redesign.css?v=portrait5">
+<link rel="stylesheet" href="/editor-redesign.css?v=contain3">
 <style>
 /* ToolHubs per-page variation: editor — subtle color + layout (palette only) */
 .rf-feat-sec{background:#E6E9F5}
@@ -141,29 +141,13 @@ try {
 } catch (e) {}
 function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
 </script>
-<style>
-/* The Remove BG start screen is a file picker, never an edit or export source. */
-#main #ed.bg-mode #empty:not(.hidden) {
-  background: #101225 url('/assets/hero/kingfisher-picker.webp') center 33% / cover no-repeat;
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-}
-@media (max-width:1100px) {
-  #main #ed.bg-mode #empty:not(.hidden) {background-position:43% center}
-}
-#main #ed.bg-mode #empty .empty-card,
-#main #ed.bg-mode #empty::after,
-#main #ed.bg-mode #empty::before,
-#main #ed.bg-mode .stage:has(#empty:not(.hidden)) #edTopDim {display:none!important}
-</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
 <header class="site-header"><div class="w">
-  <a href="/" class="logo"><img src="/logo.webp" alt="ToolHubs home" width="200" height="49"></a>
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
     <a href="/compress-image">Compress image</a>
@@ -194,7 +178,7 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
             <div class="ed-zoombar" role="group" aria-label="Zoom"><button id="edZoomOut" type="button" aria-label="Zoom out">−</button><span id="edZoomVal">100%</span><button id="edZoomIn" type="button" aria-label="Zoom in">+</button><i class="ed-vdiv" aria-hidden="true"></i><button id="edZoomFit" type="button" aria-label="Fit to screen" title="Fit to screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div>
             <div class="ed-prevbar"><span>Preview background</span><button type="button" class="ed-swatch on" data-pbg="checker" aria-label="Transparent checkerboard" title="Transparent"></button><button type="button" class="ed-swatch" data-pbg="#ffffff" aria-label="White preview" title="White" style="background:#fff"></button><button type="button" class="ed-swatch" data-pbg="#0B0D22" aria-label="Dark preview" title="Dark" style="background:#0B0D22"></button><button type="button" class="ed-swatch" data-pbg="#EEE8FF" aria-label="Lavender preview" title="Lavender" style="background:#EEE8FF"></button><label class="ed-swatch ed-swatch-custom" title="Custom colour"><input type="color" id="edPbgCustom" value="#7047FF" aria-label="Custom preview colour"></label><em>Preview only</em></div>
           <div class="ed-filebar"><span class="ed-fdims" id="edFdim">Preview · 900 × 675 px</span><span class="ed-fdims" id="edOrig">Original 900 × 675</span></div></div>
-        <div class="rf-controls"><div class="inspector-body">
+        <div class="rf-controls">
           <div class="ed-panel-actions"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">+ New image</button></div>
           <div class="ed-panel-head"><h2 class="ed-controls-h" id="edControlsH">Dimensions</h2><button id="edReset2" type="button" aria-label="Reset" title="Reset"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div><span id="dim" class="hint ed-dimhint"></span>
           <div data-p="resize" class="rf-panel"><div class="rf-whrow"><div class="rf-field"><span class="rf-lab">Width (px)</span><div class="rf-box"><input type="number" id="w" min="1" value="900" aria-label="Width in pixels"><span class="rf-px">px</span></div></div><div class="rf-field"><span class="rf-lab">Height (px)</span><div class="rf-box"><input type="number" id="h" min="1" value="675" aria-label="Height in pixels"><span class="rf-px">px</span></div></div></div>
@@ -211,19 +195,19 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
           <div data-p="rotate" class="rf-panel"><div class="row"><button id="rl" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> 90°</button><button id="rr" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 90°</button></div><div class="row" style="margin-top:8px"><button id="fh" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Flip H</button><button id="fv" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/></svg> Flip V</button></div></div>
           <div data-p="filters" class="rf-panel"><label>Brightness</label><input type="range" id="f-b" min="20" max="200" value="100"><label>Contrast</label><input type="range" id="f-c" min="20" max="200" value="100"><label>Saturation</label><input type="range" id="f-s" min="0" max="200" value="100"><label>Blur</label><input type="range" id="f-bl" min="0" max="10" value="0"><label>Grayscale</label><input type="range" id="f-g" min="0" max="100" value="0"><div class="row" style="margin-top:10px"><button id="fReset" type="button">Reset</button><button class="btn" id="doFilter" type="button">Save filters</button></div></div>
           <div data-p="watermark" class="rf-panel"><p class="hint" style="margin:0">Type or move a slider to preview. Save keeps it. Changing it again replaces the watermark.</p><label for="wt">Text</label><input type="text" id="wt" value="© ToolHubs"><label>Size</label><input type="range" id="ws" min="2" max="20" value="6"><label>Opacity</label><input type="range" id="wo" min="10" max="100" value="60"><label for="wc">Colour — pick any custom colour</label><div class="row" style="align-items:center"><input type="color" id="wc" value="#ffffff" style="flex:0 0 48px;height:40px;padding:2px"><button type="button" aria-label="White" title="White" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#ffffff;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#ffffff';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Black" title="Black" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#000000;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#000000';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Yellow" title="Yellow" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#FDE047;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#FDE047';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Cyan" title="Cyan" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#22D3EE;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#22D3EE';document.getElementById('wc').dispatchEvent(new Event('input'))"></button><button type="button" aria-label="Red" title="Red" style="flex:0 0 28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#EF4444;border:2px solid var(--bd)" onclick="document.getElementById('wc').value='#EF4444';document.getElementById('wc').dispatchEvent(new Event('input'))"></button></div><label for="wp">Position</label><select id="wp"><option value="br">Bottom right</option><option value="c">Center</option><option value="bl">Bottom left</option></select><label for="wlogo">Logo image (optional)</label><input type="file" id="wlogo" accept="image/*"><label>Logo size</label><input type="range" id="wls" min="5" max="60" value="20"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="wtile"> Tile logo across the image</label><label>Rotation</label><input type="range" id="wrot" min="-45" max="45" value="0"><button class="rf-act" id="doWm" type="button">Apply watermark</button></div>
-          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box" id="bgOutNote">Transparent PNG or WebP</div></div><div id="aiBlock"><span id="bgResult" hidden><i aria-hidden="true">✓</i> Background removed</span><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Remove Background</button><p class="hint" id="aiMsg" role="status" style="margin:6px 0 0">First use downloads the model. Your photo stays on this device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" aria-label="Choose a background colour" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Colour</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" role="status" style="flex:1">Pick on the photo or use the corner colour.</span></div><label class="rf-lab" id="tolWrap"><span style="white-space:nowrap">Tolerance <b id="tv">20</b></span><input type="range" id="tol" min="0" max="60" value="20"></label><label><input type="checkbox" id="bgall"> Match all areas of this colour</label><button class="rf-act" id="doBg" type="button">Remove background</button></div><div class="rf-field"><span class="rf-lab">Preview background (not exported)</span><div class="rf-seg" id="bgPrevSeg"><button type="button" data-prev="checker" class="on">Checkerboard</button><button type="button" data-prev="white">White</button><button type="button" data-prev="dark">Dark</button></div></div><div id="bgBrushBlock" class="hidden"><h3>Refine edges</h3><p class="hint" style="margin:0"><b>Refine edges:</b> brush to restore original pixels (a phone, fingers, hair) or remove leftover background.</p><div class="rf-seg" id="bgBrushSeg" style="margin-top:8px"><button type="button" data-bgbrush="off" class="on">Pan</button><button type="button" data-bgbrush="restore">Restore</button><button type="button" data-bgbrush="remove">Erase</button></div><label>Brush size <b id="bg-brushv">48</b></label><input type="range" aria-label="Brush size" id="bg-brush" min="8" max="180" value="48"><label>Softness <b id="bg-softv">65</b></label><input type="range" aria-label="Softness" id="bg-soft" min="0" max="100" value="65"><div class="row"><button id="bg-brush-undo" type="button">Undo brush</button></div><p class="hint" id="bgBrushMsg" style="margin:6px 0 0" role="status">Run AI remove or Colour mode first, then brush here to fix the edges.</p></div></div>
+          <div data-p="bg" class="rf-panel"><div class="rf-field"><span class="rf-lab">Mode</span><div class="rf-seg" id="modeSeg"><button type="button" data-mode="ai" class="on">AI remove</button><button type="button" data-mode="colour">Colour mode</button></div></div><div class="rf-field"><span class="rf-lab">Output</span><div class="rf-box" id="bgOutNote">Transparent PNG or WebP</div></div><div id="aiBlock"><button class="rf-act" id="doAi" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Remove Background</button><p class="hint" id="aiMsg" style="margin:6px 0 0">Choose AI remove to start. First use downloads the AI model once; your image stays on your device.</p></div><div id="colorBlock" class="hidden"><p class="hint" style="margin:0"><b>Or color mode:</b> remove any solid color. Pick it from the image or choose it yourself.</p><div class="row" style="align-items:center"><button id="pickBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Pick from image</button><label class="cpk" style="margin:0;display:flex;align-items:center;gap:8px;color:var(--t)"><input type="color" id="bgcol" value="#ffffff" style="width:36px;height:32px;padding:0;border:0;background:none"> Choose color</label></div><div class="row" style="align-items:center;margin-top:8px"><span id="bgsw" style="flex:0 0 40px;height:40px;border-radius:10px;border:1px solid var(--bd);display:block"></span><span class="hint" id="bgmsg" style="flex:1">No color picked yet. If you skip this, the color at the image corner is used.</span></div><label class="rf-lab" id="tolWrap"><span style="white-space:nowrap">Tolerance <b id="tv">20</b></span><input type="range" id="tol" min="1" max="60" value="20"></label><label><input type="checkbox" id="bgall"> Remove this color everywhere, not only connected</label><button class="rf-act" id="doBg" type="button">Remove background</button></div><div class="rf-field"><span class="rf-lab">Preview background (not exported)</span><div class="rf-seg" id="bgPrevSeg"><button type="button" data-prev="checker" class="on">Checkerboard</button><button type="button" data-prev="white">White</button><button type="button" data-prev="dark">Dark</button></div></div><div id="bgBrushBlock" class="hidden"><p class="hint" style="margin:0"><b>Refine edges:</b> brush to restore original pixels (a phone, fingers, hair) or remove leftover background.</p><div class="rf-seg" id="bgBrushSeg" style="margin-top:8px"><button type="button" data-bgbrush="off" class="on">Pan</button><button type="button" data-bgbrush="restore">Restore</button><button type="button" data-bgbrush="remove">Erase</button></div><label>Brush size <b id="bg-brushv">48</b></label><input type="range" id="bg-brush" min="8" max="180" value="48"><label>Brush softness <b id="bg-softv">50</b></label><input type="range" id="bg-soft" min="0" max="100" value="50"><div class="row"><button id="bg-brush-undo" type="button">Undo brush</button></div><p class="hint" id="bgBrushMsg" style="margin:6px 0 0" role="status">Run AI remove or Colour mode first, then brush here to fix the edges.</p></div></div>
           <div data-p="convert" class="rf-panel hint">Choose the output format below, then download.</div>
           <div data-p="ai-enhance" class="rf-panel"><p class="hint" style="margin:0">Smart auto-enhance — auto levels, colour and sharpening in your browser. It is not a generative AI model, so it cannot invent detail that is not in the photo.</p><label>Strength <b id="ae-strengthv">60</b></label><input type="range" id="ae-strength" min="0" max="100" value="60"><label>Sharpen <b id="ae-sharpv">50</b></label><input type="range" id="ae-sharp" min="0" max="100" value="50"><label for="ae-up">Upscale</label><select id="ae-up"><option value="1">1x (same size)</option><option value="2">2x (double size)</option></select><button class="rf-act" id="ae-run" type="button">Enhance</button><div class="row"><button id="ae-cmp" type="button">Hold to compare</button><button id="ae-reset" type="button">Reset</button></div><p class="hint" id="ae-status" style="margin:0">Set the sliders and press Enhance.</p></div>
           <div data-p="ai-eraser" class="rf-panel"><p class="hint" style="margin:0">Brush over the thing you want to remove, then press Erase to preview the fill. Smaller marks work better.</p><label>Brush size <b id="er-brushv">40</b></label><input type="range" id="er-brush" min="10" max="120" value="40"><label for="er-mode">Fill method</label><select id="er-mode" class="ed-select"><option value="smart" selected>Smart fill (patch + edge blend)</option><option value="quick">Quick fill (neighbour colours)</option></select><button class="rf-act" id="er-run" type="button">Erase</button><div class="row hidden" id="er-preview-row"><button id="er-apply" type="button">Apply fill</button><button id="er-cancel" type="button">Cancel</button><button id="er-hold" type="button">Hold: before</button></div><div class="row"><button id="er-undo" type="button">Undo</button><button id="er-clear" type="button">Clear marks</button></div><p class="hint" id="er-status" style="margin:0" role="status">Brush on the image to mark an area.</p></div>
           <div data-p="image-to-text" class="rf-panel"><p class="hint" style="margin:0">Extract text from the current image with OCR, right in your browser. Clear printed text works best; handwriting is unreliable.</p><label for="ocr-lang">Language</label><select id="ocr-lang" class="ed-select"><option value="eng" selected>English</option><option value="urd">Urdu</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option></select><button class="rf-act" id="ocr-run" type="button">Extract text</button><div style="height:8px;border-radius:99px;background:#ece8f6;overflow:hidden"><div id="ocr-bar" style="height:100%;width:0;background:#714AC3;border-radius:99px;transition:width .25s"></div></div><p class="hint" id="ocr-status" style="margin:0" role="status">Choose a language and press Extract text. First run downloads the OCR engine once.</p><label for="ocr-text">Recognized text</label><textarea id="ocr-text" rows="8" placeholder="The text from your image will appear here." style="width:100%;box-sizing:border-box;border:1px solid #ddd9ec;border-radius:11px;padding:10px 12px;font:400 14px Inter,sans-serif;color:#23233d;resize:vertical"></textarea><p class="hint" id="ocr-conf" style="margin:0"></p><div class="row"><button id="ocr-copy" type="button">Copy text</button><button id="ocr-dl" type="button">Download .txt</button></div></div>
-          <div class="rf-export"><h3 id="bgTitle">Export</h3>
+          <div class="rf-export">
             <div class="rf-field"><span class="rf-lab">Export format</span><div class="rf-seg ed-seg-hidden" id="fmtSeg"><button type="button" data-fmt="image/webp" class="on">WebP</button><button type="button" data-fmt="image/jpeg">JPG</button><button type="button" data-fmt="image/png">PNG</button><button type="button" data-fmt="application/pdf">PDF</button></div><select id="fmt" class="ed-select" aria-label="Export format"><option value="image/webp" selected>WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="application/pdf">PDF</option></select></div>
             <label class="rf-lab"><span style="white-space:nowrap">Quality · <b id="qv">85</b>% <span id="qNote"></span></span><input type="range" id="q" min="5" max="100" value="85"></label><label id="pngReduceWrap" class="hidden" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pngReduce"> Reduce PNG colours (lossy, smaller file)</label><p class="hint hidden" id="fmtNote" style="margin:0" role="status"></p>
             <div class="rf-field"><span class="rf-lab">Size preview</span><div class="rf-box" id="cs">Upload an image to see the live size.</div></div>
-            <div id="bgOutput"><span id="bgExportLabel"></span><b id="bgSize"></b></div><div class="stat" id="stat">Upload an image to see sizes.</div>
-            
+            <div class="stat" id="stat">Upload an image to see sizes.</div>
+            <button class="btn" id="dl" type="button">Download WebP</button>
             <div hidden><input type="range" id="q2" min="5" max="100" value="80"><b id="qv2">80</b></div>
-          </div></div><div class="download-dock"><button class="btn" id="dl" type="button">Download WebP</button></div>
+          </div>
         </div>
         </div>
       </div><p class="ed-trust">Edited on your device <span>•</span> No sign-up <span>•</span> No added watermark</p>
@@ -245,11 +229,11 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 <ul class="ed-rel-grid" id="edRelated"></ul></div></section>
 <section class="ed-sec ed-faq-sec" id="faq"><div class="ed-wrap ed-faq-grid">
 <div><p class="ed-eyebrow">FAQ</p><h2 class="ed-h2" id="edFaqH">Questions about <em>resizing.</em></h2><div class="ed-faq" id="edFaq"></div></div>
-<aside class="ed-faq-card"><div class="ed-faq-imgwrap"><img id="edFaqImg" loading="lazy" src="/sample-landscape.webp" width="800" height="800" alt="Square crop preview of the sample mountain lake image" loading="lazy"><span class="ed-faq-badge" id="edFaqBadge">Square crop • 1:1</span></div><h3 id="edFaqCardH">Square crop preview</h3><p id="edFaqCardP">See which edges a square crop removes from your photo.</p></aside>
+<aside class="ed-faq-card"><div class="ed-faq-imgwrap"><img id="edFaqImg" src="/sample-landscape.webp" width="800" height="800" alt="Square crop preview of the sample mountain lake image" loading="lazy"><span class="ed-faq-badge" id="edFaqBadge">Square crop • 1:1</span></div><h3 id="edFaqCardH">Square crop preview</h3><p id="edFaqCardP">See which edges a square crop removes from your photo.</p></aside>
 </div></section>
 <section class="ed-sec ed-cta" id="start"><div class="ed-wrap ed-cta-grid">
 <div><p class="ed-eyebrow ed-eyebrow-light">FREE • NO SIGN-UP</p><h2 class="ed-h2 ed-h2-light" id="edCtaH">Ready to resize your photo?</h2><p class="ed-cta-p" id="edCtaP">Set your dimensions, check the preview and save a copy. It is completely free, works right in your browser with no signup, and your photo never leaves your device — no watermark is added to the file you save.</p><button class="ed-choose" type="button" onclick="document.getElementById('file').click()">Choose an image <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button></div>
-<img class="ed-king" loading="lazy" src="/assets/hero/kingfisher-cta.webp" width="900" height="700" alt="Kingfisher emerging from a tilted photograph with water splashes" loading="lazy">
+<img class="ed-king" src="/assets/hero/kingfisher-cta.webp" width="900" height="700" alt="Kingfisher emerging from a tilted photograph with water splashes" loading="lazy">
 </div></section>
 </main>
 <main id="home" class="hidden" hidden></main>
@@ -257,7 +241,7 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 <div id="info" class="hidden" hidden></div>
 <div id="drop" tabindex="0" role="button" aria-label="Upload image" hidden></div>
 <footer class="site-footer ft2"><svg class="ft2-mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#24204C" opacity=".55" d="M0 150 C120 105 210 60 330 92 C430 118 500 45 620 70 C740 95 800 40 930 66 C1050 90 1120 38 1240 72 C1330 96 1390 82 1440 96 L1440 220 L0 220 Z"/><path fill="#171736" opacity=".8" d="M0 180 C140 130 260 92 390 126 C510 157 590 88 720 116 C850 144 930 82 1060 112 C1180 140 1290 100 1440 132 L1440 220 L0 220 Z"/><path fill="#0A0B1C" d="M0 205 C180 160 320 138 480 168 C640 198 760 140 930 166 C1100 192 1240 150 1440 178 L1440 220 L0 220 Z"/></svg><div class="ft2-inner"><div class="ft2-grid">
-<div class="ft2-brand"><a class="logo" href="/" aria-label="ToolHubs home"><img src="/logo.webp" loading="lazy" alt="ToolHubs logo" width="190" height="47"></a>
+<div class="ft2-brand"><a class="logo" href="/" aria-label="ToolHubs home"><img src="/logo.png" loading="lazy" alt="ToolHubs logo" width="190" height="47"></a>
 <p class="ft2-desc">Resize, compress, and edit images right in your browser.</p>
 <a class="ft2-mail" href="mailto:hello@toolhubs.pro"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@toolhubs.pro</a>
 <div class="ft2-social"><a href="https://www.facebook.com/profile.php?id=61597264367058" rel="me noopener" target="_blank" aria-label="ToolHubs on Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a><a href="https://www.instagram.com/toolhubs/" rel="me noopener" target="_blank" aria-label="ToolHubs on Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.pinterest.com/toolhubspro/" rel="me noopener" target="_blank" aria-label="ToolHubs on Pinterest"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 .1-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.8 4.6c0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.3 2.6A10 10 0 1 0 12 2z"/></svg></a><a href="https://www.youtube.com/@ToolHubs" rel="me noopener" target="_blank" aria-label="ToolHubs on YouTube"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.4A2.5 2.5 0 0 0 1.4 7.2C1 8.7 1 12 1 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a><a href="https://x.com/toolhubspro" rel="me noopener" target="_blank" aria-label="ToolHubs on X"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div></div>
@@ -302,22 +286,20 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
     document.querySelectorAll('#modeSeg button').forEach(function(x){x.classList.toggle('on',x===b)});
     var colour=b.dataset.mode==='colour';if(ai)ai.classList.toggle('hidden',colour);if(co)co.classList.toggle('hidden',!colour);var tw=document.getElementById('tolWrap');if(tw)tw.classList.toggle('hidden',!colour);
   })});
-  syncFmt();document.getElementById('fmt').addEventListener('change',syncFmt);
+  syncFmt();setInterval(syncFmt,800);
 })();
 </script>
 <script>
 /* ===== HELPERS & STATE ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'),cx=cv.getContext('2d',{willReadFrequently:true});
-let redoStack=[];
-function checkpoint(c){redoStack=[];hist.push(c);if(hist.length>10)hist.shift()}
 let tool='resize',hist=[],orig=null,origSize=0,fname='image',sel=null,ratio=0,st=null,tm;
 const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
 /* ===== REMOVAL FIXES: state, pure helpers, stale-state clearing ===== */
 let imgRev=0,aiJobSeq=0,aiActiveJob=0,ocrJobSeq=0,ocrActiveJob=0,bgSource=null,bgBrushMode='off',hasTransparency=false,encodedCache=null,statSeq=0;
-const AI_READY='First use downloads the model. Your photo stays on this device.';
-const BG_READY='Pick on the photo or use the corner colour.';
+const AI_READY='Choose AI remove to start. First use downloads the AI model once; your image stays on your device.';
+const BG_READY='No color picked yet. If you skip this, the color at the image corner is used.';
 function bumpRev(){imgRev++;encodedCache=null}
 function thAlphaScan(data,w,h){var n=w*h,step=Math.max(1,Math.floor(Math.sqrt(n/200000))||1);
   for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step)if(data[(y*w+x)*4+3]<250)return true;return false}
@@ -410,7 +392,6 @@ function detectTransparency(){if(!orig){hasTransparency=false;refreshExportUI();
   refreshExportUI()}
 function bgBrushValid(){return !!(bgSource&&orig&&bgSource.width===cv.width&&bgSource.height===cv.height)}
 function bgBrushUI(){
-  
   var block=$('#bgBrushBlock');if(block)block.classList.toggle('hidden',!bgBrushValid());
   $$('#bgBrushSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.bgbrush===bgBrushMode)});
   var ov=$('#bgov'),show=bgBrushMode!=='off'&&tool==='bg'&&bgBrushValid();
@@ -436,7 +417,7 @@ function fitCanvas(){
   var box=$('#box');if(!box||!orig)return;
   var empty=$('#empty');if(empty&&!empty.classList.contains('hidden'))return;
   var aw=box.clientWidth,ah=box.clientHeight;if(aw<10)return;
-  if(ah<40)ah=Math.round(innerHeight*0.52);
+  if(innerWidth<=767||ah<40)ah=Math.round(innerHeight*0.52);
   var sc=Math.min(aw/cv.width,ah/cv.height,1);if(!(sc>0))return;
   cv.style.width=Math.max(1,Math.floor(cv.width*sc))+'px';
   cv.style.height=Math.max(1,Math.floor(cv.height*sc))+'px';
@@ -448,7 +429,7 @@ function clearTransient(mode,clearSource){
   if(typeof erClear==='function')erClear();
   var eo=$('#erov');if(eo)eo.classList.add('hidden');
   if(typeof aeClear==='function')aeClear();
-  bgPick=null;colourPass=null;allAreas.checked=false;$('#bgcol').value='#ffffff';fitBase=null;bgBrushMode='off';
+  bgPick=null;fitBase=null;bgBrushMode='off';
   if(clearSource)bgSource=null;
   var ai=$('#aiMsg');if(ai)ai.textContent=AI_READY;
   var bg=$('#bgmsg');if(bg)bg.textContent=BG_READY;
@@ -492,13 +473,7 @@ convert:["Convert Image Format: PNG to WebP, JPG to PNG | ToolHubs","Convert ima
 };
 function metaSet(title,desc,path){document.title=title;$('meta[name=description]').content=desc;const u=location.origin+path;$('link[rel=canonical]').href=u;$('meta[property="og:url"]').content=u;$('meta[property="og:title"]').content=title;$('meta[property="og:description"]').content=desc}
 function info(t){const d=T[t];let h='<div class="info-h1" style="font-size:clamp(28px,4vw,40px)">'+d[0].replace(' | ToolHubs','')+'</div><p class="sub" style="margin-top:10px">'+d[2]+'</p><div class="info-cols"><div><h2 style="font-size:32px;margin:24px 0 10px">How it works</h2><ol class="sub" style="padding-left:22px">'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ol>';if(d[5])h+=d[5];if(d[6])h+=d[6];if(d[7])h+=d[7];h+='</div><div><h2 style="font-size:32px;margin:24px 0 12px">Frequently asked questions</h2>'+d[4].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');if(d[8])h+=d[8];h+='</div></div>';$('#info').innerHTML=h}
-function goPath(t){
- if(!Object.hasOwn(TOOLS,t))return;
- const u=new URL(location.href);
- if(u.searchParams.get('tool')===t)return;
- u.searchParams.set('tool',t);
- history.replaceState(history.state,'',u);
-}
+function goPath(t){}
 function route(){}
 addEventListener('popstate',route);
 
@@ -508,7 +483,7 @@ const TT={home:'ToolHubs: Free Online Image Tools (No Upload)',tp:'All Image Too
 function show(id){['home','tp','ed'].forEach(p=>$('#'+p).classList.toggle('hidden',p!=id));$('#info').classList.toggle('hidden',id!='ed');if(id!='ed'){const p=HP[id];if(location.pathname!=p)history.pushState(null,'',p);metaSet(TT[id],id=='home'?HOME_D:TOOLS_D,p)}scrollTo(0,0)}
 function showHome(go){if(go=='tools')return show('tp');show('home');if(go)$('#'+go).scrollIntoView()}
 function go(fn,l){if(!l)return fn();$('#ldt').textContent=l;$('#ld').classList.remove('hidden');setTimeout(()=>{fn();$('#ld').classList.add('hidden')},500)}
-function resetEd(){orig=null;hist=[];redoStack=[];cv.width=cv.height=1;cv.style.filter='';cv.style.width='';cv.style.height='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';hasTransparency=false;clearTransient('discard',true);file.value=''}
+function resetEd(){orig=null;hist=[];cv.width=cv.height=1;cv.style.filter='';cv.style.width='';cv.style.height='';$('#box').classList.add('hidden');$('#sel').classList.add('hidden');$('#empty').classList.remove('hidden');$('#dim').textContent='';hasTransparency=false;clearTransient('discard',true);file.value=''}
 let pre=null;function applyPre(keep){if(pre){$('#lock').checked=false;$('#w').value=pre[0];$('#h').value=pre[1];var fm=(pre[2]&&['stretch','cover','contain'].indexOf(pre[2])>=0)?pre[2]:'cover';$('#rm').value=fm;document.querySelectorAll('#rmSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.rm===fm)});if(!keep)pre=null}}
 function showEd(t){show('ed');setTool(t||tool)}
 function setTool(t){var changed=t!==tool;if(t!='watermark')endWm();if(t!='ai-enhance'&&typeof endAe==='function')endAe();if(t!='ai-eraser'&&typeof endEr==='function')endEr();if(changed)clearTransient('tool',false);tool=t;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$$('[data-p]:not(button)').forEach(p=>p.classList.toggle('hidden',p.dataset.p!=t));var _ex=document.querySelector('.rf-export');if(_ex)_ex.classList.toggle('hidden',t=='image-to-text');
@@ -531,32 +506,29 @@ function isHeic(f){return /\.(heic|heif)$/i.test(f.name||'')||/heic|heif/i.test(
 var HEIC2ANY_URL='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',heic2anyP=null;
 function loadHeic2any(){if(window.heic2any)return Promise.resolve(window.heic2any);if(heic2anyP)return heic2anyP;heic2anyP=new Promise(function(res,rej){var sc=document.createElement('script');sc.src=HEIC2ANY_URL;sc.onload=function(){res(window.heic2any)};sc.onerror=function(){heic2anyP=null;rej(new Error('decoder-load'))};document.head.appendChild(sc)});return heic2anyP;}
 function load(f){
-  if(!f)return;
-
-
   if(!f.type.startsWith('image/')&&!isHeic(f))return alert('Please choose an image file (JPG, PNG, WebP, AVIF, GIF or HEIC).');
   bumpRev();aiActiveJob=0;var _ab=$('#doAi');if(_ab)_ab.disabled=false;
   if(isHeic(f)){loadHeic2any().then(function(h){return h({blob:f,toType:'image/png'})}).then(function(b){if(Array.isArray(b))b=b[0];try{b=new File([b],(f.name||'image').replace(/\.(heic|heif)$/i,'')+'.png',{type:'image/png'})}catch(e){}load(b)}).catch(function(){thEv('tool_error',tool);alert('This HEIC file could not be decoded. Try converting it on an iPhone or Mac first.')});return;}
-  const img=new Image();img.onload=()=>{if(img.naturalWidth*img.naturalHeight>1e8){URL.revokeObjectURL(img.src);file.value='';return alert('Image exceeds the 100 megapixel canvas limit.')}if($('#ed').classList.contains('hidden'))tool='resize';$('#box').classList.remove('hidden');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cx.drawImage(img,0,0);
-    orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);$('#edFname').removeAttribute('title');$('#ed').dispatchEvent(new Event('workspace-load'));origSize=f.size;fname=(f.name||'image').replace(/\.\w+$/,'');hist=[];redoStack=[];clearTransient('discard',true);detectTransparency();var _fn=$('#edFname');if(_fn)_fn.textContent=f.name||'image';
-    $('#empty').classList.add('hidden');if(tool==='bg')defaultPngFmt();URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre();if(window.__thApplyHandoff)window.__thApplyHandoff()};
-  img.onerror=()=>{URL.revokeObjectURL(img.src);file.value='';thEv('tool_error',tool);alert('This image could not be read. Try another file.')};img.src=URL.createObjectURL(f)}
+  const img=new Image();img.onload=()=>{if($('#ed').classList.contains('hidden'))tool='resize';$('#box').classList.remove('hidden');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cx.drawImage(img,0,0);
+    orig=mk(cv.width,cv.height);orig.getContext('2d').drawImage(cv,0,0);origSize=f.size;fname=(f.name||'image').replace(/\.\w+$/,'');hist=[];clearTransient('discard',true);detectTransparency();var _fn=$('#edFname');if(_fn)_fn.textContent=f.name||'image';
+    $('#empty').classList.add('hidden');URL.revokeObjectURL(img.src);file.value='';refresh();showEd(tool);applyPre();if(window.__thApplyHandoff)window.__thApplyHandoff()};
+  img.onerror=()=>{thEv('tool_error',tool);alert('This image could not be read. Try another file.')};img.src=URL.createObjectURL(f)}
 
 /* ===== CORE EDIT / UNDO ===== */
-function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));checkpoint(snap());cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh();if(tool==='crop'||tool==='resize')detectTransparency();if(tool!=='ai-enhance'&&tool!=='compress')thEv('tool_success',tool)}
+function edit(w,h,draw){if(!orig)return alert('Upload an image first.');const t=mk(w,h);draw(t.getContext('2d'));hist.push(snap());if(hist.length>10)hist.shift();cv.width=w;cv.height=h;cx.drawImage(t,0,0);refresh();if(tool==='crop'||tool==='resize')detectTransparency();if(tool!=='ai-enhance'&&tool!=='compress')thEv('tool_success',tool)}
 function snap(){const c=mk(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);return c}
 function restore(c){cv.width=c.width;cv.height=c.height;cx.drawImage(c,0,0);refresh()}
-$('#undo').onclick=()=>{if(typeof erPreviewActive==='function'&&erPreviewActive()){erCancelPreview(false);clearTransient('tool',false);if(tool=='ai-eraser'&&typeof erShow==='function')erShow();return}if(hist.length){redoStack.push(snap());restore(hist.pop());clearTransient('discard',false);detectTransparency();if(tool=='ai-eraser'&&typeof erShow==='function')erShow();stat();}};
-$('#reset').onclick=()=>{if(orig){hist=[];redoStack=[];restore(orig);clearTransient('discard',true);detectTransparency();if(tool=='ai-eraser'&&typeof erShow==='function')erShow();stat();}};
-
-function refresh(){bumpRev();$('#edTopDim').textContent=cv.width+' × '+cv.height+' px';wmBase=null;wmHist=false;$('#pk').classList.add('hidden');$('#w').value=cv.width;$('#h').value=cv.height;$('#dim').textContent=`${cv.width} × ${cv.height} px`;var _fd=$('#edFdim');if(_fd)_fd.textContent='Preview · '+cv.width+' × '+cv.height+' px';var _fo=$('#edOrig');if(_fo&&orig){_fo.textContent='Original '+orig.width+' × '+orig.height;_fo.dataset.set='1'}$('#sel').classList.add('hidden');fitCanvas();refreshExportUI();if(tool=='crop'&&orig&&!$('#ed').classList.contains('hidden'))cropInit();stat()}
+$('#undo').onclick=()=>{if(typeof erPreviewActive==='function'&&erPreviewActive()){erCancelPreview(false);clearTransient('tool',false);if(tool=='ai-eraser'&&typeof erShow==='function')erShow();return}if(hist.length){restore(hist.pop());clearTransient('discard',false);detectTransparency();if(tool=='ai-eraser'&&typeof erShow==='function')erShow();stat();}};
+$('#reset').onclick=()=>{if(orig){hist=[];restore(orig);clearTransient('discard',true);detectTransparency();if(tool=='ai-eraser'&&typeof erShow==='function')erShow();stat();}};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'&&!$('#ed').classList.contains('hidden')){e.preventDefault();$('#undo').click()}});
+function refresh(){bumpRev();wmBase=null;wmHist=false;$('#pk').classList.add('hidden');$('#w').value=cv.width;$('#h').value=cv.height;$('#dim').textContent=`${cv.width} × ${cv.height} px`;var _fd=$('#edFdim');if(_fd)_fd.textContent='Preview · '+cv.width+' × '+cv.height+' px';var _fo=$('#edOrig');if(_fo&&orig){_fo.textContent='Original '+orig.width+' × '+orig.height;_fo.dataset.set='1'}$('#sel').classList.add('hidden');fitCanvas();refreshExportUI();if(tool=='crop'&&orig&&!$('#ed').classList.contains('hidden'))cropInit();stat()}
 
 /* ===== RESIZE ===== */
 $('#w').oninput=e=>$('#lock').checked&&($('#h').value=Math.round(e.target.value*cv.height/cv.width));
 $('#h').oninput=e=>$('#lock').checked&&($('#w').value=Math.round(e.target.value*cv.width/cv.height));
 $$('[data-s]').forEach(b=>b.onclick=()=>{$('#w').value=Math.round(cv.width*b.dataset.s);$('#h').value=Math.round(cv.height*b.dataset.s)});
 let fitBase=null;
-function ensureSample(){if(orig)return true;const im=$('#edSample');if(!im||!im.complete||!im.naturalWidth)return false;cv.width=im.naturalWidth;cv.height=im.naturalHeight;cx.drawImage(im,0,0);orig=snap();origSize=64570;fname='alpine-lake';hist=[];redoStack=[];$('#empty').classList.add('hidden');$('#box').classList.remove('hidden');clearTransient('discard',true);detectTransparency();refresh();return true}
+function ensureSample(){if(orig)return true;const im=$('#edSample');if(!im||!im.complete||!im.naturalWidth)return false;cv.width=im.naturalWidth;cv.height=im.naturalHeight;cx.drawImage(im,0,0);orig=snap();origSize=64570;fname='alpine-lake';hist=[];$('#empty').classList.add('hidden');$('#box').classList.remove('hidden');clearTransient('discard',true);detectTransparency();refresh();return true}
 function applyResize(fromFit){if(!ensureSample())return alert('Upload an image first.');const w=+$('#w').value,h=+$('#h').value,m=$('#rm').value;if(!(w>0&&h>0&&w*h<1e8))return alert('Enter a width and height (max 100 megapixels).');
   if(fromFit&&!fitBase)fitBase=snap();const src=fromFit?fitBase:cv;
   $('#empty').classList.add('hidden');$('#box').classList.remove('hidden');
@@ -621,158 +593,82 @@ function wmDraw(){if(!orig)return;bumpRev();if(!wmBase)wmBase=snap();const w=wmB
   cx.textAlign=pos=='br'?'right':pos=='bl'?'left':'center';const x=pos=='br'?w-p:pos=='bl'?p:w/2,y=pos=='c'?h/2+s/2:h-p;cx.strokeText(tx,x,y);cx.fillText(tx,x,y);cx.restore()}stat()}
 function endWm(){if(wmBase&&!wmHist)restore(wmBase);wmBase=null;wmHist=false}
 let wmRaf=0;const wmDrawRaf=()=>{if(wmRaf)return;wmRaf=requestAnimationFrame(()=>{wmRaf=0;wmDraw()})};['wt','ws','wo','wp','wc','wls','wtile','wrot'].forEach(i=>['input','change'].forEach(ev=>$('#'+i).addEventListener(ev,wmDrawRaf)));
-$('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){checkpoint(wmBase);wmHist=true}$('#dim').textContent='Watermark saved';thEv('tool_success','watermark')};
+$('#doWm').onclick=()=>{if(!orig)return alert('Upload an image first.');wmDraw();if(!wmHist&&wmBase){hist.push(wmBase);wmHist=true}$('#dim').textContent='Watermark saved';thEv('tool_success','watermark')};
 
-/* Colour removal. Refine the last selection from its pre-edit pixels. */
-let bgPick=null, colourPass=null;
-const colourMessage=$('#bgmsg'), allAreas=$('#bgall'), tolerance=$('#tol');
+/* ===== REMOVE BACKGROUND: click to pick a color, then remove ===== */
+let bgPick=null;$('#tol').oninput=e=>$('#tv').textContent=e.target.value;
+cv.addEventListener('pointerdown',e=>{if(tool!='bg'||!orig||bgBrushMode!=='off')return;var _on=document.querySelector('#modeSeg button.on');if(_on&&_on.dataset.mode!=='colour')return;const[X,Y]=pt(e),x=cl(X|0,0,cv.width-1),y=cl(Y|0,0,cv.height-1),d=cx.getImageData(x,y,1,1).data;
+  if(!d[3]){$('#bgmsg').textContent='That area is already transparent.';return}
+  bgPick={x,y,c:[d[0],d[1],d[2]]};setSw(bgPick.c,`Picked rgb(${d[0]}, ${d[1]}, ${d[2]}). Now press Remove.`);const k=cv.clientWidth/cv.width;$('#pk').style.left=x*k+'px';$('#pk').style.top=y*k+'px';$('#pk').classList.remove('hidden');$('#bgcol').value=hex(bgPick.c)});
 const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-function selectColour(c,x=null,y=null){
-  bgPick={c,x,y};colourPass=null;
-  $('#bgcol').value=hex(c);$('#bgsw').style.background=hex(c);
-  $('#pk').classList.toggle('hidden',x===null);
-  if(x!==null){
-    $('#pk').style.left=(x+.5)/cv.width*100+'%';
-    $('#pk').style.top=(y+.5)/cv.height*100+'%';
-  }
-  colourHint();
-}
-function colourHint(){
-  const area=allAreas.checked?'All matching areas':bgPick?.x!=null?'Selected area and similar edges':'Matching edges';
-  colourMessage.textContent=(bgPick?hex(bgPick.c).toUpperCase()+' · ':'')+area;
-}
-tolerance.oninput=()=>{$('#tv').textContent=tolerance.value;colourHint()};
-allAreas.onchange=colourHint;
-cv.addEventListener('click',e=>{
-  if(tool!=='bg'||!orig||bgBrushMode!=='off'||!$('#modeSeg [data-mode=colour]').classList.contains('on'))return;
-  const r=cv.getBoundingClientRect();
-  const x=cl(Math.floor((e.clientX-r.left)*cv.width/r.width),0,cv.width-1);
-  const y=cl(Math.floor((e.clientY-r.top)*cv.height/r.height),0,cv.height-1);
-  const d=cx.getImageData(x,y,1,1).data;
-  if(!d[3]){colourMessage.textContent='Already transparent. Pick a visible colour.';return}
-  selectColour([d[0],d[1],d[2]],x,y);
-});
-$('#bgcol').oninput=e=>selectColour([1,3,5].map(i=>parseInt(e.target.value.slice(i,i+2),16)));
-$('#pickBtn').onclick=()=>{
-  if(!orig)return file.click();
-  setBgBrush('off');cv.style.cursor='crosshair';
-  colourMessage.textContent='Click the background on your photo.';
-};
-function removeColour(){
-  if(!orig)return file.click();
-  const w=cv.width,h=cv.height,n=w*h;
-  const repeat=colourPass&&colourPass.rev===imgRev&&colourPass.pick===bgPick;
-  const base=repeat?colourPass.base:cv;
-  const d=base.getContext('2d').getImageData(0,0,w,h),p=d.data;
-  let sample=bgPick;
-  if(!sample){
-    // Only auto-sample a visible corner. Never walk through a cutout into the subject.
-    for(const pos of [0,w-1,n-w,n-1]){
-      const i=pos*4;
-      if(p[i+3]){sample={c:[p[i],p[i+1],p[i+2]],x:null,y:null};break}
-    }
-    if(!sample){colourMessage.textContent='Pick a visible colour on your photo.';return}
-  }
-  const [red,green,blue]=sample.c;
-  const strength=+tolerance.value;
-  const limit=Math.round(765*.5*Math.pow(strength/100,2));
-  // Separate illumination from hue. Anchor every comparison to the original
-  // pick, so a smooth ramp cannot gradually drift into a different colour.
-  const u=red-green,v=blue-green,energy=u*u+v*v;
-  const chroma=Math.max(red,green,blue)-Math.min(red,green,blue);
-  const shaded=chroma>=28 && strength>=5;
-  const maxLight=3.45*strength, maxDrift=1.55*strength;
-  const minCos2=Math.cos(Math.min(35,strength*1.05)*Math.PI/180)**2;
-  function matches(i){
-    const r=p[i],g=p[i+1],b=p[i+2];
-    if(Math.abs(r-red)+Math.abs(g-green)+Math.abs(b-blue)<=limit)return true;
-    if(!shaded)return false;
-    const light=.299*(r-red)+.587*(g-green)+.114*(b-blue);
-    if(Math.abs(light)>maxLight)return false;
-    const a=r-g,d=b-g,dot=a*u+d*v;
-    if(dot<=0 || dot*dot<minCos2*energy*(a*a+d*d))return false;
-    if(Math.max(r,g,b)-Math.min(r,g,b)<Math.max(14,chroma*.38))return false;
-    return (a-u)**2+(d-v)**2<=maxDrift*maxDrift;
-  }
-  let before=0,removed=0;
-  for(let i=3;i<p.length;i+=4)if(p[i])before++;
-  function erase(pos){
-    const i=pos*4;
-    if(!p[i+3]||!matches(i))return false;
-    p[i+3]=0;removed++;return true;
-  }
-  if(allAreas.checked){
-    for(let pos=0;pos<n;pos++)erase(pos);
-  }else{
-    // Mark on enqueue, so each matched pixel enters the worklist at most once.
-    let stack=new Uint32Array(Math.min(n,8192)),end=0;
-    function add(pos){
-      if(!erase(pos))return;
-      if(end===stack.length){
-        const larger=new Uint32Array(Math.min(n,end*2));larger.set(stack);stack=larger;
-      }
-      stack[end++]=pos;
-    }
-    // A portrait can split one backdrop into two edge-connected regions.
-    // Expand only a substantial edge selection on a coloured backdrop.
-    // Never use internal matching islands as additional seeds.
-    let edgeHits=0;
-    function drain(){
-      while(end){
-        const pos=stack[--end],x=pos%w;
-        if(!x||x===w-1||pos<w||pos>=n-w)edgeHits++;
-        if(x)add(pos-1);
-        if(x<w-1)add(pos+1);
-        if(pos>=w)add(pos-w);
-        if(pos<n-w)add(pos+w);
-      }
-    }
-    if(sample.x!==null){
-      add(sample.y*w+sample.x);
-      drain();
-    }
-    if(sample.x===null || (shaded && strength>=15 && removed>=n*.03 && edgeHits>=(w+h)*.16)){
-      for(let x=0;x<w;x++){add(x);add(n-w+x)}
-      for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
-    }
-    drain();
-  }
-  if(!removed){
-    colourMessage.textContent=allAreas.checked?'No match. Pick another colour or raise tolerance.':'No match. Pick on the photo or enable all areas.';
-    return;
-  }
-  if(removed>before*.99){
-    colourMessage.textContent='Almost the whole photo matches. Lower tolerance or pick a different colour.';
-    return;
-  }
-  if(repeat&&removed===colourPass.count&&colourPass.all===allAreas.checked){
-    colourMessage.textContent='Same result. Adjust tolerance or pick another colour.';return;
-  }
-  const prior=snap(),source=repeat?base:prior;
-  checkpoint(prior);
-  if(!bgBrushValid())bgSource=prior;
-  cx.putImageData(d,0,0);
-  $('#pk').classList.add('hidden');
-  hasTransparency=true;defaultPngFmt();refresh();
-  colourPass={base:source,rev:imgRev,pick:bgPick,count:removed,all:allAreas.checked};
-  $('#bgsw').style.background=hex(sample.c);$('#bgcol').value=hex(sample.c);
-  colourMessage.textContent=removed.toLocaleString()+' pixels removed · '+hex(sample.c).toUpperCase();
-  bgBrushUI();thEv('tool_success','bg');
-}
-$('#doBg').onclick=()=>{
-  try{removeColour()}catch(e){colourMessage.textContent='Could not process this photo. Try a smaller copy.';console.error(e)}
-};
+const setSw=(c,m)=>{$('#bgsw').style.background=`rgb(${c.join(',')})`;$('#bgmsg').textContent=m};
+$('#bgcol').oninput=e=>{const v=e.target.value,c=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));bgPick={x:null,y:null,c};$('#pk').classList.add('hidden');$('#bgall').checked=true;setSw(c,'Color chosen. Now press Remove.')};
+$('#pickBtn').onclick=()=>{if(!orig)return alert('Upload an image first.');cv.style.cursor='crosshair';$('#bgmsg').textContent='Now click the background color on the image.'};
+$('#doBg').onclick=()=>{if(!orig)return alert('Upload an image first.');
+  const w=cv.width,h=cv.height,d=cx.getImageData(0,0,w,h),p=d.data,tl=765*Math.pow($('#tol').value/100,2)*.5;let sd=bgPick;
+  if(!sd)for(const[ax,ay,dx,dy]of[[0,0,1,1],[w-1,0,-1,1],[0,h-1,1,-1],[w-1,h-1,-1,-1]]){for(let k=0;k<Math.min(w,h)/2&&!sd;k++){const x=ax+dx*k,y=ay+dy*k,i=(y*w+x)*4;if(p[i+3])sd={x,y,c:[p[i],p[i+1],p[i+2]]}}if(sd)break}
+  if(!sd)return $('#bgmsg').textContent='Nothing left to remove near the edges. Click a color on the image to pick it.';
+  const c=sd.c;
+  const m=i=>Math.abs(p[i]-c[0])+Math.abs(p[i+1]-c[1])+Math.abs(p[i+2]-c[2])<=tl,ok=i=>!p[i+3]||m(i),before=(()=>{let n=0;for(let i=3;i<p.length;i+=4)if(p[i])n++;return n})();
+  if($('#bgall').checked){for(let i=0;i<p.length;i+=4)if(p[i+3]&&m(i))p[i+3]=0}
+  else{const seen=new Uint8Array(w*h),s=[];if(bgPick&&bgPick.x!=null)s.push(bgPick.y*w+bgPick.x);else{if(sd.x!=null)s.push(sd.y*w+sd.x);for(let x=0;x<w;x++)s.push(x,x+(h-1)*w);for(let y=0;y<h;y++)s.push(y*w,y*w+w-1)}
+    while(s.length){const n=s.pop();if(seen[n])continue;seen[n]=1;const i=n*4;if(!ok(i))continue;p[i+3]=0;const x=n%w;if(x>0)s.push(n-1);if(x<w-1)s.push(n+1);if(n>=w)s.push(n-w);if(n<w*(h-1))s.push(n+w)}}
+  let after=0;for(let i=3;i<p.length;i+=4)if(p[i])after++;if(after<before*.01){thEv('tool_error','bg');return $('#bgmsg').textContent='Tolerance is too high, it would erase almost the whole image. Lower it and try again.';}const _pre=snap();hist.push(_pre);if(hist.length>10)hist.shift();if(!bgBrushValid())bgSource=_pre;cx.putImageData(d,0,0);hasTransparency=true;defaultPngFmt();refresh();detectTransparency();bgPick=null;$('#bgsw').style.background='';$('#pk').classList.add('hidden');$('#bgmsg').textContent='Background removed. Check the edges before saving — use Restore/Remove brushes below to fix the cutout, or Undo to go back.';var _bm=$('#bgBrushMsg');if(_bm)_bm.textContent='Brush ready: choose Restore to bring back original pixels, or Remove to erase leftover background.';bgBrushUI();thEv('tool_success','bg')};
 
 /* ===== AI BACKGROUND REMOVAL (library loads only when clicked; runs in the browser) ===== */
+
+/* ===== BiRefNet Lite 512 (MIT) — primary AI remover, model from HF CDN, cached; imgly fallback below ===== */
+const LITE_URL='https://huggingface.co/studioludens/birefnet-lite-512/resolve/962e67969ec6acec9c19fab76acee4f5e22e990c/onnx/model_fp16.onnx';
+let liteSess=null,liteBackend='';
+async function liteLoad(msg,active){
+  if(liteSess)return liteSess;
+  if(!window.ort){msg.textContent='Loading AI engine…';await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.webgpu.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});}
+  let buf=null;
+  try{const cache=await caches.open('birefnet-lite-512-v1');const hit=await cache.match(LITE_URL);
+    if(hit){buf=await hit.arrayBuffer()}
+    else{msg.textContent='Downloading AI model (94 MB, first time only)… 0%';
+      const r=await fetch(LITE_URL);if(!r.ok)throw new Error('model '+r.status);
+      const total=+r.headers.get('content-length')||98484532,reader=r.body.getReader(),chunks=[];let got=0;
+      while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+        if(active())msg.textContent='Downloading AI model (94 MB, first time only)… '+Math.min(99,Math.round(got/total*100))+'%';}
+      buf=await new Blob(chunks).arrayBuffer();
+      try{await cache.put(LITE_URL,new Response(buf.slice(0)))}catch(e){}}
+  }catch(e){if(!buf){const r=await fetch(LITE_URL);if(!r.ok)throw e;buf=await r.arrayBuffer()}}
+  ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+  msg.textContent='Preparing AI model…';
+  for(const ep of['webgpu','wasm']){try{liteSess=await ort.InferenceSession.create(buf,{executionProviders:[ep]});liteBackend=ep;return liteSess}catch(e){console.warn('Lite',ep,e)}}
+  throw new Error('no-backend');
+}
+async function liteRemove(msg,active){
+  const sess=await liteLoad(msg,active);if(!active())return false;
+  msg.textContent='Removing background…';
+  const c=mk(512,512),x=c.getContext('2d');x.drawImage(cv,0,0,512,512);
+  const d=x.getImageData(0,0,512,512).data,mean=[.485,.456,.406],std=[.229,.224,.225],inp=new Float32Array(3*512*512);
+  for(let i=0;i<262144;i++)for(let ch=0;ch<3;ch++)inp[ch*262144+i]=(d[i*4+ch]/255-mean[ch])/std[ch];
+  const out=await sess.run({input_image:new ort.Tensor('float32',inp,[1,3,512,512])});
+  if(!active())return false;
+  const lg=out.output_image.data,mc=mk(512,512),mx=mc.getContext('2d'),md=mx.createImageData(512,512);
+  for(let i=0;i<262144;i++)md.data[i*4+3]=(1/(1+Math.exp(-lg[i])))*255;
+  mx.putImageData(md,0,0);
+  const pre=snap();hist.push(pre);if(hist.length>10)hist.shift();
+  if(!bgBrushValid())bgSource=pre;
+  cx.save();cx.globalCompositeOperation='destination-in';cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+  cx.drawImage(mc,0,0,cv.width,cv.height);cx.restore();
+  hasTransparency=true;defaultPngFmt();refresh();detectTransparency();
+  msg.textContent='Background removed. Check the edges before saving.';
+  var bm=$('#bgBrushMsg');if(bm)bm.textContent='Brush ready: choose Restore to bring back original pixels (a phone, fingers, hair), or Remove to erase leftover background.';
+  bgBrushUI();thEv('tool_success','bg');return true;
+}
+
 const RB=[['https://esm.sh/@imgly/background-removal@1.5.5',null],['https://esm.sh/@imgly/background-removal@1.5.5','https://unpkg.com/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.5.5','https://cdn.jsdelivr.net/npm/@imgly/background-removal-data@1.5.5/dist/'],['https://esm.sh/@imgly/background-removal@1.6.0',null]];
-$('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig){file.click();return}
-  if(bgBrushValid()&&hasTransparency&&!confirm('Run AI again from the image before removal? This replaces your current refinements.'))return;
+$('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig)return alert('Upload an image first.');
   const job=++aiJobSeq,rev=imgRev;aiActiveJob=job;
   const active=()=>aiActiveJob===job&&imgRev===rev;
   btn.disabled=true;msg.textContent='Removing background…';
   const errs=[];let res=null,bmp=null;
   try{
-    const src=await new Promise(r=>(bgBrushValid()?bgSource:cv).toBlob(r,'image/png'));
+    try{if(await liteRemove(msg,active))return;if(!active())return}catch(e){if(!active())return;console.warn('BiRefNet Lite failed, fallback',e);errs.push('lite: '+((e&&e.message)||e));msg.textContent='Trying backup remover…'}
+    const src=await new Promise(r=>cv.toBlob(r,'image/png'));
     if(!active())return;
     if(!src)throw new Error('encode-failed');
     for(const[u,pp]of RB){
@@ -781,18 +677,18 @@ $('#doAi').onclick=async()=>{const btn=$('#doAi'),msg=$('#aiMsg');if(!orig){file
         res=await(await import(u)).removeBackground(src,cfg);
         if(!active())return;
         break;
-      }catch(e){if(!active())return;console.warn('AI source unavailable');errs.push(((e&&e.message)||e)+'');msg.textContent='Removing background… Trying another server…'}}
+      }catch(e){if(!active())return;console.warn('AI source failed',u,pp,e);errs.push(((e&&e.message)||e)+'');msg.textContent='Removing background… Trying another server…'}}
     if(!active())return;
     if(res){
       bmp=await createImageBitmap(res);
       if(!active())return;
-      const pre=snap();checkpoint(pre);
+      const pre=snap();hist.push(pre);if(hist.length>10)hist.shift();
       if(!bgBrushValid())bgSource=pre;
       cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);
       hasTransparency=true;defaultPngFmt();refresh();detectTransparency();
-      msg.textContent='Background removed';
+      msg.textContent='Background removed. Check the edges before saving.';
       var bm=$('#bgBrushMsg');if(bm)bm.textContent='Brush ready: choose Restore to bring back original pixels (a phone, fingers, hair), or Remove to erase leftover background.';
-      setBgBrush('restore');thEv('tool_success','bg');
+      bgBrushUI();thEv('tool_success','bg');
     }else{
       thEv('tool_error','bg');
       msg.textContent='Could not finish. Retry or use Colour mode. The AI model could not be downloaded'+(errs[0]?' ('+errs[0]+')':'')+' — this usually means a blocked network, firewall, VPN or ad blocker.';
@@ -834,7 +730,7 @@ $('#bg-brush-undo').addEventListener('click',function(){$('#undo').click()});
   ov.addEventListener('pointerdown',function(e){
     if(tool!=='bg'||bgBrushMode==='off'||!bgBrushValid())return;
     e.preventDefault();try{ov.setPointerCapture(e.pointerId)}catch(err){}
-    checkpoint(snap());bumpRev();
+    hist.push(snap());if(hist.length>10)hist.shift();bumpRev();
     painting=true;last=null;var p=pos(e);strokeTo(p);ring(p)});
   ov.addEventListener('pointermove',function(e){
     if(tool!=='bg'||bgBrushMode==='off')return;var p=pos(e);
@@ -852,7 +748,7 @@ function out(){const f=$('#fmt').value,fp=fDirty()?fStr(cv.width):'',qn=+$('#q')
 function stat(){clearTimeout(tm);const mySeq=++statSeq;tm=setTimeout(()=>{if(mySeq!==statSeq||!orig)return;
   const f=$('#fmt').value,ef=f=='application/pdf'?'image/jpeg':f,key=encodeKey();
   const render=b=>{if(!b||mySeq!==statSeq||key!==encodeKey())return;
-    const r=b.size/origSize,d=Math.round((1-r)*100),sm=d>=0,col=sm?'#15803D':'#635685',tx=sm?`${d}% smaller`:`${-d}% larger`;
+    const r=b.size/origSize,d=Math.round((1-r)*100),sm=d>=0,col=sm?'#15803D':'#B91C1C',tx=sm?`${d}% smaller`:`${-d}% larger`;
     $('#stat').innerHTML=`Original: <span class="th-nowrap"><b>${fmtB(origSize)}</b></span> · Output: <span class="th-nowrap"><b>${fmtB(b.size)}</b></span> <span class="th-nowrap">(${tx})</span>`;
     const warn=[];
     if(f=='image/png'&&$('#pngReduce').checked&&+$('#q').value<100)warn.push('PNG colour reduction is lossy — colours are reduced to shrink the file. Untick it for full-colour PNG.');
@@ -911,7 +807,7 @@ window.__thRunTarget=runTargetKB;
 
 function downloadPDF(){thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
 add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');const ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),download:fname+'-toolhubs.pdf'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-$('#dl').onclick=()=>{if(!orig){file.click();return}const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
+$('#dl').onclick=()=>{if(!orig)return alert('Upload an image first.');const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
   const deliver=b=>{const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
   const key=encodeKey();
   if(encodedCache&&encodedCache.key===key&&encodedCache.blob){deliver(encodedCache.blob);return}
@@ -1075,7 +971,7 @@ function erErase(){
 function erApply(){
   if(!erPreview)return;
   var before=erPreview.before,after=erPreview.after;erPreview=null;
-  checkpoint(before);
+  hist.push(before);if(hist.length>10)hist.shift();
   cv.width=after.width;cv.height=after.height;cx.drawImage(after,0,0);
   document.getElementById('er-preview-row').classList.add('hidden');
   document.getElementById('er-run').disabled=false;
@@ -1371,140 +1267,27 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
 </script>
-<script src="/editor-redesign.js?v=portrait5" defer></script>
+<script src="/editor-redesign.js?v=ref1" defer></script>
 <script>
 (function(){
-const root=$('#ed'),box=$('#box'),wrap=$('#cvwrap'),cmp=$('#edCompare'),stage=$('.stage');
-const body=$('.inspector-body');
-function measure(){
- const offset=Math.max(0,root.getBoundingClientRect().top+window.scrollY)+30;
- root.style.setProperty('--workspace-offset',Math.ceil(offset)+'px');
-}
-measure();new ResizeObserver(measure).observe($('.site-header'));window.addEventListener('resize',measure);
-for(const [button,target] of [['edUndo2','undo'],['edNew2','new'],['edReset2','reset']]){
- $('#'+button).onclick=()=>$('#'+target).click();
-}
-$('#edRedo').onclick=()=>{
- if(!redoStack.length||erPreviewActive())return;
- const previous=snap();hist.push(previous);restore(redoStack.pop());clearTransient('discard',false);detectTransparency();
- if(tool==='ai-eraser')erShow();stat();
-};
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')compare(false);
- if(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='z'||e.target.closest('textarea,input,[contenteditable]')||!orig)return;
- e.preventDefault();$(e.shiftKey?'#edRedo':'#undo').click();
-});
-function compare(show){
- box.querySelector('.original-view')?.remove();
- box.classList.toggle('comparing',show);
- cmp.classList.toggle('on',show);cmp.setAttribute('aria-pressed',String(show));
- cmp.lastChild.textContent=show?' Show edit':' Compare';
- if(show){const view=mk(orig.width,orig.height);view.className='original-view';view.getContext('2d').drawImage(orig,0,0);box.append(view)}
-}
-cmp.onclick=()=>{if(orig)compare(!box.classList.contains('comparing'))};
-let z=1,x=0,y=0,drag=null;
-function zoom(next){
- z=Math.min(5,Math.max(.25,next));
- const limit=(v,w,b)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,(w*z-b)/2));
- x=limit(x,cv.clientWidth,box.clientWidth);y=limit(y,cv.clientHeight,box.clientHeight);
- wrap.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
- $('#edZoomVal').textContent=Math.round(z*100)+'%';
- box.classList.toggle('pan-ready',z>1);
-}
-$('#edZoomIn').onclick=()=>zoom(z*1.25);
-$('#edZoomOut').onclick=()=>zoom(z/1.25);
-$('#edZoomFit').onclick=()=>zoom(1);
-box.addEventListener('pointerdown',e=>{
- if(z<=1||e.target.closest('#sel,#erov,#bgov')||box.classList.contains('comparing'))return;
- drag=[e.clientX-x,e.clientY-y,e.clientX,e.clientY];
-});
-box.addEventListener('pointerup',()=>drag=null);box.addEventListener('pointercancel',()=>drag=null);
-box.onpointermove=e=>{
- if(!drag||!e.buttons)return;
- if(!box.hasPointerCapture(e.pointerId)){
-  if(Math.hypot(e.clientX-drag[2],e.clientY-drag[3])<5)return;
-  box.setPointerCapture(e.pointerId);
- }
- x=e.clientX-drag[0];y=e.clientY-drag[1];zoom(z);
-};
-box.onlostpointercapture=()=>{drag=null};
-box.addEventListener('wheel',e=>{
- if(!e.ctrlKey||!orig)return;
- e.preventDefault();zoom(z*(e.deltaY<0?1.15:1/1.15))
-},{passive:false});
-function preview(el,color){
- $$('.ed-swatch').forEach(b=>b.classList.toggle('on',b===el));
- stage.style.background=color==='checker'?'':color;
-}
-$$('[data-pbg]').forEach(b=>b.onclick=()=>preview(b,b.dataset.pbg));
-$('#edPbgCustom').oninput=e=>preview(e.target.parentElement,e.target.value);
-function resetView(){compare(false);zoom(1);body.scrollTop=0}
-root.addEventListener('click',e=>{
- if(e.target.closest('[data-tab],#reset'))resetView();
- else if(e.target.closest('.rf-controls,#edUndo2,#edRedo,.ed-zoombar'))compare(false)
-},true);
-root.addEventListener('input',()=>compare(false));
-root.addEventListener('workspace-load',resetView);
-function sync(){
- const tab=$('#tabs .on'),tabs=$('#tabs');
- if(!tab)return;
- if(tab.offsetLeft<tabs.scrollLeft||tab.offsetLeft+tab.offsetWidth>tabs.scrollLeft+tabs.clientWidth)
-  tabs.scrollLeft=tab.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-tab.offsetWidth)/2;
-}
-new MutationObserver(sync).observe($('#tabs'),{subtree:true,attributes:true,attributeFilter:['class'],childList:true});sync();
-})();
-
-</script>
-<script>
-// Workspace state. Keep the image, export and mode controls in independent tracks.
-(function(){
- const root=$('#ed'), mode=$('#modeSeg'), ai=$('#aiBlock'), brush=$('#bgBrushBlock');
- const fmt=$('#fmt'), msg=$('#aiMsg'),run=$('#doAi');
- const icons={
-  pan:'M6 12V6a2 2 0 0 1 4 0v5-8a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v7-3a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-2c-4 0-6-2-8-5l-3-5a2 2 0 0 1 3-2l3 4',
-  restore:'M10 14 19 3a2 2 0 0 1 3 3L12 16M10 14c-7-2-3 6-9 6 8 3 13-1 11-4Z',
-  erase:'M3 14 14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L10 21H7l-4-4a2 2 0 0 1 0-3ZM8 9l8 8M10 21h12',
-  spark:'M10 3l2.6 6.4L19 12l-6.4 2.6L10 21l-2.6-6.4L1 12l6.4-2.6ZM20 1v6m-3-3h6'
- };
- function icon(el,k){el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>')}
- icon($('[data-mode=ai]'),'spark');
- $$('#bgBrushSeg button').forEach((el,i)=>icon(el,['pan','restore','erase'][i]));
- const label=$('#bgExportLabel'), amount=$('#bgSize');
- function sync(){
-  let ready=bgBrushValid()&&hasTransparency, busy=run.disabled;
-  root.classList.toggle('cutout',ready&&!busy);
-  root.classList.toggle('working',busy);
-  root.classList.toggle('bg-mode',tool==='bg');
-  const empty=$('#empty');
-  if(!orig && !empty.classList.contains('hidden')){
-   $('#edFname').textContent=tool==='bg'?'Choose an image':'Sample image';
-   if(tool==='bg')empty.removeAttribute('title');
-   else empty.title='Click to choose an image';
-  }
-  $('#bgResult').hidden=!ready||busy;
-  let text=busy?' Removing…':ready?' Run again':' Remove Background';
-  if(run.lastChild.textContent!==text)run.lastChild.textContent=text;
-  const name=fmt.selectedOptions[0].text;
-  label.textContent=(hasTransparency&&['PNG','WebP'].includes(name)?'Transparent ':'')+name;
-  amount.textContent=encodedCache&&encodedCache.key===encodeKey()?fmtB(encodedCache.blob.size):'—';
-  for(const b of mode.children)b.setAttribute('aria-pressed',b.classList.contains('on'));
-  for(const b of $('#bgBrushSeg').children)b.setAttribute('aria-pressed',b.classList.contains('on'));
- }
- const obs=new MutationObserver(sync);
- for(const el of [brush,run,$('#cs'),$('#fmtSeg'),$('#modeSeg'),$('#bgBrushSeg'),$('[data-p=bg]')])
-  obs.observe(el,{attributes:true,attributeFilter:['disabled','class'],childList:true,subtree:true});
- mode.addEventListener('click',e=>{
-  if(!e.target.closest('button'))return;
-  if(aiActiveJob){aiActiveJob=0;run.disabled=false;msg.textContent=AI_READY}
-  setBgBrush('off');$('#pk').classList.add('hidden');sync();
- });
- for(const el of [$('#bg-brush'),$('#bg-soft')]){
-  const paint=()=>el.style.setProperty('--fill',100*(el.value-el.min)/(el.max-el.min)+'%');
-  el.addEventListener('input',paint);paint()
- }
- const back=document.createElement('button');back.type='button';back.id='colourRefine';back.textContent='Refine edges →';back.onclick=()=>{mode.children[0].click();setBgBrush('restore')};$('#colorBlock').append(back);
- new MutationObserver(()=>msg.classList.toggle('issue',/could not|failed/i.test(msg.textContent))).observe(msg,{childList:true});
- sync();
+var redoStack=[],comparing=false,savedCv=null,zoom=1;
+function snapCv(){var c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c}
+var undoBtn=document.getElementById('undo');
+if(undoBtn)undoBtn.addEventListener('click',function(){if(hist&&hist.length)redoStack.push(snapCv())},true);
+var redo=document.getElementById('edRedo');
+if(redo)redo.onclick=function(){if(!redoStack.length)return;hist.push(snapCv());var r=redoStack.pop();cv.width=r.width;cv.height=r.height;cx.drawImage(r,0,0);if(typeof stat==='function')stat();var d=document.getElementById('dim');if(d)d.textContent=r.width+' \u00d7 '+r.height+' px'};
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key=='Z'||e.key=='z')){e.preventDefault();if(redo)redo.click()}});
+function proxy(id,target){var b=document.getElementById(id),t=document.getElementById(target);if(b&&t)b.onclick=function(){t.click()}}
+proxy('edUndo2','undo');proxy('edNew2','new');proxy('edReset2','reset');
+var cmp=document.getElementById('edCompare');
+if(cmp)cmp.onclick=function(){if(!orig)return;if(!comparing){savedCv=snapCv();cv.width=orig.width;cv.height=orig.height;cx.drawImage(orig,0,0);comparing=true;cmp.classList.add('on');cmp.setAttribute('aria-pressed','true')}else{if(savedCv){cv.width=savedCv.width;cv.height=savedCv.height;cx.drawImage(savedCv,0,0)}comparing=false;cmp.classList.remove('on');cmp.setAttribute('aria-pressed','false')}};
+function setZoom(z){zoom=Math.min(4,Math.max(.25,z));var w=document.getElementById('cvwrap');if(w){w.style.transform='scale('+zoom+')';w.style.transformOrigin='center center'}var v=document.getElementById('edZoomVal');if(v)v.textContent=Math.round(zoom*100)+'%'}
+var zi=document.getElementById('edZoomIn'),zo=document.getElementById('edZoomOut'),zf=document.getElementById('edZoomFit');
+if(zi)zi.onclick=function(){setZoom(zoom*1.25)};if(zo)zo.onclick=function(){setZoom(zoom/1.25)};if(zf)zf.onclick=function(){setZoom(1)};
+var stage=document.querySelector('#main .stage');
+document.querySelectorAll('.ed-swatch[data-pbg]').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ed-swatch').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(stage)stage.style.background=b.dataset.pbg=='checker'?'':b.dataset.pbg}});
+var cust=document.getElementById('edPbgCustom');if(cust)cust.addEventListener('input',function(){if(stage)stage.style.background=cust.value});
+setInterval(function(){var d=document.getElementById('edTopDim');if(d&&cv.width>1)d.textContent=cv.width+' \u00d7 '+cv.height+' px'},800);
 })();
 </script>
 </body>
