@@ -38,11 +38,25 @@
 /* ToolHubs per-page variation: trust — subtle color + layout (palette only) */
 #content .w{max-width:860px}
 </style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+/* Analytics consent gate: Google Tag Manager / Google Analytics load only
+   after the visitor accepts the cookie banner. Declining, or not choosing,
+   loads no analytics script and sets no analytics cookies. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.thLoadAnalytics = function(){
+  if (window.__thAnalyticsLoaded) return;
+  window.__thAnalyticsLoaded = true;
+  window.dataLayer.length = 0; /* discard anything queued before consent */
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS';
+  document.head.appendChild(s);
+};
+try {
+  if (localStorage.getItem('toolhubs-cookie-choice') === 'accepted') window.thLoadAnalytics();
+} catch (e) {}
 </script>
 </head>
 <body>
@@ -77,20 +91,20 @@
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">What cookies are</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Cookies are small files that a website stores in your browser.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">What we use today</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">ToolHubs sets Google Analytics cookies to count anonymous tool use. It does not set advertising cookies. The tools work without an account. What the site stores in your browser is limited to the following:</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">ToolHubs sets Google Analytics cookies to count anonymous tool use only if you accept the cookie banner; if you decline, or have not chosen yet, Google Tag Manager and Google Analytics do not load and no analytics cookies are set. It does not set advertising cookies. The tools work without an account. What the site stores in your browser is limited to the following:</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;color:#5B6270;margin:0 0 14px"><caption style="text-align:left;padding:0 0 12px;font-size:14px;color:#5B6270">Cookies used by ToolHubs, and how long each one lasts</caption>
 <tr><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">Type</th><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">What it is</th><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">Why it is used</th><th style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top;background:#F1EEE7;color:#14161C;font-size:14px">How long it lasts</th></tr>
 <tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Essential / strictly necessary</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Browser cache and local storage holding the AI background-removal model after its first download</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">So the model does not have to be downloaded again on your next visit</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Until you clear your browser cache or storage</td></tr>
 <tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Essential / strictly necessary</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">A local-storage entry recording your cookie-consent choice (accepted or declined)</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">So the consent banner does not ask you again on every page</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Until you clear your browser storage</td></tr>
 <tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Advertising / tracking</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">None</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">—</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">—</td></tr>
-<tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Analytics</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Google Analytics, loaded through Google Tag Manager — counts anonymous usage (pages visited, tools used) and stores analytics cookies (_ga). The site's own code sends no personal data or image data through it</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">To load the tags configured for the site</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">—</td></tr>
+<tr><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Analytics</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">Google Analytics, loaded through Google Tag Manager only after you accept the cookie banner — counts anonymous usage (pages visited, tools used) and stores analytics cookies (_ga). The site's own code sends no personal data or image data through it</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">To load the tags configured for the site</td><td style="padding:12px;border:1px solid #E7E2D9;text-align:left;vertical-align:top">—</td></tr>
 </table></div>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">No image you edit is stored by us, in a cookie or anywhere else. Your images are processed on your device and are never uploaded.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Consent banner</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Visitors see a small cookie banner at the bottom of the page. It explains the essential storage and Google Analytics cookies described above, and offers two buttons: <b>Accept</b> and <b>Decline</b>. Your choice is stored in your browser's local storage, and the banner does not reappear until you clear that storage. Declining does not stop the image tools from working — essential storage is all the tools need. Note that Google Tag Manager and Google Analytics currently load whether or not you accept; your choice is recorded so the banner does not ask again.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Visitors see a small cookie banner at the bottom of the page. It explains the essential storage and Google Analytics cookies described above, and offers two buttons: <b>Accept</b> and <b>Decline</b>. Your choice is stored in your browser's local storage, and the banner does not reappear until you clear that storage. Declining does not stop the image tools from working — essential storage is all the tools need. Google Tag Manager and Google Analytics load only after you click Accept; if you decline, or have not chosen yet, they do not load and no analytics cookies are set. Your choice is recorded so the banner does not ask again.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">No personalised advertising is shown until you have consented to it. Today there is no advertising at all, so the banner covers essential storage and analytics cookies only; if advertising is ever added, the banner and this page will be updated first, and personalised ads will only be served after consent where the law requires it.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Third-party cookies</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Google Tag Manager is a third-party script loaded on every page of this site. It loads Google Analytics, which sets analytics cookies (_ga) to count anonymous usage. The site's own code sets no advertising cookies. The font served by Google Fonts and the background-removal library served by content delivery networks are loaded as files; they do not set tracking cookies on ToolHubs. If advertising (for example Google AdSense) is added in future, the third parties involved may set their own cookies, and this page will be updated to list exactly which cookies are used before that happens.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Google Tag Manager is a third-party script that loads on this site only after you accept the cookie banner. It then loads Google Analytics, which sets analytics cookies (_ga) to count anonymous usage. If you decline, neither script loads. The site's own code sets no advertising cookies. The font served by Google Fonts and the background-removal library served by content delivery networks are loaded as files; they do not set tracking cookies on ToolHubs. If advertising (for example Google AdSense) is added in future, the third parties involved may set their own cookies, and this page will be updated to list exactly which cookies are used before that happens.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">If advertising tags are added</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">If advertising (for example Google AdSense) is added in future, it may use cookies. Before that happens this page will be updated to list exactly which cookies are used, and visitors in the EEA, UK and Switzerland will be shown a consent banner from a Google-certified consent management platform before personalised ads are served. You will be able to opt out of personalised advertising at <a href="https://adssettings.google.com">Google Ad Settings</a> and at <a href="https://www.aboutads.info">aboutads.info</a>.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Managing cookies and storage</h2>
@@ -133,7 +147,7 @@
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. Google Analytics cookies count anonymous tool use. No advertising cookies are set and no personalised ads are shown.</p>
+  <p>We use essential storage to keep the AI background-removal model cached and to remember this choice. If you accept, Google Analytics cookies count anonymous tool use; if you decline, analytics stays off and no analytics cookies are set. No advertising cookies are set and no personalised ads are shown.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
   <div class="cookie-actions">
     <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
@@ -142,9 +156,24 @@
 </div>
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
-try{if(localStorage.getItem(KEY))return;}catch(e){return;}
+if(!box)return;
+var choice=null;try{choice=localStorage.getItem(KEY);}catch(e){}
+if(choice)return;
 box.hidden=false;
-function choose(v){try{localStorage.setItem(KEY,v);}catch(e){}box.hidden=true;}
+function choose(v){
+  try{localStorage.setItem(KEY,v);}catch(e){}
+  box.hidden=true;
+  if(v==='accepted'&&window.thLoadAnalytics)window.thLoadAnalytics();
+  if(v==='declined'){
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(n==='_ga'||n.indexOf('_ga_')===0){
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.'+location.hostname;
+      }
+    });
+  }
+}
 document.getElementById('th-cookie-accept').addEventListener('click',function(){choose('accepted');});
 document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
 })();

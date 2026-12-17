@@ -38,11 +38,25 @@
 /* ToolHubs per-page variation: trust — subtle color + layout (palette only) */
 #content .w{max-width:860px}
 </style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+/* Analytics consent gate: Google Tag Manager / Google Analytics load only
+   after the visitor accepts the cookie banner. Declining, or not choosing,
+   loads no analytics script and sets no analytics cookies. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.thLoadAnalytics = function(){
+  if (window.__thAnalyticsLoaded) return;
+  window.__thAnalyticsLoaded = true;
+  window.dataLayer.length = 0; /* discard anything queued before consent */
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS';
+  document.head.appendChild(s);
+};
+try {
+  if (localStorage.getItem('toolhubs-cookie-choice') === 'accepted') window.thLoadAnalytics();
+} catch (e) {}
 </script>
 </head>
 <body>
@@ -87,7 +101,7 @@
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">What is never sent</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">Your image itself is never sent anywhere — it stays in your browser's memory from the moment you choose it until you download the result or close the page. There is no signup and no account, so there is no profile your images could be attached to. The file name is only used on your device, to name the file you download. We never see the images you work on, and we have nothing to store, share or lose.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Cookies and local storage</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">ToolHubs sets no advertising cookies. Google Analytics, loaded through Google Tag Manager, stores analytics cookies that count anonymous usage; it receives no image data. The other things stored in your browser are your cookie-consent choice, so the banner does not ask you again, the downloaded AI background-removal model, so it does not have to download again, and — when you open an image from the homepage — that image in your browser’s IndexedDB (or session storage as a fallback) so the editor page can pick it up on your device. All of this lives only on your device. Clearing your browser's cache and site data removes them. Read the full detail in our <a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">ToolHubs sets no advertising cookies. Google Analytics, loaded through Google Tag Manager only if you accept the cookie banner, stores analytics cookies that count anonymous usage; it receives no image data. If you decline, analytics does not load and no analytics cookies are set. The other things stored in your browser are your cookie-consent choice, so the banner does not ask you again, the downloaded AI background-removal model, so it does not have to download again, and — when you open an image from the homepage — that image in your browser’s IndexedDB (or session storage as a fallback) so the editor page can pick it up on your device. All of this lives only on your device. Clearing your browser's cache and site data removes them. Read the full detail in our <a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
 <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;margin:44px 0 12px">Questions</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#5B6270">If something on this page does not match what you see in your browser, or you have a privacy question we have not answered, see our <a href="/contact">Contact page</a> for how to reach us.</p><p style="margin:0;color:#5B6270;font-size:14px">Last updated: 10 December 2026.</p>
 </div></div></section>
@@ -126,7 +140,7 @@
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. Google Analytics cookies count anonymous tool use. No advertising cookies are set and no personalised ads are shown.</p>
+  <p>We use essential storage to keep the AI background-removal model cached and to remember this choice. If you accept, Google Analytics cookies count anonymous tool use; if you decline, analytics stays off and no analytics cookies are set. No advertising cookies are set and no personalised ads are shown.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
   <div class="cookie-actions">
     <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
@@ -135,8 +149,24 @@
 </div>
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
-try{if(localStorage.getItem(KEY))return;}catch(e){}box.hidden=false;
-function choose(v){try{localStorage.setItem(KEY,v);}catch(e){}box.hidden=true;}
+if(!box)return;
+var choice=null;try{choice=localStorage.getItem(KEY);}catch(e){}
+if(choice)return;
+box.hidden=false;
+function choose(v){
+  try{localStorage.setItem(KEY,v);}catch(e){}
+  box.hidden=true;
+  if(v==='accepted'&&window.thLoadAnalytics)window.thLoadAnalytics();
+  if(v==='declined'){
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(n==='_ga'||n.indexOf('_ga_')===0){
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.'+location.hostname;
+      }
+    });
+  }
+}
 document.getElementById('th-cookie-accept').addEventListener('click',function(){choose('accepted');});
 document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
 })();

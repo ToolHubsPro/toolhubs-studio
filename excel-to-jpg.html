@@ -104,11 +104,25 @@
 .rf-rel a{background:#F1EEE7}
 .rf-cta-sec{border-top:4px solid #B9C0D6}
 </style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+/* Analytics consent gate: Google Tag Manager / Google Analytics load only
+   after the visitor accepts the cookie banner. Declining, or not choosing,
+   loads no analytics script and sets no analytics cookies. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.thLoadAnalytics = function(){
+  if (window.__thAnalyticsLoaded) return;
+  window.__thAnalyticsLoaded = true;
+  window.dataLayer.length = 0; /* discard anything queued before consent */
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS';
+  document.head.appendChild(s);
+};
+try {
+  if (localStorage.getItem('toolhubs-cookie-choice') === 'accepted') window.thLoadAnalytics();
+} catch (e) {}
 </script>
 </head>
 <body>
@@ -253,7 +267,7 @@
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true">↑</span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. Google Analytics cookies count anonymous tool use. No advertising cookies are set and no personalised ads are shown.</p>
+  <p>We use essential storage to keep the AI background-removal model cached and to remember this choice. If you accept, Google Analytics cookies count anonymous tool use; if you decline, analytics stays off and no analytics cookies are set. No advertising cookies are set and no personalised ads are shown.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
   <div class="cookie-actions">
     <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
@@ -284,9 +298,24 @@ $('#xlsnew').addEventListener('click',function(){wb=null;$('#sheetPreview').inne
 </script>
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
-try{if(localStorage.getItem(KEY))return;}catch(e){return;}
+if(!box)return;
+var choice=null;try{choice=localStorage.getItem(KEY);}catch(e){}
+if(choice)return;
 box.hidden=false;
-function choose(v){try{localStorage.setItem(KEY,v);}catch(e){}box.hidden=true;}
+function choose(v){
+  try{localStorage.setItem(KEY,v);}catch(e){}
+  box.hidden=true;
+  if(v==='accepted'&&window.thLoadAnalytics)window.thLoadAnalytics();
+  if(v==='declined'){
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(n==='_ga'||n.indexOf('_ga_')===0){
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.'+location.hostname;
+      }
+    });
+  }
+}
 document.getElementById('th-cookie-accept').addEventListener('click',function(){choose('accepted');});
 document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
 })();

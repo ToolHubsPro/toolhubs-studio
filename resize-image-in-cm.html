@@ -140,11 +140,25 @@ main>section.rf-sec:nth-of-type(5){background:#E6E9F5;padding:104px 0;margin-top
 .rf-cta-sec{border-top:4px solid #BDB6A8}
 .hero-limit{font-size:14px;line-height:1.6;color:var(--navy-mut);max-width:520px;margin:0}
 </style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+/* Analytics consent gate: Google Tag Manager / Google Analytics load only
+   after the visitor accepts the cookie banner. Declining, or not choosing,
+   loads no analytics script and sets no analytics cookies. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.thLoadAnalytics = function(){
+  if (window.__thAnalyticsLoaded) return;
+  window.__thAnalyticsLoaded = true;
+  window.dataLayer.length = 0; /* discard anything queued before consent */
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS';
+  document.head.appendChild(s);
+};
+try {
+  if (localStorage.getItem('toolhubs-cookie-choice') === 'accepted') window.thLoadAnalytics();
+} catch (e) {}
 </script>
 <style>
 /* ToolHubs embedded on-page tool (per-page, no shared CSS touched) */
@@ -236,7 +250,7 @@ main>section.rf-sec:nth-of-type(5){background:#E6E9F5;padding:104px 0;margin-top
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
-  <p>We use essential storage only — to keep the AI background-removal model cached and to remember this choice. No tracking or advertising cookies are set today. No personalised ads are shown until you consent.</p>
+  <p>We use essential storage to keep the AI background-removal model cached and to remember this choice. If you accept, Google Analytics cookies count anonymous tool use; if you decline, analytics stays off and no analytics cookies are set. No advertising cookies are set and no personalised ads are shown.</p>
   <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
   <div class="cookie-actions">
     <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
@@ -245,9 +259,24 @@ main>section.rf-sec:nth-of-type(5){background:#E6E9F5;padding:104px 0;margin-top
 </div>
 <script>
 (function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
-try{if(localStorage.getItem(KEY))return;}catch(e){return;}
+if(!box)return;
+var choice=null;try{choice=localStorage.getItem(KEY);}catch(e){}
+if(choice)return;
 box.hidden=false;
-function choose(v){try{localStorage.setItem(KEY,v);}catch(e){}box.hidden=true;}
+function choose(v){
+  try{localStorage.setItem(KEY,v);}catch(e){}
+  box.hidden=true;
+  if(v==='accepted'&&window.thLoadAnalytics)window.thLoadAnalytics();
+  if(v==='declined'){
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(n==='_ga'||n.indexOf('_ga_')===0){
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.'+location.hostname;
+      }
+    });
+  }
+}
 document.getElementById('th-cookie-accept').addEventListener('click',function(){choose('accepted');});
 document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
 })();
