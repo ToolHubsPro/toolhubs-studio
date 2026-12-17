@@ -723,3 +723,8 @@
 #main .rf-controls:has(>[data-p="bg"]:not(.hidden)) #fmtSeg button[data-fmt="image/webp"]{order:2}
 #main .rf-controls:has(>[data-p="bg"]:not(.hidden)) .bg-export-info{display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 14px Inter,sans-serif;color:#686B7D}
 #main .rf-controls:has(>[data-p="bg"]:not(.hidden)) .bg-export-info b{font-weight:500;color:#101226;white-space:nowrap}
+
+/* ===== Owner: editor width full (backup wala), 20px gutters ===== */
+#main,#main .hero{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#main .w.hero-inner{width:calc(100vw - 40px)!important;max-width:calc(100vw - 40px)!important;margin-left:20px!important;margin-right:20px!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+#main .hero-side,#main .hero-editor{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
