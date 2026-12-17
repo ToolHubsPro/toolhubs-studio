@@ -1147,3 +1147,34 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
   .hr2-btn-primary,.hr2-btn-ghost,.hr2-btn-ghost span,.hr2-quick a,.hr2-drop,.hr2-photos,.hd2 .nav-cta{transition:none}
   .hr2-btn-primary:hover,.hr2-btn-ghost:hover,.hr2-quick a:hover{transform:none}
 }
+
+/* Final CTA kingfisher (fc2) */
+.fc2{background:radial-gradient(ellipse at 72% 55%,rgba(111,45,190,.35) 0%,rgba(74,27,132,.18) 32%,transparent 65%),#090B1B;color:#fff;overflow:hidden;animation:fc2Glow 9s ease-in-out infinite alternate}
+@keyframes fc2Glow{from{background-size:100% 100%}to{background-size:112% 112%}}
+.fc2-grid{max-width:1400px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:43fr 57fr;gap:32px;align-items:center;min-height:540px;box-sizing:border-box}
+.fc2-eyebrow{display:inline-flex;gap:12px;font-size:14px;font-weight:600;letter-spacing:3px;color:#D1A5FA;margin-bottom:24px}
+.fc2-copy h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(46px,4.5vw,72px);line-height:1.05;letter-spacing:-1.5px;color:#FFF5E9;margin:0 0 24px}
+.fc2-copy h2 em{font-style:italic;color:#D2A5FA}
+.fc2-copy p{font-size:19px;line-height:1.6;color:#D5D3DF;max-width:520px;margin:0 0 32px}
+.fc2-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#CBA2FA;color:#100D1C;border:0;cursor:pointer;font:600 18px/1 inherit;padding:18px 30px;min-height:60px;border-radius:14px;transition:background .25s,transform .25s,box-shadow .25s}
+.fc2-btn svg{width:26px;height:26px;transition:transform .25s}
+.fc2-btn:hover{background:#DFC1FF;transform:translateY(-3px);box-shadow:0 14px 34px rgba(160,110,255,.35)}
+.fc2-btn:hover svg{transform:translateY(-3px)}
+.fc2-btn:focus-visible{outline:3px solid #D2A5FA;outline-offset:3px}
+.fc2-art{position:relative;text-align:center}
+.fc2-art img{width:100%;max-width:780px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));animation:fc2Float 7s ease-in-out infinite}
+@keyframes fc2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fc2-toolbar{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:18px;background:#fff;border-radius:100px;padding:14px 24px;box-shadow:0 12px 35px rgba(0,0,0,.25);color:#7945F5;animation:fc2Tool 7s ease-in-out infinite}
+.fc2-toolbar svg{width:26px;height:26px}
+.fc2-toolbar i{width:1px;height:24px;background:#E4D9F7}
+@keyframes fc2Tool{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+@media(max-width:1030px){.fc2-grid{gap:24px;padding:64px 28px;min-height:0}}
+@media(max-width:767px){
+  .fc2-grid{grid-template-columns:1fr;padding:60px 20px;gap:36px;text-align:center}
+  .fc2-copy h2{font-size:clamp(38px,10vw,48px)}
+  .fc2-copy p{font-size:16px;margin-left:auto;margin-right:auto}
+  .fc2-btn{min-height:52px;width:100%;max-width:340px}
+  .fc2-toolbar{padding:10px 18px;gap:14px}
+  .fc2-toolbar svg{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.fc2,.fc2-art img,.fc2-toolbar{animation:none}.fc2-btn,.fc2-btn svg{transition:none}.fc2-btn:hover{transform:none}}
