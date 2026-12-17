@@ -1,0 +1,43 @@
+/* ToolHubs unified FAQ + CTA — editor design, sitewide (guides excluded) */
+.rf-sec#faq{background:#FAF9F7;padding:80px 20px}
+.rf-sec#faq .w{max-width:1400px;margin:0 auto;padding:0}
+.rf-sec#faq .rf-eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#714AC3;font-weight:700}
+.rf-sec#faq .rf-h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,4.675vw,64px);line-height:1.05;color:#110E1C;margin:14px 0 12px}
+.rf-sec#faq .sub{color:#525267;font-size:16px;margin:0 0 40px}
+.faq-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:start}
+.rf-faq-in details,.faq-list details{background:#fff;border:1px solid #E7E2D9;border-radius:16px;padding:4px 22px;margin-bottom:12px;interpolate-size:allow-keywords}
+.rf-faq-in details::details-content,.faq-list details::details-content{height:0;overflow:hidden;transition:height .38s ease,content-visibility .38s allow-discrete}
+.rf-faq-in details[open]::details-content,.faq-list details[open]::details-content{height:auto}
+.rf-faq-in summary,.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:18px;font-weight:600;color:#110E1C;padding:18px 0;min-height:44px}
+.rf-faq-in summary::-webkit-details-marker,.faq-list summary::-webkit-details-marker{display:none}
+.rf-faq-in summary::after,.faq-list summary::after{content:"+";color:#6225F5;font-size:28px;font-weight:400;line-height:1;flex:0 0 auto;transition:transform .3s ease}
+.rf-faq-in details[open] summary::after,.faq-list details[open] summary::after{transform:rotate(45deg)}
+.rf-faq-in details p,.faq-list details p{font-size:16px;line-height:1.7;color:#525267;margin:0 0 20px}
+.faq-split .faq-img{background:#0D0D21;background-image:radial-gradient(ellipse 90% 55% at 50% 18%,rgba(128,85,255,.38),rgba(13,13,33,0) 70%);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(20,15,60,.22);margin:0;position:relative;overflow:hidden;min-height:0;height:auto}
+.faq-split .faq-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;height:auto}
+.faq-split .faq-shade{display:none}
+.faq-split .faq-cap{position:static;display:block;padding:18px 4px 4px;color:#fff}
+.faq-split .faq-badge{display:inline-block;background:rgba(9,12,32,.85);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;margin-bottom:12px}
+.faq-split .faq-cap-t{display:block;font-size:20px;font-weight:700;color:#fff;line-height:1.35}
+/* CTA — kingfisher, editor design */
+.rf-cta-sec{position:relative;overflow:hidden;margin-top:0;padding:80px 20px;background:radial-gradient(ellipse at 72% 55%,rgba(111,45,190,.52) 0%,rgba(74,27,132,.28) 36%,transparent 72%),#090B1B;color:#fff}
+.rf-cta-sec::after{content:"";position:absolute;right:max(20px,calc((100% - 1400px)/2));top:50%;transform:translateY(-50%);width:min(640px,52%);aspect-ratio:9/7;background:url(/assets/hero/kingfisher-cta.webp) center/contain no-repeat;pointer-events:none}
+.rf-cta-bg,.rf-cta-ov{display:none}
+.rf-cta-in{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0;text-align:left;display:block}
+.rf-cta-in::before{content:"FREE • NO SIGN-UP";display:block;font-size:13px;letter-spacing:2px;color:#D5B6FF;font-weight:700;margin-bottom:18px}
+.rf-cta-h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,4.675vw,64px);line-height:1.05;max-width:560px;margin:0 0 24px;color:#fff}
+.rf-cta-in p{color:#D5D3DF;font-size:18px;line-height:1.6;max-width:520px;margin:0 0 32px}
+.rf-cta-in .rf-btn-w,.rf-cta-in a{display:inline-flex;align-items:center;gap:10px;background:#CBA2FA;color:#100D1C;border-radius:14px;padding:18px 30px;min-height:60px;font-size:18px;font-weight:600;text-decoration:none}
+.rf-cta-in .rf-btn-w:hover,.rf-cta-in a:hover{background:#DFC1FF}
+@media(max-width:1030px){.rf-sec#faq,.rf-cta-sec{padding:64px 20px}.faq-split{gap:28px}}
+@media(max-width:767px){
+ .rf-sec#faq,.rf-cta-sec{padding:56px 20px;text-align:left}
+ .faq-split{grid-template-columns:1fr;gap:32px}
+ .faq-split .faq-img{order:2}
+ .rf-faq-in summary,.faq-list summary{font-size:16px}
+ .rf-faq-in details p,.faq-list details p{font-size:15px}
+ .rf-cta-sec{padding-bottom:340px}
+ .rf-cta-sec::after{top:auto;bottom:16px;right:20px;transform:none;width:min(420px,calc(100% - 40px))}
+ .rf-cta-in p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.rf-faq-in details::details-content,.faq-list details::details-content{transition:none}}
