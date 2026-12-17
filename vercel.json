@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/guides/email-attachment-size-limits.html",
-      "destination": "/guides/email-attachment-size-limits",
-      "statusCode": 301
-    },
-    {
       "source": "/index.html",
       "destination": "/",
       "statusCode": 301
@@ -148,10 +143,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/guides/email-attachment-size-limits",
-      "destination": "/guides/email-attachment-size-limits.html"
-    },
     {
       "source": "/about",
       "destination": "/about.html"
@@ -647,6 +638,14 @@
     {
       "source": "/word-to-pdf",
       "destination": "/word-to-pdf.html"
+    },
+    {
+      "source": "/photo-collage-maker",
+      "destination": "/photo-collage-maker.html"
+    },
+    {
+      "source": "/dp-maker",
+      "destination": "/dp-maker.html"
     }
   ],
   "headers": [
