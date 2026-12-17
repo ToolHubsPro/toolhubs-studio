@@ -1006,10 +1006,10 @@ tr[data-p]:hover .row-go span,tr[data-p]:focus-visible .row-go span{background:#
 .mj2-webp{position:absolute;right:8%;bottom:9%;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#110E1C;font-size:13px;font-weight:700;padding:7px 12px;border-radius:100px;box-shadow:0 10px 22px rgba(60,30,120,.25);transition:transform .3s ease}
 .mj2-webp svg{width:14px;height:14px;color:#10B956}.mj2-card:hover .mj2-webp{transform:scale(1.07)}
 .mj2-v2{background:linear-gradient(140deg,#FFE5D8,#FFD2BC)}
-.mj2-checker{position:absolute;top:0;bottom:0;left:50%;right:0;background:repeating-conic-gradient(#fff 0 25%,#D9D9DE 0 50%) 0 0/18px 18px;transition:left .45s ease}
+.mj2-checker{position:absolute;top:0;bottom:0;left:50%;right:0;z-index:2;background:repeating-conic-gradient(rgba(255,255,255,.78) 0 25%,rgba(196,196,206,.78) 0 50%) 0 0/18px 18px;transition:left .45s ease;pointer-events:none}
 .mj2-card:hover .mj2-checker{left:60%}
-.mj2-sneaker{position:absolute;left:50%;top:50%;width:82%;transform:translate(-50%,-50%);filter:drop-shadow(0 16px 18px rgba(120,50,0,.28))}
-.mj2-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transition:left .45s ease}
+.mj2-sneaker{position:absolute;left:50%;top:50%;z-index:1;width:78%;transform:translate(-50%,-50%);filter:drop-shadow(0 16px 18px rgba(120,50,0,.28))}
+.mj2-divider{position:absolute;top:0;bottom:0;left:50%;z-index:3;width:2px;background:#fff;transition:left .45s ease}
 .mj2-card:hover .mj2-divider{left:60%}
 .mj2-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#6225F5;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.22)}
 .mj2-knob svg{width:18px;height:18px}
