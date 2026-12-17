@@ -1324,3 +1324,17 @@ a:hover>.arr-circ,button:hover>.arr-circ,.gd2-card:hover .arr-circ,.gd2-feat:hov
   .social-cards img{width:100%;margin-left:0}
   .fc2-art img{width:100%;margin-left:0}
 }
+
+/* Owner 2026-12-17: har section upar/neeche 80px padding (desktop+tablet) */
+.hr2-inner{padding-top:80px;padding-bottom:80px}
+.sd2,.it2,.hw2,.pv2,.mj2,.fq2{padding-top:80px;padding-bottom:80px}
+.social-sec,.gd2{padding-top:80px!important;padding-bottom:80px!important}
+.fc2-grid{padding-top:80px;padding-bottom:80px}
+.site-footer.ft2{padding-top:80px;padding-bottom:80px}
+@media(max-width:767px){
+  .hr2-inner{padding-top:56px;padding-bottom:56px}
+  .sd2,.it2,.hw2,.pv2,.mj2,.fq2{padding-top:56px;padding-bottom:56px}
+  .social-sec,.gd2{padding-top:56px!important;padding-bottom:56px!important}
+  .fc2-grid{padding-top:56px;padding-bottom:56px}
+  .site-footer.ft2{padding-top:56px;padding-bottom:56px}
+}
