@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
 <title>Object Eraser: Remove Objects from Photos Free | ToolHubs</title>
-<meta name="description" content="Erase unwanted objects from a photo free in your browser — brush over it and the area is filled from the pixels around it. No upload, no signup.">
+<meta name="description" content="Brush over a distraction and blend the area with nearby colours. Check the saved result before sharing — free, no upload, no signup.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/ai-eraser">
@@ -70,7 +70,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "Why did a pattern smear?", "acceptedAnswer": {"@type": "Answer", "text": "Nearby colours cannot reconstruct complex lines. Undo and use shorter strokes. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "Where does the eraser work best?", "acceptedAnswer": {"@type": "Answer", "text": "Small marks on even surfaces are easiest to blend. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
         {
           "@type": "Question",
           "name": "Is my photo uploaded to a server?",
@@ -148,8 +148,9 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261217t">
+<link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 </head>
-<body>
+<body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
 <header class="site-header"><div class="w">
   <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
@@ -170,10 +171,10 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Object Eraser</span></nav>
-      <h1 class="rf-h1">Object Eraser: Remove Objects from Photos Free</h1>
-      <p class="hero-sub">A stranger in the background, a bin in the corner, a power line across the sky — small things that spoil an otherwise good photo. Brush over the object and this tool fills the gap with colour sampled from the pixels around it, right in your browser.</p>      <p class="hero-sub">It is honest content-aware fill, not a generative AI model: it works beautifully on simple backgrounds and roughly on busy ones. No upload, no account, no watermark.</p>
+      <span class="th-cat">Core Editing</span><h1 class="rf-h1">Erase small objects from a <em>photo</em></h1>
+      <p class="hero-sub">Brush over a distraction and blend the area with nearby colours. Free in your browser — no upload, no signup.</p>      <p class="hero-sub">It is honest content-aware fill, not a generative AI model: it works beautifully on simple backgrounds and roughly on busy ones. No upload, no account, no watermark.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="document.getElementById('erfile').click()">Erase an object now</button>
+        <button class="btn" type="button" onclick="document.getElementById('erfile').click()">Choose an image</button>
         <a class="btn-ghost" href="/tools">All tools</a>
       </div>
       
@@ -183,6 +184,9 @@ try {
     
   </div>
 </section>
+<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><b>01</b><h3>Size the brush</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><b>02</b><h3>Paint over the mark</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><b>03</b><h3>Erase and inspect the patch</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
+<section class="th-pilot-sec th-guide"><p class="th-pilot-eyebrow">Core Editing</p><h2>When to use a smaller <em>brush</em></h2><p class="th-lead">For a mark near a seam, use several short strokes. A wide selection can pull colours across the seam and leave a blurred patch. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/crop-image">Crop Image →</a><a href="/pixelate-image">Pixelate Image →</a></div></section>
+
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to erase an object</h2></div>
   <ol class="rf-steps">
@@ -228,6 +232,9 @@ try {
 <section class="rf-sec" id="faq"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Object Eraser: frequently asked questions</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
+<details><summary>Where does the eraser work best?</summary><p>Small marks on even surfaces are easiest to blend. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>Why did a pattern smear?</summary><p>Nearby colours cannot reconstruct complex lines. Undo and use shorter strokes. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+
     <details><summary>Is my photo uploaded to a server?</summary><p>No. The photo is read and edited in your browser. It never leaves your device — close the tab and it is gone.</p></details>
     <details><summary>Is this a real AI model?</summary><p>No, and we say so plainly. The eraser fills the brushed area by sampling the colours of the surrounding pixels and blending them in. No neural network is downloaded, which is why it is instant and free — but it cannot rebuild a complex scene the way a server AI can.</p></details>
     <details><summary>What backgrounds work best?</summary><p>Simple, even ones: sky, a plain wall, grass, sand, a road or a blurred background. Busy patterns, faces and text behind the object will show a smudge.</p></details>

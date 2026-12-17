@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
 <title>Auto Enhance Image Online Free | ToolHubs</title>
-<meta name="description" content="Enhance a photo free in your browser — smart auto levels, colour and sharpening, plus optional 2x upscale. No upload, no signup, no watermark.">
+<meta name="description" content="Adjust tone, colour and sharpness with a strength preview. Check the saved result before sharing — free, no upload, no signup.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/ai-enhance">
@@ -72,7 +72,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "Why do edges have halos?", "acceptedAnswer": {"@type": "Answer", "text": "Reduce sharpening and inspect the result at full size. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "Can enhancement recreate lost detail?", "acceptedAnswer": {"@type": "Answer", "text": "It adjusts existing pixels and cannot recover missing texture. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
         {
           "@type": "Question",
           "name": "Is my photo uploaded to a server?",
@@ -158,8 +158,9 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261217t">
+<link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 </head>
-<body>
+<body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
 <header class="site-header"><div class="w">
   <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
@@ -180,10 +181,10 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Auto Enhance Image</span></nav>
-      <h1 class="rf-h1">Auto Enhance Image Online Free</h1>
-      <p class="hero-sub">A dull, flat or slightly soft photo usually needs the same three fixes: better tones, a little more colour and crisper edges. This tool does all three in your browser — upload a photo, press Enhance, compare it with the original and download the result.</p>      <p class="hero-sub">It is smart auto-enhance, not a generative AI model: it works with the pixels that are already in your photo, so it cannot invent detail, fix heavy blur or rebuild a face. What it can do, quickly and free, is make a good photo look noticeably cleaner.</p>
+      <span class="th-cat">Core Editing</span><h1 class="rf-h1">Auto Enhance your <em>photo</em></h1>
+      <p class="hero-sub">Adjust tone, colour and sharpness with a strength preview. Free in your browser — no upload, no signup.</p>      <p class="hero-sub">It is smart auto-enhance, not a generative AI model: it works with the pixels that are already in your photo, so it cannot invent detail, fix heavy blur or rebuild a face. What it can do, quickly and free, is make a good photo look noticeably cleaner.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="document.getElementById('enfile').click()">Enhance a photo now</button>
+        <button class="btn" type="button" onclick="document.getElementById('enfile').click()">Choose an image</button>
         <a class="btn-ghost" href="/tools">All tools</a>
       </div>
       
@@ -193,6 +194,9 @@ try {
     
   </div>
 </section>
+<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><b>01</b><h3>Choose a dim photo</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><b>02</b><h3>Adjust strength and sharpness</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><b>03</b><h3>Compare and save</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
+<section class="th-pilot-sec th-guide"><p class="th-pilot-eyebrow">Core Editing</p><h2>Bring out detail <em>gently</em></h2><p class="th-lead">Lift dark areas without washing out bright ones. Zoom in on edges and reduce sharpening if fine lines develop a bright outline. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/image-filters">Image Filters →</a><a href="/resize-image">Resize Image →</a></div></section>
+
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to enhance a photo</h2></div>
   <ol class="rf-steps">
@@ -238,6 +242,9 @@ try {
 <section class="rf-sec" id="faq"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Auto Enhance: frequently asked questions</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
+<details><summary>Can enhancement recreate lost detail?</summary><p>It adjusts existing pixels and cannot recover missing texture. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>Why do edges have halos?</summary><p>Reduce sharpening and inspect the result at full size. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+
     <details><summary>Is my photo uploaded to a server?</summary><p>No. The photo is read and enhanced in your browser with canvas processing. It never leaves your device — close the tab and it is gone.</p></details>
     <details><summary>Is this a real AI model?</summary><p>No, and we say so plainly. This tool does smart auto-enhance: it stretches the tones, boosts colour a little and sharpens edges. No neural network is downloaded, which is why it is instant and free — but it cannot invent detail the way a generative model can.</p></details>
     <details><summary>Will the 2x upscale add detail?</summary><p>No. It doubles the size with high-quality smoothing, so edges stay cleaner than a plain stretch, but no new detail is created. A blurry photo will still be blurry, just larger and a little cleaner.</p></details>

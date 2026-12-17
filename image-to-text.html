@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
 <title>Image to Text Converter (OCR) Online Free | ToolHubs</title>
-<meta name="description" content="Extract text from an image free in your browser — upload a photo or screenshot and copy the text. English, Urdu, Spanish, French and German.">
+<meta name="description" content="Turn a clear photo or screenshot into text you can check and copy. Check the saved result before sharing — free, no upload, no signup.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/image-to-text">
@@ -70,7 +70,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "Should I trust totals automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Compare every amount and decimal with the source. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "What improves recognition of small print?", "acceptedAnswer": {"@type": "Answer", "text": "Crop tightly and keep the page straight and well lit. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
         {
           "@type": "Question",
           "name": "Is my image uploaded to a server?",
@@ -148,8 +148,9 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261217s">
+<link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 </head>
-<body>
+<body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
 <header class="site-header"><div class="w">
   <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
@@ -170,10 +171,10 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Image to Text Converter</span></nav>
-      <h1 class="rf-h1">Image to Text Converter (OCR) Online Free</h1>
-      <p class="hero-sub">A photo of a page, a screenshot of a receipt, a signboard in Urdu or English — and you need the words, not the picture. Upload the image and it opens in the editor, where real OCR reads the text out of it right in your browser.</p>      <p class="hero-sub">You get the text in a box you can copy or download as a .txt file, plus a confidence score so you know how much to trust it. No upload, no account, no watermark.</p>
+      <span class="th-cat">Core Editing</span><h1 class="rf-h1">Extract text from an <em>image</em></h1>
+      <p class="hero-sub">Turn a clear photo or screenshot into text you can check and copy. Free in your browser — no upload, no signup.</p>      <p class="hero-sub">You get the text in a box you can copy or download as a .txt file, plus a confidence score so you know how much to trust it. No upload, no account, no watermark.</p>
       <div class="hero-actions">
-        <button class="btn" type="button" onclick="document.getElementById('ocrfile').click()">Extract text from an image</button>
+        <button class="btn" type="button" onclick="document.getElementById('ocrfile').click()">Choose an image</button>
         <a class="btn-ghost" href="/tools">All tools</a>
       </div>
       
@@ -183,6 +184,9 @@ try {
     
   </div>
 </section>
+<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><b>01</b><h3>Choose a readable image</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><b>02</b><h3>Run text recognition</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><b>03</b><h3>Review and copy the text</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
+<section class="th-pilot-sec th-guide"><p class="th-pilot-eyebrow">Core Editing</p><h2>Get cleaner text from a <em>photo</em></h2><p class="th-lead">Keep the page flat and crop away unrelated words. Proofread names, dates and totals against the image before reusing the text. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/crop-image">Crop Image →</a><a href="/pdf-to-word">PDF To Word →</a></div></section>
+
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to convert an image to text</h2></div>
   <ol class="rf-steps">
@@ -228,6 +232,9 @@ try {
 <section class="rf-sec" id="faq"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Image to Text: frequently asked questions</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
+<details><summary>What improves recognition of small print?</summary><p>Crop tightly and keep the page straight and well lit. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>Should I trust totals automatically?</summary><p>Compare every amount and decimal with the source. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+
     <details><summary>Is my image uploaded to a server?</summary><p>No. The image is read by the OCR engine in your browser. It never leaves your device — close the tab and it is gone.</p></details>
     <details><summary>Which languages can it read?</summary><p>English, Urdu, Spanish, French and German. Pick the language before you press Extract text — the wrong language gives gibberish, not a translation. Urdu is supported, but right-to-left text can come out in a mixed order — check the result before copying it.</p></details>
     <details><summary>Can it read handwriting?</summary><p>Not reliably. This OCR is trained on printed text. Clear printed pages, signs, receipts and screenshots work well; handwriting usually comes out garbled.</p></details>
