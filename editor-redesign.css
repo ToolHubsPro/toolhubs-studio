@@ -492,3 +492,7 @@
  #main .tabs{justify-content:flex-start}
  #main .tabs button,#main .tabs a{font-size:13px;padding:8px 11px;gap:6px}
 }
+
+/* Owner: header ke neeche space kam — gap sirf 8px har breakpoint */
+#main .hero{padding-top:calc(var(--hh,76px) + 8px)!important}
+#main .hero-editor{margin-top:0!important}
