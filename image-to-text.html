@@ -147,6 +147,7 @@ try {
   if (localStorage.getItem('toolhubs-cookie-choice') === 'accepted') window.thLoadAnalytics();
 } catch (e) {}
 </script>
+<link rel="stylesheet" href="/th-sections.css?v=20261217s">
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -170,7 +171,7 @@ try {
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Image to Text Converter</span></nav>
       <h1 class="rf-h1">Image to Text Converter (OCR) Online Free</h1>
-      <p class="hero-sub">A photo of a page, a screenshot of a receipt, a signboard in Urdu or English — and you need the words, not the picture. Upload the image and this tool reads the text out of it with real OCR, right in your browser.</p>      <p class="hero-sub">You get the text in a box you can copy or download as a .txt file, plus a confidence score so you know how much to trust it. No upload, no account, no watermark.</p>
+      <p class="hero-sub">A photo of a page, a screenshot of a receipt, a signboard in Urdu or English — and you need the words, not the picture. Upload the image and it opens in the editor, where real OCR reads the text out of it right in your browser.</p>      <p class="hero-sub">You get the text in a box you can copy or download as a .txt file, plus a confidence score so you know how much to trust it. No upload, no account, no watermark.</p>
       <div class="hero-actions">
         <button class="btn" type="button" onclick="document.getElementById('ocrfile').click()">Extract text from an image</button>
         <a class="btn-ghost" href="/tools">All tools</a>
@@ -182,18 +183,12 @@ try {
     
   </div>
 </section>
-<section id="ocr-work" hidden style="padding:64px 0 0"><div class="w"><div class="card" style="padding:28px">
-<p id="ocrstatus" class="tool-status" role="status">Choose an image to start.</p>
-<img id="ocrpv" class="tool-media" alt="Uploaded image preview">
-<div class="tool-progress"><div id="ocrbar" class="tool-progress-fill"></div></div>
-<div id="ocrcontrols" class="tool-block"><div class="tool-row"><label class="tool-ctl">Language <select id="ocrlang" class="tool-select"><option value="eng">English</option><option value="urd">Urdu</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option></select></label><button class="btn" id="ocrrun" type="button">Extract text</button></div><div id="ocrresult" class="tool-block"><label for="ocrtext" class="tool-label">Recognized text</label><textarea id="ocrtext" rows="10" class="tool-textarea" placeholder="The text from your image will appear here."></textarea><p id="ocrconf" class="tool-conf"></p><div class="tool-actions"><button class="btn" id="ocrcopy" type="button">Copy text</button><button class="btn btn-ghost" id="ocrdl" type="button">Download .txt</button></div></div></div>
-</div></div></section>
 <section class="rf-sec" id="how-it-works"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to convert an image to text</h2></div>
   <ol class="rf-steps">
-    <li><span class="rf-st">STEP 1</span><h3>Upload your image</h3><p>Drop a photo, scan or screenshot on the box above, or click it to browse. JPG, PNG and WebP all work.</p></li>
+    <li><span class="rf-st">STEP 1</span><h3>Upload your image</h3><p>Drop a photo, scan or screenshot on the box above, or click it to browse. It opens in the editor with Image to Text selected. JPG, PNG and WebP all work.</p></li>
     <li><span class="rf-st">STEP 2</span><h3>Pick the language</h3><p>Choose the language of the text in the image — English, Urdu, Spanish, French or German. The wrong language gives gibberish.</p></li>
-    <li><span class="rf-st">STEP 3</span><h3>Press Extract text</h3><p>The OCR engine downloads once (a few MB, cached afterwards), then reads the image. A progress bar shows how far it has got.</p></li>
+    <li><span class="rf-st">STEP 3</span><h3>Press Extract text</h3><p>In the editor panel, press Extract text. The OCR engine downloads once (a few MB, cached afterwards), then reads the image. A progress bar shows how far it has got.</p></li>
     <li><span class="rf-st">STEP 4</span><h3>Copy or download</h3><p>Check the text, fix any mix-ups, then Copy it or Download it as a .txt file.</p></li>
   </ol>
 </div></section>
@@ -267,7 +262,7 @@ try {
 <li><a href="/crop-image">Crop image</a></li>
 <li><a href="/remove-background">Remove background</a></li>
 <li><a href="/convert-image-format">Convert format</a></li>
-<li><a class="ft2-all" href="/tools">All tools <span aria-hidden="true">→</span></a></li></ul></nav>
+<li><a class="ft2-all" href="/tools">All tools <span class="arr-circ" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></li></ul></nav>
 <nav class="ft2-col" aria-label="Company"><h2>Company</h2><ul>
 <li><a href="/about">About ToolHubs</a></li>
 <li><a href="/guides">Image guides</a></li>
@@ -280,7 +275,7 @@ try {
 <li><a href="/disclaimer">ToolHubs disclaimer</a></li></ul></nav>
 </div><div class="ft2-divider" aria-hidden="true"></div>
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
-<button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true">↑</span></button></div></div>
+<button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
   <p>We use essential storage to keep the AI background-removal model cached and to remember this choice. If you accept, Google Analytics cookies count anonymous tool use; if you decline, analytics stays off and no analytics cookies are set. No advertising cookies are set and no personalised ads are shown.</p>
@@ -291,130 +286,21 @@ try {
   </div>
 </div>
 <script>
-
-(function(){function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:tool});}
-var $=function(s){return document.querySelector(s)};
-var worker=null,workerLang=null,imgFile=null,fname='image',loading=false;
-function status(t){$('#ocrstatus').textContent=t}
-function setProgress(p){$('#ocrbar').style.width=Math.round(p*100)+'%'}
-function loadLib(){return new Promise(function(res,rej){if(window.Tesseract)return res();
-var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-s.onload=function(){res()};s.onerror=function(){rej(new Error('OCR engine failed to load'))};document.head.appendChild(s)})}
-async function getWorker(lang){
-if(worker&&workerLang===lang)return worker;
-if(worker){try{await worker.terminate()}catch(e){}worker=null;workerLang=null}
-status('Loading the OCR engine… (first run downloads it, a few MB)');setProgress(0.05);
-await loadLib();
-worker=await window.Tesseract.createWorker(lang,1,{
-workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
-corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0/tesseract-core.wasm.js',
-langPath:'https://tessdata.projectnaptha.com/4.0.0_best',
-logger:function(m){if(m.status==='recognizing text'){setProgress(m.progress);status('Reading text… '+Math.round(m.progress*100)+'%')}
-else if(m.status==='loading tesseract core'||m.status==='initializing tesseract'||m.status==='loading language traineddata'){status('Loading OCR data… ('+m.status+')')}}});
-workerLang=lang;return worker}
-function openFile(f){if(!f||!f.type||f.type.indexOf('image/')!==0){status('Please choose an image file (JPG, PNG, WebP or a screenshot).');return}
-thEv('tool_start','image-to-text');
-imgFile=f;fname=f.name.replace(/\.[^.]+$/,'')||'image';
-var img=new Image(),url=URL.createObjectURL(f);
-img.onload=function(){URL.revokeObjectURL(url);
-var pv=$('#ocrpv');pv.src=url;pv.style.display='block';
-$('#ocrcontrols').style.display='block';var _w=document.getElementById('ocr-work');if(_w)_w.hidden=false;
-status('Loaded '+f.name+'. Pick the language and press Extract text.')};
-img.onerror=function(){status('Could not read that image. Try a JPG, PNG or WebP file.');thEv('tool_error','image-to-text');};
-img.src=url}
-async function run(){if(!imgFile){status('Upload an image first.');return}
-if(loading)return;loading=true;
-$('#ocrrun').disabled=true;$('#ocrresult').style.display='none';
-var lang=$('#ocrlang').value;
-try{
-var w=await getWorker(lang);
-status('Preparing the image…');setProgress(0.1);
-var img=new Image(),url=URL.createObjectURL(imgFile);
-await new Promise(function(res,rej){img.onload=res;img.onerror=rej;img.src=url});
-URL.revokeObjectURL(url);
-var sc=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));
-var cw=Math.max(1,Math.round(img.naturalWidth*sc)),ch=Math.max(1,Math.round(img.naturalHeight*sc));
-var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
-var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,cw,ch);
-var id=ctx.getImageData(0,0,cw,ch),d=id.data;
-for(var i=0;i<d.length;i+=4){var g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];d[i]=g;d[i+1]=g;d[i+2]=g}
-ctx.putImageData(id,0,0);
-status('Reading text…');setProgress(0.15);
-var ret=await w.recognize(cv);
-var text=(ret.data.text||'').replace(/\n{3,}/g,'\n\n').trim();
-var conf=Math.round(ret.data.confidence||0);
-$('#ocrtext').value=text;
-$('#ocrconf').textContent=text?('Confidence: '+conf+'% — '+(conf>=80?'clear text, check it once before using it.':conf>=60?'readable, but check the result carefully.':'low confidence — the text may be blurry or faint.')):'';
-$('#ocrresult').style.display='block';
-status(text?'Done — '+text.length+' characters found. Copy it or download it as a .txt file.':'No text found in this image. Try a clearer photo, or a different language.');
-setProgress(1);
-thEv('tool_success','image-to-text');
-}catch(e){status('OCR failed: '+(e&&e.message?e.message:'the engine could not load — check your connection and try again.'));setProgress(0);thEv('tool_error','image-to-text');}
-loading=false;$('#ocrrun').disabled=false}
-var dz=$('#heroDrop');
-dz.addEventListener('click',function(){$('#ocrfile').click()});
-dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#ocrfile').click()}});
-dz.addEventListener('dragover',function(e){e.preventDefault()});
-dz.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length)thStoreAndGo(e.dataTransfer.files[0],'image-to-text')});
-document.addEventListener('paste',function(e){var f=e.clipboardData&&e.clipboardData.files?e.clipboardData.files[0]:null;if(f)thStoreAndGo(f,'image-to-text')});
-$('#ocrfile').addEventListener('change',function(e){thStoreAndGo(e.target.files[0],'image-to-text')});
-$('#ocrrun').addEventListener('click',run);
-$('#ocrcopy').addEventListener('click',function(){var t=$('#ocrtext');if(!t.value){status('There is no text to copy yet — extract it first.');return}
-function done(){status('Copied to the clipboard.')}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done()})}
-else{t.select();document.execCommand('copy');done()}});
-$('#ocrdl').addEventListener('click',function(){var t=$('#ocrtext').value;if(!t){status('There is no text to download yet — extract it first.');return}
-thEv('export_click','image-to-text');
-var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=fname+'-text-toolhubs.txt';a.click();
-setTimeout(function(){URL.revokeObjectURL(a.href)},1000);status('Downloaded as a .txt file.')});
-
-  /* ToolHubs upload handoff (read): load a stored upload into this tool. */
-  (function(){
-    var TOOL='image-to-text';
-    function withName(b, rec){
-      if(b&&!b.name){ try{ b=new File([b], (rec&&rec.name)||'image', {type:b.type||'image/png'}); }catch(e){} }
-      return b;
-    }
-    function consume(rec){
-      if(!rec||rec.tool!==TOOL) return;
-      try{ sessionStorage.removeItem('toolhubs-upload'); }catch(e){}
-      try{
-        var req=indexedDB.open('toolhubs',1);
-        req.onsuccess=function(){ try{ var db=req.result; var tx=db.transaction('uploads','readwrite'); tx.objectStore('uploads').delete('toolhubs-upload'); tx.oncomplete=function(){ try{db.close();}catch(e){} }; }catch(e){} };
-      }catch(e){}
-      var blob=rec.blob||null;
-      var done=function(b){
-        b=withName(b, rec);
-        if(b){ try{ openFile(b); }catch(e){} }
-      };
-      if(blob){ done(blob); }
-      else if(rec.dataUrl){ fetch(rec.dataUrl).then(function(r){ return r.blob(); }).then(done).catch(function(){}); }
-    }
-    function readStored(){
-      var fromSession=function(){
-        try{
-          var raw=sessionStorage.getItem('toolhubs-upload');
-          if(raw) consume(JSON.parse(raw));
-        }catch(e){}
-      };
-      try{
-        var req=indexedDB.open('toolhubs',1);
-        req.onupgradeneeded=function(){ try{ req.result.createObjectStore('uploads',{keyPath:'key'}); }catch(e){} };
-        req.onsuccess=function(){
-          var db=req.result, tx;
-          try{ tx=db.transaction('uploads','readonly'); }
-          catch(e){ try{db.close();}catch(e2){} fromSession(); return; }
-          var g=tx.objectStore('uploads').get('toolhubs-upload');
-          g.onsuccess=function(){ var rec=g.result||null; try{ db.close(); }catch(e){} if(rec) consume(rec); else fromSession(); };
-          g.onerror=function(){ try{ db.close(); }catch(e){} fromSession(); };
-        };
-        req.onerror=function(){ fromSession(); };
-      }catch(e){ fromSession(); }
-    }
-    readStored();
-  })();
+/* Landing upload hands off to the editor OCR panel (/editor?tool=image-to-text).
+   No direct OCR on this page and no stored-upload consumption, so there is no bounce back. */
+(function(){
+  function go(f){ if(f&&window.thStoreAndGo) thStoreAndGo(f,'image-to-text'); }
+  var dz=document.getElementById('heroDrop'),fi=document.getElementById('ocrfile');
+  if(fi)fi.addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';go(f)});
+  if(dz){
+    dz.addEventListener('click',function(){if(fi)fi.click()});
+    dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(fi)fi.click()}});
+    dz.addEventListener('dragover',function(e){e.preventDefault()});
+    dz.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length)go(e.dataTransfer.files[0])});
+  }
+  document.addEventListener('paste',function(e){
+    var f=e.clipboardData&&e.clipboardData.files?e.clipboardData.files[0]:null;if(f)go(f)});
 })();
-
 </script>
 <script>
 /* ToolHubs upload handoff: store the image, then open the full editor page. */
