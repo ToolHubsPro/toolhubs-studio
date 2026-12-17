@@ -113,7 +113,7 @@
 <link rel="stylesheet" href="/style-editor.css?v=20261217-footer">
 <style>.tabs a{min-height:44px;padding:0 14px;border-radius:10px;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;border:0;display:inline-flex;align-items:center;text-decoration:none}.tabs a:hover{background:#E7E2D9}</style>
 <link rel="stylesheet" href="/style-overrides-editor.css">
-<link rel="stylesheet" href="/editor-redesign.css?v=20261217-removal1">
+<link rel="stylesheet" href="/editor-redesign.css?v=20261217-noscroll1">
 <style>
 /* ToolHubs per-page variation: editor — subtle color + layout (palette only) */
 .rf-feat-sec{background:#E6E9F5}
@@ -168,13 +168,14 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
     <h1 class="ed-sr" id="edH1">Resize your image <em>in seconds.</em></h1><p class="ed-sr" id="edDesc">Set exact dimensions or scale by percentage. Preview the result before you save.</p>
     <div class="hero-side">
       <div id="ed" class="hero-editor">
-        <div class="ed-toolbar-row"><div class="tabs" id="tabs"></div><span class="ed-top-actions"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">+ New image</button></span></div>
+        <div class="ed-toolbar-row"><div class="tabs" id="tabs"></div></div>
         <div class="main">
           <div class="stage">
             <div id="empty" role="button" tabindex="0" aria-label="Choose an image to upload" title="Click to choose an image"><div class="empty-card"><img class="ed-sample" id="edSample" src="/sample-landscape.webp" width="1200" height="800" alt="Mountain lake landscape sample image" fetchpriority="high"><span class="ed-sample-badge">Sample image</span><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b>Choose an image to use <span id="et"></span></b><p class="sub">Drag &amp; drop, browse, or paste a screenshot with Ctrl+V. Your file never leaves your device.</p><div class="fmt"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span></div><button class="btn" type="button" onclick="file.click()">Choose an image</button></div></div>
             <div id="box"><div id="cvwrap"><canvas id="cv"></canvas><canvas id="erov" class="hidden"></canvas><canvas id="bgov" class="hidden"></canvas><div id="pk" class="hidden"></div><div id="sel" class="hidden"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
           <div class="ed-filebar"><span class="ed-fdims" id="edFdim">Preview · 900 × 675 px</span><span class="ed-fdims" id="edOrig">Original 900 × 675</span></div></div>
         <div class="rf-controls">
+          <div class="ed-panel-actions"><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="new" type="button">+ New image</button></div>
           <h2 class="ed-controls-h" id="edControlsH">Dimensions</h2><span id="dim" class="hint ed-dimhint"></span>
           <div data-p="resize" class="rf-panel"><div class="rf-whrow"><div class="rf-field"><span class="rf-lab">Width (px)</span><div class="rf-box"><input type="number" id="w" min="1" value="900" aria-label="Width in pixels"><span class="rf-px">px</span></div></div><div class="rf-field"><span class="rf-lab">Height (px)</span><div class="rf-box"><input type="number" id="h" min="1" value="675" aria-label="Height in pixels"><span class="rf-px">px</span></div></div></div>
             <label class="rf-check"><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
@@ -1217,6 +1218,6 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
   if(bar){var map={'th-a-undo':'undo','th-a-reset':'reset','th-a-dl':'dl'};Object.keys(map).forEach(function(id){var b=document.getElementById(id),t=document.getElementById(map[id]);if(b&&t){b.addEventListener('click',function(){t.click();});}else if(b){b.disabled=true;}});}
 })();
 </script>
-<script src="/editor-redesign.js?v=20261217-removal1" defer></script>
+<script src="/editor-redesign.js?v=20261217-noscroll1" defer></script>
 </body>
 </html>
