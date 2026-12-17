@@ -255,3 +255,36 @@
  .ed-faq summary{font-size:16px}
  .ed-faq details p{font-size:15px}
 }
+
+/* --- Mobile editor fix: preview above controls, no overlap (<=767px) --- */
+@media(max-width:767px){
+ #main .hero{padding:calc(var(--hh,76px) + 16px) 20px 16px;min-height:0;overflow:hidden}
+ #main .hero .w,#main .hero-side{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ #main .hero-editor{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:20px;overflow:hidden}
+ #main .tabs{max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+ #main .tabs button,#main .tabs a{flex:0 0 auto}
+ .ed-topbar{flex-wrap:wrap;gap:8px 10px;padding:10px 0 8px}
+ .ed-topbar .ed-fname{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
+ .ed-top-actions{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+ .ed-top-actions button{white-space:nowrap}
+ #main #new{white-space:nowrap}
+ #main .hero-editor .main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:18px;width:100%;max-width:100%;min-width:0}
+ #main .stage{width:100%;max-width:100%;min-width:0;height:auto;min-height:0;box-sizing:border-box;padding:8px;overflow:hidden}
+ #main #empty,#main .empty-card,#main #box{width:100%;max-width:100%;min-width:0;min-height:0;box-sizing:border-box}
+ .ed-sample{width:100%;height:auto;max-height:52dvh;object-fit:contain}
+ #main #cv{max-width:100%;height:auto;max-height:52dvh}
+ .ed-filebar{flex-wrap:wrap;gap:6px 12px;width:100%;box-sizing:border-box}
+ #main .rf-controls{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:visible;padding:4px 0 0;align-self:stretch}
+ #main .rf-panel,#main .rf-export,#main .rf-field{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ #main .rf-whrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%}
+ #main .rf-box{width:100%;min-width:0;box-sizing:border-box}
+ #main .rf-box input,#main .rf-controls input,#main .rf-controls select,#main .ed-select{max-width:100%;min-width:0;box-sizing:border-box}
+ #main .rf-controls input[type=number],#main .rf-controls input[type=text]{width:100%}
+ #main .rf-seg{flex-wrap:wrap;max-width:100%}
+ #main .rf-seg button{min-width:0}
+ #main .rf-export{position:static;margin-top:12px}
+ #main #dl,#main .rf-act{width:100%;max-width:100%;box-sizing:border-box}
+ .ed-size-compare{flex-wrap:wrap;white-space:normal;row-gap:4px}
+ #stat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ .ed-trust{text-align:center;overflow-wrap:anywhere}
+}
