@@ -134,7 +134,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="/style-home.css?v=20261217-everyday-jobs">
+<link rel="preload" as="image" href="/assets/hero/hero-mountains.webp" media="(min-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero/hero-mountains-mobile.webp" media="(max-width:767px)" fetchpriority="high">
+<link rel="stylesheet" href="/style-home.css?v=20261217-hero">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLQCZWPS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -145,11 +147,11 @@
 <body>
 <a href="#home" class="skip">Skip to main content</a>
 <div id="ld" class="hidden" role="status"><div class="bar"></div><div class="spin"></div><p id="ldt"></p></div>
-<header class="site-header"><div class="header-inner">
-  <a href="/" class="logo" data-home><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
+<header class="site-header hd2"><div class="header-inner">
+  <a href="/" class="logo" data-home><img src="/logo.png" alt="ToolHubs home" width="190" height="46"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="Main" id="mainNav">
-    <a href="#tools-grid" data-home data-go="tools-grid">Tools</a>
+    <a href="#tools-grid" data-home data-go="tools-grid">Tools <svg class="hd2-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     <a href="#social-sizes" data-home data-go="social-sizes">Social sizes</a>
     <a href="#how-it-works" data-home data-go="how-it-works">How it works</a>
     <a href="#guides" data-home data-go="guides">Guides</a>
@@ -157,33 +159,85 @@
     <a href="/pdf-tools">PDF tools</a>
     <a href="/tools">All tools</a>
   </nav>
-  <button class="nav-cta" id="up" type="button">Open editor</button>
+  <button class="nav-cta" id="up" type="button">Open editor <span aria-hidden="true">↗</span></button>
 </div></header>
 
-<section class="hero">
+<section class="hero hr2">
+  <picture class="hr2-bg" aria-hidden="true"><source media="(max-width:767px)" srcset="/assets/hero/hero-mountains-mobile.webp"><img src="/assets/hero/hero-mountains.webp" width="1920" height="960" alt="" fetchpriority="high"></picture>
+  <div class="hr2-glow" aria-hidden="true"></div>
+  <div class="hr2-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hr2-inner">
+    <div class="hr2-copy">
+      <h1><span class="hr2-eyebrow"><span aria-hidden="true">✦</span> FREE ONLINE IMAGE TOOLS</span><span class="hr2-h1-line">Edit your images.</span><em>Right in your browser.</em><span class="hr2-sr"> Resize, compress, crop and remove backgrounds with a free online image editor.</span></h1>
+      <p class="hr2-sub">Compress, resize, crop, convert, or remove backgrounds. Your images stay on your device.</p>
+      <div class="hr2-actions">
+        <button class="hr2-btn-primary" type="button" onclick="document.getElementById('heroFile').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg> Choose an image</button>
+        <a class="hr2-btn-ghost" href="/tools">Explore all tools <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="hr2-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No signup</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No watermark</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Mobile friendly</li></ul>
+    </div>
+    <div class="hr2-side" id="editor">
+      <div class="hr2-panel">
+        <nav class="hr2-quick" aria-label="Popular tools">
+          <a href="/remove-background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg> Remove background</a>
+          <a href="/passport-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.4-1.8 2.5-1.8s1.9.6 2.5 1.8M14 9h5M14 13h5"/></svg> Passport photo</a>
+          <a href="/convert-image-format"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Convert format</a>
+        </nav>
+        <div id="heroDrop" class="hr2-drop" tabindex="0" role="button" aria-label="Upload image: drop an image, click to browse, or paste">
+          <span class="hr2-photos" aria-hidden="true">
+            <img class="hr2-photo hr2-photo-rear" src="/sample-landscape.webp" width="1080" height="720" alt="">
+            <img class="hr2-photo hr2-photo-front" src="/sample-landscape.webp" width="1080" height="720" alt="">
+            <span class="hr2-upload-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+          </span>
+          <strong>Drop an image or click to browse</strong>
+          <span class="hr2-paste">or paste with <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd></span>
+          <span class="hr2-formats">JPG, PNG, WebP, AVIF, GIF</span>
+        </div>
+        <div class="hr2-controls">
+          <div class="hr2-ctl">
+            <span class="hr2-ctl-label" id="fmtLabel">Output format</span>
+            <div class="hr2-seg" role="group" aria-labelledby="fmtLabel">
+              <button type="button" data-hfmt="image/webp" class="on" aria-pressed="true">WebP</button>
+              <button type="button" data-hfmt="image/jpeg" aria-pressed="false">JPG</button>
+              <button type="button" data-hfmt="image/png" aria-pressed="false">PNG</button>
+            </div>
+          </div>
+          <div class="hr2-ctl hr2-ctl-q">
+            <label class="hr2-ctl-label" for="hq">Quality <span class="hr2-qval"><b id="hqv">80</b>%</span></label>
+            <input type="range" id="hq" min="5" max="100" value="80" aria-label="Export quality percent">
+            <small id="hqNote" class="hr2-qnote" hidden>PNG is lossless, so quality does not apply.</small>
+          </div>
+        </div>
+        <input type="file" id="heroFile" accept="image/*" hidden>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Previous hero kept in DOM, hidden (duplicate) -->
+<section class="hero" id="hero-previous" hidden aria-hidden="true" inert style="display:none">
   <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E1A"/><stop offset=".45" stop-color="#1B1F52"/><stop offset=".75" stop-color="#5B50C8"/><stop offset="1" stop-color="#E9967A"/></linearGradient><radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></radialGradient><linearGradient id="hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0E1A" stop-opacity=".92"/><stop offset=".55" stop-color="#0B0E1A" stop-opacity=".35"/><stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="800" fill="url(#hs)"/><circle cx="1040" cy="470" r="220" fill="url(#hg)"/><circle cx="1040" cy="470" r="70" fill="#FFE3C7"/><circle cx="120" cy="90" r="2" fill="#fff" opacity="0.8"/><circle cx="310" cy="160" r="1.5" fill="#fff" opacity="0.6"/><circle cx="520" cy="70" r="2" fill="#fff" opacity="0.7"/><circle cx="700" cy="140" r="1.5" fill="#fff" opacity="0.5"/><circle cx="880" cy="60" r="2" fill="#fff" opacity="0.8"/><circle cx="1120" cy="110" r="2" fill="#fff" opacity="0.7"/><circle cx="1290" cy="70" r="1.5" fill="#fff" opacity="0.6"/><circle cx="1380" cy="180" r="2" fill="#fff" opacity="0.5"/><circle cx="220" cy="260" r="1.5" fill="#fff" opacity="0.5"/><circle cx="640" cy="240" r="1.5" fill="#fff" opacity="0.4"/><path d="M0 560 L140 470 L260 540 L420 420 L560 530 L700 450 L860 560 L1020 460 L1180 550 L1320 480 L1440 540 V800 H0Z" fill="#3A3590" opacity=".75"/><path d="M0 640 L160 560 L300 620 L480 520 L640 630 L820 560 L980 650 L1160 570 L1300 640 L1440 590 V800 H0Z" fill="#1E1F5E"/><path d="M0 720 L200 660 L380 710 L560 650 L760 720 L960 670 L1180 725 L1440 680 V800 H0Z" fill="#0F1236"/><rect width="1440" height="800" fill="url(#hv)"/></svg>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1>Free online image tools: resize, compress, crop and remove backgrounds</h1>
+      <p class="hero-h1-prev">Free online image tools: resize, compress, crop and remove backgrounds</p>
       <p class="hero-sub">ToolHubs is a free image editor that runs in your browser. Shrink photos for faster websites, cut out backgrounds with AI and convert between WebP, JPG and PNG. Your files never leave your device.</p>
       <div class="hero-actions">
-        <button class="btn-light" type="button" onclick="document.getElementById('heroFile').click()">Choose an image</button>
+        <button class="btn-light" type="button">Choose an image</button>
         <a class="btn-ghost-light" href="#tools-grid" data-home data-go="tools-grid">Explore all tools</a>
       </div>
       <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
-    <div class="hero-side" id="editor">
+    <div class="hero-side">
       <div class="hero-editor">
         <nav aria-label="Popular tools" style="display:flex;gap:8px;flex-wrap:nowrap"><a href="/remove-background" style="display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;white-space:nowrap">Remove background</a><a href="/passport-photo" style="display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;white-space:nowrap">Passport photo</a><a href="/convert-image-format" style="display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;background:#F1EEE7;color:#14161C;font-weight:600;font-size:14px;white-space:nowrap">Convert format</a></nav>
-        <div id="heroDrop" tabindex="0" role="button" aria-label="Upload image" style="min-height:240px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;cursor:pointer">
+        <div id="heroDropPrev" tabindex="-1" aria-label="Upload image" style="min-height:240px;border:1.5px dashed #BDB6A8;border-radius:16px;background:#FAF8F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;cursor:pointer">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3B3FDB" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
           <strong style="font-size:18px">Drop an image or paste with Ctrl+V</strong>
           <span style="color:#5B6270;font-size:14px">JPG, PNG, WebP, AVIF, GIF</span>
         </div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div style="flex:1 1 200px;display:flex;gap:4px;background:#F1EEE7;border-radius:10px;padding:4px" role="group" aria-label="Export format"><button type="button" data-hfmt="image/webp" class="on" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#FFFFFF;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">WebP</button><button type="button" data-hfmt="image/jpeg" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">JPG</button><button type="button" data-hfmt="image/png" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">PNG</button></div>
-          <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5B6270"><span style="white-space:nowrap">Quality: <b id="hqv">80</b>%</span><input type="range" id="hq" min="5" max="100" value="80" style="width:100%;min-height:44px"></label>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div style="flex:1 1 200px;display:flex;gap:4px;background:#F1EEE7;border-radius:10px;padding:4px" role="group" aria-label="Export format"><button type="button" data-hfmt-prev="image/webp" class="on" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#FFFFFF;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">WebP</button><button type="button" data-hfmt-prev="image/jpeg" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">JPG</button><button type="button" data-hfmt-prev="image/png" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;font-weight:600;font-size:14px;color:#14161C;border:0;cursor:pointer">PNG</button></div>
+          <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5B6270"><span style="white-space:nowrap">Quality: <b id="hqvPrev">80</b>%</span><input type="range" id="hqPrev" min="5" max="100" value="80" style="width:100%;min-height:44px"></label>
         </div>
-        <input type="file" id="heroFile" accept="image/*" hidden>
+        <input type="file" id="heroFilePrev" accept="image/*" hidden>
       </div>
     </div>
   </div>
@@ -560,8 +614,16 @@
   /* Format segmented control. */
   function syncHfmt(){
     document.querySelectorAll('[data-hfmt]').forEach(function(b){
-      b.style.background=b.classList.contains('on')?'#FFFFFF':'transparent';
+      var on=b.classList.contains('on');
+      b.style.background=on?'#7945EF':'transparent';
+      b.style.color=on?'#FFFFFF':'#191425';
+      b.setAttribute('aria-pressed',String(on));
     });
+    var sel=document.querySelector('[data-hfmt].on');
+    var isPng=sel&&sel.dataset.hfmt==='image/png';
+    var hqEl=document.getElementById('hq'), note=document.getElementById('hqNote');
+    if(hqEl) hqEl.disabled=!!isPng;
+    if(note) note.hidden=!isPng;
   }
   document.querySelectorAll('[data-hfmt]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -572,7 +634,13 @@
   syncHfmt();
   /* Quality slider value. */
   var hq=document.getElementById('hq'), hqv=document.getElementById('hqv');
-  if(hq){ hq.addEventListener('input',function(){ if(hqv) hqv.textContent=hq.value; }); }
+  function syncHq(){
+    if(!hq) return;
+    if(hqv) hqv.textContent=hq.value;
+    var pct=((hq.value-hq.min)/(hq.max-hq.min))*100;
+    hq.style.background='linear-gradient(90deg,#8048F3 '+pct+'%,#E9E1F5 '+pct+'%)';
+  }
+  if(hq){ hq.addEventListener('input',syncHq); syncHq(); }
   /* Upload: browse, drop, paste. */
   var heroFile=document.getElementById('heroFile');
   if(heroFile){ heroFile.addEventListener('change',function(){ if(heroFile.files[0]) storeAndGo(heroFile.files[0]); }); }
@@ -580,14 +648,16 @@
   if(dz){
     dz.addEventListener('click',function(){ if(heroFile) heroFile.click(); });
     dz.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(heroFile) heroFile.click(); } });
-    ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); }); });
-    dz.addEventListener('drop',function(e){ e.preventDefault(); if(e.dataTransfer.files[0]) storeAndGo(e.dataTransfer.files[0]); });
+    ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.add('drag'); }); });
+    ['dragleave','dragend'].forEach(function(ev){ dz.addEventListener(ev,function(){ dz.classList.remove('drag'); }); });
+    dz.addEventListener('drop',function(e){ e.preventDefault(); dz.classList.remove('drag'); if(e.dataTransfer.files[0]) storeAndGo(e.dataTransfer.files[0]); });
   }
   ['dragover','drop'].forEach(function(ev){ document.addEventListener(ev,function(e){ e.preventDefault(); }); });
   document.addEventListener('paste',function(e){
     var f=e.clipboardData&&e.clipboardData.files?e.clipboardData.files[0]:null;
     if(f) storeAndGo(f);
   });
+  if(/Mac|iPhone|iPad/.test(navigator.platform||'')){ var pk=document.getElementById('pasteKey'); if(pk) pk.textContent='Cmd'; }
   /* Header "Open editor" button goes to the full editor page. */
   var up=document.getElementById('up');
   if(up){ up.addEventListener('click',function(){ location.href='/editor'; }); }
