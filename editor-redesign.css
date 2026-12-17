@@ -627,3 +627,22 @@
 #main .rf-controls .rf-export .rf-seg,#main .rf-controls .rf-export select{width:100%}
 @media(max-width:1023px){#main .hero-editor .main{grid-template-columns:minmax(0,1fr) 340px}}
 @media(max-width:767px){#main .hero-editor .main{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Root overlap fix: no shrink, no stray absolute, 20px gutters ===== */
+#main .hero{overflow:hidden!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+#main .w.hero-inner{width:100%!important;max-width:none!important;margin:0 auto!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box;min-width:0}
+#main .hero-side,#main .hero-editor{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+#main .hero-editor .main{min-width:0;max-width:100%}
+#main .hero-editor .main>*{min-width:0;max-width:100%}
+#main .stage{position:relative;overflow:hidden;min-width:0}
+#main .ed-topbar{position:static!important;flex:none;min-width:0;overflow:hidden}
+#main .ed-topbar b{min-width:0}
+#edCompare{position:absolute!important;left:16px!important;top:76px!important;margin:0!important}
+#main .ed-prevbar{position:static!important;flex:none}
+#main .rf-controls{overflow-y:auto!important;overflow-x:hidden;min-width:0}
+#main .rf-panel>*{flex:none!important;flex-shrink:0!important;min-height:0}
+#main .rf-field{position:static!important;display:flex;flex-direction:column;gap:8px;flex:none}
+#main .rf-field>.rf-lab{position:static!important;display:block;line-height:1.3}
+#main [data-p="bg"]>.rf-field:has(#bgPrevSeg),#main [data-p="bg"]>.rf-field:has(#bgOutNote){flex-direction:column!important;align-items:stretch!important}
+#aiBlock,#colorBlock,#bgBrushBlock{flex:none!important}
+@media(max-width:767px){#edCompare{left:12px!important;top:70px!important}}
