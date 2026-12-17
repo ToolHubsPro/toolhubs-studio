@@ -638,7 +638,7 @@ function selectColour(c,x=null,y=null){
   colourHint();
 }
 function colourHint(){
-  const area=allAreas.checked?'All matching areas':bgPick?.x!=null?'Connected area':'Matching edges';
+  const area=allAreas.checked?'All matching areas':bgPick?.x!=null?'Selected area and similar edges':'Matching edges';
   colourMessage.textContent=(bgPick?hex(bgPick.c).toUpperCase()+' · ':'')+area;
 }
 tolerance.oninput=()=>{$('#tv').textContent=tolerance.value;colourHint()};
@@ -674,12 +674,31 @@ function removeColour(){
     if(!sample){colourMessage.textContent='Pick a visible colour on your photo.';return}
   }
   const [red,green,blue]=sample.c;
-  const limit=Math.round(765*.5*Math.pow(+tolerance.value/100,2));
+  const strength=+tolerance.value;
+  const limit=Math.round(765*.5*Math.pow(strength/100,2));
+  // Separate illumination from hue. Anchor every comparison to the original
+  // pick, so a smooth ramp cannot gradually drift into a different colour.
+  const u=red-green,v=blue-green,energy=u*u+v*v;
+  const chroma=Math.max(red,green,blue)-Math.min(red,green,blue);
+  const shaded=chroma>=28 && strength>=5;
+  const maxLight=3.45*strength, maxDrift=1.55*strength;
+  const minCos2=Math.cos(Math.min(35,strength*1.05)*Math.PI/180)**2;
+  function matches(i){
+    const r=p[i],g=p[i+1],b=p[i+2];
+    if(Math.abs(r-red)+Math.abs(g-green)+Math.abs(b-blue)<=limit)return true;
+    if(!shaded)return false;
+    const light=.299*(r-red)+.587*(g-green)+.114*(b-blue);
+    if(Math.abs(light)>maxLight)return false;
+    const a=r-g,d=b-g,dot=a*u+d*v;
+    if(dot<=0 || dot*dot<minCos2*energy*(a*a+d*d))return false;
+    if(Math.max(r,g,b)-Math.min(r,g,b)<Math.max(14,chroma*.38))return false;
+    return (a-u)**2+(d-v)**2<=maxDrift*maxDrift;
+  }
   let before=0,removed=0;
   for(let i=3;i<p.length;i+=4)if(p[i])before++;
   function erase(pos){
     const i=pos*4;
-    if(!p[i+3]||Math.abs(p[i]-red)+Math.abs(p[i+1]-green)+Math.abs(p[i+2]-blue)>limit)return false;
+    if(!p[i+3]||!matches(i))return false;
     p[i+3]=0;removed++;return true;
   }
   if(allAreas.checked){
@@ -694,18 +713,29 @@ function removeColour(){
       }
       stack[end++]=pos;
     }
-    if(sample.x!==null)add(sample.y*w+sample.x);
-    else{
+    // A portrait can split one backdrop into two edge-connected regions.
+    // Expand only a substantial edge selection on a coloured backdrop.
+    // Never use internal matching islands as additional seeds.
+    let edgeHits=0;
+    function drain(){
+      while(end){
+        const pos=stack[--end],x=pos%w;
+        if(!x||x===w-1||pos<w||pos>=n-w)edgeHits++;
+        if(x)add(pos-1);
+        if(x<w-1)add(pos+1);
+        if(pos>=w)add(pos-w);
+        if(pos<n-w)add(pos+w);
+      }
+    }
+    if(sample.x!==null){
+      add(sample.y*w+sample.x);
+      drain();
+    }
+    if(sample.x===null || (shaded && strength>=15 && removed>=n*.03 && edgeHits>=(w+h)*.16)){
       for(let x=0;x<w;x++){add(x);add(n-w+x)}
       for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
     }
-    while(end){
-      const pos=stack[--end],x=pos%w;
-      if(x)add(pos-1);
-      if(x<w-1)add(pos+1);
-      if(pos>=w)add(pos-w);
-      if(pos<n-w)add(pos+w);
-    }
+    drain();
   }
   if(!removed){
     colourMessage.textContent=allAreas.checked?'No match. Pick another colour or raise tolerance.':'No match. Pick on the photo or enable all areas.';
