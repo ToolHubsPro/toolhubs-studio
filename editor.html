@@ -180,7 +180,7 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
           <div data-p="resize" class="rf-panel"><div class="rf-whrow"><div class="rf-field"><span class="rf-lab">Width (px)</span><div class="rf-box"><input type="number" id="w" min="1" value="900" aria-label="Width in pixels"><span class="rf-px">px</span></div></div><div class="rf-field"><span class="rf-lab">Height (px)</span><div class="rf-box"><input type="number" id="h" min="1" value="675" aria-label="Height in pixels"><span class="rf-px">px</span></div></div></div>
             <label class="rf-check"><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
             <div class="rf-field"><span class="rf-lab">Scale</span><div class="rf-seg"><button type="button" data-s=".25">25%</button><button type="button" data-s=".5">50%</button><button type="button" data-s=".75">75%</button><button type="button" data-s="2">200%</button></div></div>
-            <div class="rf-field"><span class="rf-lab">Fit mode</span><div class="rf-seg ed-seg-hidden" id="rmSeg"><button type="button" data-rm="stretch">Stretch</button><button type="button" data-rm="cover" class="on">Fill &amp; crop</button><button type="button" data-rm="contain">Fit inside</button></div><select id="rm" class="ed-select" aria-label="Fit mode"><option value="contain" selected>Fit inside</option><option value="cover">Fill &amp; crop</option><option value="stretch">Stretch</option></select><p class="hint ed-fit-hint">Unlock the ratio to adjust how the image fits.</p></div>
+            <div class="rf-field"><span class="rf-lab">Fit mode</span><div class="rf-seg ed-seg-hidden" id="rmSeg"><button type="button" data-rm="stretch">Stretch</button><button type="button" data-rm="cover" class="on">Fill &amp; crop</button><button type="button" data-rm="contain">Fit inside</button></div><select id="rm" class="ed-select" aria-label="Fit mode"><option value="contain" selected>Fit inside</option><option value="cover">Fill &amp; crop</option><option value="stretch">Stretch</option></select><p class="hint ed-fit-hint">Pick a fit mode — ratio unlocks and preview updates.</p></div>
             <button class="rf-act" id="doResize" type="button">Apply resize</button></div>
           <div data-p="compress" class="rf-panel"><div class="rf-seg"><button type="button" data-q="50">Smallest</button><button type="button" data-q="75">Balanced</button><button type="button" data-q="90">Best</button></div><p class="hint" style="margin:0">Move the slider and watch the size change live. WebP and JPEG shrink most. For PNG the slider reduces colors (lossy). Change the format with Export format below.</p>
 <div class="rf-field" style="margin-top:12px"><span class="rf-lab">Target size (KB — 1 KB = 1,000 bytes)</span><div class="rf-box"><input type="number" id="tgt" min="1" max="5000" placeholder="100" aria-label="Target size in kilobytes"><span class="rf-px">KB</span></div></div>
@@ -364,8 +364,17 @@ function refresh(){wmBase=null;wmHist=false;$('#pk').classList.add('hidden');$('
 $('#w').oninput=e=>$('#lock').checked&&($('#h').value=Math.round(e.target.value*cv.height/cv.width));
 $('#h').oninput=e=>$('#lock').checked&&($('#w').value=Math.round(e.target.value*cv.width/cv.height));
 $$('[data-s]').forEach(b=>b.onclick=()=>{$('#w').value=Math.round(cv.width*b.dataset.s);$('#h').value=Math.round(cv.height*b.dataset.s)});
-$('#doResize').onclick=()=>{if(!orig)return alert('Upload an image first.');const w=+$('#w').value,h=+$('#h').value,m=$('#rm').value;if(!(w>0&&h>0&&w*h<1e8))return alert('Enter a width and height (max 100 megapixels).');
-  edit(w,h,c=>{c.imageSmoothingQuality='high';const s=m=='cover'?Math.max(w/cv.width,h/cv.height):m=='contain'?Math.min(w/cv.width,h/cv.height):0,dw=s?cv.width*s:w,dh=s?cv.height*s:h;c.drawImage(cv,(w-dw)/2,(h-dh)/2,dw,dh)})};
+let fitBase=null;
+function ensureSample(){if(orig)return true;const im=$('#edSample');if(!im||!im.complete||!im.naturalWidth)return false;cv.width=im.naturalWidth;cv.height=im.naturalHeight;cx.drawImage(im,0,0);orig=snap();origSize=64570;fname='alpine-lake';hist=[];return true}
+function applyResize(fromFit){if(!ensureSample())return alert('Upload an image first.');const w=+$('#w').value,h=+$('#h').value,m=$('#rm').value;if(!(w>0&&h>0&&w*h<1e8))return alert('Enter a width and height (max 100 megapixels).');
+  if(fromFit&&!fitBase)fitBase=snap();const src=fromFit?fitBase:cv;
+  $('#empty').classList.add('hidden');$('#box').classList.remove('hidden');
+  edit(w,h,c=>{c.imageSmoothingQuality='high';const s=m=='cover'?Math.max(w/src.width,h/src.height):m=='contain'?Math.min(w/src.width,h/src.height):0,dw=s?src.width*s:w,dh=s?src.height*s:h;c.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh)});
+  $('#w').value=w;$('#h').value=h}
+$('#doResize').onclick=()=>applyResize(false);
+$('#rm').addEventListener('change',()=>{$('#lock').checked=false;document.querySelectorAll('#rmSeg button').forEach(x=>x.classList.toggle('on',x.dataset.rm===$('#rm').value));const hint=document.querySelector('.ed-fit-hint');if(hint)hint.textContent='Ratio unlocked — preview updated. Change width or height, then Apply resize.';applyResize(true)});
+['w','h'].forEach(id=>$('#'+id).addEventListener('input',()=>{fitBase=null}));
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='file')fitBase=null});
 
 /* ===== CROP (movable box, corner handles, ratio lock) ===== */
 let cr={x:0,y:0,w:0,h:0},drag=null;const sl=$('#sel'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
