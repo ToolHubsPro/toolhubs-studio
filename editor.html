@@ -165,8 +165,8 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 #objDetect{grid-column:1/-1;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:14px;border:1px solid #E5E5ED;border-radius:12px;background:#fff}
 #objDetect summary{width:100%;max-width:100%;min-width:0;cursor:pointer;font:700 15px Inter,sans-serif;color:#101226;padding:13px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;box-sizing:border-box;white-space:nowrap}
 #objDetect summary::-webkit-details-marker{display:none}
-#objDetect summary::after{content:"+";font-size:20px;color:#7047FF;font-weight:400}
-#objDetect[open ] summary::after{content:"\2212"}
+#objDetect summary::after{content:"";width:9px;height:9px;border-right:2px solid #7047FF;border-bottom:2px solid #7047FF;transform:rotate(45deg);transition:transform .2s;flex:0 0 auto;margin-right:4px}
+#objDetect[open] summary::after{transform:rotate(225deg)}
 #objDetect .obj-body{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
 #objList{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
 #objList .obj-item{display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#101226;border:1px solid #E5E5ED;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;box-sizing:border-box}
