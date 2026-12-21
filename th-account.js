@@ -12,20 +12,22 @@
   "use strict";
   var CONFIG = { googleClientId: "" };
   var SB = (window.TH_AUTH_CONFIG || {});
-  var sbClient = null, cloudUser = null, readyPromise = null, syncTimer = null, syncError = null, ghlSyncedFor = null;
+  var sbClient = null, sbPromise = null, cloudUser = null, readyPromise = null, syncTimer = null, syncError = null, ghlSyncedFor = null;
   function supabaseConfigured(){ return !!(SB.supabaseUrl && SB.supabaseAnonKey); }
   function loadSupabase(){
     if (sbClient) return Promise.resolve(sbClient);
-    return new Promise(function(resolve,reject){
-      function init(){ try{ sbClient = window.supabase.createClient(SB.supabaseUrl, SB.supabaseAnonKey); resolve(sbClient); }catch(e){ reject(e); } }
+    if (sbPromise) return sbPromise;
+    sbPromise = new Promise(function(resolve,reject){
+      function init(){ try{ sbClient = window.supabase.createClient(SB.supabaseUrl, SB.supabaseAnonKey, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storage:window.localStorage } }); resolve(sbClient); }catch(e){ sbPromise=null; reject(e); } }
       if (window.supabase && window.supabase.createClient) return init();
       var sc=document.createElement("script");
       sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
-      sc.onload=init; sc.onerror=function(){reject(new Error("Could not load Supabase. Check your connection."))};
+      sc.onload=init; sc.onerror=function(){sbPromise=null;reject(new Error("Could not load Supabase. Check your connection."))};
       document.head.appendChild(sc);
     });
+    return sbPromise;
   }
-  function cloudPublic(u){ return u ? { id:u.id, name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email, email:u.email, provider:(u.app_metadata&&u.app_metadata.provider)||"email", created:u.created_at } : null; }
+  function cloudPublic(u){ return u ? { id:u.id, name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email, email:u.email, provider:(u.app_metadata&&u.app_metadata.provider)||"email", hasPassword:!!(u.user_metadata&&u.user_metadata.has_password), created:u.created_at } : null; }
   function cacheCloudData(d){ var db=load(); db.data[cloudUser.id]=d; save(db); }
   function pullCloud(){
     return sbClient.from("user_data").select("data").eq("user_id",cloudUser.id).maybeSingle().then(function(r){
@@ -59,10 +61,22 @@
   function ready(){
     if (!supabaseConfigured()) return Promise.resolve(currentUser());
     if (!readyPromise) readyPromise = loadSupabase().then(function(sb){
-      sb.auth.onAuthStateChange(function(_e,session){ if(session&&session.user&&(!cloudUser||cloudUser.id!==session.user.id)) setCloudSession(session.user).catch(function(){}); if(!session) cloudUser=null; });
-      return sb.auth.getSession();
-    }).then(function(r){ return setCloudSession(r.data&&r.data.session?r.data.session.user:null); })
-      .catch(function(e){ syncError=e.message; return currentUser(); });
+      return new Promise(function(resolve){
+        var done=false;
+        function finish(session){ if(done) return; done=true;
+          setCloudSession(session?session.user:null).then(resolve).catch(function(){ resolve(currentUser()); }); }
+        sb.auth.onAuthStateChange(function(event,session){
+          if(session&&session.user){ if(!cloudUser||cloudUser.id!==session.user.id) setCloudSession(session.user).catch(function(){}); finish(session); }
+          else if(event==="SIGNED_OUT"){ cloudUser=null; finish(null); }
+          else if(event==="INITIAL_SESSION" && !/access_token=|code=/.test(location.hash+location.search)) finish(null);
+        });
+        sb.auth.getSession().then(function(r){ var sess=r.data&&r.data.session;
+          if(sess) finish(sess);
+          else if(!/access_token=|code=/.test(location.hash+location.search)) finish(null);
+          else setTimeout(function(){ sb.auth.getSession().then(function(r2){ finish(r2.data&&r2.data.session); }); },4000);
+        }).catch(function(){ finish(null); });
+      });
+    }).catch(function(e){ syncError=e.message; return currentUser(); });
     return readyPromise;
   }
   var DB_KEY = "th-accounts-v1", SES_KEY = "th-session-v1";
@@ -146,6 +160,14 @@
       .then(function(r){ if(r.error) throw new Error(r.error.message); return true; });
   }
 
+  function setPassword(password){
+    if (!password || password.length < 8) return Promise.reject(new Error("Password must be at least 8 characters."));
+    if (!supabaseConfigured()) return Promise.reject(new Error("Password set needs the Supabase setup first."));
+    return ready().then(function(u){ if(!u) throw new Error("Please log in first.");
+      return sbClient.auth.updateUser({ password:password, data:{ has_password:true } }); })
+      .then(function(r){ if(r.error) throw new Error(r.error.message);
+        if(r.data&&r.data.user) cloudUser=r.data.user; return true; });
+  }
   function googleSignIn() {
     if (supabaseConfigured()) return loadSupabase().then(function(sb){
       return sb.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + "/dashboard.html" } });
@@ -262,7 +284,7 @@
     googleSignIn: googleSignIn, data: data, saveDoc: saveDoc, getDoc: getDoc, deleteDoc: deleteDoc,
     duplicateDoc: duplicateDoc, renameDoc: renameDoc, saveClient: saveClient, getClient: getClient,
     deleteClient: deleteClient, saveBranding: saveBranding, exportAll: exportAll, importAll: importAll,
-    deleteAccount: deleteAccount, setDocFlag: setDocFlag, ready: ready, resetPassword: resetPassword,
+    deleteAccount: deleteAccount, setDocFlag: setDocFlag, ready: ready, resetPassword: resetPassword, setPassword: setPassword,
     supabaseConfigured: supabaseConfigured, flushSync: pushCloudNow,
     syncState: function(){ return { cloud: !!cloudUser, error: syncError }; }
   };

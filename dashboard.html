@@ -34,7 +34,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <select id="sort"><option value="date">Sort: Date</option><option value="name">Sort: Name</option></select>
 <button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
-<div id="files"></div><div id="panel"></div></main></div>
+<div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
 <script src="/th-auth-config.js"></script><script src="/th-account.js"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.href="/login.html";return} init()}); function init(){
 var view="dashboard",filter="all";
@@ -57,7 +57,9 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
  if(view=="images"){files.innerHTML='<div class="empty"><h3>Saved images — on this device</h3><p>Images are never uploaded automatically. Edit an image and save it here from the editor.</p><a href="/editor">Open editor →</a></div>';return}
  if(view=="templates"){files.innerHTML='<div class="empty"><h3>Templates</h3><p>CV and invoice templates live inside each builder.</p><a href="/cv-builder">CV templates</a> · <a href="/invoice-generator">Invoice templates</a></div>';return}
  if(view=="settings"){files.innerHTML=`<div class="empty"><h3>Settings</h3><p>${u.name}<br>${u.email}</p>
+ <div class="row"><input id="pw2" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="edit" id="pwSet2">${u.hasPassword?"Change password":"Set password"}</button></div><p id="pwMsg2"></p>
  <button class="edit" id="exp">Export my data</button> <button class="edit" id="del">Delete account</button></div>`;
+  pwSet2.onclick=()=>{pwSet2.disabled=true;THAccount.setPassword(pw2.value).then(()=>{pwMsg2.textContent="Password saved ✓";u.hasPassword=true}).catch(x=>{pwSet2.disabled=false;pwMsg2.textContent=x.message})};
   exp.onclick=()=>{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([THAccount.exportAll()]));a.download="toolhubs-data.json";a.click()};
   del.onclick=()=>{if(confirm("Delete account and all saved data?")){THAccount.deleteAccount();location.href="/"}};return}
  var all=docs();
@@ -72,5 +74,10 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
   if(a=="rename"){var n=prompt("New name");if(n)THAccount.renameDoc(t,id,n)}
   if(a=="duplicate")THAccount.duplicateDoc(t,id); if(a=="trash")THAccount.setDocFlag(t,id,"trash",true);
   if(a=="restore")THAccount.setDocFlag(t,id,"trash",false); if(a=="delete"&&confirm("Delete permanently?"))THAccount.deleteDoc(t,id); render()});}
+if(u.provider=="google"&&!u.hasPassword&&!localStorage.getItem("th-pw-banner-off")){
+ pwBanner.innerHTML='<div class="empty" style="margin:0 0 18px"><h3>Set a password (optional)</h3><p>You signed in with Google. Set a password too, then you can also sign in with your email.</p><div class="row"><input id="pw1" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="edit" id="pwSet">Set password</button><button class="edit" id="pwSkip">Not now</button></div><p id="pwMsg"></p></div>';
+ pwSkip.onclick=()=>{localStorage.setItem("th-pw-banner-off","1");pwBanner.innerHTML=""};
+ pwSet.onclick=()=>{pwSet.disabled=true;THAccount.setPassword(pw1.value).then(()=>{pwBanner.innerHTML='<div class="empty" style="margin:0 0 18px"><h3>Password set ✓</h3><p>Ab aap email + password se bhi sign in kar sakte hain.</p></div>'}).catch(x=>{pwSet.disabled=false;pwMsg.textContent=x.message})};
+}
 render();}
 </script></body></html>
