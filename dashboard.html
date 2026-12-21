@@ -35,7 +35,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
 <div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221c"></script><script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221d"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
 uname.textContent=u?u.name:""; first.textContent=u?u.name.split(" ")[0]:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
@@ -59,7 +59,7 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
  if(view=="settings"){files.innerHTML=`<div class="empty"><h3>Settings</h3><p>${u.name}<br>${u.email}</p>
  <div class="row"><input id="pw2" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="edit" id="pwSet2">${u.hasPassword?"Change password":"Set password"}</button></div><p id="pwMsg2"></p>
  <button class="edit" id="exp">Export my data</button> <button class="edit" id="del">Delete account</button></div>`;
-  pwSet2.onclick=()=>{pwSet2.disabled=true;THAccount.setPassword(pw2.value).then(()=>{pwMsg2.textContent="Password saved ✓";u.hasPassword=true}).catch(x=>{pwSet2.disabled=false;pwMsg2.textContent=x.message})};
+  pwSet2.onclick=()=>{pwSet2.disabled=true;THAccount.setPassword(pw2.value).then(()=>{pwMsg2.textContent="Password saved ✓";u.hasPassword=true}).catch(x=>{pwSet2.disabled=false;pwMsg2.innerHTML=/session expired/i.test(x.message)?x.message+' <a href="/login">Sign in again →</a>':x.message})};
   exp.onclick=()=>{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([THAccount.exportAll()]));a.download="toolhubs-data.json";a.click()};
   del.onclick=async()=>{if(confirm("Delete account and all saved data?")){try{await THAccount.deleteAccount()}catch(e){}location.replace("/")}};return}
  var all=docs();
@@ -77,7 +77,7 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
 if(u.provider=="google"&&!u.hasPassword&&!localStorage.getItem("th-pw-banner-off")){
  pwBanner.innerHTML='<div class="empty" style="margin:0 0 18px"><h3>Set a password (optional)</h3><p>You signed in with Google. Set a password too, then you can also sign in with your email.</p><div class="row"><input id="pw1" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="edit" id="pwSet">Set password</button><button class="edit" id="pwSkip">Not now</button></div><p id="pwMsg"></p></div>';
  pwSkip.onclick=()=>{localStorage.setItem("th-pw-banner-off","1");pwBanner.innerHTML=""};
- pwSet.onclick=()=>{pwSet.disabled=true;THAccount.setPassword(pw1.value).then(()=>{pwBanner.innerHTML='<div class="empty" style="margin:0 0 18px"><h3>Password set ✓</h3><p>Ab aap email + password se bhi sign in kar sakte hain.</p></div>'}).catch(x=>{pwSet.disabled=false;pwMsg.textContent=x.message})};
+ pwSet.onclick=()=>{pwSet.disabled=true;THAccount.setPassword(pw1.value).then(()=>{pwBanner.innerHTML='<div class="empty" style="margin:0 0 18px"><h3>Password set ✓</h3><p>Ab aap email + password se bhi sign in kar sakte hain.</p></div>'}).catch(x=>{pwSet.disabled=false;pwMsg.innerHTML=/session expired/i.test(x.message)?x.message+' <a href="/login">Sign in again →</a>':x.message})};
 }
 render();}
 </script></body></html>

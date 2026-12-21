@@ -28,7 +28,7 @@ h1{font-family:Georgia,serif;font-size:72px;line-height:1.02;color:#fff;margin:0
 <div class="row"><label style="font-weight:400"><input type="checkbox" id="remember" checked style="width:auto;height:auto"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
 <div class="msg" id="msg"></div><button class="btn">Sign in →</button></form>
 <p class="center">New to ToolHubs? <a href="/signup">Create account</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221c"></script><script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221d"></script><script>
 THAccount.ready().then(function(u){ if(u && !/type=recovery/.test(location.hash)) location.href="/dashboard";
  if(u && /type=recovery/.test(location.hash)){ msg.style.color="#555"; msg.textContent="Set your new password below, then tap Sign in with it next time.";
   var b=document.createElement("button"); b.className="btn"; b.textContent="Set new password"; b.style.marginTop="10px";

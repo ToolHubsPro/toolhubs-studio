@@ -169,10 +169,25 @@
   function setPassword(password){
     if (!password || password.length < 8) return Promise.reject(new Error("Password must be at least 8 characters."));
     if (!supabaseConfigured()) return Promise.reject(new Error("Password set needs the Supabase setup first."));
-    return ready().then(function(u){ if(!u) throw new Error("Please log in first.");
-      return sbClient.auth.updateUser({ password:password, data:{ has_password:true } }); })
-      .then(function(r){ if(r.error) throw new Error(r.error.message);
-        if(r.data&&r.data.user) cloudUser=r.data.user; return true; });
+    // Do not trust the cached ready()/cloudUser: after a sign-out (e.g. in
+    // another tab, which revokes the session globally) the dashboard can
+    // still show the user while the real Supabase session is gone, and
+    // updateUser then fails with the raw "Auth session missing!".
+    // Verify a live session first, try one refresh, else fail friendly.
+    return loadSupabase().then(function(sb){
+      return sb.auth.getSession().then(function(r){
+        var sess=r.data&&r.data.session;
+        if (sess) return sess;
+        return sb.auth.refreshSession().then(function(r2){ return r2.data&&r2.data.session; }).catch(function(){ return null; });
+      }).then(function(sess){
+        if (!sess) { cloudUser=null; readyPromise=null;
+          throw new Error("Your session expired. Please sign in again, then set your password."); }
+        cloudUser=sess.user;
+        return sb.auth.updateUser({ password:password, data:{ has_password:true } });
+      });
+    }).then(function(r){ if(r.error) throw new Error(/auth session missing/i.test(r.error.message)
+        ? "Your session expired. Please sign in again, then set your password." : r.error.message);
+      if(r.data&&r.data.user) cloudUser=r.data.user; return true; });
   }
   function googleSignIn() {
     if (supabaseConfigured()) return loadSupabase().then(function(sb){
