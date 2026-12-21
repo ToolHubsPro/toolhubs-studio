@@ -353,15 +353,40 @@ function renderPreview(){var d=$("doc"),st=S.style,p=S.personal;
 }
 
 var WEAK={"responsible for":"Led","worked on":"Delivered","helped with":"Supported","helped":"Supported","did":"Completed","made":"Built","handled":"Managed","was in charge of":"Led","participated in":"Contributed to","utilized":"Used","utilise":"Use","utilize":"Use"};
+function fixUrls(s){return s.replace(/\bhtps:\/\//gi,"https://").replace(/\bhtp:\/\//gi,"http://")
+ .replace(/\bwwww\./gi,"www.").replace(/\bww\./gi,"www.").replace(/\bwww,/gi,"www.").replace(/\bwww\s+\.\s*/gi,"www.")
+ .replace(/([a-z0-9-])\s+\.\s*(com|net|org|io|pk|co|dev|me)\b/gi,"$1.$2")
+ .replace(/([a-z0-9-])\.(coq|cmo|ocm|con|comm|vom|xom|cim|cmq|ckm)\b/gi,"$1.com")
+ .replace(/([a-z0-9-])\.(ogr|rog|orgg|ogrg)\b/gi,"$1.org")
+ .replace(/([a-z0-9-])\.(nett|nte|nettt)\b/gi,"$1.net")
+ .replace(/\b(gmial|gamil|gmai|gmaill|hotmial|hotmal|yahooo|outlok|outllook)\.(com|coq|cmo|con)\b/gi,function(m){return (/hot/i.test(m)?"hotmail":/yah/i.test(m)?"yahoo":/out/i.test(m)?"outlook":"gmail")+".com"})}
+function titleCase(v){return v.trim().replace(/\s+/g," ").split(" ").map(function(w){
+ return w.split("-").map(function(part){var m=part.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z']*)([^A-Za-z]*)$/);if(!m)return part;
+  var core=m[2];if(/[A-Z]/.test(core.slice(1)))return part;
+  return m[1]+core.charAt(0).toUpperCase()+core.slice(1).toLowerCase()+m[3]}).join("-")}).join(" ")}
 function fixGrammar(t){var s=" "+t.trim()+" ";
- s=s.replace(/\s+/g," ").replace(/\s+([,.!?;:])/g,"$1").replace(/\bi\b/g,"I")
+ s=fixUrls(s);
+ if(typeof S!=="undefined"&&S.personal&&S.personal.name){S.personal.name.split(/\s+/).forEach(function(part){
+  if(part.length>1){var re=new RegExp("\\b"+part.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi");
+   s=s.replace(re,titleCase(part))}})}
+ s=s.replace(/\s+/g," ").replace(/\s+([,.!?;:])/g,"$1").replace(/\bi\b/g,"I").replace(/\bi'm\b/gi,"I'm").replace(/\bi've\b/gi,"I've")
  .replace(/\bI is\b/g,"I am").replace(/\bI has\b/g,"I have").replace(/\bhe go\b/gi,"he goes").replace(/\bshe go\b/gi,"she goes")
  .replace(/\ba ([aeiou])/gi,"an $1").replace(/\b(\w+) \1\b/gi,"$1")
  .replace(/\bmake design\b/gi,"design").replace(/\bam working on\b/gi,"work on").replace(/\bfor client\b/gi,"for clients")
  .replace(/\bin order to\b/gi,"to").replace(/\ba lot of\b/gi,"many").replace(/\bvery good\b/gi,"strong")
  .replace(/\bteh\b/gi,"the").replace(/\brecieve\b/gi,"receive").replace(/\bseperate\b/gi,"separate").replace(/\boccured\b/gi,"occurred")
  .replace(/\bexperiance\b/gi,"experience").replace(/\bmanagment\b/gi,"management").replace(/\bresponsibilites\b/gi,"responsibilities")
- .replace(/\bacheivement/gi,"achievement").replace(/\bskils\b/gi,"skills").trim();
+ .replace(/\bacheivement/gi,"achievement").replace(/\bskils\b/gi,"skills")
+ .replace(/\badress\b/gi,"address").replace(/\benviroment\b/gi,"environment").replace(/\bgoverment\b/gi,"government")
+ .replace(/\bknowlege\b/gi,"knowledge").replace(/\blangauge\b/gi,"language").replace(/\bwritting\b/gi,"writing")
+ .replace(/\bdesing\b/gi,"design").replace(/\bdevelopement\b/gi,"development").replace(/\bproffesional\b/gi,"professional")
+ .replace(/\bprofesional\b/gi,"professional").replace(/\bacheive\b/gi,"achieve").replace(/\bsuccesful\b/gi,"successful")
+ .replace(/\boccassion\b/gi,"occasion").replace(/\bneccessary\b/gi,"necessary").replace(/\bcomming\b/gi,"coming")
+ .replace(/\bwebsit\b/gi,"website").replace(/\bwebiste\b/gi,"website").replace(/\bportfoilo\b/gi,"portfolio")
+ .replace(/\bcertficate\b/gi,"certificate").replace(/\bqualifcation\b/gi,"qualification").trim();
+ s=s.replace(/^\s*([A-Za-z]+ [A-Za-z]+)(\s+(?:www\.|https?:\/\/))/,function(m,name,url){return titleCase(name)+url});
+ s=s.replace(/\b(lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|pakistan|india|dubai|london|riyadh|jeddah|doha|sharjah|abu dhabi)\b/gi,function(m){return titleCase(m)});
+ s=s.replace(/([.!?]\s+)([a-z])/g,function(m,p,c){return p+c.toUpperCase()});
  s=s.charAt(0).toUpperCase()+s.slice(1);
  if(s&&!/[.!?]$/.test(s))s+=".";
  return s}
@@ -401,6 +426,16 @@ function analyze(jd){var sugs=[],issues={grammar:0,content:0,format:0,complete:0
  [["name","full name"],["title","job title"],["email","email address"],["phone","phone number"],["location","location"]].forEach(function(f){
   if(!p[f[0]].trim()){issues.complete++;sugs.push({label:"Missing contact",warn:"Add your "+f[1]+" — recruiters and ATS parsers look for it at the top.",why:"Missing contact details are a common rejection reason."})}});
  if(p.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)){issues.complete++;sugs.push({label:"Email",orig:p.email,warn:"This email does not look valid. Please confirm it.",why:"An incorrect email means employers cannot reach you."})}
+ [["name","Full name"],["title","Job title"],["location","Location"]].forEach(function(f){
+  var orig=p[f[0]],fixed=titleCase(orig||"");
+  if(orig.trim()&&fixed!==orig.trim()){issues.grammar++;var sug={label:f[1]+" capitalisation",orig:orig.trim(),fix:fixed,
+   why:"Names, job titles and places should start each word with a capital letter."};
+   sug.apply=(function(key,sg){return function(){S.personal[key]=sg.fix;var el=$("p-"+key);if(el)el.value=sg.fix}})(f[0],sug);sugs.push(sug)}});
+ [["email","Email"],["portfolio","Portfolio"],["linkedin","LinkedIn"],["github","GitHub"],["links","Additional links"]].forEach(function(f){
+  var orig=p[f[0]],fixed=fixUrls((orig||"").trim());if(f[0]==="email")fixed=fixed.toLowerCase();
+  if(orig.trim()&&fixed!==orig.trim()){issues.grammar++;var sug2={label:f[1]+" typo",orig:orig.trim(),fix:fixed,
+   why:"This looks like a typing mistake in the address (for example ww. instead of www., or .coq instead of .com). Please confirm before applying."};
+   sug2.apply=(function(key,sg){return function(){S.personal[key]=sg.fix;var el=$("p-"+key);if(el)el.value=sg.fix}})(f[0],sug2);sugs.push(sug2)}});
  if(!S.summary.trim()){issues.complete++;sugs.push({label:"Missing section",warn:"Add a 2–3 line professional summary.",why:"A summary helps ATS and recruiters understand your profile fast."})}
  if(!S.experience.length){issues.complete++;sugs.push({label:"Missing section",warn:"No work experience yet — add projects, internships or volunteer work instead.",why:"Experience evidence matters even for students."})}
  if(!S.education.length){issues.complete++;sugs.push({label:"Missing section",warn:"Add your education.",why:"Most ATS templates expect an Education section."})}
@@ -453,8 +488,10 @@ function runReview(){var jdEl=$("jdText"),jd=jdEl?jdEl.value:"";
  panel.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){
   var s=lastSugs[+b.dataset.edit];var v=prompt("Edit suggestion:",s.fix);if(!v)return;
   s.fix=v;var el=$("sug-"+b.dataset.edit).querySelector(".fix");if(el)el.textContent=v;
+  var origApply=s.apply;
   s.apply=function(){if(S.summary.indexOf(s.orig)>-1){S.summary=S.summary.replace(s.orig,v);$("summary").value=S.summary}
-   else{S.experience.forEach(function(x){if(x.bullets.indexOf(s.orig)>-1)x.bullets=x.bullets.replace(s.orig,v)});renderExp()}};
+   else if(S.experience.some(function(x){return x.bullets.indexOf(s.orig)>-1})){S.experience.forEach(function(x){if(x.bullets.indexOf(s.orig)>-1)x.bullets=x.bullets.replace(s.orig,v)});renderExp()}
+   else if(origApply)origApply()};
  })});
 
  panel.querySelectorAll("[data-skip]").forEach(function(b){b.addEventListener("click",function(){$("sug-"+b.dataset.skip).style.display="none"})});
