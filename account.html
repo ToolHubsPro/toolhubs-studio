@@ -130,7 +130,7 @@ function renderAuth(){
  $("tabLogin").onclick=function(){mode="login";renderAuth()};
  function fail(e){var m=$("authMsg");m.className="msg err";m.textContent=e.message||String(e)}
  $("googleBtn").onclick=function(){var b=this;b.disabled=true;b.textContent="Connecting to Google…";
-  THAccount.googleSignIn().then(renderDash).catch(function(e){b.disabled=false;b.innerHTML=GOOGLE_SVG+" Continue with Google";fail(e)})};
+  THAccount.googleSignIn().catch(function(e){b.disabled=false;b.innerHTML=GOOGLE_SVG+" Continue with Google";fail(e)})};
  $("authBtn").onclick=function(){
   var email=$("aEmail").value,pass=$("aPass").value;
   var p=mode==="signup"?THAccount.signup($("aName").value,email,pass):THAccount.login(email,pass);

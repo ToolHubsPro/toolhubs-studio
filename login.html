@@ -31,6 +31,6 @@ h1{font-family:Georgia,serif;font-size:72px;line-height:1.02;color:#fff;margin:0
 <script src="/th-auth-config.js"></script><script src="/th-account.js"></script><script>
 eye.onclick=()=>pass.type=pass.type=="password"?"text":"password";
 f.onsubmit=e=>{e.preventDefault();THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard.html").catch(x=>msg.textContent=x.message)};
-google.onclick=()=>THAccount.googleSignIn().then(()=>location.href="/dashboard.html").catch(x=>msg.textContent=x.message);
+google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=x.message})};
 forgot.onclick=e=>{e.preventDefault();if(!email.value){msg.textContent="Enter your email first, then tap Forgot password.";return}THAccount.resetPassword(email.value).then(()=>{msg.style.color="#15803d";msg.textContent="Password reset email sent. Check your inbox."}).catch(x=>msg.textContent=x.message)};
 </script></body></html>
