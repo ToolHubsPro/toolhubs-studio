@@ -27,15 +27,15 @@ h1{font-family:Georgia,serif;font-size:72px;line-height:1.02;color:#fff;margin:0
 <label>Password</label><div class="row"><input id="pass" type="password" required autocomplete="current-password"><button type="button" id="eye" aria-label="Show password">👁</button></div>
 <div class="row"><label style="font-weight:400"><input type="checkbox" id="remember" checked style="width:auto;height:auto"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
 <div class="msg" id="msg"></div><button class="btn">Sign in →</button></form>
-<p class="center">New to ToolHubs? <a href="/signup.html">Create account</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
-<script src="/th-auth-config.js"></script><script src="/th-account.js"></script><script>
-THAccount.ready().then(function(u){ if(u && !/type=recovery/.test(location.hash)) location.href="/dashboard.html";
+<p class="center">New to ToolHubs? <a href="/signup">Create account</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221c"></script><script>
+THAccount.ready().then(function(u){ if(u && !/type=recovery/.test(location.hash)) location.href="/dashboard";
  if(u && /type=recovery/.test(location.hash)){ msg.style.color="#555"; msg.textContent="Set your new password below, then tap Sign in with it next time.";
   var b=document.createElement("button"); b.className="btn"; b.textContent="Set new password"; b.style.marginTop="10px";
-  b.onclick=function(){ THAccount.setPassword(pass.value).then(function(){ location.href="/dashboard.html" }).catch(function(x){msg.textContent=x.message}) };
+  b.onclick=function(){ THAccount.setPassword(pass.value).then(function(){ location.href="/dashboard" }).catch(function(x){msg.textContent=x.message}) };
   f.appendChild(b); } });
 eye.onclick=()=>pass.type=pass.type=="password"?"text":"password";
-f.onsubmit=e=>{e.preventDefault();THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard.html").catch(x=>msg.textContent=x.message)};
+f.onsubmit=e=>{e.preventDefault();THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard").catch(x=>msg.textContent=x.message)};
 google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=x.message})};
 forgot.onclick=e=>{e.preventDefault();if(!email.value){msg.textContent="Enter your email first, then tap Forgot password.";return}THAccount.resetPassword(email.value).then(()=>{msg.style.color="#15803d";msg.textContent="Password reset email sent. Check your inbox."}).catch(x=>msg.textContent=x.message)};
 </script></body></html>

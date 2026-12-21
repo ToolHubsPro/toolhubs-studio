@@ -64,7 +64,7 @@
     <a href="/tools">All tools</a>
     <a href="/login">My account</a>
   </nav>
-  <a href="account.html" style="font-weight:700">My account</a>
+  <a href="/account" style="font-weight:700">My account</a>
   <a class="nav-cta" href="/editor">Open editor</a>
 </div></header>
 <main id="main"><section class="ac"><div class="ac-wrap">
@@ -98,7 +98,7 @@
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
-<script src="th-auth-config.js"></script><script src="th-account.js"></script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221c"></script>
 <script>
 (function(){"use strict";
 var $=function(id){return document.getElementById(id)};
@@ -165,11 +165,11 @@ function renderDash(){
  +'<div class="stat"><b>'+d.clients.length+'</b><span>Clients</span></div>'
  +'<div class="stat"><b>'+(d.branding?"✓":"—")+'</b><span>Branding saved</span></div></div>'
 
- +'<section class="panel '+(tab==="cvs"?"on":"")+'"><div class="ac-head"><h2>My CVs</h2><span class="sp"></span><a class="btn" href="cv-builder.html">＋ New CV</a></div>'
- +docList("cvs",d.cvs,"cv-builder.html","▤","No saved CVs yet. Create one, then tap Save to account inside the CV Builder.","cv-builder.html","Create a CV")+'</section>'
+ +'<section class="panel '+(tab==="cvs"?"on":"")+'"><div class="ac-head"><h2>My CVs</h2><span class="sp"></span><a class="btn" href="/cv-builder">＋ New CV</a></div>'
+ +docList("cvs",d.cvs,"/cv-builder","▤","No saved CVs yet. Create one, then tap Save to account inside the CV Builder.","/cv-builder","Create a CV")+'</section>'
 
- +'<section class="panel '+(tab==="invoices"?"on":"")+'"><div class="ac-head"><h2>My Invoices</h2><span class="sp"></span><a class="btn" href="invoice-generator.html">＋ New invoice</a></div>'
- +docList("invoices",d.invoices,"invoice-generator.html","🧾","No saved invoices yet. Create one, then tap Save to account inside the Invoice Generator.","invoice-generator.html","Create an invoice")+'</section>'
+ +'<section class="panel '+(tab==="invoices"?"on":"")+'"><div class="ac-head"><h2>My Invoices</h2><span class="sp"></span><a class="btn" href="/invoice-generator">＋ New invoice</a></div>'
+ +docList("invoices",d.invoices,"/invoice-generator","🧾","No saved invoices yet. Create one, then tap Save to account inside the Invoice Generator.","/invoice-generator","Create an invoice")+'</section>'
 
  +'<section class="panel '+(tab==="clients"?"on":"")+'"><div class="ac-head"><h2>Clients</h2><span class="sp"></span></div>'
  +'<p style="color:#55556e;margin-top:0">Save a client once — next invoice, pick the client and their details fill in automatically.</p>'
@@ -185,14 +185,14 @@ function renderDash(){
  +'<div style="margin-top:22px">'
  +(d.clients.length?d.clients.map(function(c){
    return '<div class="doc"><span class="ic">👥</span><div><b>'+esc(c.name||c.company||"Client")+'</b><small>'+esc([c.company,c.email,c.phone].filter(Boolean).join(" • "))+'</small></div>'
-   +'<span class="acts"><a class="mini" href="invoice-generator.html?client='+encodeURIComponent(c.id)+'">New invoice</a>'
+   +'<span class="acts"><a class="mini" href="/invoice-generator?client='+encodeURIComponent(c.id)+'">New invoice</a>'
    +'<button class="mini" data-editclient="'+c.id+'" type="button">Edit</button>'
    +'<button class="mini danger" data-delclient="'+c.id+'" type="button">Delete</button></span></div>'}).join("")
   :'<div class="empty">No clients saved yet.</div>')
  +'</div></section>'
 
  +'<section class="panel '+(tab==="branding"?"on":"")+'"><div class="ac-head"><h2>My Branding</h2><span class="sp"></span>'
- +'<a class="btn" href="invoice-generator.html?branding=1">Use in new invoice</a></div>'
+ +'<a class="btn" href="/invoice-generator?branding=1">Use in new invoice</a></div>'
  +'<p style="color:#55556e;margin-top:0">Your logo, business details, colour and payment info — applied to every new invoice automatically.</p>'
  +'<div class="grid2">'
  +'<div class="f"><label>Business name</label><input id="bName" value="'+esc(b.name||"")+'"></div>'
@@ -226,7 +226,7 @@ function renderDash(){
 
  function msg(text,ok){var m=$("dashMsg");m.className="msg "+(ok?"ok":"err");m.textContent=text;window.scrollTo({top:0,behavior:"smooth"})}
  document.querySelectorAll("[data-tab]").forEach(function(btn){btn.onclick=function(){tab=btn.dataset.tab;renderDash()}});
- $("logoutBtn").onclick=function(){THAccount.logout();renderAuth()};
+ $("logoutBtn").onclick=function(){var b=$("logoutBtn");b.disabled=true;b.textContent="Signing out…";THAccount.logout().then(renderAuth).catch(renderAuth)};
  document.querySelectorAll("[data-del]").forEach(function(btn){btn.onclick=function(){
   var p=btn.dataset.del.split(":");if(confirm("Delete this saved item permanently?")){THAccount.deleteDoc(p[0],p[1]);renderDash()}}});
  document.querySelectorAll("[data-dup]").forEach(function(btn){btn.onclick=function(){

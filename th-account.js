@@ -67,7 +67,7 @@
           setCloudSession(session?session.user:null).then(resolve).catch(function(){ resolve(currentUser()); }); }
         sb.auth.onAuthStateChange(function(event,session){
           if(session&&session.user){ if(!cloudUser||cloudUser.id!==session.user.id) setCloudSession(session.user).catch(function(){}); finish(session); }
-          else if(event==="SIGNED_OUT"){ cloudUser=null; finish(null); }
+          else if(event==="SIGNED_OUT"){ cloudUser=null; readyPromise=null; finish(null); }
           else if(event==="INITIAL_SESSION" && !/access_token=|code=/.test(location.hash+location.search)) finish(null);
         });
         sb.auth.getSession().then(function(r){ var sess=r.data&&r.data.session;
@@ -118,7 +118,7 @@
     if (supabaseConfigured()) {
       if (!name) return Promise.reject(new Error("Please enter your name."));
       if (!password || password.length < 8) return Promise.reject(new Error("Password must be at least 8 characters."));
-      return loadSupabase().then(function(sb){ return sb.auth.signUp({ email:email, password:password, options:{ data:{ full_name:name }, emailRedirectTo: location.origin + "/dashboard.html" } }); })
+      return loadSupabase().then(function(sb){ return sb.auth.signUp({ email:email, password:password, options:{ data:{ full_name:name }, emailRedirectTo: location.origin + "/dashboard" } }); })
         .then(function(r){ if(r.error) throw new Error(r.error.message);
           if (!r.data.session) return { needsConfirmation:true, email:email };
           return setCloudSession(r.data.user); });
@@ -151,12 +151,18 @@
     });
   }
 
+  function clearSupabaseStorage(){ try { var keys=[]; for (var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if (k && /^sb-.*-auth-token/.test(k)) keys.push(k); } keys.forEach(function(k){ localStorage.removeItem(k); }); } catch (e) {} }
   function logout() { try { localStorage.removeItem(SES_KEY); } catch (e) {}
-    if (supabaseConfigured() && sbClient) { cloudUser=null; ghlSyncedFor=null; return sbClient.auth.signOut(); } cloudUser=null; return Promise.resolve(); }
+    cloudUser=null; ghlSyncedFor=null; readyPromise=null;
+    if (!supabaseConfigured()) { clearSupabaseStorage(); return Promise.resolve(); }
+    // Wait for Supabase sign-out AND clear the stored session before returning,
+    // otherwise the login page sees the old session and bounces back to dashboard.
+    return loadSupabase().then(function(sb){ return sb.auth.signOut(); }).catch(function(){})
+      .then(function(){ clearSupabaseStorage(); cloudUser=null; ghlSyncedFor=null; readyPromise=null; }); }
   function resetPassword(email){
     email=normEmail(email);
     if (!supabaseConfigured()) return Promise.reject(new Error("Password reset email needs the Supabase setup first (preview)."));
-    return loadSupabase().then(function(sb){ return sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin + "/login.html" }); })
+    return loadSupabase().then(function(sb){ return sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin + "/login" }); })
       .then(function(r){ if(r.error) throw new Error(r.error.message); return true; });
   }
 
@@ -170,7 +176,7 @@
   }
   function googleSignIn() {
     if (supabaseConfigured()) return loadSupabase().then(function(sb){
-      return sb.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + "/dashboard.html" } });
+      return sb.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + "/dashboard" } });
     }).then(function(r){ if(r.error) throw new Error(r.error.message); return { redirecting:true }; });
     if (!CONFIG.googleClientId) {
       return Promise.reject(new Error("Google sign-in needs a one-time free setup: create a Google OAuth Client ID for toolhubs.pro and add it in th-account.js. Email signup works right now."));
@@ -273,9 +279,10 @@
   function setDocFlag(type,id,flag,val){mutate(function(d){d[type].forEach(function(x){if(x.id===id){x[flag]=val===undefined?!x[flag]:val;x.updated=now()}})})}
   function deleteAccount() {
     var u = requireUser(), db = load();
-    if (cloudUser && sbClient) { var cid=cloudUser.id; sbClient.from("user_data").delete().eq("user_id",cid).then(function(){ return sbClient.auth.signOut(); }).catch(function(){}); cloudUser=null; }
+    var cloudDelete = (cloudUser && sbClient) ? sbClient.from("user_data").delete().eq("user_id",cloudUser.id).catch(function(){}) : Promise.resolve();
     db.users = db.users.filter(function (x) { return x.id !== u.id; });
-    delete db.data[u.id]; save(db); logout();
+    delete db.data[u.id]; save(db);
+    return cloudDelete.then(function(){ return logout(); });
   }
 
   if (supabaseConfigured()) ready();

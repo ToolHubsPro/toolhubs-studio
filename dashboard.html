@@ -35,13 +35,13 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
 <div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
-<script src="/th-auth-config.js"></script><script src="/th-account.js"></script><script>
-var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.href="/login.html";return} init()}); function init(){
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221c"></script><script>
+var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
 uname.textContent=u?u.name:""; first.textContent=u?u.name.split(" ")[0]:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
 var NAV=[["dashboard","⌂ Dashboard"],["cvs","📄 My CVs"],["invoices","🧾 Invoices"],["images","🖼 Saved images"],["fav","♡ Favourites"]];
 nav.innerHTML=NAV.map(n=>`<button data-v="${n[0]}" class="${n[0]=="dashboard"?"on":""}">${n[1]}</button>`).join("");
-menuBtn.onclick=()=>side.classList.toggle("open"); out.onclick=()=>{THAccount.logout();location.href="/login.html"};
+menuBtn.onclick=()=>side.classList.toggle("open"); out.onclick=async()=>{out.disabled=true;out.textContent="Signing out…";try{await THAccount.logout()}catch(e){}location.replace("/login")};
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));render()});
 tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render()});
 q.oninput=render; sort.onchange=render; gridBtn.onclick=()=>files.firstChild&&files.firstChild.classList.remove("list");
@@ -61,7 +61,7 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
  <button class="edit" id="exp">Export my data</button> <button class="edit" id="del">Delete account</button></div>`;
   pwSet2.onclick=()=>{pwSet2.disabled=true;THAccount.setPassword(pw2.value).then(()=>{pwMsg2.textContent="Password saved ✓";u.hasPassword=true}).catch(x=>{pwSet2.disabled=false;pwMsg2.textContent=x.message})};
   exp.onclick=()=>{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([THAccount.exportAll()]));a.download="toolhubs-data.json";a.click()};
-  del.onclick=()=>{if(confirm("Delete account and all saved data?")){THAccount.deleteAccount();location.href="/"}};return}
+  del.onclick=async()=>{if(confirm("Delete account and all saved data?")){try{await THAccount.deleteAccount()}catch(e){}location.replace("/")}};return}
  var all=docs();
  if(!all.length){files.innerHTML='<div class="empty"><h3>No files yet</h3><p>Create your first CV or invoice and save it to your dashboard.</p><a href="/cv-builder">Create CV →</a></div>';return}
  files.innerHTML='<div class="grid">'+all.map(x=>`<article class="file"><div class="thumb">${x.icon}<button class="star" data-star="${x.type}:${x.id}">${x.fav?"★":"☆"}</button></div>

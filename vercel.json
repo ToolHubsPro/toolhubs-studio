@@ -11,6 +11,26 @@
       "statusCode": 301
     },
     {
+      "source": "/dashboard.html",
+      "destination": "/dashboard",
+      "statusCode": 301
+    },
+    {
+      "source": "/login.html",
+      "destination": "/login",
+      "statusCode": 301
+    },
+    {
+      "source": "/signup.html",
+      "destination": "/signup",
+      "statusCode": 301
+    },
+    {
+      "source": "/account.html",
+      "destination": "/account",
+      "statusCode": 301
+    },
+    {
       "source": "/guides/index.html",
       "destination": "/guides",
       "statusCode": 301
