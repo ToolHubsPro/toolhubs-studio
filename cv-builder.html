@@ -58,11 +58,11 @@ input[type=range]{accent-color:var(--pur);width:150px}
 .sug small{display:block;color:#55556e;margin-top:8px}.sug .minirow{margin-top:10px}
 .pv-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.pv-head h2{font-size:25px;margin:0;display:flex;gap:10px;align-items:center}
 .pv-head select{margin-left:auto;border:1px solid #b9b0e4;border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;background:#fff;min-height:44px}
-.doc-wrap{overflow:hidden;padding-bottom:8px}
-.doc{background:#fff;width:794px;min-height:1123px;margin:0 auto;padding:56px 60px;box-sizing:border-box;box-shadow:0 10px 34px rgba(40,30,90,.25);transform-origin:top center;color:#111;font-family:Arial,Helvetica,sans-serif}
+.doc-wrap{overflow:hidden;width:100%}
+.doc{background:#fff;width:794px;min-height:1123px;margin:0;padding:56px 60px;box-sizing:border-box;box-shadow:0 10px 34px rgba(40,30,90,.25);transform-origin:top left;color:#111;font-family:Arial,Helvetica,sans-serif;overflow-wrap:break-word}
 .doc .doc-name{font-size:32px;margin:0 0 4px;letter-spacing:-.01em}.doc .role{font-size:16px;margin-bottom:6px}
 .doc .contact{font-size:13.5px;line-height:1.5}.doc h2{font-size:19px;margin:20px 0 8px;padding-bottom:4px;border-bottom:1.6px solid #111}
-.doc p,.doc li{font-size:14px;line-height:1.45}.doc ul{margin:5px 0 10px;padding-left:20px}.doc .job{margin-bottom:12px}
+.doc p,.doc li{font-size:14px;line-height:1.45;overflow-wrap:break-word}.doc .contact{overflow-wrap:anywhere}.doc ul{margin:5px 0 10px;padding-left:20px}.doc .job{margin-bottom:12px}
 .doc .job b{font-size:14.5px}.doc-head{display:flex;gap:18px;align-items:center}.doc-photo{object-fit:cover;flex:none}
 .doc.tpl-professional h2{color:var(--acc,#5b16e0);border-color:var(--acc,#5b16e0);text-transform:uppercase;letter-spacing:.06em;font-size:16px}
 .doc.tpl-minimal .doc-name{font-weight:400}.doc.tpl-minimal h2{border:0;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:#555}
@@ -251,7 +251,7 @@ skills:{technical:"UX Design, UI Design, User Research",soft:"Communication, Col
 sections:[{type:"Certifications",title:"Certifications",hidden:false,items:[{head:"Google UX Design Certificate",sub:"2021",body:""}]}],
 photo:"",photoShape:"circle",photoSize:88,photoZoom:100,photoX:50,photoY:50,
 style:{font:"Arial",size:11,spacing:145,head:19,name:32,sec:20,margin:60,accent:"#5b16e0",bullet:"•",paper:"a4",tpl:"classic"}};
-var S=JSON.parse(JSON.stringify(SAMPLE)),hist=[],future=[],histTimer=null,zoom=0.62;
+var S=JSON.parse(JSON.stringify(SAMPLE)),hist=[],future=[],histTimer=null,zoom=0.62,manualZoom=false;
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function pushHist(){clearTimeout(histTimer);histTimer=setTimeout(function(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();future=[]},600)}
 function changed(){renderPreview();pushHist();if($("autosaveSel").value==="on"){try{localStorage.setItem("th-cv-autosave",JSON.stringify(S))}catch(e){}}}
@@ -322,10 +322,15 @@ function renderSections(){$("extraSecs").innerHTML=S.sections.map(function(sec,s
  document.querySelectorAll("[data-delsec]").forEach(function(b){b.addEventListener("click",function(){if(confirm("Delete this section?")){S.sections.splice(+b.dataset.delsec,1);renderSections();changed()}})});
  document.querySelectorAll("[data-sechide]").forEach(function(b){b.addEventListener("click",function(){var s=S.sections[+b.dataset.sechide];s.hidden=!s.hidden;renderSections();changed()})})}
 function dates(x){return [x.start,x.current?"Present":x.end].filter(Boolean).join(" – ")}
+function applyPreviewScale(){var d=$("doc"),wrap=d.parentElement,avail=wrap.clientWidth;
+ if(!manualZoom&&avail>0)zoom=Math.min(1,avail/794);
+ d.style.transform="scale("+zoom+")";
+ d.style.marginLeft=Math.max(0,(avail-794*zoom)/2)+"px";
+ d.style.marginBottom="0px";
+ wrap.style.height=(Math.max(1123,d.scrollHeight)*zoom+8)+"px"}
 function renderPreview(){var d=$("doc"),st=S.style,p=S.personal;
  d.className="doc tpl-"+st.tpl;d.style.fontFamily=st.font+",Arial,sans-serif";d.style.padding=st.margin+"px";
- d.style.setProperty("--acc",st.accent);d.style.transform="scale("+zoom+")";
- d.style.marginBottom=(-(1-zoom)*1123+20)+"px";
+ d.style.setProperty("--acc",st.accent);
  var contact=[p.email,p.phone].filter(Boolean).join(" | "),contact2=[p.location,p.portfolio,p.linkedin,p.github,p.links].filter(Boolean).join(" | ");
  var photo=S.photo?'<img class="doc-photo" alt="" src="'+S.photo+'" style="width:'+S.photoSize+'px;height:'+S.photoSize+'px;border-radius:'+(S.photoShape==="circle"?"50%":"10px")+';object-position:'+S.photoX+'% '+S.photoY+'%;transform:scale('+(S.photoZoom/100)+')">':"";
  var h='<div class="doc-head">'+photo+'<div><div class="doc-name" style="font-size:'+st.name+'px;font-weight:700">'+esc(p.name||"Your Name")+'</div>'
@@ -348,7 +353,7 @@ function renderPreview(){var d=$("doc"),st=S.style,p=S.personal;
   if(!items.length)return;h+=secT(sec.title);items.forEach(function(it){
    h+='<p style="'+fs+'"><b>'+esc(it.head)+'</b>'+(it.sub?", "+esc(it.sub):"")+'</p>'+(it.body?'<p style="'+fs+'">'+esc(it.body)+'</p>':"")})});
  d.innerHTML=h;
- var pages=Math.max(1,Math.ceil(d.scrollHeight/1123));$("pageCount").textContent=pages+(pages===1?" page":" pages");
+ var pages=Math.max(1,Math.ceil(d.scrollHeight/1123));$("pageCount").textContent=pages+(pages===1?" page":" pages");applyPreviewScale();
  var w=$("summary").value.trim();$("summaryCount").textContent=w.length+" characters • "+(w?w.split(/\s+/).length:0)+" words";
 }
 
@@ -531,11 +536,14 @@ $("photoRemove").addEventListener("click",function(){setPhoto("")});
 /* tabs, zoom, fullscreen */
 function setTab(t){$("cvApp").dataset.tab=t==="ai"?"edit":t;
  document.querySelectorAll(".cv-tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t)});
- if(t==="ai")runReview()}
+ if(t==="ai")runReview();if(t==="preview")requestAnimationFrame(function(){manualZoom=false;applyPreviewScale()})}
 document.querySelectorAll(".cv-tabs button").forEach(function(b){b.addEventListener("click",function(){setTab(b.dataset.tab)})});
-$("zoomIn").addEventListener("click",function(){zoom=Math.min(1.2,zoom+0.1);renderPreview()});
-$("zoomOut").addEventListener("click",function(){zoom=Math.max(0.3,zoom-0.1);renderPreview()});
-$("zoomFit").addEventListener("click",function(){var w=$("previewPanel").clientWidth-52;zoom=Math.min(1,w/794);renderPreview()});
+$("zoomIn").addEventListener("click",function(){manualZoom=true;zoom=Math.min(1.2,zoom+0.1);applyPreviewScale()});
+$("zoomOut").addEventListener("click",function(){manualZoom=true;zoom=Math.max(0.2,zoom-0.1);applyPreviewScale()});
+$("zoomFit").addEventListener("click",function(){manualZoom=false;applyPreviewScale()});
+window.addEventListener("resize",function(){if(!manualZoom)applyPreviewScale()});
+document.addEventListener("fullscreenchange",function(){manualZoom=false;setTimeout(applyPreviewScale,60)});
+if(window.ResizeObserver){var lastPvW=0;new ResizeObserver(function(){var w=$("previewPanel").clientWidth;if(w&&w!==lastPvW){lastPvW=w;if(!manualZoom)applyPreviewScale()}}).observe($("previewPanel"))}
 $("fsBtn").addEventListener("click",function(){var el=$("previewPanel");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen()});
 /* reset / save / history */
 $("resetBtn").addEventListener("click",function(){if(confirm("Reset to the sample CV? Your current content will be replaced.")){S=clone(SAMPLE);renderAll();changed()}});
@@ -637,7 +645,7 @@ function renderAll(){renderPersonal();$("summary").value=S.summary;renderExp();r
  $("photoCtl").classList.toggle("show",!!S.photo);$("photoNote").classList.toggle("show",!!S.photo);
  renderPreview()}
 renderAll();hist=[JSON.stringify(S)];
-if(window.innerWidth>=1024)$("zoomFit").click();
+manualZoom=false;applyPreviewScale();requestAnimationFrame(applyPreviewScale);setTimeout(applyPreviewScale,120);
 var ham=document.querySelector(".ham");if(ham)ham.addEventListener("click",function(){var n=$("mainNav");var open=n.classList.toggle("open");ham.setAttribute("aria-expanded",open)});
 })();
 </script>
