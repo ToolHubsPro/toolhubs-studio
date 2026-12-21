@@ -1109,7 +1109,7 @@ async function objDetectRun(){
   for(var q=0;q<300;q++){
    var best=-1,bc=-1;
    for(var k=0;k<80;k++){var v=1/(1+Math.exp(-logits[q*80+k]));if(v>best){best=v;bc=k}}
-   if(best<0.45)continue;
+   if(best<0.5)continue;
    var cxb=boxes[q*4],cyb=boxes[q*4+1],bw=boxes[q*4+2],bh=boxes[q*4+3];
    var box=[Math.max(0,(cxb-bw/2)*W),Math.max(0,(cyb-bh/2)*H),
             Math.min(W,(cxb+bw/2)*W),Math.min(H,(cyb+bh/2)*H)];
@@ -1119,7 +1119,7 @@ async function objDetectRun(){
   found.sort(function(a,b){return b.score-a.score});
   objDets=[];
   for(var f=0;f<found.length&&objDets.length<12;f++){
-   var dup=objDets.some(function(o){return o.label===found[f].label&&objIoU(o.box,found[f].box)>0.6});
+   var dup=objDets.some(function(o){return o.label===found[f].label&&objIoU(o.box,found[f].box)>0.35});
    if(!dup)objDets.push(found[f]);
   }
   objRev=rev;
