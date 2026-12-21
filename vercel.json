@@ -650,6 +650,14 @@
     {
       "source": "/invoice-generator",
       "destination": "/invoice-generator.html"
+    },
+    {
+      "source": "/guides/email-attachment-size-limits",
+      "destination": "/guides/email-attachment-size-limits.html"
+    },
+    {
+      "source": "/guides/send-photos-on-whatsapp-without-losing-quality",
+      "destination": "/guides/send-photos-on-whatsapp-without-losing-quality.html"
     }
   ],
   "headers": [
