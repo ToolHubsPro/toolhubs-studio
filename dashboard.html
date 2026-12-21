@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Dashboard | ToolHubs</title><link rel="icon" href="/favicon.ico"><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#101226;background:#f7f6fc}
-.top{height:72px;display:flex;align-items:center;gap:34px;padding:0 20px;background:#0b0d2b;color:#fff}.top img{height:44px}.top nav{display:flex;gap:32px}.top a{color:#fff;text-decoration:none}.sp{flex:1}
+.top{height:72px;display:flex;align-items:center;gap:24px;padding:0 20px;overflow:hidden;background:#0b0d2b;color:#fff}.top img{width:170px;height:auto;display:block}.top nav{display:flex;gap:24px;white-space:nowrap}.top a{color:#fff;text-decoration:none}.sp{flex:1}
 .avatar{width:42px;height:42px;border-radius:50%;background:#c4a7ff;color:#24104d;display:inline-grid;place-items:center;font-weight:800}
 .layout{display:grid;grid-template-columns:240px 1fr;max-width:1400px;margin:auto;min-height:calc(100dvh - 72px)}
 aside{background:#fff;border-right:1px solid #e5e5ef;padding:26px 14px}aside small{color:#777;letter-spacing:.08em}
@@ -19,7 +19,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 .meta{padding:16px}.meta small{color:#777}.edit{background:#e9ddff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 .empty{background:#fff;border:1px dashed #c9c2e8;border-radius:16px;padding:48px;text-align:left;margin-top:18px}
 #menuBtn{display:none}@media(max-width:860px){.layout{grid-template-columns:1fr}aside{display:none}aside.open{display:block;position:fixed;z-index:5;height:100%;width:250px}
-.top nav{display:none}#menuBtn{display:block;background:none;border:0;color:#fff;font-size:24px}.quick{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.banner{padding:30px 20px}.banner h1{font-size:40px}main{text-align:left}}
+.top nav{display:none}#uname{display:none}#menuBtn{display:block;background:none;border:0;color:#fff;font-size:24px}.quick{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.banner{padding:30px 20px}.banner h1{font-size:40px}main{text-align:left}}
 </style></head><body>
 <header class="top"><button id="menuBtn">☰</button><a href="/"><img src="/logo.webp" alt="ToolHubs"></a>
 <nav><a href="/tools">Image tools</a><a href="/pdf-tools">PDF tools</a><a href="/tools">All tools</a></nav><div class="sp"></div>
@@ -35,7 +35,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
 <div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221e"></script><script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221f"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
 uname.textContent=u?u.name:""; first.textContent=u?u.name.split(" ")[0]:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
