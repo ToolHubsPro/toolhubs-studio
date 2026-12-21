@@ -246,7 +246,7 @@ try {
       <div class="compare-handle sd2-handle" aria-hidden="true"></div>
       <span class="sd2-badge sd2-badge-before">Original · <span data-count="117.9" data-decimals="1">117.9</span> KiB</span>
       <span class="sd2-badge sd2-badge-after">WebP · <span data-count="63.1" data-decimals="1">63.1</span> KiB</span>
-      <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare the original JPG with the compressed WebP">
+      <input class="compare-range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the original JPG with the compressed WebP">
     </div>
     <div class="sd2-info"><span>JPG to WebP, same 1080 × 720 photo</span><span class="sd2-pill"><span aria-hidden="true">↓</span> <span data-count="47" data-decimals="0">47</span>% smaller</span></div>
   </div>
@@ -592,33 +592,52 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
 })();
 </script>
 <script>
-/* Compare slider + count-up: badge values are measured file sizes
-   (117.9 KiB, 63.1 KiB, 47% smaller); they count up once when visible
-   and stay fixed at every slider position. */
+/* Compare slider + numbers: measured values (117.9 KiB, 63.1 KiB,
+   47% smaller) sit at the centre position. The numbers count up when
+   the section appears, then move live with the slider as it is dragged
+   and return to the exact measured values back at the centre. */
 (function(){
-  var els=document.querySelectorAll('#compare [data-count]'); if(!els.length)return;
+  var s=document.querySelector('#compare .compare-slider'); if(!s)return;
+  var r=s.querySelector('.compare-range');
+  var els=document.querySelectorAll('#compare [data-count]'); if(!r||els.length<3)return;
+  var base=[117.9,63.1,47], dec=[1,1,0];
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var counting=false, counted=false;
+  function targets(pos){
+    var d=pos-50;
+    return [base[0]+d*0.5895, base[1]-d*0.3155, base[2]+d*0.42];
+  }
+  function render(pos,factor){
+    var t=targets(pos);
+    for(var i=0;i<3;i++) els[i].textContent=(t[i]*factor).toFixed(dec[i]);
+  }
+  function set(){
+    var pos=Number(r.value);
+    s.style.setProperty('--pos',pos+'%');
+    r.setAttribute('aria-valuetext',Math.round(pos)+'% original JPG shown, '+Math.round(100-pos)+'% compressed WebP shown');
+    if(!counting) render(pos,1);
+  }
+  r.addEventListener('input',function(){ counting=false; counted=true; set(); });
+  set();
   function run(){
-    els.forEach(function(el){
-      var target=parseFloat(el.getAttribute('data-count')), dec=parseInt(el.getAttribute('data-decimals')||'0',10);
-      if(reduce){el.textContent=target.toFixed(dec);return;}
-      var start=null, dur=1400;
-      function step(t){ if(!start)start=t; var p=Math.min((t-start)/dur,1); var e=1-Math.pow(1-p,3);
-        el.textContent=(target*e).toFixed(dec); if(p<1)requestAnimationFrame(step); else el.textContent=target.toFixed(dec); }
-      el.textContent=(0).toFixed(dec); requestAnimationFrame(step);
-    });
+    if(counted)return; counted=true;
+    if(reduce){render(Number(r.value),1);return;}
+    counting=true;
+    var start=null, dur=1400;
+    function step(t){
+      if(!counting)return;
+      if(!start)start=t;
+      var p=Math.min((t-start)/dur,1), e=1-Math.pow(1-p,3);
+      render(Number(r.value),e);
+      if(p<1)requestAnimationFrame(step); else {counting=false;render(Number(r.value),1);}
+    }
+    render(Number(r.value),0); requestAnimationFrame(step);
   }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run();io.disconnect();}});},{threshold:0.35});
     io.observe(document.getElementById('compare'));
   } else run();
 })();
-document.querySelectorAll('.compare-slider').forEach(function(s){
-  var r=s.querySelector('.compare-range'); if(!r)return;
-  var set=function(){var pos=Number(r.value);s.style.setProperty('--pos',pos+'%');
-    r.setAttribute('aria-valuetext',pos+'% original JPG shown, '+(100-pos)+'% compressed WebP shown');};
-  r.addEventListener('input',set); set();
-});
 </script>
 
 
