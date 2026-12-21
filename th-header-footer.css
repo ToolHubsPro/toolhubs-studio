@@ -28,3 +28,35 @@
 body.th-pilot section.hero>.w,body.th-pilot section.hero>.hero-inner{max-width:none!important;padding-left:0!important;padding-right:0!important}
 .rf-sec#faq .w{padding-left:0!important;padding-right:0!important}
 #main .w.hero-inner{max-width:calc(100vw - 40px)!important;margin-left:20px!important;margin-right:20px!important;padding-left:0!important;padding-right:0!important}
+/* Final CTA — home (fc2) jaisa har page, apna content (2026-12-21) */
+.th-cta{background:radial-gradient(ellipse at 72% 55%,rgba(111,45,190,.52) 0%,rgba(74,27,132,.28) 36%,transparent 72%),#090B1B;color:#fff;overflow:hidden;animation:thCtaGlow 9s ease-in-out infinite alternate}
+@keyframes thCtaGlow{from{background-size:100% 100%}to{background-size:112% 112%}}
+.th-cta-grid{max-width:1400px;margin:0 auto;padding:68px 32px;display:grid;grid-template-columns:43fr 57fr;gap:32px;align-items:center;min-height:470px;box-sizing:border-box}
+.th-cta-eyebrow{display:inline-flex;gap:12px;font-size:14px;font-weight:600;letter-spacing:3px;color:#D1A5FA;margin-bottom:24px}
+.th-cta-copy h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(46px,4.5vw,72px);line-height:1.05;letter-spacing:-.5px;color:#FFF5E9;margin:0 0 24px}
+.th-cta-copy h2 em{font-style:italic;color:#D2A5FA}
+.th-cta-copy p{font-size:19px;line-height:1.6;color:#D5D3DF;max-width:520px;margin:0 0 32px}
+.th-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#CBA2FA;color:#100D1C;border:0;cursor:pointer;font:600 18px/1 inherit;padding:18px 30px;min-height:60px;border-radius:14px;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s;box-sizing:border-box}
+.th-cta-btn svg{width:26px;height:26px;flex:none;transition:transform .25s}
+.th-cta-btn:hover{background:#DFC1FF;transform:translateY(-3px);box-shadow:0 14px 34px rgba(160,110,255,.35)}
+.th-cta-btn:hover svg{transform:translateY(-3px)}
+.th-cta-btn:focus-visible{outline:3px solid #D2A5FA;outline-offset:3px}
+.th-cta-art{position:relative;text-align:center}
+.th-cta-art img{width:108%;max-width:842px;height:auto;display:block;margin:0 0 0 -4%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));animation:thCtaFloat 7s ease-in-out infinite}
+@keyframes thCtaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.th-cta-toolbar{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:20px;background:#fff;border-radius:100px;padding:15px 26px;box-shadow:0 12px 35px rgba(0,0,0,.25);color:#7945F5;animation:thCtaTool 7s ease-in-out infinite}
+.th-cta-toolbar svg{width:29px;height:29px}
+.th-cta-toolbar i{width:1px;height:26px;background:#E4D9F7}
+@keyframes thCtaTool{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+@media(min-width:1031px){.th-cta-copy h2{font-size:72px;line-height:1.05}}
+@media(max-width:1030px){.th-cta-grid{gap:24px;padding:54px 28px;min-height:0}.th-cta-art img{width:104%;margin-left:-2%}}
+@media(max-width:767px){
+  .th-cta-grid{grid-template-columns:1fr;padding:30px 20px;gap:32px;text-align:left}
+  .th-cta-art img{width:100%;margin-left:0}
+  .th-cta-copy h2{font-size:clamp(38px,10vw,48px)}
+  .th-cta-copy p{font-size:16px}
+  .th-cta-btn{min-height:52px}
+  .th-cta-toolbar{padding:11px 20px;gap:15px}
+  .th-cta-toolbar svg{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){.th-cta,.th-cta-art img,.th-cta-toolbar{animation:none}.th-cta-btn,.th-cta-btn svg{transition:none}.th-cta-btn:hover{transform:none}}
