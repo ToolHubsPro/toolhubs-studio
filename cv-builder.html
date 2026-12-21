@@ -95,18 +95,19 @@ input[type=range]{accent-color:var(--pur);width:150px}
     <a href="/remove-background">Remove background</a>
     <a href="/pdf-tools">PDF tools</a>
     <a href="/tools">All tools</a>
+    <a href="/login">My account</a>
   </nav>
   <a class="nav-cta" href="/editor">Open editor</a>
 </div></header>
 <main id="main"><section class="cv"><div class="cv-wrap">
-<div class="cv-top"><h1>Free ATS-Friendly <em>CV Builder</em></h1><span class="cv-priv">🔒 Private • No signup • On-device review</span></div>
+<div class="cv-top"><h1>Free ATS-Friendly <em>CV Builder</em></h1><span class="cv-priv">🔒 Private • Free • Optional account to save</span></div>
 <div class="cv-tabs" role="tablist"><button type="button" data-tab="edit" class="on">Edit</button><button type="button" data-tab="preview">Preview</button><button type="button" data-tab="ai">AI Review</button></div>
 <div class="cv-app" id="cvApp" data-tab="edit">
 <div class="cv-ed" id="editorPanel">
 <div class="cv-head"><h2><span class="cv-ic">👤</span>Personal details</h2><span class="sp"></span>
 <button class="btn" id="resetBtn" type="button">↩ Reset</button>
 <button class="btn btn-ai" id="aiBtn" type="button">✦ Check with AI</button>
-<button class="btn btn-dl" id="dlBtn" type="button">⬇ Download PDF</button></div>
+<button class="btn btn-dl" id="dlBtn" type="button">⬇ Download PDF</button><button class="btn" id="acctSaveBtn" type="button">💾 Save to account</button></div>
 
 <div class="photo" id="photoDrop"><div class="cam" id="photoCam">📷</div>
 <div><b>Profile photo</b><small>Optional • JPG, PNG or WebP</small></div>
@@ -238,6 +239,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
+<script src="th-auth-config.js"></script><script src="th-account.js"></script>
 <script>
 (function(){"use strict";
 var $=function(id){return document.getElementById(id)};
@@ -822,6 +824,25 @@ function renderAll(){renderPersonal();$("summary").value=S.summary;renderExp();r
  renderPreview()}
 renderAll();hist=[JSON.stringify(S)];
 manualZoom=false;applyPreviewScale();requestAnimationFrame(applyPreviewScale);setTimeout(applyPreviewScale,120);
+
+/* --- ToolHubs account: save / open saved CV --- */
+var acctDocId=new URLSearchParams(location.search).get("doc");
+if(acctDocId&&window.THAccount&&THAccount.currentUser()){
+  var savedDoc=THAccount.getDoc("cvs",acctDocId);
+  if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];}
+}
+var acctBtn=$("acctSaveBtn");
+if(acctBtn)acctBtn.addEventListener("click",function(){
+  if(!window.THAccount||!THAccount.currentUser()){
+    if(confirm("Create a free account to save this CV, your invoices, clients and branding?\n\nYour current CV draft stays saved on this device."))location.href="account.html";
+    return;
+  }
+  try{
+    acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
+    acctBtn.textContent="✓ Saved to account";
+    setTimeout(function(){acctBtn.textContent="💾 Save to account"},2200);
+  }catch(e){alert("Could not save — browser storage may be full. Try removing the profile photo or exporting a backup from My Account.");}
+});
 var ham=document.querySelector(".ham");if(ham)ham.addEventListener("click",function(){var n=$("mainNav");var open=n.classList.toggle("open");ham.setAttribute("aria-expanded",open)});
 })();
 </script>
