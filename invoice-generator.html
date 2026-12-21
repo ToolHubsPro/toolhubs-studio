@@ -134,9 +134,9 @@ details.inv-more .inner{padding-top:14px}
 <div class="inv-edit" id="editPanel">
 <h2 class="sec"><span class="ic">◍</span> Your branding</h2>
 <div class="brand-row">
-<div><div class="logo-drop" id="logoDrop" role="button" tabindex="0" aria-label="Upload your logo"><span id="logoPlaceholder">⬆<br><b>Upload logo</b><br><small>PNG, JPG, WebP, SVG</small></span><img id="logoImg" alt="" hidden><span class="chg" id="logoChg" hidden>⬆<br>Change<br>logo</span></div>
+<div><div class="logo-drop" id="logoDrop" role="button" tabindex="0" aria-label="Upload your logo"><span id="logoPlaceholder" hidden>⬆<br><b>Upload logo</b><br><small>PNG, JPG, WebP, SVG</small></span><img id="logoImg" src="/logo.png" alt="ToolHubs logo"><span class="chg" id="logoChg">⬆<br>Change<br>logo</span></div>
 <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
-<div class="logo-tools"><button class="mini-btn" id="logoRemove" type="button" hidden>Remove logo</button></div></div>
+<div class="logo-tools"><button class="mini-btn" id="logoRemove" type="button">Remove logo</button></div></div>
 <div><label>Brand colour</label><div class="swatches" id="swatches"></div>
 <div class="size-row"><label for="logoSize" style="margin:0">Logo size</label><input type="range" id="logoSize" min="25" max="175" value="100"><input type="number" id="logoSizeNum" min="25" max="175" value="100" aria-label="Logo size percent"></div></div>
 <div><label for="fontSel">Font</label><select id="fontSel"><option>Inter</option><option>Poppins</option><option>Montserrat</option><option>Roboto</option><option>Lato</option><option>Playfair Display</option></select>
@@ -152,8 +152,8 @@ details.inv-more .inner{padding-top:14px}
 </div>
 <div class="inv-grid2">
 <div><h2 class="sec"><span class="ic">◎</span> From</h2>
-<div class="field"><label for="fromName">Business name</label><input id="fromName" value="Nova Studio"></div>
-<div class="field"><label for="fromEmail">Email</label><input id="fromEmail" type="email" value="hello@novastudio.pk"></div>
+<div class="field"><label for="fromName">Business name</label><input id="fromName" value="ToolHubs"></div>
+<div class="field"><label for="fromEmail">Email</label><input id="fromEmail" type="email" value="hello@toolhubs.pro"></div>
 <details class="inv-more"><summary>More business details</summary><div class="inner">
 <div class="field"><label for="fromPhone">Phone</label><input id="fromPhone"></div>
 <div class="field"><label for="fromAddr">Address</label><textarea id="fromAddr"></textarea></div>
@@ -299,7 +299,7 @@ function fmtDate(v){if(!v)return"";var d=new Date(v+"T00:00:00");return d.toLoca
 var today=new Date(),due=new Date(Date.now()+14*864e5);
 var iso=function(d){return d.toISOString().slice(0,10)};
 $("invNo").value="INV-001";$("issueDate").value=iso(today);$("dueDate").value=iso(due);
-var state={logo:null,logoName:"",sig:null,brand:"#0E6B5C",zoom:1,items:[{d:"Website design",q:1,r:50000},{d:"Social media kit",q:2,r:5000}]};
+var state={logo:"/logo.png",logoName:"",sig:null,brand:"#0E6B5C",zoom:1,items:[{d:"Website design",q:1,r:50000},{d:"Social media kit",q:2,r:5000}]};
 var COLORS=["#0E6B5C","#714AC3","#2563EB","#E14B5A","#E8A13A","#0B0D1B","#0E7C86","#B03A6B"];
 var sw=$("swatches");
 COLORS.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=c;b.title=c;b.setAttribute("aria-label","Brand colour "+c);b.setAttribute("aria-pressed",c===state.brand?"true":"false");b.onclick=function(){setBrand(c)};sw.appendChild(b)});
