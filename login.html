@@ -1,7 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sign in | ToolHubs</title><link rel="icon" href="/favicon.ico"><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#101226;background:#0b0d2b}a{color:#7047ff}
-.top{height:72px;display:flex;align-items:center;gap:36px;padding:0 20px;background:#0b0d2b;color:#fff;border-bottom:1px solid #ffffff22}
-.top img{height:44px}.top nav{display:flex;gap:34px}.top nav a{color:#fff;text-decoration:none}.top .sp{flex:1}
 .btn{border:0;border-radius:10px;padding:14px 20px;background:#7047ff;color:#fff;font-weight:700;cursor:pointer;width:100%;font-size:16px}
 .ghost{background:transparent;border:1px solid #ffffff88;color:#fff;width:auto;padding:10px 18px}
 input{width:100%;height:48px;border:1px solid #d9d9e6;border-radius:10px;padding:0 14px;font-size:16px;margin:6px 0 16px}
@@ -16,10 +14,22 @@ h1{font-family:Georgia,serif;font-size:72px;line-height:1.02;color:#fff;margin:0
 .or{display:flex;align-items:center;gap:14px;color:#777;margin:20px 0}.or:before,.or:after{content:"";flex:1;border-top:1px solid #ddd}
 .center{text-align:center}.guest{color:#fff;text-align:center;display:block;margin-top:22px;text-decoration:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-@media(max-width:820px){.wrap{grid-template-columns:1fr;padding:30px 20px}h1{font-size:46px;text-align:left}.top nav{display:none}.card{padding:26px 20px}}
-</style></head><body>
-<header class="top"><a href="/"><img src="/logo.webp" alt="ToolHubs"></a><nav><a href="/tools">Image tools</a><a href="/pdf-tools">PDF tools</a><a href="/tools">All tools</a>
-    <a href="/login">My account</a></nav><div class="sp"></div><a href="/editor"><button class="btn ghost">Open editor</button></a></header><main class="wrap"><section><h1>Your work,<br><em>all in one place.</em></h1><p class="sub">Save your CVs and invoices, then pick up where you left off.</p>
+@media(max-width:820px){.wrap{grid-template-columns:1fr;padding:30px 20px}h1{font-size:46px;text-align:left}.card{padding:26px 20px}}
+</style><link rel="stylesheet" href="/th-header-footer.css?v=20261221acct1"></head><body>
+<header class="site-header"><div class="w">
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="190" height="46"></a>
+  <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" aria-label="Main" id="mainNav">
+    <a href="/compress-image">Compress image</a>
+    <a href="/resize-image">Resize image</a>
+    <a href="/crop-image">Crop image</a>
+    <a href="/remove-background">Remove background</a>
+    <a href="/pdf-tools">PDF tools</a>
+    <a href="/tools">All tools</a>
+    <a href="/login">My account</a>
+  </nav>
+  <a class="nav-cta" href="/editor">Open editor</a>
+</div></header><main class="wrap"><section><h1>Your work,<br><em>all in one place.</em></h1><p class="sub">Save your CVs and invoices, then pick up where you left off.</p>
 <div class="cards"><div class="mini"><b>INVOICE</b><p>Bill to<br>Your client<br><br>Description&nbsp;&nbsp;Qty&nbsp;&nbsp;Amount<br>Design&nbsp;&nbsp;1&nbsp;&nbsp;$320<br><b>Total $620</b></p></div>
 <div class="mini"><b>Your Name</b><p>Product Designer<br>you@example.com<br><br><b>Experience</b><br>Senior Designer | 2024 – Present<br><br><b>Education</b><br>Your degree, 2021</p></div></div></section><section><div class="card"><h2>Welcome back</h2>
 <button class="google" id="google">G&nbsp;&nbsp;Continue with Google</button><div class="or">or use email</div>
@@ -28,7 +38,7 @@ h1{font-family:Georgia,serif;font-size:72px;line-height:1.02;color:#fff;margin:0
 <div class="row"><label style="font-weight:400"><input type="checkbox" id="remember" checked style="width:auto;height:auto"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
 <div class="msg" id="msg"></div><button class="btn">Sign in →</button></form>
 <p class="center">New to ToolHubs? <a href="/signup">Create account</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221e"></script><script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221f"></script><script>
 THAccount.ready().then(function(u){ if(u && !/type=recovery/.test(location.hash)) location.href="/dashboard";
  if(u && /type=recovery/.test(location.hash)){ msg.style.color="#555"; msg.textContent="Set your new password below, then tap Sign in with it next time.";
   var b=document.createElement("button"); b.className="btn"; b.textContent="Set new password"; b.style.marginTop="10px";
@@ -38,4 +48,4 @@ eye.onclick=()=>pass.type=pass.type=="password"?"text":"password";
 f.onsubmit=e=>{e.preventDefault();THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard").catch(x=>msg.textContent=x.message)};
 google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=x.message})};
 forgot.onclick=e=>{e.preventDefault();if(!email.value){msg.textContent="Enter your email first, then tap Forgot password.";return}THAccount.resetPassword(email.value).then(()=>{msg.style.color="#15803d";msg.textContent="Password reset email sent. Check your inbox."}).catch(x=>msg.textContent=x.message)};
-</script></body></html>
+</script><script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();</script></body></html>
