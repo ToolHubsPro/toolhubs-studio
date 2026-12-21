@@ -17,6 +17,8 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 .file{background:#fff;border:1px solid #e5e5ef;border-radius:16px;overflow:hidden}.thumb{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#e9ddff,#d9f5e6);font-size:44px;position:relative}
 .star{position:absolute;top:12px;right:12px;border:0;background:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px}
 .meta{padding:16px}.meta small{color:#777}.edit{background:#e9ddff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.iconbtn{display:inline-grid;place-items:center;width:38px;height:34px;background:#fff;border:1px solid #e5e5ef;border-radius:8px;cursor:pointer;color:#101226;padding:0}
+.iconbtn:hover{background:#e9ddff;border-color:#c4a7ff}.iconbtn svg{width:17px;height:17px}
 .empty{background:#fff;border:1px dashed #c9c2e8;border-radius:16px;padding:48px;text-align:left;margin-top:18px}
 #menuBtn{display:none}@media(max-width:860px){.layout{grid-template-columns:1fr}aside{display:none}aside.open{display:block;position:fixed;z-index:5;height:100%;width:250px}
 .top nav{display:none}#uname{display:none}#menuBtn{display:block;background:none;border:0;color:#fff;font-size:24px}.quick{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.banner{padding:30px 20px}.banner h1{font-size:40px}main{text-align:left}}
@@ -67,8 +69,10 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
  files.innerHTML='<div class="grid">'+all.map(x=>`<article class="file"><div class="thumb">${x.icon}<button class="star" data-star="${x.type}:${x.id}">${x.fav?"★":"☆"}</button></div>
  <div class="meta"><b>${x.title.replace(/</g,"&lt;")}</b><br><small>Edited ${new Date(x.updated).toLocaleDateString()}</small>
  <div class="row" style="margin-top:10px"><a href="${x.type=="cvs"?"/cv-builder":"/invoice-generator"}?doc=${x.id}"><button class="edit">✎ Edit</button></a>
- <button data-menu="${x.type}:${x.id}">•••</button></div></div></article>`).join("")+"</div>";
+ ${view=="trash"?"":`<button class="iconbtn" data-dup="${x.type}:${x.id}" title="Duplicate" aria-label="Duplicate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`}
+ <button class="iconbtn" data-menu="${x.type}:${x.id}" title="More options" aria-label="More options">•••</button></div></div></article>`).join("")+"</div>";
  files.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.star.split(":");THAccount.setDocFlag(t,id,"fav");render()});
+ files.querySelectorAll("[data-dup]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.dup.split(":");THAccount.duplicateDoc(t,id);render()});
  files.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.menu.split(":");
   var a=prompt(view=="trash"?"Type: restore / delete":"Type: rename / duplicate / trash");
   if(a=="rename"){var n=prompt("New name");if(n)THAccount.renameDoc(t,id,n)}
