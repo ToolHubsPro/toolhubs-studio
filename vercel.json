@@ -652,6 +652,10 @@
       "destination": "/invoice-generator.html"
     },
     {
+      "source": "/cv-builder",
+      "destination": "/cv-builder.html"
+    },
+    {
       "source": "/guides/email-attachment-size-limits",
       "destination": "/guides/email-attachment-size-limits.html"
     },
