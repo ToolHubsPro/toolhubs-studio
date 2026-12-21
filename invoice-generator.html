@@ -266,7 +266,7 @@ details.inv-more .inner{padding-top:14px}
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221d"></script><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221e"></script><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
@@ -465,7 +465,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
     var map={toName:c.name,toCompany:c.company,toEmail:c.email,toPhone:c.phone,toAddr:c.address,toTax:c.tax};
     Object.keys(map).forEach(function(id){if(map[id]!=null)$(id).value=map[id]});
   }
-  if(window.THAccount&&THAccount.currentUser()){
+  if(window.THAccount)THAccount.ready().then(function(){ if(!THAccount.currentUser())return;
     var d=THAccount.data();
     if(acctDocId){
       var doc=THAccount.getDoc("invoices",acctDocId);
@@ -483,23 +483,27 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
       if(params.get("client"))applyClient(THAccount.getClient(params.get("client")));
     }
     render();
-  }
+  }).catch(function(){});
   function needAccount(){
     if(window.THAccount&&THAccount.currentUser())return false;
     if(confirm("Create a free account to save invoices, clients and branding so you never type them again?"))location.href="/account";
     return true;
   }
   var sb=$("acctSaveBtn");
-  if(sb)sb.onclick=function(){
+  if(sb)sb.onclick=async function(){
+    if(window.THAccount)await THAccount.ready().catch(function(){});
     if(needAccount())return;
+    sb.disabled=true;sb.textContent="Saving…";
     try{
       acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),collect(),acctDocId||undefined);
       THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
+      await THAccount.flushSync();
       sb.textContent="✓ Saved to account";
-      setTimeout(function(){sb.textContent="💾 Save to account"},2200);
-    }catch(e){alert("Could not save — browser storage may be full. Try a smaller logo or export a backup from My Account.");}
+    }catch(e){sb.textContent="⚠ Saved on this device only";alert("Invoice is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e));}
+    sb.disabled=false;
+    setTimeout(function(){sb.textContent="💾 Save to account"},2600);
   };
   var sc=$("acctSaveClient");
   if(sc)sc.onclick=function(){

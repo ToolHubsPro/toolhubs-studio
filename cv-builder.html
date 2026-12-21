@@ -239,7 +239,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221d"></script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221e"></script>
 <script>
 (function(){"use strict";
 var $=function(id){return document.getElementById(id)};
@@ -254,6 +254,7 @@ sections:[{type:"Certifications",title:"Certifications",hidden:false,items:[{hea
 photo:"",photoShape:"circle",photoSize:88,photoZoom:100,photoX:50,photoY:50,
 style:{font:"Arial",size:11,spacing:145,head:19,name:32,sec:20,margin:60,accent:"#5b16e0",bullet:"•",paper:"a4",tpl:"classic"}};
 var S=JSON.parse(JSON.stringify(SAMPLE)),hist=[],future=[],histTimer=null,zoom=0.62,manualZoom=false;
+try{var _auto=JSON.parse(localStorage.getItem("th-cv-autosave")||"null");if(_auto&&_auto.personal&&!new URLSearchParams(location.search).get("doc"))S=_auto}catch(e){}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function pushHist(){clearTimeout(histTimer);histTimer=setTimeout(function(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();future=[]},600)}
 function changed(){renderPreview();pushHist();if($("autosaveSel").value==="on"){try{localStorage.setItem("th-cv-autosave",JSON.stringify(S))}catch(e){}}}
@@ -827,21 +828,35 @@ manualZoom=false;applyPreviewScale();requestAnimationFrame(applyPreviewScale);se
 
 /* --- ToolHubs account: save / open saved CV --- */
 var acctDocId=new URLSearchParams(location.search).get("doc");
-if(acctDocId&&window.THAccount&&THAccount.currentUser()){
-  var savedDoc=THAccount.getDoc("cvs",acctDocId);
-  if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];}
-}
 var acctBtn=$("acctSaveBtn");
-if(acctBtn)acctBtn.addEventListener("click",function(){
-  if(!window.THAccount||!THAccount.currentUser()){
-    if(confirm("Create a free account to save this CV, your invoices, clients and branding?\n\nYour current CV draft stays saved on this device."))location.href="/account";
-    return;
+/* Session restore (Supabase) async hai — ready() ka wait kiye baghair
+   currentUser() null hota hai aur saved CV load hi nahi hota tha. */
+if(window.THAccount)THAccount.ready().then(function(){
+  if(acctDocId&&THAccount.currentUser()){
+    var savedDoc=THAccount.getDoc("cvs",acctDocId);
+    if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];}
+    else if(acctBtn)acctBtn.textContent="💾 Save to account (new copy)";
   }
+}).catch(function(){});
+if(acctBtn)acctBtn.addEventListener("click",async function(){
+  acctBtn.disabled=true;acctBtn.textContent="Saving…";
   try{
+    if(window.THAccount)await THAccount.ready();
+    if(!window.THAccount||!THAccount.currentUser()){
+      acctBtn.disabled=false;acctBtn.textContent="💾 Save to account";
+      if(confirm("Create a free account to save this CV, your invoices, clients and branding?\n\nYour current CV draft stays saved on this device."))location.href="/account";
+      return;
+    }
     acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
+    if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
+    await THAccount.flushSync(); /* cloud upsert complete honay ka wait — pehle 600ms debounce par chhor diya jata tha aur page band/refresh par save kho jata tha */
     acctBtn.textContent="✓ Saved to account";
-    setTimeout(function(){acctBtn.textContent="💾 Save to account"},2200);
-  }catch(e){alert("Could not save — browser storage may be full. Try removing the profile photo or exporting a backup from My Account.");}
+  }catch(e){
+    acctBtn.textContent="⚠ Saved on this device only";
+    alert("CV is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e)+"\n\nDobara sign in karke phir Save to account dabayein.");
+  }
+  acctBtn.disabled=false;
+  setTimeout(function(){acctBtn.textContent="💾 Save to account"},2600);
 });
 var ham=document.querySelector(".ham");if(ham)ham.addEventListener("click",function(){var n=$("mainNav");var open=n.classList.toggle("open");ham.setAttribute("aria-expanded",open)});
 })();

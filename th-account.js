@@ -30,13 +30,18 @@
   function cloudPublic(u){ return u ? { id:u.id, name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email, email:u.email, provider:(u.app_metadata&&u.app_metadata.provider)||"email", hasPassword:!!(u.user_metadata&&u.user_metadata.has_password), created:u.created_at } : null; }
   function cacheCloudData(d){ var db=load(); db.data[cloudUser.id]=d; save(db); }
   function pullCloud(){
-    return sbClient.from("user_data").select("data").eq("user_id",cloudUser.id).maybeSingle().then(function(r){
+    return sbClient.from("user_data").select("data,updated_at").eq("user_id",cloudUser.id).maybeSingle().then(function(r){
       if (r.error) throw new Error(r.error.message);
-      if (r.data && r.data.data) { cacheCloudData(Object.assign(blankData(), r.data.data)); }
+      var local=(load().data||{})[cloudUser.id];
+      /* Local edit cloud se naya hai (sync adhoora reh gaya tha) to cloud
+         se overwrite mat karo — pehle local ko cloud par bhejo. */
+      if (local && local._updated && r.data && r.data.updated_at && local._updated > r.data.updated_at) return pushCloudNow();
+      if (r.data && r.data.data) { var merged=Object.assign(blankData(), r.data.data); merged._updated=r.data.updated_at; cacheCloudData(merged); }
       else { var db=load(); if(!db.data[cloudUser.id]){db.data[cloudUser.id]=blankData();save(db);} return pushCloudNow(); }
     });
   }
   function pushCloudNow(){
+    clearTimeout(syncTimer);
     if (!supabaseConfigured() || !cloudUser || !sbClient) return Promise.resolve(false);
     var db=load(), d=db.data[cloudUser.id]||blankData();
     return sbClient.from("user_data").upsert({ user_id:cloudUser.id, data:d, updated_at:now() }).then(function(r){
@@ -236,7 +241,7 @@
   function mutate(fn) {
     var u = requireUser(), db = load();
     if (!db.data[u.id]) db.data[u.id] = blankData();
-    var out = fn(db.data[u.id]); save(db); scheduleSync(); return out;
+    var out = fn(db.data[u.id]); db.data[u.id]._updated = now(); save(db); scheduleSync(); return out;
   }
 
   function saveDoc(type, title, payload, id) {

@@ -35,7 +35,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
 <div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221d"></script><script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221e"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
 uname.textContent=u?u.name:""; first.textContent=u?u.name.split(" ")[0]:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
@@ -66,7 +66,7 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
  if(!all.length){files.innerHTML='<div class="empty"><h3>No files yet</h3><p>Create your first CV or invoice and save it to your dashboard.</p><a href="/cv-builder">Create CV →</a></div>';return}
  files.innerHTML='<div class="grid">'+all.map(x=>`<article class="file"><div class="thumb">${x.icon}<button class="star" data-star="${x.type}:${x.id}">${x.fav?"★":"☆"}</button></div>
  <div class="meta"><b>${x.title.replace(/</g,"&lt;")}</b><br><small>Edited ${new Date(x.updated).toLocaleDateString()}</small>
- <div class="row" style="margin-top:10px"><a href="${x.type=="cvs"?"/cv-builder":"/invoice-generator"}?open=${x.id}"><button class="edit">✎ Edit</button></a>
+ <div class="row" style="margin-top:10px"><a href="${x.type=="cvs"?"/cv-builder":"/invoice-generator"}?doc=${x.id}"><button class="edit">✎ Edit</button></a>
  <button data-menu="${x.type}:${x.id}">•••</button></div></div></article>`).join("")+"</div>";
  files.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.star.split(":");THAccount.setDocFlag(t,id,"fav");render()});
  files.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.menu.split(":");
