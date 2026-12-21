@@ -13,6 +13,15 @@
   var CONFIG = { googleClientId: "" };
   var SB = (window.TH_AUTH_CONFIG || {});
   var sbClient = null, sbPromise = null, cloudUser = null, readyPromise = null, syncTimer = null, syncError = null, ghlSyncedFor = null, pullPromise = null, pullFor = null, pendingSync = false;
+  // Capture the recovery marker BEFORE supabase-js loads: detectSessionInUrl
+  // consumes and clears the #...&type=recovery hash, so checking
+  // location.hash after ready() misses it and the user is simply logged in
+  // with no set-new-password prompt (reported bug). ?recovery=1 is our own
+  // marker on new reset emails; type=recovery covers already-sent emails.
+  var initialUrl = location.hash + location.search;
+  var recoveryLink = /[?&#]recovery=1\b/.test(location.search) || /type=recovery/.test(initialUrl);
+  var recoveryErr = /error=|error_code=/.test(initialUrl)
+    ? decodeURIComponent((initialUrl.match(/error_description=([^&?]+)/) || [])[1] || "").replace(/\+/g, " ") : "";
   function supabaseConfigured(){ return !!(SB.supabaseUrl && SB.supabaseAnonKey); }
   function loadSupabase(){
     if (sbClient) return Promise.resolve(sbClient);
@@ -124,6 +133,7 @@
         function finish(session){ if(done) return; done=true;
           setCloudSession(session?session.user:null).then(resolve).catch(function(){ resolve(currentUser()); }); }
         sb.auth.onAuthStateChange(function(event,session){
+          if(event==="PASSWORD_RECOVERY") recoveryLink=true;
           if(session&&session.user){ if(!cloudUser||cloudUser.id!==session.user.id) setCloudSession(session.user).catch(function(){}); finish(session); }
           else if(event==="SIGNED_OUT"){ cloudUser=null; readyPromise=null; finish(null); }
           else if(event==="INITIAL_SESSION" && !/access_token=|code=/.test(location.hash+location.search)) finish(null);
@@ -220,7 +230,7 @@
   function resetPassword(email){
     email=normEmail(email);
     if (!supabaseConfigured()) return Promise.reject(new Error("Password reset email needs the Supabase setup first (preview)."));
-    return loadSupabase().then(function(sb){ return sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin + "/login" }); })
+    return loadSupabase().then(function(sb){ return sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin + "/login?recovery=1" }); })
       .then(function(r){ if(r.error) throw new Error(r.error.message); return true; });
   }
 
@@ -366,6 +376,8 @@
     deleteClient: deleteClient, saveBranding: saveBranding, exportAll: exportAll, importAll: importAll,
     deleteAccount: deleteAccount, setDocFlag: setDocFlag, ready: ready, resetPassword: resetPassword, setPassword: setPassword,
     supabaseConfigured: supabaseConfigured, flushSync: pushCloudNow,
+    isRecoveryLink: function(){ return recoveryLink; },
+    recoveryError: function(){ return recoveryErr; },
     syncState: function(){ return { cloud: !!cloudUser, error: syncError }; }
   };
 })();

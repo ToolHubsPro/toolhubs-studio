@@ -31,21 +31,54 @@ h1{font-family:Georgia,serif;font-size:72px;line-height:1.02;color:#fff;margin:0
   <a class="nav-cta" href="/editor">Open editor</a>
 </div></header><main class="wrap"><section><h1>Your work,<br><em>all in one place.</em></h1><p class="sub">Save your CVs and invoices, then pick up where you left off.</p>
 <div class="cards"><div class="mini"><b>INVOICE</b><p>Bill to<br>Your client<br><br>Description&nbsp;&nbsp;Qty&nbsp;&nbsp;Amount<br>Design&nbsp;&nbsp;1&nbsp;&nbsp;$320<br><b>Total $620</b></p></div>
-<div class="mini"><b>Your Name</b><p>Product Designer<br>you@example.com<br><br><b>Experience</b><br>Senior Designer | 2024 – Present<br><br><b>Education</b><br>Your degree, 2021</p></div></div></section><section><div class="card"><h2>Welcome back</h2>
-<button class="google" id="google">G&nbsp;&nbsp;Continue with Google</button><div class="or">or use email</div>
-<form id="f"><label>Email address</label><input id="email" type="email" required autocomplete="email">
-<label>Password</label><div class="row"><input id="pass" type="password" required autocomplete="current-password"><button type="button" id="eye" aria-label="Show password">👁</button></div>
-<div class="row"><label style="font-weight:400"><input type="checkbox" id="remember" checked style="width:auto;height:auto"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
-<div class="msg" id="msg"></div><button class="btn">Sign in →</button></form>
-<p class="center">New to ToolHubs? <a href="/signup">Create account</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221f"></script><script>
-THAccount.ready().then(function(u){ if(u && !/type=recovery/.test(location.hash)) location.href="/dashboard";
- if(u && /type=recovery/.test(location.hash)){ msg.style.color="#555"; msg.textContent="Set your new password below, then tap Sign in with it next time.";
-  var b=document.createElement("button"); b.className="btn"; b.textContent="Set new password"; b.style.marginTop="10px";
-  b.onclick=function(){ THAccount.setPassword(pass.value).then(function(){ location.href="/dashboard" }).catch(function(x){msg.textContent=x.message}) };
-  f.appendChild(b); } });
+<div class="mini"><b>Your Name</b><p>Product Designer<br>you@example.com<br><br><b>Experience</b><br>Senior Designer | 2024 – Present<br><br><b>Education</b><br>Your degree, 2021</p></div></div></section><section><div class="card"><h2 id="title">Welcome back</h2>
+<button class="google" id="google">G&nbsp;&nbsp;Continue with Google</button><div class="or" id="orRow">or use email</div>
+<form id="f"><label id="emailLabel">Email address</label><input id="email" type="email" required autocomplete="email">
+<label id="passLabel">Password</label><div class="row"><input id="pass" type="password" required autocomplete="current-password"><button type="button" id="eye" aria-label="Show password">👁</button></div>
+<div id="confirmWrap" style="display:none"><label>Confirm new password</label><input id="pass2" type="password" autocomplete="new-password"></div>
+<div class="row" id="rememberRow"><label style="font-weight:400"><input type="checkbox" id="remember" checked style="width:auto;height:auto"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
+<div class="msg" id="msg"></div><button class="btn" id="submitBtn">Sign in →</button></form>
+<p class="center" id="signupRow">New to ToolHubs? <a href="/signup">Create account</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221g"></script><script>
+var recovery=THAccount.isRecoveryLink(), recoveryReady=false;
+function showRecovery(){
+ title.textContent="Set new password";
+ google.style.display="none"; orRow.style.display="none";
+ emailLabel.style.display="none"; email.style.display="none"; email.required=false;
+ rememberRow.style.display="none"; signupRow.style.display="none";
+ passLabel.textContent="New password"; pass.autocomplete="new-password"; pass.value="";
+ confirmWrap.style.display="block"; pass2.required=true;
+ submitBtn.textContent="Set new password";
+ msg.style.color="#555"; msg.textContent="Choose a new password (at least 8 characters), then tap Set new password.";
+}
+if(recovery) showRecovery();
+THAccount.ready().then(function(u){
+ if(THAccount.isRecoveryLink()){
+  if(!recovery){ recovery=true; showRecovery(); }
+  if(u){ recoveryReady=true; }
+  else { msg.style.color="#c81e1e";
+   msg.textContent=(THAccount.recoveryError()||"This reset link has expired or was already used.")+" Enter your email below and tap Forgot password to get a new link.";
+   emailLabel.style.display=""; email.style.display=""; email.required=true;
+   rememberRow.style.display=""; passLabel.textContent="Password";
+   confirmWrap.style.display="none"; pass2.required=false;
+   submitBtn.textContent="Sign in →"; recovery=false; }
+  return;
+ }
+ if(u) location.href="/dashboard";
+});
 eye.onclick=()=>pass.type=pass.type=="password"?"text":"password";
-f.onsubmit=e=>{e.preventDefault();THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard").catch(x=>msg.textContent=x.message)};
+f.onsubmit=e=>{e.preventDefault();
+ if(recovery){
+  if(!recoveryReady){msg.style.color="#c81e1e";msg.textContent="Please wait a moment, then tap Set new password again.";return}
+  if(pass.value.length<8){msg.style.color="#c81e1e";msg.textContent="Password must be at least 8 characters.";return}
+  if(pass.value!==pass2.value){msg.style.color="#c81e1e";msg.textContent="Passwords do not match. Please type the same password twice.";return}
+  submitBtn.disabled=true; submitBtn.textContent="Saving…";
+  THAccount.setPassword(pass.value).then(()=>{msg.style.color="#15803d";msg.textContent="✓ New password set. Taking you to your dashboard…";setTimeout(()=>location.href="/dashboard",800)})
+   .catch(x=>{submitBtn.disabled=false;submitBtn.textContent="Set new password";msg.style.color="#c81e1e";msg.textContent=x.message});
+  return;
+ }
+ THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard").catch(x=>{msg.style.color="#c81e1e";msg.textContent=x.message})};
+
 google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=x.message})};
 forgot.onclick=e=>{e.preventDefault();if(!email.value){msg.textContent="Enter your email first, then tap Forgot password.";return}THAccount.resetPassword(email.value).then(()=>{msg.style.color="#15803d";msg.textContent="Password reset email sent. Check your inbox."}).catch(x=>msg.textContent=x.message)};
 </script><script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();</script></body></html>

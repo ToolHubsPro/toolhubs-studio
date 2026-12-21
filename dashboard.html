@@ -35,7 +35,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
 <div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221f"></script><script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221g"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
 uname.textContent=u?u.name:""; first.textContent=u?u.name.split(" ")[0]:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
