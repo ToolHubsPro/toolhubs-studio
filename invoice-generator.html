@@ -129,7 +129,7 @@ details.inv-more .inner{padding-top:14px}
   <a class="nav-cta" href="/editor">Open editor</a>
 </div></header>
 <main id="main"><section class="inv"><div class="inv-wrap">
-<div class="inv-top"><h1>Free Invoice <em>Generator</em></h1><span class="inv-priv">🔒 Private • Free • Optional account to save</span>
+<div class="inv-top"><h1>Free Invoice <em>Generator</em></h1><span class="inv-priv">🔒 Private • Free • Account auto-saves your work</span>
 <div class="inv-actions"><button class="inv-btn" id="btnReset" type="button">↺ Reset</button><button class="inv-btn" id="btnPrint" type="button">Print</button><button class="inv-btn primary" id="btnPdf" type="button">⬇ Download PDF</button><button class="inv-btn" id="acctSaveBtn" type="button">💾 Save to account</button></div></div>
 <div class="inv-tabs" role="group" aria-label="Editor or preview"><button type="button" id="tabEdit" aria-pressed="true">Edit</button><button type="button" id="tabPrev" aria-pressed="false">Preview</button></div>
 <div class="inv-work" id="work" data-tab="edit">
@@ -266,7 +266,7 @@ details.inv-more .inner{padding-top:14px}
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221g"></script><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221h"></script><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
@@ -500,10 +500,9 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
       await THAccount.flushSync();
-      sb.textContent="✓ Saved to account";
+      sb.textContent="✓ Auto-saved to account";
     }catch(e){sb.textContent="⚠ Saved on this device only";alert("Invoice is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e));}
     sb.disabled=false;
-    setTimeout(function(){sb.textContent="💾 Save to account"},2600);
   };
   var sc=$("acctSaveClient");
   if(sc)sc.onclick=function(){
@@ -514,15 +513,69 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
     sc.textContent="✓ Client saved";
     setTimeout(function(){sc.textContent="💾 Save client to account"},2200);
   };
-  /* branding auto-save alongside invoice save */
-  var origSave=sb&&sb.onclick;
+  /* --- Account auto-save: signed-in user ki har edit khud save ho jati
+     hai (invoice + branding), Save dabana zaroori nahi. Sirf page kholne
+     par default invoice ka doc nahi banta — pehli asal edit par banta
+     hai. Guest ke liye kuch save nahi hota. Client auto-save nahi hota
+     (duplicate clients bante); us ke liye "Save client" button hai. --- */
+  var acctAutoTimer=null,acctDirty=false,acctSaving=false;
+  function acctStatus(t){if(sb&&!sb.disabled)sb.textContent=t}
+  function queueAcctAutosave(){
+    if(!window.THAccount)return;
+    acctDirty=true;
+    if(THAccount.currentUser())acctStatus("● Saving to account…");
+    clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500);
+  }
+  async function runAcctAutosave(){
+    if(!acctDirty||acctSaving||!window.THAccount)return;
+    acctSaving=true;
+    try{
+      await THAccount.ready().catch(function(){});
+      if(!THAccount.currentUser()){acctDirty=false;acctStatus("💾 Save to account");return}
+      acctStatus("● Saving to account…");
+      acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),collect(),acctDocId||undefined);
+      THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
+        tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
+        payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
+      if(history.replaceState)history.replaceState(null,"","/invoice-generator?doc="+encodeURIComponent(acctDocId));
+      acctDirty=false;
+      await THAccount.flushSync();
+      acctStatus(acctDirty?"● Saving to account…":"✓ Auto-saved to account");
+    }catch(e){
+      acctDirty=true;
+      acctStatus("⚠ Auto-save failed — tap to retry");
+    }finally{
+      acctSaving=false;
+      if(acctDirty&&window.THAccount&&THAccount.currentUser()){clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500)}
+    }
+  }
+  /* Asal edit signals: fields/items/template/logo/signature (input+change),
+     aur add/duplicate/delete item, colour swatch, logo remove (click).
+     Load-time render/branding-apply in events ko fire nahi karta. */
+  document.addEventListener("input",function(e){
+    var t=e.target;if(!t||t.id==="draftAuto")return;
+    if(t.closest&&t.closest(".inv-edit")||t.id==="tplSel")queueAcctAutosave();
+  });
+  document.addEventListener("change",function(e){
+    var t=e.target;if(!t||t.id==="draftAuto")return;
+    if(t.closest&&t.closest(".inv-edit")||t.id==="tplSel")queueAcctAutosave();
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(t.closest("#addItem")||t.closest(".sw")||t.closest("#logoRemove")||t.closest("#items .icon-btn"))queueAcctAutosave();
+  });
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&acctDirty)runAcctAutosave()});
+  window.addEventListener("pagehide",function(){if(acctDirty)runAcctAutosave()});
+  if(window.THAccount)THAccount.ready().then(function(){
+    if(acctDocId&&THAccount.currentUser()&&THAccount.getDoc("invoices",acctDocId))acctStatus("✓ Auto-saved to account");
+  }).catch(function(){});
 })();
 var FAQS=[
 ["Can I add my own logo to the invoice?","Yes. Upload a PNG, JPG, WebP or SVG logo in the branding section, or drag and drop it. Transparent logos keep their transparent background, and you can resize the logo from 25% to 175% without stretching it."],
 ["Is the invoice generator really free?","Yes, it is completely free with no signup and no watermark on your invoice. A small toolhubs.pro credit sits at the very bottom of the document."],
 ["Which currencies can I invoice in?","PKR, USD, GBP, EUR, AED, SAR, INR, CAD, AUD and more. Amounts are formatted for the currency you choose, and the same formatting is used in the downloaded PDF."],
 ["How do discounts and tax work?","Discount can be a percentage or a fixed amount and is applied first. Tax percentage is then calculated on the discounted subtotal, additional charges are added, and any amount already paid is deducted to show the balance due."],
-["Is my invoice data private?","Yes. Everything runs inside your browser — your logo, client details and amounts are never uploaded to a server. Draft saving is optional and stores the draft only on your own device."],
+["Is my invoice data private?","Yes. Everything runs inside your browser. Without an account, your logo, client details and amounts are never uploaded to a server, and drafts stay only on your own device. If you sign in, your invoice and branding auto-save to your account as you edit so you can open them on another device."],
 ["Can I download or print the invoice as a PDF?","Yes. Download a high-quality A4 or US Letter PDF with selectable text, or use Print. Long invoices flow onto extra pages automatically with the table header repeated."]];
 $("faqList").innerHTML=FAQS.map(function(f){return'<details class="inv-more" style="background:#fff"><summary>'+esc(f[0])+'</summary><div class="inner"><p style="margin:0">'+esc(f[1])+"</p></div></details>"}).join("");
 $("faqSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQS.map(function(f){return{"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}})});

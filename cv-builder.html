@@ -100,7 +100,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
   <a class="nav-cta" href="/editor">Open editor</a>
 </div></header>
 <main id="main"><section class="cv"><div class="cv-wrap">
-<div class="cv-top"><h1>Free ATS-Friendly <em>CV Builder</em></h1><span class="cv-priv">🔒 Private • Free • Optional account to save</span></div>
+<div class="cv-top"><h1>Free ATS-Friendly <em>CV Builder</em></h1><span class="cv-priv">🔒 Private • Free • Account auto-saves your work</span></div>
 <div class="cv-tabs" role="tablist"><button type="button" data-tab="edit" class="on">Edit</button><button type="button" data-tab="preview">Preview</button><button type="button" data-tab="ai">AI Review</button></div>
 <div class="cv-app" id="cvApp" data-tab="edit">
 <div class="cv-ed" id="editorPanel">
@@ -239,7 +239,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
 <script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221g"></script>
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221h"></script>
 <script>
 (function(){"use strict";
 var $=function(id){return document.getElementById(id)};
@@ -257,7 +257,7 @@ var S=JSON.parse(JSON.stringify(SAMPLE)),hist=[],future=[],histTimer=null,zoom=0
 try{var _auto=JSON.parse(localStorage.getItem("th-cv-autosave")||"null");if(_auto&&_auto.personal&&!new URLSearchParams(location.search).get("doc"))S=_auto}catch(e){}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function pushHist(){clearTimeout(histTimer);histTimer=setTimeout(function(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();future=[]},600)}
-function changed(){renderPreview();pushHist();if($("autosaveSel").value==="on"){try{localStorage.setItem("th-cv-autosave",JSON.stringify(S))}catch(e){}}}
+function changed(){renderPreview();pushHist();if($("autosaveSel").value==="on"){try{localStorage.setItem("th-cv-autosave",JSON.stringify(S))}catch(e){}}queueAcctAutosave()}
 var PF=[["name","Full name"],["title","Job title"],["email","Email"],["phone","Phone"],["location","Location"],["portfolio","Portfolio"],["linkedin","LinkedIn"],["github","GitHub"],["links","Additional links"]];
 function renderPersonal(){$("personalGrid").innerHTML=PF.map(function(f){return '<div class="f"><label for="p-'+f[0]+'">'+f[1]+'</label><input id="p-'+f[0]+'" data-p="'+f[0]+'" value="'+esc(S.personal[f[0]])+'"></div>'}).join("");
 document.querySelectorAll("[data-p]").forEach(function(i){i.addEventListener("input",function(){S.personal[i.dataset.p]=i.value;changed();suggestSkills()})})}
@@ -725,22 +725,22 @@ document.addEventListener("fullscreenchange",function(){manualZoom=false;setTime
 if(window.ResizeObserver){var lastPvW=0;new ResizeObserver(function(){var w=$("previewPanel").clientWidth;if(w&&w!==lastPvW){lastPvW=w;if(!manualZoom)applyPreviewScale()}}).observe($("previewPanel"))}
 $("fsBtn").addEventListener("click",function(){var el=$("previewPanel");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen()});
 /* reset / save / history */
-$("resetBtn").addEventListener("click",function(){if(confirm("Reset to the sample CV? Your current content will be replaced.")){S=clone(SAMPLE);renderAll();changed()}});
+$("resetBtn").addEventListener("click",function(){if(confirm("Reset to the sample CV? Your current content will be replaced.")){detachAcctDoc(true);S=clone(SAMPLE);renderAll();changed()}});
 $("saveBtn").addEventListener("click",function(){localStorage.setItem("th-cv-draft",JSON.stringify(S));alert("Draft saved on this device.")});
 $("restoreBtn").addEventListener("click",function(){var d=localStorage.getItem("th-cv-draft")||localStorage.getItem("th-cv-autosave");
- if(!d){alert("No saved draft found on this device.");return}S=JSON.parse(d);renderAll();changed()});
-$("newBtn").addEventListener("click",function(){if(confirm("Start a new blank CV?")){S=clone(SAMPLE);S.personal={name:"",title:"",email:"",phone:"",location:"",portfolio:"",linkedin:"",github:"",links:""};
+ if(!d){alert("No saved draft found on this device.");return}detachAcctDoc(false);S=JSON.parse(d);renderAll();changed()});
+$("newBtn").addEventListener("click",function(){if(confirm("Start a new blank CV?")){detachAcctDoc(true);S=clone(SAMPLE);S.personal={name:"",title:"",email:"",phone:"",location:"",portfolio:"",linkedin:"",github:"",links:""};
  S.summary="";S.experience=[];S.education=[];S.skills={technical:"",soft:"",tools:"",custom:""};S.sections=[];S.photo="";renderAll();changed()}});
 $("dupBtn").addEventListener("click",function(){localStorage.setItem("th-cv-copy",JSON.stringify(S));alert("CV duplicated and saved on this device as a copy. Keep editing — your original draft is untouched.")});
 $("clearBtn").addEventListener("click",function(){if(confirm("Permanently clear all locally saved CV data?")){["th-cv-draft","th-cv-autosave","th-cv-copy"].forEach(function(k){localStorage.removeItem(k)});alert("Saved data cleared.")}});
-$("undoBtn").addEventListener("click",function(){if(hist.length<2)return;future.push(hist.pop());S=JSON.parse(hist[hist.length-1]);renderAll();renderPreview()});
-$("redoBtn").addEventListener("click",function(){if(!future.length)return;var n=future.pop();hist.push(n);S=JSON.parse(n);renderAll();renderPreview()});
+$("undoBtn").addEventListener("click",function(){if(hist.length<2)return;future.push(hist.pop());S=JSON.parse(hist[hist.length-1]);renderAll();renderPreview();queueAcctAutosave()});
+$("redoBtn").addEventListener("click",function(){if(!future.length)return;var n=future.pop();hist.push(n);S=JSON.parse(n);renderAll();renderPreview();queueAcctAutosave()});
 function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 function fileBase(){return ((S.personal.name||"CV")+"-"+(S.personal.title||"CV")).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-CV"}
 $("exportJson").addEventListener("click",function(){download(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),fileBase()+".json")});
 $("importJsonBtn").addEventListener("click",function(){$("importJson").click()});
 $("importJson").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();
- r.onload=function(){try{var d=JSON.parse(r.result);if(!d.personal||!d.experience)throw 0;S=d;renderAll();changed()}catch(e){alert("That file is not a valid CV backup.")}};
+ r.onload=function(){try{var d=JSON.parse(r.result);if(!d.personal||!d.experience)throw 0;detachAcctDoc(false);S=d;renderAll();changed()}catch(e){alert("That file is not a valid CV backup.")}};
  r.readAsText(f);this.value=""});
 /* export: genuine text PDF via jsPDF (lazy), DOCX via local JSZip OOXML */
 function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
@@ -810,7 +810,7 @@ var FAQ=[["Is this CV builder free?","Yes. Building, reviewing and downloading y
 ["Can AI correct my CV content?","The review checks grammar patterns, punctuation, weak wording, duplicates, missing sections and date conflicts, then shows corrected sentences you can apply, edit or skip. It runs on your device and never invents experience, dates, skills or achievements."],
 ["Can I download my CV without registration?","Yes. Download a text-based PDF or DOCX instantly — no account, email or payment needed."],
 ["Can I customize fonts and spacing?","Yes. Choose from Arial, Calibri, Helvetica, Times New Roman, Georgia, Inter and Roboto, and adjust text size, heading size, line spacing, section spacing, margins, accent colour, bullet style and A4 or US Letter paper."],
-["Is my personal information private?","Yes. Editing, review and PDF generation happen locally in your browser. Drafts are stored only on your device, and CV content is never sent to analytics or an external AI service."],
+["Is my personal information private?","Yes. Editing, review and PDF generation happen locally in your browser, and CV content is never sent to analytics or an external AI service. Without an account, drafts stay only on your device. If you sign in, your CV auto-saves to your account as you edit so you can open it on another device."],
 ["Does the CV builder guarantee an ATS score?","No. The score is an estimate based on detected issues. Actual hiring systems and employer requirements vary, and no tool can guarantee interviews or job selection."],
 ["Can I create a CV without work experience?","Yes. Lead with education, projects, internships, courses and volunteer experience — the builder supports all of these sections."],
 ["Can I download a Word document?","Yes, use Download DOCX in the More options area. The file opens in Microsoft Word and Google Docs with editable text."],
@@ -826,15 +826,58 @@ function renderAll(){renderPersonal();$("summary").value=S.summary;renderExp();r
 renderAll();hist=[JSON.stringify(S)];
 manualZoom=false;applyPreviewScale();requestAnimationFrame(applyPreviewScale);setTimeout(applyPreviewScale,120);
 
-/* --- ToolHubs account: save / open saved CV --- */
+/* --- ToolHubs account: save / open saved CV + auto-save --- */
 var acctDocId=new URLSearchParams(location.search).get("doc");
 var acctBtn=$("acctSaveBtn");
+var acctAutoTimer=null,acctDirty=false,acctSuppressOnce=false,acctSaving=false;
+/* Account user jo CV khole ya naya banana shuru kare, har edit khud
+   account mein save ho jata hai (1.5s debounce) — Save dabana zaroori nahi.
+   Sirf page kholne par sample/blank CV ka doc nahi banta: pehli asal
+   edit par hi doc create hota hai. Guest ke liye kuch save nahi hota. */
+function acctStatus(t){if(acctBtn&&!acctBtn.disabled)acctBtn.textContent=t}
+function queueAcctAutosave(){
+  if(acctSuppressOnce){acctSuppressOnce=false;return}
+  if(!window.THAccount)return;
+  acctDirty=true;
+  if(THAccount.currentUser())acctStatus("● Saving to account…");
+  clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500);
+}
+function detachAcctDoc(suppress){
+  /* Reset / Start new / Restore / Import purani saved file ko overwrite
+     na kare: doc se alag ho jao, agli edit nayi file banayegi. */
+  acctDocId=null;acctDirty=false;clearTimeout(acctAutoTimer);
+  if(suppress)acctSuppressOnce=true;
+  if(history.replaceState)history.replaceState(null,"","/cv-builder");
+  acctStatus("💾 Save to account");
+}
+async function runAcctAutosave(){
+  if(!acctDirty||acctSaving||!window.THAccount)return;
+  acctSaving=true;
+  try{
+    await THAccount.ready().catch(function(){});
+    if(!THAccount.currentUser()){acctDirty=false;acctStatus("💾 Save to account");return}
+    acctStatus("● Saving to account…");
+    acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
+    if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
+    acctDirty=false;
+    await THAccount.flushSync();
+    acctStatus(acctDirty?"● Saving to account…":"✓ Auto-saved to account");
+  }catch(e){
+    acctDirty=true; /* agli edit ya button tap par dobara try hoga */
+    acctStatus("⚠ Auto-save failed — tap to retry");
+  }finally{
+    acctSaving=false;
+    if(acctDirty&&THAccount.currentUser()){clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500)}
+  }
+}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&acctDirty)runAcctAutosave()});
+window.addEventListener("pagehide",function(){if(acctDirty)runAcctAutosave()});
 /* Session restore (Supabase) async hai — ready() ka wait kiye baghair
    currentUser() null hota hai aur saved CV load hi nahi hota tha. */
 if(window.THAccount)THAccount.ready().then(function(){
   if(acctDocId&&THAccount.currentUser()){
     var savedDoc=THAccount.getDoc("cvs",acctDocId);
-    if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];}
+    if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];acctStatus("✓ Auto-saved to account");}
     else if(acctBtn)acctBtn.textContent="💾 Save to account (new copy)";
   }
 }).catch(function(){});
@@ -850,13 +893,12 @@ if(acctBtn)acctBtn.addEventListener("click",async function(){
     acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     await THAccount.flushSync(); /* cloud upsert complete honay ka wait — pehle 600ms debounce par chhor diya jata tha aur page band/refresh par save kho jata tha */
-    acctBtn.textContent="✓ Saved to account";
+    acctDirty=false;acctBtn.textContent="✓ Auto-saved to account";
   }catch(e){
     acctBtn.textContent="⚠ Saved on this device only";
     alert("CV is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e)+"\n\nDobara sign in karke phir Save to account dabayein.");
   }
   acctBtn.disabled=false;
-  setTimeout(function(){acctBtn.textContent="💾 Save to account"},2600);
 });
 var ham=document.querySelector(".ham");if(ham)ham.addEventListener("click",function(){var n=$("mainNav");var open=n.classList.toggle("open");ham.setAttribute("aria-expanded",open)});
 })();

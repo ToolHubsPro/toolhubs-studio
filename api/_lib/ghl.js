@@ -60,4 +60,121 @@ async function saveCv(sessionUserId, cv){ return createRecord('custom_objects.to
 async function saveInvoice(sessionUserId, inv){ return createRecord('custom_objects.toolhubs_invoices', { owner_id: sessionUserId, invoice_number: inv.number, data_json: pack(inv.data), template: inv.template, branding_json: pack(inv.branding||{}) }); }
 // Upload photo/logo: BLOCKED until private storage verified — see Phase 1 report.
 async function uploadAsset(){ throw new Error('Private asset storage not verified in GHL Media — do not upload sensitive files'); }
-module.exports = { ghl, assertOwner, findContactByEmail, upsertUserContact, updateContact, createRecord, getRecord, updateRecord, deleteRecord, relate, saveCv, saveInvoice, uploadAsset };
+// ---- ToolHubs user data storage in GHL custom objects ----
+// Supabase is login ONLY. Saved CVs/invoices/clients/branding live here:
+//   custom_objects.toolhubs_cvs          one record per CV
+//   custom_objects.toolhubs_invoices     one record per invoice
+//   custom_objects.toolhubs_user_assets  one record per user (clients+branding)
+// Records carry owner_id = ToolHubs user ID; server verifies the Supabase
+// session and only ever reads/writes records with that owner_id.
+const OBJECTS = [
+  { key: 'toolhubs_cvs', singular: 'ToolHubs CV', plural: 'ToolHubs CVs', primary: 'title', primaryName: 'Title' },
+  { key: 'toolhubs_invoices', singular: 'ToolHubs Invoice', plural: 'ToolHubs Invoices', primary: 'title', primaryName: 'Title' },
+  { key: 'toolhubs_user_assets', singular: 'ToolHubs User Asset', plural: 'ToolHubs User Assets', primary: 'title', primaryName: 'Title' },
+];
+const CHUNKS = 10; // data_json .. data_json_10, each <=60k chars (~600k total)
+const FIELDS = [
+  ['owner_id', 'Owner ID', 'TEXT'], ['doc_id', 'Document ID', 'TEXT'],
+  ['updated_at', 'Updated At', 'TEXT'], ['data_json', 'Data JSON', 'LARGE_TEXT'],
+].concat(Array.from({ length: CHUNKS - 1 }, (_, i) => [`data_json_${i + 2}`, `Data JSON ${i + 2}`, 'LARGE_TEXT']));
+let schemaReadyAt = 0, schemaPromise = null, assocIds = {};
+async function ensureObject(o) {
+  const { locationId } = cfg();
+  const schemaKey = `custom_objects.${o.key}`;
+  let exists = true;
+  try { await ghl(`/objects/${schemaKey}?locationId=${locationId}`, { version: '2021-07-28' }); }
+  catch (e) { exists = false; }
+  if (!exists) {
+    await ghl('/objects', { method: 'POST', version: '2021-04-15', body: {
+      labels: { singular: o.singular, plural: o.plural }, key: schemaKey,
+      description: 'ToolHubs saved user data (login via Supabase, data in GHL).',
+      locationId,
+      primaryDisplayPropertyDetails: { key: `${schemaKey}.${o.primary}`, name: o.primaryName, dataType: 'TEXT', isUnique: false },
+    } });
+  }
+  // Folder + fields (duplicates ignored — create is not idempotent in GHL).
+  let parentId = null;
+  try {
+    const f = await ghl('/custom-fields/folder', { method: 'POST', version: 'v3',
+      body: { objectKey: `custom_object.${o.key}`, name: o.plural, locationId } });
+    parentId = f.id || f.folder?.id || null;
+  } catch (e) { /* folder may already exist */ }
+  if (parentId) {
+    for (const [fieldKey, name, dataType] of FIELDS) {
+      try {
+        await ghl('/custom-fields', { method: 'POST', version: 'v3', body: {
+          locationId, name, dataType, showInForms: false, parentId,
+          objectKey: `custom_object.${o.key}`,
+          fieldKey: `custom_object.${o.key}.${fieldKey}` } });
+      } catch (e) { /* field may already exist */ }
+    }
+  }
+  // Make owner_id/doc_id searchable so records can be found per user.
+  try {
+    await ghl(`/objects/${schemaKey}`, { method: 'PUT', version: '2021-07-28', body: {
+      locationId, labels: { singular: o.singular, plural: o.plural },
+      searchableProperties: ['owner_id', 'doc_id', o.primary] } });
+  } catch (e) { /* search falls back to filtering returned records */ }
+  // Association contact <-> object (for the contact record page in GHL).
+  if (!assocIds[o.key]) {
+    try {
+      const a = await ghl('/associations', { method: 'POST', version: 'v3', body: {
+        locationId, key: `toolhubs_contact_${o.key}`,
+        firstObjectKey: 'contact', firstObjectLabel: 'ToolHubs User',
+        secondObjectKey: schemaKey, secondObjectLabel: o.plural } });
+      assocIds[o.key] = a.id || null;
+    } catch (e) { assocIds[o.key] = null; }
+  }
+}
+function ensureSchemas() {
+  if (Date.now() - schemaReadyAt < 10 * 60 * 1000) return Promise.resolve();
+  if (!schemaPromise) schemaPromise = (async () => {
+    for (const o of OBJECTS) await ensureObject(o);
+    schemaReadyAt = Date.now();
+  })().finally(() => { schemaPromise = null; });
+  return schemaPromise;
+}
+function chunkJson(obj) {
+  const s = JSON.stringify(obj);
+  const props = {};
+  for (let i = 0; i < CHUNKS; i++) props[i === 0 ? 'data_json' : `data_json_${i + 1}`] = s.slice(i * MAX_JSON, (i + 1) * MAX_JSON);
+  if (s.length > CHUNKS * MAX_JSON) throw new Error('Document too large to save. Remove a large photo/logo and try again.');
+  return props;
+}
+function unchunk(props) {
+  let s = '';
+  for (let i = 0; i < CHUNKS; i++) s += props[i === 0 ? 'data_json' : `data_json_${i + 1}`] || '';
+  return s ? JSON.parse(s) : null;
+}
+async function searchOwnerRecords(schemaKey, ownerId) {
+  const { locationId } = cfg();
+  const out = [];
+  for (let page = 1; page <= 10; page++) {
+    const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: '2021-07-28',
+      body: { locationId, page, pageLimit: 100, query: `owner_id:${ownerId}` } });
+    const recs = r.records || r.data || [];
+    for (const rec of recs) {
+      const p = rec.properties || {};
+      if (p.owner_id === ownerId) out.push(rec); // never trust search alone
+    }
+    if (recs.length < 100) break;
+  }
+  return out;
+}
+async function upsertDocRecord(schemaKey, ownerId, doc, contactId, existing) {
+  existing = existing || await searchOwnerRecords(schemaKey, ownerId);
+  const found = existing.find(r => (r.properties || {}).doc_id === doc.id);
+  const properties = Object.assign({
+    title: String(doc.title || 'Untitled').slice(0, 200),
+    owner_id: ownerId, doc_id: doc.id, updated_at: doc.updated || new Date().toISOString(),
+  }, chunkJson(doc));
+  if (found) { await updateRecord(schemaKey, found.id, properties); return found.id; }
+  const created = await createRecord(schemaKey, properties);
+  const id = created.record?.id || created.id;
+  const assocKey = schemaKey.replace('custom_objects.', '');
+  if (id && contactId && assocIds[assocKey]) {
+    try { await relate(assocIds[assocKey], contactId, id); } catch (e) { /* link is cosmetic */ }
+  }
+  return id;
+}
+module.exports = { ghl, assertOwner, findContactByEmail, upsertUserContact, updateContact, createRecord, getRecord, updateRecord, deleteRecord, relate, saveCv, saveInvoice, uploadAsset, ensureSchemas, searchOwnerRecords, upsertDocRecord, unchunk, OBJECTS };

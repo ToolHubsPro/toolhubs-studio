@@ -51,7 +51,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(54px,5.4vw,82px)
 <p class="center" style="color:#555">By signing up, you agree to the <a href="/terms">Terms</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
 <div class="msg" id="msg"></div><button class="btn">Create account →</button></form>
 <p class="center">Already have an account? <a href="/login">Sign in</a></p></div><a class="guest" href="/">Continue as guest →</a></section></main>
-<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221g"></script><script>THAccount.ready().then(function(u){if(u)location.href="/dashboard"});
+<script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221h"></script><script>THAccount.ready().then(function(u){if(u)location.href="/dashboard"});
 eye.onclick=()=>pass.type=pass.type=="password"?"text":"password";
 f.onsubmit=e=>{e.preventDefault();THAccount.signup(name.value,email.value,pass.value).then(r=>{if(r&&r.needsConfirmation){msg.style.color="#15803d";msg.textContent="Check your email to confirm your account, then sign in."}else location.href="/dashboard"}).catch(x=>msg.textContent=x.message)};
 google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=x.message})};

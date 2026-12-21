@@ -2,9 +2,8 @@
    Free account to save CVs, invoices, clients and branding.
    Preview: accounts + data are stored only in this browser (localStorage),
    passwords are salted + SHA-256 hashed, never stored in plain text.
-   Production route (free): Supabase Auth + Postgres with row-level security,
-   or Firebase Auth + Firestore. The API below is shaped so only the storage
-   layer needs swapping; page code stays the same.
+   Production: Supabase is LOGIN ONLY (auth). Saved CVs/invoices/clients/
+   branding are stored in GoHighLevel custom objects via /api/ghl-data.
    Google sign-in: set googleClientId below (free, from Google Cloud Console
    > APIs & Services > Credentials > OAuth client ID, origin toolhubs.pro).
    Until then the Google button explains the one-time setup instead of faking it. */
@@ -68,21 +67,61 @@
     };
     return merged;
   }
+  /* Login = Supabase only. Saved data = GHL (via /api/ghl-data, which
+     verifies the Supabase session server-side and stores records in the
+     ToolHubs GHL sub-account custom objects). Supabase holds no user data;
+     the only read of the old user_data table is a one-time migration below
+     for accounts created before this change, then it is never read again. */
+  function ghlDataCall(action, payload){
+    function attempt(){
+      return sbClient.auth.getSession().then(function(r){
+        var t=r.data&&r.data.session&&r.data.session.access_token;
+        if(!t) throw new Error("Your session expired. Please sign in again, then save.");
+        return fetch("/api/ghl-data",{method:"POST",
+          headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},
+          body:JSON.stringify(Object.assign({action:action},payload||{}))});
+      }).then(function(r){ return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok){ var e=new Error(j.error||"GHL data sync failed. Please try again."); e.status=r.status; throw e; }
+        return j; }); });
+    }
+    return attempt().catch(function(e){
+      if(e.status!==401) throw e;
+      return sbClient.auth.refreshSession().then(function(r){
+        if(r.error||!r.data||!r.data.session)
+          throw new Error("Your session expired. Please sign in again, then save.");
+        cloudUser=r.data.session.user; return attempt();
+      });
+    });
+  }
   function pullCloud(){
     if (pullPromise && pullFor === cloudUser.id) return pullPromise;
     pullFor = cloudUser.id;
-    pullPromise = sbClient.from("user_data").select("data,updated_at").eq("user_id",cloudUser.id).maybeSingle().then(function(r){
-      if (r.error) throw new Error(r.error.message);
+    pullPromise = ghlDataCall("load").then(function(j){
+      var ghlData = j.data || blankData();
       var local=(load().data||{})[cloudUser.id];
-      if (!r.data) { /* no cloud row yet: keep local, create row */
-        if(!local){ var db=load(); db.data[cloudUser.id]=blankData(); save(db); }
-        return pushCloudNow();
+      var ghlEmpty = !(ghlData.cvs||[]).length && !(ghlData.invoices||[]).length &&
+                     !(ghlData.clients||[]).length && !ghlData.branding;
+      var localEmpty = !local || (!(local.cvs||[]).length && !(local.invoices||[]).length &&
+                     !(local.clients||[]).length && !local.branding);
+      if (ghlEmpty && localEmpty && !localStorage.getItem("th-ghl-migrated-"+cloudUser.id)) {
+        /* One-time migration of pre-GHL accounts: read the old Supabase row
+           once, save it into GHL, never read Supabase data again. */
+        return sbClient.from("user_data").select("data").eq("user_id",cloudUser.id).maybeSingle()
+          .then(function(r){
+            try{ localStorage.setItem("th-ghl-migrated-"+cloudUser.id,"1"); }catch(e){}
+            var old = r && r.data && r.data.data;
+            if (old && ((old.cvs||[]).length || (old.invoices||[]).length || (old.clients||[]).length || old.branding)) {
+              cacheCloudData(mergeData(local, old));
+              return pushCloudNow();
+            }
+            if(!local){ var db=load(); db.data[cloudUser.id]=blankData(); save(db); }
+          }).catch(function(){ if(!local){ var db=load(); db.data[cloudUser.id]=blankData(); save(db); } });
       }
-      /* Merge, never blind-overwrite: a stale/blank cloud row (or a second
+      /* Merge, never blind-overwrite: a stale/blank copy (or a second
          tab/device) must not make saved CVs/invoices/clients disappear. */
-      var merged = mergeData(local, r.data.data);
+      var merged = mergeData(local, ghlData);
       cacheCloudData(merged);
-      if (canon(merged) !== canon(r.data.data)) return pushCloudNow();
+      if (canon(merged) !== canon(ghlData)) return pushCloudNow();
     }).then(function(v){ pullPromise=null; return v; }, function(e){ pullPromise=null; throw e; });
     return pullPromise;
   }
@@ -92,22 +131,9 @@
     if (!cloudUser || !sbClient)
       return Promise.reject(new Error("Your session expired. Please sign in again, then save."));
     var db=load(), d=db.data[cloudUser.id]||blankData();
-    function attempt(){
-      return sbClient.from("user_data")
-        .upsert({ user_id:cloudUser.id, data:d, updated_at:now() })
-        .select("user_id").single()
-        .then(function(r){ if (r.error) throw r.error; return true; });
-    }
-    return attempt().catch(function(e){
-      var m=String((e&&e.message)||e||"");
-      if (!/jwt|token|auth|401|403|permission/i.test(m)) throw e;
-      return sbClient.auth.refreshSession().then(function(r){
-        if (r.error || !r.data || !r.data.session)
-          throw new Error("Your session expired. Please sign in again, then save.");
-        cloudUser=r.data.session.user; return attempt();
-      });
-    }).then(function(){ syncError=null; pendingSync=false; return true; },
-      function(e){ syncError=String((e&&e.message)||e); throw new Error(syncError); });
+    return ghlDataCall("save",{data:d}).then(function(){
+      syncError=null; pendingSync=false; return true;
+    }, function(e){ syncError=String((e&&e.message)||e); throw new Error(syncError); });
   }
   function scheduleSync(){ if(!cloudUser) return; pendingSync=true; clearTimeout(syncTimer); syncTimer=setTimeout(function(){ pushCloudNow().catch(function(){}); },600); }
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", function(){
@@ -362,7 +388,7 @@
   function setDocFlag(type,id,flag,val){mutate(function(d){d[type].forEach(function(x){if(x.id===id){x[flag]=val===undefined?!x[flag]:val;x.updated=now()}})})}
   function deleteAccount() {
     var u = requireUser(), db = load();
-    var cloudDelete = (cloudUser && sbClient) ? sbClient.from("user_data").delete().eq("user_id",cloudUser.id).catch(function(){}) : Promise.resolve();
+    var cloudDelete = (cloudUser && sbClient) ? ghlDataCall("deleteAll").catch(function(){}) : Promise.resolve();
     db.users = db.users.filter(function (x) { return x.id !== u.id; });
     delete db.data[u.id]; save(db);
     return cloudDelete.then(function(){ return logout(); });
