@@ -656,6 +656,22 @@
       "destination": "/cv-builder.html"
     },
     {
+      "source": "/signup",
+      "destination": "/signup.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
+    },
+    {
       "source": "/guides/email-attachment-size-limits",
       "destination": "/guides/email-attachment-size-limits.html"
     },
