@@ -1,26 +1,26 @@
 /* Canonical header/footer — same on every page (2026-12-21) */
 .site-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:50;height:76px!important;background:#0B0D1B!important;color:#fff!important;border-bottom:1px solid rgba(190,160,255,.18)!important}
-.site-header .w{max-width:1400px!important;margin:0 auto!important;padding:0 20px!important;height:76px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;box-sizing:border-box}
+.site-header .w{max-width:1400px!important;margin:0 auto!important;padding:0 20px!important;height:76px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;box-sizing:border-box}
 .site-header .logo{display:flex;align-items:center;flex:none}
 .site-header .logo img{width:190px!important;height:auto!important;display:block}
-.site-header .main-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.site-header .main-nav{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;min-width:0}
 .site-header .main-nav a{display:inline-flex;align-items:center;padding:12px 14px;border-radius:99px;color:#E6E9F5!important;font-size:15px;font-weight:500;line-height:1.2;white-space:nowrap;text-decoration:none}
 .site-header .main-nav a:hover{color:#fff!important;background:rgba(255,255,255,.08)}
-.site-header .nav-cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#0B0D1B!important;border:1px solid #fff!important;font-weight:600;font-size:15px!important;line-height:1.2;padding:0 26px!important;min-height:48px!important;height:48px;border-radius:12px!important;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit;box-sizing:border-box}
+.site-header .nav-cta{flex:none;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#0B0D1B!important;border:1px solid #fff!important;font-weight:600;font-size:15px!important;line-height:1.2;padding:0 26px!important;min-height:48px!important;height:48px;border-radius:12px!important;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit;box-sizing:border-box}
 .site-header .nav-cta:hover{background:#F1EEE7!important}
 .site-header .ham{display:none;flex-direction:column;gap:5px;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px;min-height:44px;cursor:pointer}
 .site-header .ham span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
 .site-header .ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .site-header .ham.open span:nth-child(2){opacity:0}
 .site-header .ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1180px){.site-header .main-nav a{padding:12px 9px}}
-@media(max-width:1030px){
+@media(max-width:1280px){.site-header .logo img{width:170px!important}.site-header .main-nav a{padding:12px 8px;font-size:14px}.site-header .nav-cta{padding:0 18px!important}}
+@media(max-width:1150px){
  .site-header .main-nav{display:none}
  .site-header .main-nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#0B0D1B;border-bottom:1px solid rgba(190,160,255,.18);padding:10px 20px 16px;z-index:60}
  .site-header .main-nav.open a{padding:13px 6px;font-size:16px}
  .site-header .ham{display:flex;order:3}
 }
-@media(max-width:767px){.site-header .logo img{width:150px!important}}
+@media(max-width:767px){.site-header .logo img{width:150px!important}.site-header .nav-cta{padding:0 14px!important;font-size:14px!important}}
 .site-footer.ft2{padding-left:20px!important;padding-right:20px!important}
 .site-footer.ft2 .ft2-inner{max-width:1400px!important;margin:0 auto!important}
 /* Page width home jaisi: 1400 container, 20 gutters */
@@ -49,7 +49,7 @@ body.th-pilot section.hero>.w,body.th-pilot section.hero>.hero-inner{max-width:n
 .th-cta-toolbar i{width:1px;height:26px;background:#E4D9F7}
 @keyframes thCtaTool{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
 @media(min-width:1031px){.th-cta-copy h2{font-size:72px;line-height:1.05}}
-@media(max-width:1030px){.th-cta-grid{gap:24px;padding:80px 0;min-height:0}}
+@media(max-width:1150px){.th-cta-grid{gap:24px;padding:80px 0;min-height:0}}
 @media(max-width:767px){
   .th-cta-grid{grid-template-columns:1fr;padding:30px 0;gap:32px;text-align:left}
   .th-cta-art img{width:100%;margin-left:0}

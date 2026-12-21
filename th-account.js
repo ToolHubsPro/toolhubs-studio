@@ -12,7 +12,7 @@
   "use strict";
   var CONFIG = { googleClientId: "" };
   var SB = (window.TH_AUTH_CONFIG || {});
-  var sbClient = null, sbPromise = null, cloudUser = null, readyPromise = null, syncTimer = null, syncError = null, ghlSyncedFor = null;
+  var sbClient = null, sbPromise = null, cloudUser = null, readyPromise = null, syncTimer = null, syncError = null, ghlSyncedFor = null, pullPromise = null, pullFor = null, pendingSync = false;
   function supabaseConfigured(){ return !!(SB.supabaseUrl && SB.supabaseAnonKey); }
   function loadSupabase(){
     if (sbClient) return Promise.resolve(sbClient);
@@ -29,27 +29,80 @@
   }
   function cloudPublic(u){ return u ? { id:u.id, name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email, email:u.email, provider:(u.app_metadata&&u.app_metadata.provider)||"email", hasPassword:!!(u.user_metadata&&u.user_metadata.has_password), created:u.created_at } : null; }
   function cacheCloudData(d){ var db=load(); db.data[cloudUser.id]=d; save(db); }
+  function canon(v){ if (Array.isArray(v)) return "["+v.map(canon).join(",")+"]";
+    if (v && typeof v==="object") return "{"+Object.keys(v).sort().map(function(k){
+      return JSON.stringify(k)+":"+canon(v[k]); }).join(",")+"}";
+    return JSON.stringify(v); }
+  function mergeList(localList, cloudList, tomb){
+    var byId = {};
+    (cloudList||[]).forEach(function(x){ if(x&&x.id) byId[x.id]=x; });
+    (localList||[]).forEach(function(x){ if(!x||!x.id) return;
+      var c=byId[x.id];
+      if(!c || String(x.updated||"") >= String(c.updated||"")) byId[x.id]=x; });
+    return Object.keys(byId).map(function(k){ return byId[k]; })
+      .filter(function(x){ return !(tomb && tomb[x.id] && String(tomb[x.id]) >= String(x.updated||"")); })
+      .sort(function(a,b){ return String(b.updated||"").localeCompare(String(a.updated||"")); });
+  }
+  function mergeData(local, cloud){
+    local = local || blankData(); cloud = cloud || blankData();
+    var tomb = Object.assign({}, cloud._deleted||{}, local._deleted||{});
+    Object.keys(cloud._deleted||{}).forEach(function(k){
+      if(!tomb[k] || String(cloud._deleted[k]) > String(tomb[k])) tomb[k]=cloud._deleted[k]; });
+    var localNewer = String(local._updated||"") >= String(cloud._updated||"");
+    var merged = {
+      cvs: mergeList(local.cvs, cloud.cvs, tomb),
+      invoices: mergeList(local.invoices, cloud.invoices, tomb),
+      clients: mergeList(local.clients, cloud.clients, tomb),
+      branding: localNewer ? (local.branding||cloud.branding||null) : (cloud.branding||local.branding||null),
+      _deleted: tomb,
+      _updated: localNewer ? (local._updated||now()) : (cloud._updated||now())
+    };
+    return merged;
+  }
   function pullCloud(){
-    return sbClient.from("user_data").select("data,updated_at").eq("user_id",cloudUser.id).maybeSingle().then(function(r){
+    if (pullPromise && pullFor === cloudUser.id) return pullPromise;
+    pullFor = cloudUser.id;
+    pullPromise = sbClient.from("user_data").select("data,updated_at").eq("user_id",cloudUser.id).maybeSingle().then(function(r){
       if (r.error) throw new Error(r.error.message);
       var local=(load().data||{})[cloudUser.id];
-      /* Local edit cloud se naya hai (sync adhoora reh gaya tha) to cloud
-         se overwrite mat karo — pehle local ko cloud par bhejo. */
-      if (local && local._updated && r.data && r.data.updated_at && local._updated > r.data.updated_at) return pushCloudNow();
-      if (r.data && r.data.data) { var merged=Object.assign(blankData(), r.data.data); merged._updated=r.data.updated_at; cacheCloudData(merged); }
-      else { var db=load(); if(!db.data[cloudUser.id]){db.data[cloudUser.id]=blankData();save(db);} return pushCloudNow(); }
-    });
+      if (!r.data) { /* no cloud row yet: keep local, create row */
+        if(!local){ var db=load(); db.data[cloudUser.id]=blankData(); save(db); }
+        return pushCloudNow();
+      }
+      /* Merge, never blind-overwrite: a stale/blank cloud row (or a second
+         tab/device) must not make saved CVs/invoices/clients disappear. */
+      var merged = mergeData(local, r.data.data);
+      cacheCloudData(merged);
+      if (canon(merged) !== canon(r.data.data)) return pushCloudNow();
+    }).then(function(v){ pullPromise=null; return v; }, function(e){ pullPromise=null; throw e; });
+    return pullPromise;
   }
   function pushCloudNow(){
     clearTimeout(syncTimer);
-    if (!supabaseConfigured() || !cloudUser || !sbClient) return Promise.resolve(false);
+    if (!supabaseConfigured()) return Promise.resolve(false);
+    if (!cloudUser || !sbClient)
+      return Promise.reject(new Error("Your session expired. Please sign in again, then save."));
     var db=load(), d=db.data[cloudUser.id]||blankData();
-    return sbClient.from("user_data").upsert({ user_id:cloudUser.id, data:d, updated_at:now() }).then(function(r){
-      if (r.error) { syncError=r.error.message; throw new Error(r.error.message); }
-      syncError=null; return true;
-    });
+    function attempt(){
+      return sbClient.from("user_data")
+        .upsert({ user_id:cloudUser.id, data:d, updated_at:now() })
+        .select("user_id").single()
+        .then(function(r){ if (r.error) throw r.error; return true; });
+    }
+    return attempt().catch(function(e){
+      var m=String((e&&e.message)||e||"");
+      if (!/jwt|token|auth|401|403|permission/i.test(m)) throw e;
+      return sbClient.auth.refreshSession().then(function(r){
+        if (r.error || !r.data || !r.data.session)
+          throw new Error("Your session expired. Please sign in again, then save.");
+        cloudUser=r.data.session.user; return attempt();
+      });
+    }).then(function(){ syncError=null; pendingSync=false; return true; },
+      function(e){ syncError=String((e&&e.message)||e); throw new Error(syncError); });
   }
-  function scheduleSync(){ if(!cloudUser) return; clearTimeout(syncTimer); syncTimer=setTimeout(function(){ pushCloudNow().catch(function(){}); },600); }
+  function scheduleSync(){ if(!cloudUser) return; pendingSync=true; clearTimeout(syncTimer); syncTimer=setTimeout(function(){ pushCloudNow().catch(function(){}); },600); }
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden" && pendingSync) pushCloudNow().catch(function(){}); });
   function ghlSync(){
     if (!cloudUser || !sbClient || ghlSyncedFor===cloudUser.id) return;
     ghlSyncedFor=cloudUser.id;
@@ -92,7 +145,7 @@
     try { var d = JSON.parse(localStorage.getItem(DB_KEY) || "null"); if (d && d.users && d.data) return d; } catch (e) {}
     return { users: [], data: {} };
   }
-  function save(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+  function save(db) { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch(e){ throw new Error("This device storage is full, so the save could not be kept. Remove a large photo/logo and try again."); } }
   function blankData() { return { cvs: [], invoices: [], clients: [], branding: null }; }
   function normEmail(e) { return String(e || "").trim().toLowerCase(); }
 
@@ -259,7 +312,7 @@
     (d[type] || []).forEach(function (x) { if (x.id === id) found = x; });
     return found;
   }
-  function deleteDoc(type, id) { mutate(function (d) { d[type] = (d[type] || []).filter(function (x) { return x.id !== id; }); }); }
+  function deleteDoc(type, id) { mutate(function (d) { d[type] = (d[type] || []).filter(function (x) { return x.id !== id; }); d._deleted = d._deleted || {}; d._deleted[id] = now(); }); }
   function duplicateDoc(type, id) {
     return mutate(function (d) {
       var src = null; d[type].forEach(function (x) { if (x.id === id) src = x; });
@@ -281,7 +334,7 @@
     });
   }
   function getClient(id) { var d = data(), f = null; d.clients.forEach(function (c) { if (c.id === id) f = c; }); return f; }
-  function deleteClient(id) { mutate(function (d) { d.clients = d.clients.filter(function (c) { return c.id !== id; }); }); }
+  function deleteClient(id) { mutate(function (d) { d.clients = d.clients.filter(function (c) { return c.id !== id; }); d._deleted = d._deleted || {}; d._deleted[id] = now(); }); }
   function saveBranding(branding) { mutate(function (d) { d.branding = branding; }); }
 
   function exportAll() { return JSON.stringify({ app: "toolhubs-account", version: 1, exported: now(), data: data() }, null, 2); }
