@@ -23,3 +23,8 @@
 @media(max-width:767px){.site-header .logo img{width:150px!important}}
 .site-footer.ft2{padding-left:20px!important;padding-right:20px!important}
 .site-footer.ft2 .ft2-inner{max-width:1400px!important;margin:0 auto!important}
+/* Page width home jaisi: 1400 container, 20 gutters */
+.w{max-width:1400px!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+body.th-pilot section.hero>.w,body.th-pilot section.hero>.hero-inner{max-width:none!important;padding-left:0!important;padding-right:0!important}
+.rf-sec#faq .w{padding-left:0!important;padding-right:0!important}
+#main .w.hero-inner{max-width:calc(100vw - 40px)!important;margin-left:20px!important;margin-right:20px!important;padding-left:0!important;padding-right:0!important}
