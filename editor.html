@@ -1279,6 +1279,18 @@ async function objRemoveRun(){
    var rc=mk(fw,fh),rx=rc.getContext('2d'),rd=rx.createImageData(fw,fh);
    for(var j=0;j<fw*fh;j++){rd.data[j*4]=res[j];rd.data[j*4+1]=res[fw*fh+j];
     rd.data[j*4+2]=res[2*fw*fh+j];rd.data[j*4+3]=255}
+   /* de-blur the filled area: strong unsharp + fine grain so it matches photo texture */
+   (function(){
+    var src=new Uint8ClampedArray(rd.data),k=1.6;
+    for(var y=1;y<fh-1;y++)for(var x=1;x<fw-1;x++){
+     var j=y*fw+x;if(md[j*4+3]<=40)continue;
+     for(var c=0;c<3;c++){
+      var v=src[j*4+c],avg=(src[(j-1)*4+c]+src[(j+1)*4+c]+src[(j-fw)*4+c]+src[(j+fw)*4+c])/4;
+      var grain=(Math.random()-0.5)*7;
+      rd.data[j*4+c]=Math.max(0,Math.min(255,v+(v-avg)*k+grain));
+     }
+    }
+   })();
    rx.putImageData(rd,0,0);
    checkpoint(snap());
    cv.width=W;cv.height=H;cx.drawImage(objSrc,0,0);
