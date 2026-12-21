@@ -646,6 +646,10 @@
     {
       "source": "/dp-maker",
       "destination": "/dp-maker.html"
+    },
+    {
+      "source": "/invoice-generator",
+      "destination": "/invoice-generator.html"
     }
   ],
   "headers": [

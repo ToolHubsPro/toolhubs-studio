@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Invoice Generator with Logo | ToolHubs</title><meta name="description" content="Create professional invoices online with your own logo, brand colours, taxes and discounts. Preview and download PDF invoices for free. No signup required."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://toolhubs.pro/invoice-generator">
+<meta property="og:type" content="website"><meta property="og:title" content="Free Invoice Generator with Logo | ToolHubs"><meta property="og:description" content="Create professional invoices online with your own logo, brand colours, taxes and discounts. Preview and download PDF invoices for free. No signup required."><meta property="og:url" content="https://toolhubs.pro/invoice-generator"><meta property="og:image" content="https://toolhubs.pro/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@toolhubspro">
+<link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhubs.pro/"},{"@type":"ListItem","position":2,"name":"All tools","item":"https://toolhubs.pro/tools"},{"@type":"ListItem","position":3,"name":"Invoice Generator","item":"https://toolhubs.pro/invoice-generator"}]}</script>
+<script type="application/ld+json" id="faqSchema"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500;700&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261217-footer"><link rel="stylesheet" href="/style-overrides.css"><link rel="stylesheet" href="/th-sections.css?v=20261217t">
+<style>
+.inv{--navy:#0B0D1B;--pur:#714AC3;--lav:#D5B6FF;--brand:#0E6B5C;background:radial-gradient(900px 420px at 85% -80px,rgba(113,74,195,.45),transparent 60%),radial-gradient(700px 380px at 0 120px,rgba(113,74,195,.28),transparent 60%),var(--navy);color:#FAF9F7;padding:26px 20px 70px}
+.inv-wrap{max-width:1400px;margin:0 auto}
+.inv-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.inv-top h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,4vw,52px);margin:0;line-height:1}
+.inv-top h1 em{color:var(--lav)}
+.inv-priv{border-left:1px solid rgba(255,255,255,.35);padding-left:18px;font-size:14px;display:flex;gap:7px;align-items:center}
+.inv-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.inv-btn{min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.inv-btn.primary{background:#E3C8FF;color:#241243;border-color:#E3C8FF}
+.inv-work{background:#fff;color:#14142B;border-radius:20px;display:grid;grid-template-columns:52% 48%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:left}
+.inv-edit{padding:22px 24px;border-right:1px solid #E5E5ED;min-width:0}
+.inv-prev{background:#EFEAFB;padding:18px 20px;min-width:0}
+.inv h2.sec{font-size:19px;margin:20px 0 12px;display:flex;gap:9px;align-items:center}
+.inv h2.sec:first-child{margin-top:0}
+.inv h2.sec .ic{color:var(--pur)}
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.inv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inv label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.inv input,.inv select,.inv textarea{width:100%;min-height:42px;border:1px solid #D8D8E4;border-radius:9px;padding:9px 11px;box-sizing:border-box;font:inherit;font-size:14px;background:#fff;color:#14142B}
+.inv textarea{min-height:64px;resize:vertical}
+.inv .field{margin-bottom:12px;min-width:0}
+.brand-row{display:grid;grid-template-columns:190px 1fr 150px;gap:18px;align-items:start}
+.logo-drop{border:1.5px dashed #B79CED;border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;cursor:pointer;text-align:center;background:#FCFAFF}
+.logo-drop.drag{background:#F0E7FF}
+.logo-drop img{max-width:105px;max-height:72px;object-fit:contain}
+.logo-drop .chg{color:var(--pur);font-weight:700;font-size:13px;border-left:1px solid #E5E5ED;padding-left:10px}
+.logo-tools{display:flex;gap:8px;margin-top:8px}
+.mini-btn{border:1px solid #D8D8E4;background:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:13px;color:#14142B}
+.mini-btn.pur{color:var(--pur);border-color:#C9B8F5}
+.swatches{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #D8D8E4;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--pur)}
+.sw-custom{width:34px;height:34px;border-radius:50%;border:1.5px dashed #B79CED;display:grid;place-items:center;cursor:pointer;color:var(--pur);font-weight:800;overflow:hidden;position:relative}
+.sw-custom input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.size-row{display:flex;gap:10px;align-items:center;margin-top:14px}
+.size-row input[type=range]{flex:1;accent-color:var(--pur);padding:0;border:0;min-height:auto}
+.size-row input[type=number]{width:76px}
+.items-head,.item-row{display:grid;grid-template-columns:1fr 74px 110px 110px 34px 34px;gap:9px;align-items:center}
+.items-head{background:#F0EAFB;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;margin-bottom:9px}
+.item-row{margin-bottom:9px}
+.item-row .amt{background:#F4F4F8;border-radius:9px;padding:11px;text-align:right;font-weight:700;font-size:14px}
+.icon-btn{width:34px;height:42px;border:0;background:transparent;cursor:pointer;font-size:16px;color:#55556E;border-radius:8px}
+.icon-btn:hover{background:#F0EAFB;color:var(--pur)}
+.add-item{color:var(--pur);font-weight:800;background:none;border:0;cursor:pointer;font-size:15px;padding:6px 0}
+.calc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.inv-total-line{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:14px;font-weight:800}
+.inv-total-line .big{background:#EFE3FF;color:var(--pur);border-radius:10px;padding:10px 18px;font-size:20px}
+details.inv-more{border:1px solid #E5E5ED;border-radius:12px;padding:12px 16px;margin-top:12px}
+details.inv-more summary{font-weight:800;cursor:pointer}
+details.inv-more .inner{padding-top:14px}
+.prev-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:#241243}
+.prev-head h2{font-size:19px;margin:0}
+.prev-head select{width:auto;margin-left:auto}
+.zoom-row{display:flex;gap:6px;align-items:center}
+.doc-scroll{overflow:auto;max-height:calc(100vh - 210px);padding-bottom:6px}
+.doc-scale{transform-origin:top left}
+.doc{background:#fff;border-radius:14px;padding:34px 36px 20px;box-shadow:0 10px 34px rgba(36,18,67,.14);position:relative;overflow:hidden;color:#1B1B2E;font-size:14px;line-height:1.5}
+.doc .wave{position:absolute;top:-30px;right:-40px;width:330px;height:130px;opacity:.28;pointer-events:none}
+.doc-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;position:relative}
+.doc-brand{display:flex;align-items:center;gap:14px;min-width:0}
+.doc-brand img{object-fit:contain}
+.doc-brand .biz{font-size:25px;font-weight:800}
+.doc-title{text-align:right}
+.doc-title .t{font-family:'Instrument Serif',serif;font-size:38px;letter-spacing:.04em;color:var(--brand);line-height:1}
+.doc-rule{height:2px;background:var(--brand);margin:16px 0;opacity:.85}
+.doc-meta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.doc-meta .lbl{color:#66667E;font-size:12.5px}
+.doc-meta b{font-size:16px}
+.doc table{width:100%;border-collapse:collapse;margin:20px 0 6px}
+.doc th{background:var(--brand);color:#fff;text-align:left;padding:10px 12px;font-size:13.5px}
+.doc th:first-child{border-radius:9px 0 0 9px}.doc th:last-child{border-radius:0 9px 9px 0}
+.doc td{padding:10px 12px;border-bottom:1px solid #ECECF2;vertical-align:top}
+.doc .num{text-align:right;white-space:nowrap}
+.doc-tot{margin-left:auto;width:min(320px,100%);margin-top:12px}
+.doc-tot .r{display:flex;justify-content:space-between;padding:5px 12px}
+.doc-tot .grand{background:color-mix(in srgb,var(--brand) 14%,#fff);border-radius:10px;font-weight:800;font-size:18px;padding:13px 14px;margin-top:8px;color:var(--brand)}
+.doc .thanks{text-align:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;margin:26px 0 8px}
+.doc .credit{text-align:center;font-size:10.5px;color:#9A9AB0;border-top:1px solid #ECECF2;padding-top:10px;margin-top:14px}
+.doc .credit a{color:#9A9AB0;text-decoration:none}
+.doc .status{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--brand) 14%,#fff);color:var(--brand)}
+.doc.tpl-minimal .wave{display:none}.doc.tpl-minimal th{background:#fff;color:#1B1B2E;border-bottom:2px solid var(--brand);border-radius:0}
+.doc.tpl-corporate{border-top:10px solid var(--brand)}.doc.tpl-corporate .wave{display:none}
+.doc.tpl-elegant .doc-title .t{font-style:italic}.doc.tpl-elegant th{background:transparent;color:var(--brand);border-bottom:1.5px solid var(--brand)}
+.doc.tpl-creative{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 9%,#fff),#fff 45%)}
+.inv-tabs{display:none;gap:8px;margin-bottom:14px}
+.inv-tabs button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.inv-tabs button[aria-pressed=true]{background:#E3C8FF;color:#241243}
+.inv-seo{background:#FAF9F7;color:#14142B;padding:80px 20px}
+.inv-seo .wrap{max-width:1400px;margin:0 auto}
+.inv-seo h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,3.5vw,44px);margin:56px 0 16px}
+.inv-seo h2:first-child{margin-top:0}
+.inv-seo p{line-height:1.7;max-width:860px}
+.inv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.inv-step{background:#fff;border:1px solid #E5E5ED;border-radius:16px;padding:22px}
+.inv-rel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.inv-rel a{background:#fff;border:1px solid #E5E5ED;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
+.inv-rel img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.inv-rel span{display:block;padding:14px;font-weight:700}
+.inv .err{color:#C0392B;font-size:13px;font-weight:700;min-height:18px}
+@media(max-width:1023px){.inv-work{grid-template-columns:1fr}.inv-edit{border-right:0}.inv-tabs{display:flex}.inv-work[data-tab=edit] .inv-prev{display:none}.inv-work[data-tab=preview] .inv-edit{display:none}.doc-scroll{max-height:none}}
+@media(max-width:767px){.inv{padding:20px 20px 50px}.inv-seo{padding:30px 20px}.brand-row{grid-template-columns:1fr}.inv-grid{grid-template-columns:1fr 1fr}.inv-grid2,.inv-steps{grid-template-columns:1fr}.calc-row{grid-template-columns:1fr 1fr}.items-head{display:none}.item-row{grid-template-columns:1fr 64px 34px;grid-template-areas:"d d d" "q r a" "x y z"}.inv-rel{grid-template-columns:1fr 1fr}.doc{padding:24px 18px 16px}.inv-priv{border:0;padding:0}.inv-actions{margin-left:0}}
+@media print{body>*{display:none!important}.inv{display:block!important;background:#fff;padding:0}.inv-top,.inv-edit,.prev-head,.inv-tabs{display:none!important}.inv-work{display:block;box-shadow:none}.inv-prev{background:#fff;padding:0}.doc{box-shadow:none;border-radius:0}.doc-scroll{overflow:visible;max-height:none}.doc-scale{transform:none!important}}
+</style></head>
+<body><a href="#main" class="skip">Skip to main content</a><header class="site-header"><div class="w">
+  <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="200" height="49"></a>
+  <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" aria-label="Main" id="mainNav">
+    <a href="/compress-image">Compress image</a>
+    <a href="/resize-image">Resize image</a>
+    <a href="/crop-image">Crop image</a>
+    <a href="/remove-background">Remove background</a>
+    <a href="/pdf-tools">PDF tools</a>
+    <a href="/tools">All tools</a>
+  </nav>
+  <a class="nav-cta" href="/editor">Open editor</a>
+</div></header>
+<main id="main"><section class="inv"><div class="inv-wrap">
+<div class="inv-top"><h1>Free Invoice <em>Generator</em></h1><span class="inv-priv">🔒 Private • No signup</span>
+<div class="inv-actions"><button class="inv-btn" id="btnReset" type="button">↺ Reset</button><button class="inv-btn" id="btnPrint" type="button">Print</button><button class="inv-btn primary" id="btnPdf" type="button">⬇ Download PDF</button></div></div>
+<div class="inv-tabs" role="group" aria-label="Editor or preview"><button type="button" id="tabEdit" aria-pressed="true">Edit</button><button type="button" id="tabPrev" aria-pressed="false">Preview</button></div>
+<div class="inv-work" id="work" data-tab="edit">
+<div class="inv-edit" id="editPanel">
+<h2 class="sec"><span class="ic">◍</span> Your branding</h2>
+<div class="brand-row">
+<div><div class="logo-drop" id="logoDrop" role="button" tabindex="0" aria-label="Upload your logo"><span id="logoPlaceholder">⬆<br><b>Upload logo</b><br><small>PNG, JPG, WebP, SVG</small></span><img id="logoImg" alt="Your logo" hidden><span class="chg" id="logoChg" hidden>⬆<br>Change<br>logo</span></div>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+<div class="logo-tools"><button class="mini-btn" id="logoRemove" type="button" hidden>Remove logo</button></div></div>
+<div><label>Brand colour</label><div class="swatches" id="swatches"></div>
+<div class="size-row"><label for="logoSize" style="margin:0">Logo size</label><input type="range" id="logoSize" min="25" max="175" value="100"><input type="number" id="logoSizeNum" min="25" max="175" value="100" aria-label="Logo size percent"></div></div>
+<div><label for="fontSel">Font</label><select id="fontSel"><option>Inter</option><option>Poppins</option><option>Montserrat</option><option>Roboto</option><option>Lato</option><option>Playfair Display</option></select>
+<label for="paperSel" style="margin-top:12px">Paper</label><select id="paperSel"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
+</div>
+<h2 class="sec"><span class="ic">▤</span> Invoice details</h2>
+<div class="inv-grid">
+<div class="field"><label for="invNo">Invoice #</label><input id="invNo"></div>
+<div class="field"><label for="issueDate">Issue date</label><input type="date" id="issueDate"></div>
+<div class="field"><label for="dueDate">Due date</label><input type="date" id="dueDate"></div>
+<div class="field"><label for="currency">Currency</label><select id="currency"></select></div>
+<div class="field"><label for="status">Payment status</label><select id="status"><option>Unpaid</option><option>Paid</option><option>Partially paid</option><option>Overdue</option><option>Draft</option></select></div>
+</div>
+<div class="inv-grid2">
+<div><h2 class="sec"><span class="ic">◎</span> From</h2>
+<div class="field"><label for="fromName">Business name</label><input id="fromName" value="Nova Studio"></div>
+<div class="field"><label for="fromEmail">Email</label><input id="fromEmail" type="email" value="hello@novastudio.pk"></div>
+<details class="inv-more"><summary>More business details</summary><div class="inner">
+<div class="field"><label for="fromPhone">Phone</label><input id="fromPhone"></div>
+<div class="field"><label for="fromAddr">Address</label><textarea id="fromAddr"></textarea></div>
+<div class="field"><label for="fromTax">Tax registration #</label><input id="fromTax"></div>
+<div class="field"><label for="fromWeb">Website</label><input id="fromWeb"></div></div></details></div>
+<div><h2 class="sec"><span class="ic">▦</span> Bill to</h2>
+<div class="field"><label for="toName">Client name</label><input id="toName" value="Atlas Media"></div>
+<div class="field"><label for="toEmail">Email</label><input id="toEmail" type="email" value="billing@atlasmedia.pk"></div>
+<details class="inv-more"><summary>More client details</summary><div class="inner">
+<div class="field"><label for="toCompany">Company</label><input id="toCompany"></div>
+<div class="field"><label for="toPhone">Phone</label><input id="toPhone"></div>
+<div class="field"><label for="toAddr">Billing address</label><textarea id="toAddr"></textarea></div>
+<div class="field"><label for="toTax">Tax registration #</label><input id="toTax"></div></div></details></div>
+</div>
+<h2 class="sec"><span class="ic">☰</span> Items</h2>
+<div class="items-head"><span>Description</span><span>Qty</span><span>Rate</span><span style="text-align:right">Amount</span><span></span><span></span></div>
+<div id="items"></div>
+<button class="add-item" id="addItem" type="button">＋ Add item</button>
+<div class="calc-row">
+<div class="field"><label for="discType">Discount</label><select id="discType"><option value="pct">Percent %</option><option value="fixed">Fixed amount</option></select></div>
+<div class="field"><label for="discVal">Discount value</label><input id="discVal" type="number" min="0" step="any" value="5"></div>
+<div class="field"><label for="taxPct">Tax %</label><input id="taxPct" type="number" min="0" step="any" value="0"></div>
+<div class="field"><label for="extra">Additional charges</label><input id="extra" type="number" min="0" step="any" value="0"></div>
+<div class="field"><label for="paid">Amount paid</label><input id="paid" type="number" min="0" step="any" value="0"></div>
+</div>
+<p class="err" id="calcErr" role="alert"></p>
+<div class="inv-total-line"><span>Total</span><span class="big" id="editTotal">—</span></div>
+<details class="inv-more"><summary>Payment, notes &amp; signature</summary><div class="inner">
+<div class="field"><label for="payInfo">Payment instructions</label><textarea id="payInfo" placeholder="Bank transfer within 14 days…"></textarea></div>
+<div class="inv-grid2"><div class="field"><label for="bank">Bank account details</label><textarea id="bank"></textarea></div>
+<div class="field"><label for="iban">IBAN</label><input id="iban"></div></div>
+<div class="field"><label for="payLink">Payment link</label><input id="payLink" type="url" placeholder="https://…"></div>
+<div class="field"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
+<div class="field"><label for="terms">Terms and conditions</label><textarea id="terms"></textarea></div>
+<div class="field"><label for="thanks">Thank-you message</label><input id="thanks" value="Thank you for your business."></div>
+<div class="field"><label for="sigFile">Digital signature (image)</label><input type="file" id="sigFile" accept="image/png,image/jpeg,image/webp"></div>
+</div></details>
+<details class="inv-more"><summary>Draft saving (this device only)</summary><div class="inner">
+<label style="font-weight:400"><input type="checkbox" id="draftAuto" style="width:auto;min-height:auto"> Save draft automatically on this device</label>
+<div class="logo-tools"><button class="mini-btn pur" id="draftSave" type="button">Save draft now</button><button class="mini-btn" id="draftClear" type="button">Clear saved draft</button></div>
+<p id="draftMsg" style="font-size:13px"></p></div></details>
+</div>
+<div class="inv-prev" id="prevPanel">
+<div class="prev-head"><h2>👁 Live preview</h2>
+<select id="tplSel" aria-label="Invoice template"><option value="modern">Modern</option><option value="minimal">Minimal</option><option value="corporate">Corporate</option><option value="elegant">Elegant</option><option value="creative">Creative</option></select>
+<div class="zoom-row"><button class="mini-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomLbl">100%</span><button class="mini-btn" id="zoomIn" type="button" aria-label="Zoom in">＋</button><button class="mini-btn" id="btnFull" type="button" aria-label="Fullscreen preview">⛶</button></div></div>
+<div class="doc-scroll"><div class="doc-scale" id="docScale"><div class="doc tpl-modern" id="invDoc"></div></div></div>
+</div>
+</div></div></section>
+<section class="inv-seo"><div class="wrap">
+<h2>How to create an invoice in 3 steps</h2>
+<div class="inv-steps">
+<div class="inv-step"><h3>1. Add your branding</h3><p>Upload your logo, pick a brand colour and font, and set the logo size. Transparent PNG and SVG logos keep their clean edges on the invoice.</p></div>
+<div class="inv-step"><h3>2. Enter client and items</h3><p>Add who the invoice is from and who it is billed to, then list each service or product with quantity and rate. Discounts, tax and part payments calculate instantly.</p></div>
+<div class="inv-step"><h3>3. Download the PDF</h3><p>Check the live preview, choose A4 or US Letter, and download a clean PDF with selectable text — ready to email or print. No signup, and nothing is uploaded.</p></div></div>
+<h2>Customize invoices with your own branding</h2>
+<p>Your invoice should look like your business, not like a generic form. Upload your own logo, match your brand colour across the headings, table and total, and choose from six readable fonts. Logo size is adjustable from 25% to 175% without stretching, so wide, tall and square logos all sit neatly beside your business name. Everything is processed inside your browser: your logo, client details and amounts never leave your device.</p>
+<h2>Professional invoice templates</h2>
+<p>Five templates are included — Modern, Minimal, Corporate, Elegant and Creative. Switch between them at any time without losing anything you typed; your logo, colours and font carry across. Modern matches the preview above, Minimal strips the decoration back, Corporate adds a strong top band, Elegant uses fine rules and italic headings, and Creative tints the page with your brand colour.</p>
+<h2>Who can use this invoice generator?</h2>
+<p>Freelancers billing clients in PKR, USD or any major currency, small studios and agencies, consultants, tutors, repair shops and online sellers all use invoices like these. Decimal quantities make hourly work easy (for example 2.5 hours), percentage or fixed discounts cover offers, and the amount-paid field shows the remaining balance when a client pays in parts.</p>
+<h2>Invoice Generator FAQs</h2>
+<div id="faqList"></div>
+<h2>Related tools</h2>
+<div class="inv-rel">
+<a href="/pdf-tools"><img src="/assets/hero/hero-pdf-v3.webp" alt="PDF tools" loading="lazy" onerror="this.src='/assets/hero/hero-convert-v3.webp'"><span>PDF tools ↗</span></a>
+<a href="/image-to-pdf"><img src="/assets/hero/hero-convert-v3.webp" alt="Image to PDF" loading="lazy"><span>Image to PDF ↗</span></a>
+<a href="/compress-image"><img src="/assets/hero/hero-compress-v3.webp" alt="Compress image" loading="lazy"><span>Compress image ↗</span></a>
+<a href="/tools"><img src="/assets/hero/hero-resize-v3.webp" alt="All tools" loading="lazy"><span>All tools ↗</span></a>
+</div></div></section></main>
+<footer class="site-footer ft2"><svg class="ft2-mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#24204C" opacity=".55" d="M0 150 C120 105 210 60 330 92 C430 118 500 45 620 70 C740 95 800 40 930 66 C1050 90 1120 38 1240 72 C1330 96 1390 82 1440 96 L1440 220 L0 220 Z"/><path fill="#171736" opacity=".8" d="M0 180 C140 130 260 92 390 126 C510 157 590 88 720 116 C850 144 930 82 1060 112 C1180 140 1290 100 1440 132 L1440 220 L0 220 Z"/><path fill="#0A0B1C" d="M0 205 C180 160 320 138 480 168 C640 198 760 140 930 166 C1100 192 1240 150 1440 178 L1440 220 L0 220 Z"/></svg><div class="ft2-inner"><div class="ft2-grid">
+<div class="ft2-brand"><a class="logo" href="/" aria-label="ToolHubs home"><img src="/logo.png" loading="lazy" alt="ToolHubs logo" width="190" height="47"></a>
+<p class="ft2-desc">Resize, compress, and edit images right in your browser.</p>
+<a class="ft2-mail" href="mailto:hello@toolhubs.pro"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@toolhubs.pro</a>
+<div class="ft2-social"><a href="https://www.facebook.com/profile.php?id=61597264367058" rel="me noopener" target="_blank" aria-label="ToolHubs on Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a><a href="https://www.instagram.com/toolhubs/" rel="me noopener" target="_blank" aria-label="ToolHubs on Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.pinterest.com/toolhubspro/" rel="me noopener" target="_blank" aria-label="ToolHubs on Pinterest"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 .1-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.8 4.6c0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.3 2.6A10 10 0 1 0 12 2z"/></svg></a><a href="https://www.youtube.com/@ToolHubs" rel="me noopener" target="_blank" aria-label="ToolHubs on YouTube"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.4A2.5 2.5 0 0 0 1.4 7.2C1 8.7 1 12 1 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a><a href="https://x.com/toolhubspro" rel="me noopener" target="_blank" aria-label="ToolHubs on X"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div></div>
+<nav class="ft2-col" aria-label="Tools"><h2>Tools</h2><ul>
+<li><a href="/resize-image">Resize image</a></li>
+<li><a href="/compress-image">Compress image</a></li>
+<li><a href="/crop-image">Crop image</a></li>
+<li><a href="/remove-background">Remove background</a></li>
+<li><a href="/convert-image-format">Convert format</a></li>
+<li><a class="ft2-all" href="/tools">All tools <span class="arr-circ" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></li></ul></nav>
+<nav class="ft2-col" aria-label="Company"><h2>Company</h2><ul>
+<li><a href="/about">About ToolHubs</a></li>
+<li><a href="/guides">Image guides</a></li>
+<li><a href="/contact">Contact us</a></li>
+<li><a href="/#faq">FAQ</a></li></ul></nav>
+<nav class="ft2-col" aria-label="Legal"><h2>Legal</h2><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of use</a></li>
+<li><a href="/cookie-policy">Cookie Policy</a></li>
+<li><a href="/disclaimer">ToolHubs disclaimer</a></li></ul></nav>
+</div><div class="ft2-divider" aria-hidden="true"></div>
+<div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
+<button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
+<script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
+     Place just before the closing body tag. Shown only if localStorage has no
+     "toolhubs-cookie-choice" entry. -->
+<div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <p>We use essential storage to keep the AI background-removal model cached and to remember this choice. If you accept, Google Analytics cookies count anonymous tool use; if you decline, analytics stays off and no analytics cookies are set. No advertising cookies are set and no personalised ads are shown.</p>
+  <p><a href="/cookie-policy">Read the Cookie Policy</a></p>
+  <div class="cookie-actions">
+    <button class="cookie-accept" id="th-cookie-accept" type="button">Accept</button>
+    <button class="cookie-decline" id="th-cookie-decline" type="button">Decline</button>
+  </div>
+</div>
+<script>
+(function(){var KEY='toolhubs-cookie-choice',box=document.getElementById('th-cookie');
+if(!box)return;
+var choice=null;try{choice=localStorage.getItem(KEY);}catch(e){}
+if(choice)return;
+box.hidden=false;
+function choose(v){
+  try{localStorage.setItem(KEY,v);}catch(e){}
+  box.hidden=true;
+  if(v==='accepted'&&window.thLoadAnalytics)window.thLoadAnalytics();
+  if(v==='declined'){
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(n==='_ga'||n.indexOf('_ga_')===0){
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.'+location.hostname;
+      }
+    });
+  }
+}
+document.getElementById('th-cookie-accept').addEventListener('click',function(){choose('accepted');});
+document.getElementById('th-cookie-decline').addEventListener('click',function(){choose('declined');});
+})();
+</script>
+<script>function thEv(ev){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,tool:'invoice-generator'});}</script>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var r2=function(n){return Math.round((Number(n)||0)*100)/100};
+var CUR=["PKR","USD","GBP","EUR","AED","SAR","INR","CAD","AUD","JPY","CHF","CNY","BDT","LKR","NPR","QAR","KWD","ZAR","NGN","KES"];
+var curSel=$("currency");CUR.forEach(function(c){var o=document.createElement("option");o.textContent=c;o.value=c;curSel.appendChild(o)});
+function fmt(n){var c=curSel.value;try{return new Intl.NumberFormat("en",{style:"currency",currency:c,maximumFractionDigits:(c==="JPY"?0:2)}).format(n)}catch(e){return c+" "+n.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})}}
+function fmtDate(v){if(!v)return"";var d=new Date(v+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})}
+var today=new Date(),due=new Date(Date.now()+14*864e5);
+var iso=function(d){return d.toISOString().slice(0,10)};
+$("invNo").value="INV-001";$("issueDate").value=iso(today);$("dueDate").value=iso(due);
+var state={logo:null,logoName:"",sig:null,brand:"#0E6B5C",zoom:1,items:[{d:"Website design",q:1,r:50000},{d:"Social media kit",q:2,r:5000}]};
+var COLORS=["#0E6B5C","#714AC3","#2563EB","#E14B5A","#E8A13A","#0B0D1B","#0E7C86","#B03A6B"];
+var sw=$("swatches");
+COLORS.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=c;b.title=c;b.setAttribute("aria-label","Brand colour "+c);b.setAttribute("aria-pressed",c===state.brand?"true":"false");b.onclick=function(){setBrand(c)};sw.appendChild(b)});
+var cust=document.createElement("label");cust.className="sw-custom";cust.innerHTML="+<input type=color id=brandCustom value=#0E6B5C aria-label='Custom brand colour'>";sw.appendChild(cust);
+function setBrand(c){state.brand=c;document.querySelectorAll(".sw").forEach(function(b,i){b.setAttribute("aria-pressed",COLORS[i]===c?"true":"false")});render()}
+cust.querySelector("input").addEventListener("input",function(e){setBrand(e.target.value)});
+function renderItems(){
+ var box=$("items");box.innerHTML="";
+ state.items.forEach(function(it,i){
+  var row=document.createElement("div");row.className="item-row";
+  row.innerHTML='<input aria-label="Description" value="'+esc(it.d)+'" placeholder="Description">'
+   +'<input aria-label="Quantity" type="number" step="any" min="0" value="'+it.q+'">'
+   +'<input aria-label="Rate" type="number" step="any" min="0" value="'+it.r+'">'
+   +'<div class="amt">'+esc(fmt(r2(it.q*it.r)))+'</div>'
+   +'<button type="button" class="icon-btn" title="Duplicate item" aria-label="Duplicate item">⧉</button>'
+   +'<button type="button" class="icon-btn" title="Delete item" aria-label="Delete item">🗑</button>';
+  var ins=row.querySelectorAll("input");
+  ins[0].oninput=function(){it.d=this.value;renderDoc()};
+  ins[1].oninput=function(){it.q=parseFloat(this.value)||0;row.querySelector(".amt").textContent=fmt(r2(it.q*it.r));renderDoc()};
+  ins[2].oninput=function(){it.r=parseFloat(this.value)||0;row.querySelector(".amt").textContent=fmt(r2(it.q*it.r));renderDoc()};
+  var btns=row.querySelectorAll("button");
+  btns[0].onclick=function(){state.items.splice(i+1,0,{d:it.d,q:it.q,r:it.r});render()};
+  btns[1].onclick=function(){state.items.splice(i,1);if(!state.items.length)state.items.push({d:"",q:1,r:0});render()};
+  box.appendChild(row);
+ });
+}
+$("addItem").onclick=function(){state.items.push({d:"",q:1,r:0});render();var ins=$("items").querySelectorAll("input");if(ins.length)ins[ins.length-3].focus()};
+function calc(){
+ var sub=r2(state.items.reduce(function(a,it){return a+r2((it.q||0)*(it.r||0))},0));
+ var dv=Math.max(0,parseFloat($("discVal").value)||0);
+ var disc=$("discType").value==="pct"?r2(sub*Math.min(dv,100)/100):Math.min(r2(dv),sub);
+ var after=r2(sub-disc);
+ var tax=r2(after*Math.max(0,parseFloat($("taxPct").value)||0)/100);
+ var extra=r2(Math.max(0,parseFloat($("extra").value)||0));
+ var grand=r2(after+tax+extra);
+ var paid=r2(Math.max(0,parseFloat($("paid").value)||0));
+ var bal=r2(grand-paid);
+ var err="";
+ if($("discType").value==="pct"&&dv>100)err="Discount cannot be more than 100%.";
+ if(bal<0)err="Amount paid is more than the total — overpayment of "+fmt(-bal)+".";
+ $("calcErr").textContent=err;
+ return{sub:sub,disc:disc,after:after,tax:tax,extra:extra,grand:grand,paid:paid,bal:bal};
+}
+function val(id){return $(id).value.trim()}
+function line(label,v){return v?'<div><span class="lbl">'+label+'</span> '+esc(v)+'</div>':""}
+function renderDoc(){
+ var c=calc(),doc=$("invDoc");
+ doc.className="doc tpl-"+$("tplSel").value;
+ doc.style.setProperty("--brand",state.brand);
+ doc.style.fontFamily="'"+$("fontSel").value+"',sans-serif";
+ var size=Number($("logoSize").value)||100,logoH=Math.round(54*size/100);
+ var logo=state.logo?'<img src="'+state.logo+'" alt="" style="height:'+logoH+'px;max-width:230px">':"";
+ var rows=state.items.map(function(it){return "<tr><td>"+esc(it.d||"—")+'</td><td class="num">'+esc(it.q)+'</td><td class="num">'+esc(fmt(it.r))+'</td><td class="num">'+esc(fmt(r2(it.q*it.r)))+"</td></tr>"}).join("");
+ var tot='<div class="r"><span>Subtotal</span><span>'+esc(fmt(c.sub))+"</span></div>";
+ if(c.disc)tot+='<div class="r"><span>Discount'+($("discType").value==="pct"?" ("+esc($("discVal").value)+"%)":"")+'</span><span>−'+esc(fmt(c.disc))+"</span></div>";
+ if(c.tax)tot+='<div class="r"><span>Tax ('+esc($("taxPct").value)+'%)</span><span>'+esc(fmt(c.tax))+"</span></div>";
+ if(c.extra)tot+='<div class="r"><span>Additional charges</span><span>'+esc(fmt(c.extra))+"</span></div>";
+ tot+='<div class="r grand"><span>Total due</span><span>'+esc(fmt(c.grand))+"</span></div>";
+ if(c.paid)tot+='<div class="r"><span>Amount paid</span><span>−'+esc(fmt(c.paid))+'</span></div><div class="r"><b>Balance due</b><b>'+esc(fmt(Math.max(c.bal,0)))+"</b></div>";
+ var pay=[val("payInfo"),val("bank"),val("iban")?"IBAN: "+val("iban"):"",val("payLink")].filter(Boolean);
+ doc.innerHTML='<svg class="wave" viewBox="0 0 330 130" aria-hidden="true"><path d="M0 90 C80 20 160 130 240 60 C290 18 320 40 330 30 L330 0 L0 0 Z" fill="'+state.brand+'"/></svg>'
+ +'<div class="doc-head"><div class="doc-brand">'+logo+'<div><div class="biz">'+esc(val("fromName")||"Your business")+"</div>"
+ +line("",val("fromEmail"))+line("",val("fromPhone"))+line("",val("fromWeb"))+"</div></div>"
+ +'<div class="doc-title"><div class="t">INVOICE</div><div>'+esc(val("invNo"))+'</div><span class="status">'+esc($("status").value)+"</span></div></div>"
+ +'<div class="doc-rule"></div><div class="doc-meta"><div><div class="lbl">Bill to</div><b>'+esc(val("toName")||"Client")+"</b>"
+ +(val("toCompany")?"<div>"+esc(val("toCompany"))+"</div>":"")+line("",val("toEmail"))+line("",val("toPhone"))
+ +(val("toAddr")?"<div>"+esc(val("toAddr")).replace(/\n/g,"<br>")+"</div>":"")+line("Tax #",val("toTax"))+"</div>"
+ +'<div><div><span class="lbl">Issue date:</span> <b>'+esc(fmtDate($("issueDate").value))+'</b></div><div><span class="lbl">Due date:</span> <b>'+esc(fmtDate($("dueDate").value))+"</b></div>"
+ +(val("fromAddr")?'<div class="lbl" style="margin-top:8px">From</div><div>'+esc(val("fromAddr")).replace(/\n/g,"<br>")+"</div>":"")
+ +line("Tax #",val("fromTax"))+"</div></div>"
+ +"<table><thead><tr><th>Description</th><th class=num>Qty</th><th class=num>Rate</th><th class=num>Amount</th></tr></thead><tbody>"+rows+"</tbody></table>"
+ +'<div class="doc-tot">'+tot+"</div>"
+ +(pay.length?'<div style="margin-top:18px"><b>Payment</b>'+pay.map(function(p){return"<div>"+esc(p).replace(/\n/g,"<br>")+"</div>"}).join("")+"</div>":"")
+ +(val("notes")?'<div style="margin-top:14px"><b>Notes</b><div>'+esc(val("notes")).replace(/\n/g,"<br>")+"</div></div>":"")
+ +(val("terms")?'<div style="margin-top:14px"><b>Terms</b><div>'+esc(val("terms")).replace(/\n/g,"<br>")+"</div></div>":"")
+ +(state.sig?'<div style="margin-top:18px"><img src="'+state.sig+'" alt="Signature" style="max-height:64px;max-width:220px;object-fit:contain"></div>':"")
+ +(val("thanks")?'<div class="thanks">'+esc(val("thanks"))+"</div>":"")
+ +'<div class="credit"><a href="https://toolhubs.pro/">toolhubs.pro</a></div>';
+ $("editTotal").textContent=fmt(c.grand);
+ if($("draftAuto").checked)saveDraft(true);
+}
+function render(){renderItems();renderDoc()}
+document.querySelectorAll(".inv-edit input,.inv-edit select,.inv-edit textarea").forEach(function(el){
+ if(el.id==="logoFile"||el.id==="sigFile"||el.id==="draftAuto")return;
+ el.addEventListener("input",function(){if(el.id==="currency")render();else renderDoc()});
+});
+$("tplSel").addEventListener("change",renderDoc);
+$("logoSize").addEventListener("input",function(){$("logoSizeNum").value=this.value;renderDoc()});
+$("logoSizeNum").addEventListener("input",function(){var v=Math.min(175,Math.max(25,Number(this.value)||100));$("logoSize").value=v;renderDoc()});
+function setLogo(src){state.logo=src;$("logoImg").src=src||"";$("logoImg").hidden=!src;$("logoPlaceholder").hidden=!!src;$("logoChg").hidden=!src;$("logoRemove").hidden=!src;renderDoc()}
+function readLogo(file){
+ if(!file)return;
+ if(file.size>5*1024*1024){alert("Logo is larger than 5 MB. Please choose a smaller file.");return}
+ if(file.type==="image/svg+xml"){file.text().then(function(t){
+   var clean=t.replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"").replace(/javascript:/gi,"");
+   setLogo("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(clean));});return}
+ var r=new FileReader();r.onload=function(){setLogo(r.result)};r.readAsDataURL(file);
+}
+$("logoDrop").onclick=function(){$("logoFile").click()};
+$("logoDrop").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("logoFile").click()}};
+$("logoFile").onchange=function(){readLogo(this.files[0]);this.value=""};
+["dragover","dragleave","drop"].forEach(function(ev){$("logoDrop").addEventListener(ev,function(e){e.preventDefault();$("logoDrop").classList.toggle("drag",ev==="dragover");if(ev==="drop")readLogo(e.dataTransfer.files[0])})});
+$("logoRemove").onclick=function(e){e.stopPropagation();setLogo(null)};
+$("sigFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){state.sig=r.result;renderDoc()};r.readAsDataURL(f)};
+function setZoom(z){state.zoom=Math.min(1.6,Math.max(.5,z));$("docScale").style.transform="scale("+state.zoom+")";$("zoomLbl").textContent=Math.round(state.zoom*100)+"%"}
+$("zoomIn").onclick=function(){setZoom(state.zoom+.1)};
+$("zoomOut").onclick=function(){setZoom(state.zoom-.1)};
+$("btnFull").onclick=function(){var p=$("prevPanel");if(document.fullscreenElement)document.exitFullscreen();else if(p.requestFullscreen)p.requestFullscreen()};
+$("tabEdit").onclick=function(){$("work").dataset.tab="edit";$("tabEdit").setAttribute("aria-pressed","true");$("tabPrev").setAttribute("aria-pressed","false")};
+$("tabPrev").onclick=function(){$("work").dataset.tab="preview";$("tabPrev").setAttribute("aria-pressed","true");$("tabEdit").setAttribute("aria-pressed","false")};
+$("btnPrint").onclick=function(){window.print()};
+$("btnReset").onclick=function(){
+ if(!confirm("Reset this invoice? Your entered details will be cleared."))return;
+ location.reload();
+};
+var DKEY="toolhubs-invoice-draft";
+function collect(){var o={items:state.items,brand:state.brand,logo:state.logo,sig:state.sig,fields:{}};
+ document.querySelectorAll(".inv-edit input,.inv-edit select,.inv-edit textarea").forEach(function(el){if(el.id&&el.type!=="file")o.fields[el.id]=el.type==="checkbox"?el.checked:el.value});
+ o.tpl=$("tplSel").value;return o}
+function saveDraft(quiet){try{localStorage.setItem(DKEY,JSON.stringify(collect()));if(!quiet)$("draftMsg").textContent="Draft saved on this device."}catch(e){if(!quiet)$("draftMsg").textContent="Could not save — the logo may be too large for browser storage."}}
+$("draftSave").onclick=function(){saveDraft(false)};
+$("draftClear").onclick=function(){localStorage.removeItem(DKEY);$("draftMsg").textContent="Saved draft cleared."};
+try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
+ if(saved){state.items=saved.items&&saved.items.length?saved.items:state.items;state.brand=saved.brand||state.brand;state.sig=saved.sig||null;
+  Object.keys(saved.fields||{}).forEach(function(id){var el=$(id);if(!el)return;if(el.type==="checkbox")el.checked=!!saved.fields[id];else el.value=saved.fields[id]});
+  if(saved.tpl)$("tplSel").value=saved.tpl;
+  if(saved.logo)setLogo(saved.logo);
+  $("draftMsg").textContent="Saved draft restored from this device."}
+}catch(e){}
+var FAQS=[
+["Can I add my own logo to the invoice?","Yes. Upload a PNG, JPG, WebP or SVG logo in the branding section, or drag and drop it. Transparent logos keep their transparent background, and you can resize the logo from 25% to 175% without stretching it."],
+["Is the invoice generator really free?","Yes, it is completely free with no signup and no watermark on your invoice. A small toolhubs.pro credit sits at the very bottom of the document."],
+["Which currencies can I invoice in?","PKR, USD, GBP, EUR, AED, SAR, INR, CAD, AUD and more. Amounts are formatted for the currency you choose, and the same formatting is used in the downloaded PDF."],
+["How do discounts and tax work?","Discount can be a percentage or a fixed amount and is applied first. Tax percentage is then calculated on the discounted subtotal, additional charges are added, and any amount already paid is deducted to show the balance due."],
+["Is my invoice data private?","Yes. Everything runs inside your browser — your logo, client details and amounts are never uploaded to a server. Draft saving is optional and stores the draft only on your own device."],
+["Can I download or print the invoice as a PDF?","Yes. Download a high-quality A4 or US Letter PDF with selectable text, or use Print. Long invoices flow onto extra pages automatically with the table header repeated."]];
+$("faqList").innerHTML=FAQS.map(function(f){return'<details class="inv-more" style="background:#fff"><summary>'+esc(f[0])+'</summary><div class="inner"><p style="margin:0">'+esc(f[1])+"</p></div></details>"}).join("");
+$("faqSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQS.map(function(f){return{"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}})});
+render();
+window.__inv={state:state,calc:calc,fmt:fmt,val:val,fmtDate:fmtDate,r2:r2,esc:esc};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var btn=document.getElementById("btnPdf");
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function hexRgb(h){h=h.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function imgToPng(src,maxW){return new Promise(function(res){
+ if(!src)return res(null);
+ var im=new Image();im.onload=function(){var sc=Math.min(1,maxW/(im.naturalWidth||maxW));
+  var cv=document.createElement("canvas");cv.width=Math.max(1,Math.round((im.naturalWidth||maxW)*sc));cv.height=Math.max(1,Math.round((im.naturalHeight||maxW)*sc));
+  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  res({data:cv.toDataURL("image/png"),w:cv.width,h:cv.height})};
+ im.onerror=function(){res(null)};im.src=src})}
+async function embedFont(doc,name){
+ try{
+  var css=await (await fetch("https://fonts.googleapis.com/css2?family="+encodeURIComponent(name)+":wght@400;700&display=swap")).text();
+  var urls=[...css.matchAll(/url\((https:[^)]+\.ttf)\)/g)].map(function(m){return m[1]});
+  if(!urls.length)return null;
+  var styles=["normal","bold"];
+  for(var i=0;i<Math.min(2,urls.length);i++){
+   var buf=await (await fetch(urls[i])).arrayBuffer();
+   var bin="";var bytes=new Uint8Array(buf);
+   for(var j=0;j<bytes.length;j+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+32768));
+   var file=name.replace(/\s/g,"")+"-"+styles[i]+".ttf";
+   doc.addFileToVFS(file,btoa(bin));doc.addFont(file,name,styles[i]);
+  }
+  return name;
+ }catch(e){return null}
+}
+btn.onclick=async function(){
+ var I=window.__inv;if(!I)return;
+ btn.disabled=true;var old=btn.textContent;btn.textContent="Preparing PDF…";
+ try{
+  if(!window.jspdf)await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js");
+  var paper=document.getElementById("paperSel").value;
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:paper});
+  var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=16;
+  var fontName=document.getElementById("fontSel").value;
+  var embedded=await embedFont(doc,fontName);
+  var F=embedded||(fontName==="Playfair Display"?"times":"helvetica");
+  var brand=hexRgb(I.state.brand),c=I.calc();
+  var logo=await imgToPng(I.state.logo,600),sig=await imgToPng(I.state.sig,500);
+  var y=M;
+  function footer(page,total){doc.setFont(F,"normal");doc.setFontSize(8);doc.setTextColor(150,150,165);
+   doc.textWithLink("toolhubs.pro",W/2,H-10,{align:"center",url:"https://toolhubs.pro/"});
+   if(total>1)doc.text("Page "+page+" of "+total,W-M,H-10,{align:"right"})}
+  function newPage(){doc.addPage();y=M;tableHead()}
+  if(logo){var lh=15*(Number(document.getElementById("logoSize").value)||100)/100;
+   var lw=Math.min(60,lh*logo.w/logo.h);lh=lw*logo.h/logo.w;
+   doc.addImage(logo.data,"PNG",M,y,lw,lh)}
+  doc.setTextColor(20,20,43);doc.setFont(F,"bold");doc.setFontSize(19);
+  doc.text(I.val("fromName")||"Your business",M+(logo?Math.min(60,15*(Number(document.getElementById("logoSize").value)||100)/100*logo.w/logo.h)+5:0),y+8);
+  doc.setFontSize(10);doc.setFont(F,"normal");doc.setTextColor(90,90,110);
+  var sub=[I.val("fromEmail"),I.val("fromPhone"),I.val("fromWeb")].filter(Boolean).join("  ·  ");
+  if(sub)doc.text(sub,M,y+24);
+  doc.setTextColor(brand[0],brand[1],brand[2]);doc.setFont(F,"bold");doc.setFontSize(26);
+  doc.text("INVOICE",W-M,y+9,{align:"right"});
+  doc.setFontSize(11);doc.setTextColor(20,20,43);doc.setFont(F,"normal");
+  doc.text(I.val("invNo"),W-M,y+16,{align:"right"});
+  doc.text(document.getElementById("status").value,W-M,y+22,{align:"right"});
+  y+=30;doc.setDrawColor(brand[0],brand[1],brand[2]);doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=8;
+  doc.setFontSize(9);doc.setTextColor(110,110,130);doc.text("Bill to",M,y);
+  doc.setFontSize(13);doc.setTextColor(20,20,43);doc.setFont(F,"bold");doc.text(I.val("toName")||"Client",M,y+6);
+  doc.setFont(F,"normal");doc.setFontSize(10.5);
+  var left=[I.val("toCompany"),I.val("toEmail"),I.val("toPhone"),I.val("toAddr"),I.val("toTax")?"Tax #: "+I.val("toTax"):""].filter(Boolean);
+  var ly=y+12;left.forEach(function(t){doc.splitTextToSize(t,85).forEach(function(l){doc.text(l,M,ly);ly+=5})});
+  doc.setFontSize(10.5);
+  doc.text("Issue date:  "+I.fmtDate(document.getElementById("issueDate").value),W-M,y+6,{align:"right"});
+  doc.text("Due date:  "+I.fmtDate(document.getElementById("dueDate").value),W-M,y+12,{align:"right"});
+  if(I.val("fromAddr")){var ay=y+20;doc.splitTextToSize(I.val("fromAddr"),80).forEach(function(l){doc.text(l,W-M,ay,{align:"right"});ay+=5})}
+  y=Math.max(ly,y+20)+6;
+  var colD=M,colQ=W-M-78,colR=W-M-48,colA=W-M;
+  function tableHead(){
+   doc.setFillColor(brand[0],brand[1],brand[2]);doc.roundedRect(M,y,W-2*M,9,2,2,"F");
+   doc.setTextColor(255,255,255);doc.setFont(F,"bold");doc.setFontSize(10.5);
+   doc.text("Description",colD+3,y+6);doc.text("Qty",colQ,y+6,{align:"right"});
+   doc.text("Rate",colR,y+6,{align:"right"});doc.text("Amount",colA-3,y+6,{align:"right"});
+   y+=13;doc.setTextColor(20,20,43);doc.setFont(F,"normal");
+  }
+  tableHead();
+  I.state.items.forEach(function(it){
+   var lines=doc.splitTextToSize(it.d||"—",colQ-colD-14);
+   var rh=Math.max(8,lines.length*5+3);
+   if(y+rh>H-24)newPage();
+   doc.setFontSize(10.5);
+   lines.forEach(function(l,i){doc.text(l,colD+3,y+5+i*5)});
+   doc.text(String(it.q),colQ,y+5,{align:"right"});
+   doc.text(I.fmt(it.r),colR,y+5,{align:"right"});
+   doc.text(I.fmt(I.r2(it.q*it.r)),colA-3,y+5,{align:"right"});
+   y+=rh;doc.setDrawColor(232,232,240);doc.setLineWidth(.25);doc.line(M,y,W-M,y);y+=2;
+  });
+  var totRows=[["Subtotal",I.fmt(c.sub)]];
+  if(c.disc)totRows.push(["Discount","−"+I.fmt(c.disc)]);
+  if(c.tax)totRows.push(["Tax",I.fmt(c.tax)]);
+  if(c.extra)totRows.push(["Additional charges",I.fmt(c.extra)]);
+  if(y+totRows.length*6+34>H-20){doc.addPage();y=M}
+  y+=4;doc.setFontSize(10.5);
+  totRows.forEach(function(r){doc.text(r[0],W-M-62,y);doc.text(r[1],W-M-3,y,{align:"right"});y+=6});
+  doc.setFillColor(brand[0],brand[1],brand[2]);
+  doc.roundedRect(W-M-68,y-4,68,13,2.5,2.5,"F");
+  doc.setTextColor(255,255,255);doc.setFont(F,"bold");doc.setFontSize(12.5);
+  doc.text("Total due",W-M-64,y+4.5);doc.text(I.fmt(c.grand),W-M-4,y+4.5,{align:"right"});
+  y+=14;doc.setTextColor(20,20,43);doc.setFont(F,"normal");doc.setFontSize(10.5);
+  if(c.paid){doc.text("Amount paid",W-M-62,y);doc.text("−"+I.fmt(c.paid),W-M-3,y,{align:"right"});y+=6;
+   doc.setFont(F,"bold");doc.text("Balance due",W-M-62,y);doc.text(I.fmt(Math.max(c.bal,0)),W-M-3,y,{align:"right"});y+=8;doc.setFont(F,"normal")}
+  function block(title,text){if(!text)return;var lines=doc.splitTextToSize(text,W-2*M);
+   if(y+lines.length*5+10>H-20){doc.addPage();y=M}
+   doc.setFont(F,"bold");doc.text(title,M,y);y+=5.5;doc.setFont(F,"normal");
+   lines.forEach(function(l){doc.text(l,M,y);y+=5});y+=4}
+  block("Payment",[I.val("payInfo"),I.val("bank"),I.val("iban")?"IBAN: "+I.val("iban"):"",I.val("payLink")].filter(Boolean).join("\n"));
+  block("Notes",I.val("notes"));block("Terms",I.val("terms"));
+  if(sig){if(y+24>H-20){doc.addPage();y=M}var sw2=Math.min(52,18*sig.w/sig.h);
+   doc.addImage(sig.data,"PNG",M,y,sw2,sw2*sig.h/sig.w);y+=sw2*sig.h/sig.w+6}
+  if(I.val("thanks")){if(y+12>H-20){doc.addPage();y=M}
+   doc.setFont(F,"normal");doc.setFontSize(12);doc.text(I.val("thanks"),W/2,y+6,{align:"center"})}
+  var total=doc.getNumberOfPages();
+  for(var p=1;p<=total;p++){doc.setPage(p);footer(p,total)}
+  var fname=("Invoice-"+(I.val("invNo")||"INV")+"-"+(I.val("fromName")||"ToolHubs")).replace(/[^A-Za-z0-9-]+/g,"-")+".pdf";
+  doc.save(fname);
+ }catch(e){alert("PDF could not be generated. Please try Print instead.");}
+ btn.disabled=false;btn.textContent=old;
+};
+})();
+</script>
+</body></html>
