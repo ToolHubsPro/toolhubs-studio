@@ -60,3 +60,19 @@ body.th-pilot section.hero>.w,body.th-pilot section.hero>.hero-inner{max-width:n
   .th-cta-toolbar svg{width:22px;height:22px}
 }
 @media(prefers-reduced-motion:reduce){.th-cta,.th-cta-art img,.th-cta-toolbar{animation:none}.th-cta-btn,.th-cta-btn svg{transition:none}.th-cta-btn:hover{transform:none}}
+/* Hero — home (hr2) jaisa har page (2026-12-21) */
+section.hero:not(.hr2),section.th-hero,.th-guide-hero{background:radial-gradient(720px 460px at 74% 42%,rgba(121,81,215,.42),rgba(172,133,255,.14) 45%,transparent 72%),linear-gradient(180deg,#0B0D1B 0%,#14152F 55%,#272351 100%)!important;color:#fff!important;position:relative;overflow:hidden}
+section.hero:not(.hr2)>svg,section.th-hero>svg{display:none!important}
+section.hero:not(.hr2) .hero-shade,section.th-hero .hero-shade,.th-guide-hero .hero-shade{display:none!important}
+body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:80px max(20px,calc((100% - 1400px)/2))}
+body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2)>.hero-photo{position:relative!important;inset:auto!important;order:2;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2)>.w{order:1;width:100%;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0}
+section.th-hero,.th-guide-hero{padding:80px 20px!important}
+section.th-hero .hero-photo,.th-guide-hero .hero-photo{display:none!important}
+section.hero:not(.hr2) h1,section.th-hero h1,.th-guide-hero h1{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;font-size:clamp(48px,4.5vw,64px)!important;line-height:1.05!important;color:#FFF0DF!important;margin:0 0 20px!important}
+section.hero:not(.hr2) h1 em,section.th-hero h1 em,.th-guide-hero h1 em{font-style:italic;color:#D2A7FA}
+section.hero:not(.hr2) .hero-sub,section.th-hero p,.th-guide-hero p{color:#C9CADD!important}
+.td-hero{width:100vw;margin-left:calc(50% - 50vw);max-width:none!important;padding:80px 20px 64px!important;background:radial-gradient(720px 460px at 74% 42%,rgba(121,81,215,.42),rgba(172,133,255,.14) 45%,transparent 72%),linear-gradient(180deg,#0B0D1B 0%,#14152F 55%,#272351 100%)!important;color:#fff;box-sizing:border-box}
+.td-hero h1{color:#FFF0DF!important}.td-hero h1 em{color:#D2A7FA!important}.td-hero .td-sub,.td-hero .td-trust,.td-hero .td-crumb,.td-hero .td-crumb a{color:#C9CADD!important}
+@media(min-width:768px) and (max-width:1024px){body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2),section.th-hero,.th-guide-hero{padding-top:64px!important;padding-bottom:64px!important}.td-hero{padding-top:64px!important}}
+@media(max-width:767px){body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2){grid-template-columns:minmax(0,1fr);gap:28px;padding:30px 20px}section.th-hero,.th-guide-hero{padding:30px 20px!important}.td-hero{padding:30px 20px!important}section.hero:not(.hr2) h1,section.th-hero h1,.th-guide-hero h1{font-size:40px!important;text-align:left}}
