@@ -933,6 +933,7 @@ const TH_MODELS={
  samEnc:{url:'https://huggingface.co/Acly/MobileSAM/resolve/0d3b403339b4674a82493d5e97964dd78089ddc8/mobile_sam_image_encoder.onnx',mb:28,eps:['webgpu','wasm']},
  samDec:{url:'https://huggingface.co/Acly/MobileSAM/resolve/0d3b403339b4674a82493d5e97964dd78089ddc8/sam_mask_decoder_single.onnx',mb:17,eps:['webgpu','wasm']},
  migan:{url:'https://huggingface.co/andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/migan_pipeline_v2.onnx',mb:28,eps:['wasm','webgpu']},
+ lama:{url:'https://huggingface.co/othytenk/lama-int4-int8/resolve/main/lama_int4_int8_r4.onnx',mb:37,eps:['webgpu','wasm'],extra:{session:{disable_quant_qdq:'1'}}},
  u2netp:{url:'https://huggingface.co/skillsafe-ai/u2netp/resolve/33f0c8b5c2429bcf0cfd62bbf48669eeec80c2a2/u2netp.onnx',mb:5,eps:['webgpu','wasm']}
 };
 const thSess={},thSessP={};
@@ -974,7 +975,7 @@ function thSession(key,label,onp){
   const buf=await thModelBuf(m,label,onp);
   ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
   let last=null;
-  for(const ep of m.eps){try{thSess[key]=await ort.InferenceSession.create(buf,{executionProviders:[ep]});
+  for(const ep of m.eps){try{thSess[key]=await ort.InferenceSession.create(buf,{executionProviders:[ep],extra:m.extra});
     thSess[key].__ep=ep;return thSess[key]}catch(e){last=e;console.warn(label,ep,e)}}
   throw last||new Error(label+'-no-backend');
  })().catch(e=>{thSessP[key]=null;throw e});
@@ -1248,13 +1249,28 @@ async function objRemoveRun(){
    var fd=fx.getImageData(0,0,fw,fh).data;
    var mc=mk(fw,fh),mcx=mc.getContext('2d');mcx.drawImage(mask,cx0,cy0,cw,ch,0,0,fw,fh);
    var md=mcx.getImageData(0,0,fw,fh).data;
-   var im=new Uint8Array(3*fw*fh),mkArr=new Uint8Array(fw*fh);
-   for(var i=0;i<fw*fh;i++){im[i]=fd[i*4];im[fw*fh+i]=fd[i*4+1];im[2*fw*fh+i]=fd[i*4+2];
-    mkArr[i]=md[i*4+3]>40?0:255}
-   var out=await mg.run({image:new ort.Tensor('uint8',im,[1,3,fh,fw]),
-                         mask:new ort.Tensor('uint8',mkArr,[1,1,fh,fw])});
+   var res=null;
+   try{
+    objStatus('Downloading better fill model (37 MB, first time only)…');
+    var lama=await thSession('lama','Fill model',function(p,cached){
+     objStatus(cached?'Fill model ready (cached). Filling…':'Downloading better fill model… '+p+'%')});
+    var fim=new Float32Array(3*fw*fh),fmk=new Float32Array(fw*fh);
+    for(var i=0;i<fw*fh;i++){fim[i]=fd[i*4]/255;fim[fw*fh+i]=fd[i*4+1]/255;fim[2*fw*fh+i]=fd[i*4+2]/255;
+     fmk[i]=md[i*4+3]>40?1:0}
+    var lout=await lama.run({image:new ort.Tensor('float32',fim,[1,3,fh,fw]),
+                             mask:new ort.Tensor('float32',fmk,[1,1,fh,fw])});
+    res=lout.output.data;
+   }catch(le){
+    console.warn('lama fallback',le);
+    var im=new Uint8Array(3*fw*fh),mkArr=new Uint8Array(fw*fh);
+    for(var i=0;i<fw*fh;i++){im[i]=fd[i*4];im[fw*fh+i]=fd[i*4+1];im[2*fw*fh+i]=fd[i*4+2];
+     mkArr[i]=md[i*4+3]>40?0:255}
+    var out=await mg.run({image:new ort.Tensor('uint8',im,[1,3,fh,fw]),
+                          mask:new ort.Tensor('uint8',mkArr,[1,1,fh,fw])});
+    res=out.result.data;
+   }
    if(imgRev!==rev)return;
-   var res=out.result.data,rc=mk(fw,fh),rx=rc.getContext('2d'),rd=rx.createImageData(fw,fh);
+   var rc=mk(fw,fh),rx=rc.getContext('2d'),rd=rx.createImageData(fw,fh);
    for(var j=0;j<fw*fh;j++){rd.data[j*4]=res[j];rd.data[j*4+1]=res[fw*fh+j];
     rd.data[j*4+2]=res[2*fw*fh+j];rd.data[j*4+3]=255}
    rx.putImageData(rd,0,0);
