@@ -1238,7 +1238,7 @@ async function objRemoveRun(){
    if(bx1<=bx0){bx0=0;by0=0;bx1=W;by1=H}
    var bw=bx1-bx0,bh=by1-by0;
    /* Square crop with generous context: no stretching for the model */
-   var side=Math.round(Math.max(bw,bh)*1.9);
+   var side=Math.round(Math.max(bw,bh)*1.35);
    side=Math.min(side,Math.max(W,H));
    var ccx=(bx0+bx1)/2,ccy=(by0+by1)/2;
    var cx0=Math.round(Math.max(0,Math.min(W-side,ccx-side/2)));
@@ -1281,12 +1281,12 @@ async function objRemoveRun(){
     rd.data[j*4+2]=res[2*fw*fh+j];rd.data[j*4+3]=255}
    /* de-blur the filled area: strong unsharp + fine grain so it matches photo texture */
    (function(){
-    var src=new Uint8ClampedArray(rd.data),k=1.6;
+    var src=new Uint8ClampedArray(rd.data),k=3.2;
     for(var y=1;y<fh-1;y++)for(var x=1;x<fw-1;x++){
      var j=y*fw+x;if(md[j*4+3]<=40)continue;
      for(var c=0;c<3;c++){
       var v=src[j*4+c],avg=(src[(j-1)*4+c]+src[(j+1)*4+c]+src[(j-fw)*4+c]+src[(j+fw)*4+c])/4;
-      var grain=(Math.random()-0.5)*7;
+      var grain=(Math.random()-0.5)*14;
       rd.data[j*4+c]=Math.max(0,Math.min(255,v+(v-avg)*k+grain));
      }
     }
