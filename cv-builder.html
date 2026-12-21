@@ -463,11 +463,112 @@ function spellFixText(text){if(!typoDict||!text)return text;
   var fix=bestSuggestion(lower);if(!fix)return word;
   if(/'s$/i.test(word))fix+="'s";
   return cap?fix.charAt(0).toUpperCase()+fix.slice(1):fix})}
+function capFirst(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function lowerFirst(s){return s&&!/^[A-Z][a-z]+ [A-Z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s}
+function swapWords(s,pairs){pairs.forEach(function(p){s=s.replace(p[0],function(m){
+ var r=p[1],args=arguments;
+ r=r.replace(/\$(\d)/g,function(x,n){return args[+n]||""});
+ return /^[A-Z]/.test(m)?capFirst(r):r})});return s}
+function formalize(s){return swapWords(s,[
+ [/\bI'm\b/g,"I am"],[/\bI've\b/g,"I have"],[/\bcan't\b/gi,"cannot"],[/\bdon't\b/gi,"do not"],
+ [/\bdoesn't\b/gi,"does not"],[/\bwon't\b/gi,"will not"],[/\bit's\b/gi,"it is"],
+ [/\ba lot of\b/gi,"many"],[/\blots of\b/gi,"many"],[/\bskilled in\b/gi,"proficient in"],[/\bgood at\b/gi,"skilled in"],
+ [/\bgreat at\b/gi,"skilled in"],[/\bknow how to\b/gi,"able to"],[/\bworked on\b/gi,"contributed to"],
+ [/\bhelped with\b/gi,"supported"],[/\bhelped\b/gi,"supported"],[/\bresponsible for\b/gi,"accountable for"],
+ [/\bin charge of\b/gi,"leading"],[/\bteam player\b/gi,"collaborative professional"],
+ [/\bhardworking\b/gi,"dedicated"],[/\bhard-working\b/gi,"dedicated"],
+ [/\bpassionate about\b/gi,"committed to"],[/\blooking for a job\b/gi,"seeking a role"],
+ [/\bwants to\b/gi,"aims to"],[/\bwant to\b/gi,"aim to"],[/\bget results\b/gi,"deliver results"],
+ [/\bbuilding\b/gi,"developing"],[/\bmaking\b/gi,"developing"],[/\bcreating\b/gi,"developing"],
+ [/\bdoing\b/gi,"delivering"]])}
+function professionalSentence(t,idx){var s=improveSentence(formalize(t));
+ var title=(typeof S!=="undefined"&&S.personal&&S.personal.title||"").trim();
+ if(title){var tre=new RegExp("^"+title.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");
+  if(tre.test(s))s=s.replace(tre,titleCase(title))}
+ s=s.replace(/^I am (?:a |an )?/i,"");
+ s=s.replace(/^I have ((?:\w+|\d+)\s+years?(?:\s+of)?\s+experience)\b/i,
+   function(m,y){return "Professional with "+y.toLowerCase()});
+ s=s.replace(/^I have experience in\b/i,"Experienced in");
+ s=s.replace(/^My experience includes\b/i,"Experience includes");
+ s=s.replace(/^I (designed|developed|built|created|led|managed|delivered|improved|supported|contributed)\b/i,
+   function(m,v){return capFirst(v.toLowerCase())});
+ s=capFirst(s.trim());
+ if(s===fixGrammar(t)&&!idx&&title&&s.toLowerCase().indexOf(title.toLowerCase())!==0&&
+   !/^\w+(?: \w+){0,2} (manager|designer|developer|teacher|specialist|engineer|analyst|executive|consultant|nurse|accountant|marketer|writer|assistant|officer)\b/i.test(s))
+   s=titleCase(title)+" — "+lowerFirst(s);
+ else if(s===fixGrammar(t)&&/\bexperience\b/i.test(s)&&!/\bprofessional experience\b/i.test(s))
+   s=s.replace(/\bexperience\b/i,"professional experience");
+ return s}
+function shortenSentence(t){var s=fixGrammar(t);
+ s=s.replace(/\([^)]*\)\s*/g,"");
+ s=swapWords(s,[
+  [/\b(very|really|just|actually|basically|highly|successfully|quickly|efficiently|effectively)\s+/gi,""],
+  [/\s+(quickly|efficiently|effectively)(?=[,.!?]|$)/gi,""],
+  [/\bin order to\b/gi,"to"],[/\bdue to the fact that\b/gi,"because"],
+  [/\ba wide range of\b/gi,"various"],[/\ba variety of\b/gi,"various"],
+  [/\bas well as\b/gi,"and"],[/\band also\b/gi,"and"],[/\bin the field of\b/gi,"in"],
+  [/\bon a daily basis\b/gi,"daily"],[/\bat this point in time\b/gi,"now"],
+  [/\bwith experience in\b/gi,"experienced in"],[/\bhas experience in\b/gi,"experienced in"],
+  [/\b(web|mobile|software) applications\b/gi,"$1 apps"],
+  [/\bapplications\b/gi,"apps"],[/\butilizing\b/gi,"using"],[/\butilize\b/gi,"use"],
+  [/\bresponsible for\s+(?=[a-z]+ing\b)/gi,""],[/\bprofessional experience\b/gi,"experience"],
+  [/\b(websites|designs|content|projects|solutions) for clients\b/gi,"client $1"],
+  [/\b(different|various|multiple)\s+/gi,""],[/\bwho is\b/gi,""],
+  [/\bwants to get results\b/gi,"results-focused"],[/\bwant to get results\b/gi,"results-focused"],
+  [/\bexperienced (?=\w+ with (?:\w+|\d+) years)/gi,""],
+  [/\bhelped with\b/gi,"supported"],[/\bworked on\b/gi,"delivered"]]);
+ s=s.replace(/\b(\w+ years?) of experience\b/gi,"$1' experience");
+ s=s.replace(/\s+([,.!?;:])/g,"$1").replace(/\s+/g," ").trim();
+ return capFirst(s)}
+function shortenText(t){var parts=t.split(/(?<=[.!?])\s+/).map(shortenSentence).filter(Boolean);
+ if(parts.length>2){var kept=[],len=0,total=parts.join(" ").length;
+  for(var i=0;i<parts.length;i++){if(kept.length>1&&len+parts[i].length>total*0.8)break;
+   kept.push(parts[i]);len+=parts[i].length+1}
+  parts=kept}
+ var out=parts.join(" ");
+ if(out.length>=t.trim().length)
+  out=out.replace(/\b(professional|dedicated|passionate|creative|strong|excellent)\s+/gi,"")
+         .replace(/\s+/g," ").trim();
+ return capFirst(out)}
+function gerundToVerb(g){var base=g.toLowerCase().replace(/ing$/,"");
+ var map={build:"builds",design:"designs",develop:"develops",create:"creates",manag:"manages",
+  lead:"leads",work:"works",deliver:"delivers",improv:"improves",support:"supports",
+  creat:"creates",writ:"writes",mak:"makes",help:"helps",provid:"provides",ensur:"ensures"};
+ if(map[base])return map[base];
+ if(/(s|x|z|ch|sh)$/.test(base))return base+"es";
+ if(/[^aeiou]y$/.test(base))return base.slice(0,-1)+"ies";
+ return base+"s"}
+function rewriteSentence(t){var s=improveSentence(t).replace(/^Led\s+(?=[a-z]+ing\b)/i,"Accountable for ");
+ var m=s.match(/^(.+?)\s+with\s+((?:\w+|\d+)\s+years?(?:\s+of)?\s+experience)\s+([a-z]+ing)\s+(.+)$/i);
+ if(m){var subj=m[1].replace(/^I am (?:a |an )?/i,"").replace(/^I$/i,"a professional");
+  return capFirst("With "+m[2].toLowerCase()+", "+lowerFirst(subj)+" "+gerundToVerb(m[3])+" "+
+   m[4].replace(/\band\s+(?=[a-z]+ing\b)/i,"while "))}
+ s=s.replace(/^I am (?:a |an )?/i,"");
+ s=s.replace(/^I have ((?:\w+|\d+)\s+years?(?:\s+of)?\s+experience)\b/i,"Bringing $1");
+ s=swapWords(s,[
+  [/\bbuilding\b/gi,"developing"],[/\bcreating\b/gi,"developing"],[/\bmaking\b/gi,"developing"],
+  [/\bbuilt\b/gi,"developed"],[/\bcreated\b/gi,"developed"],[/\bmade\b/gi,"developed"],
+  [/\bhelped with\b/gi,"supported"],[/\bhelped\b/gi,"supported"],[/\bworked on\b/gi,"contributed to"],
+  [/\bused\b/gi,"applied"],[/\bimproved\b/gi,"enhanced"],
+  [/\bimproving\b/gi,"enhancing"],[/\bdelivered\b/gi,"provided"],[/\bdelivering\b/gi,"providing"],
+  [/\bresponsible for\b/gi,"accountable for"],[/\bexperience in\b/gi,"background in"],
+  [/\bskilled in\b/gi,"proficient in"],[/\bgood at\b/gi,"skilled in"]]);
+ s=capFirst(s.trim());
+ if(s===fixGrammar(t)){var comma=s.replace(/[.!?]+$/,"").split(/,\s+/);
+  if(comma.length>1)s=capFirst(comma.slice(1).join(", "))+", "+lowerFirst(comma[0])+".";
+  else{var past=s.match(/^(Designed|Developed|Built|Created|Led|Managed|Delivered|Improved|Supported)\s+(.+)$/i);
+   if(past){var ger={designed:"Designing",developed:"Developing",built:"Building",created:"Creating",
+     led:"Leading",managed:"Managing",delivered:"Delivering",improved:"Improving",supported:"Supporting"};
+    s="Professional experience includes "+ger[past[1].toLowerCase()].toLowerCase()+" "+past[2]}
+   else s="Professional profile: "+lowerFirst(s)}}
+ return s}
 function rewriteText(t,mode){if(!t.trim()){alert("Write something first, then use the rewrite tools.");return t}
  if(mode==="grammar")return t.split(/(?<=[.!?])\s+/).map(fixGrammar).join(" ");
- if(mode==="shorten"){var s=fixGrammar(t).replace(/\b(very|really|just|actually|basically)\s+/gi,"");var parts=s.split(/(?<=[.!?])\s+/);return parts.slice(0,Math.max(1,Math.ceil(parts.length/2))).join(" ")}
- if(mode==="professional")return t.split(/(?<=[.!?])\s+/).map(function(x){return improveSentence(x.replace(/\bI am\b/g,"Professional").replace(/\bmy\b/gi,"the"))}).join(" ");
- return t.split(/(?<=[.!?])\s+/).map(improveSentence).join(" ")}
+ if(mode==="shorten")return shortenText(t);
+ if(mode==="professional")return t.split(/(?<=[.!?])\s+/).map(professionalSentence).join(" ");
+ if(mode==="rewrite"){var parts=t.split(/(?<=[.!?])\s+/).map(rewriteSentence);
+  return parts.join(" ")}
+ return t.split(/(?<=[.!?])\s+/).map(function(x){return professionalSentence(x)}).join(" ")}
 document.querySelectorAll("[data-rewrite]").forEach(function(b){b.addEventListener("click",async function(){
  var before=$("summary").value;if(!before.trim()){rewriteText(before,b.dataset.rewrite);return}
  var old=b.textContent;b.disabled=true;b.textContent="Checking spelling…";
@@ -477,7 +578,8 @@ document.querySelectorAll("[data-rewrite]").forEach(function(b){b.addEventListen
  if(after===before){alert(typoFailed
    ?"The free spelling dictionary could not be loaded (check your connection), so only grammar patterns were checked and no change was needed there. Try again when online."
    :"No spelling or grammar mistakes found — your text already reads cleanly. Run Check with AI for detailed suggestions.");return}
- S.summary=after;$("summary").value=after;changed()})});
+ S.summary=after;$("summary").value=after;changed();
+ b.textContent="Done ✓";setTimeout(function(){b.textContent=old},1400)})});
 $("summary").addEventListener("input",function(){S.summary=this.value;changed()});
 
 var lastSugs=[],undoStack=[];
