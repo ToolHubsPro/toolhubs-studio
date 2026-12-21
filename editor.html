@@ -172,6 +172,9 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 #objList .obj-item{display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#101226;border:1px solid #E5E5ED;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;box-sizing:border-box}
 #objList .obj-item span{margin-left:auto;color:#686B7D;font-size:12.5px}
 #objList input{width:18px;height:18px;accent-color:#7047FF}
+#main #ed #bgBrushBlock #objList .obj-item{display:flex;align-items:center;gap:8px;margin:0;min-height:44px}
+#main #ed #bgBrushBlock #objList .obj-item input{flex:0 0 18px;width:18px;height:18px;appearance:auto;-webkit-appearance:checkbox;margin:0}
+#objList .obj-item:has(input:checked){border-color:#7047FF;background:#EEE8FF}
 </style>
 <link rel="stylesheet" href="/th-header-footer.css?v=20261221acct1">
 </head>
