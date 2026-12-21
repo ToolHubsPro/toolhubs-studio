@@ -192,7 +192,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
 <h2>ATS-friendly <em>CV templates</em></h2>
 <p>ATS Classic, ATS Professional, ATS Minimal and ATS Executive use a single column, standard section headings, clear chronological dates and readable typography, so applicant tracking systems can parse your name, roles, dates and skills in the correct order. Modern Professional and Creative add more colour for roles where design matters. You can switch templates at any time without losing your content.</p>
 <h2 style="margin-top:44px">Improve your CV <em>with AI</em></h2>
-<p>The review runs locally in your browser: it checks grammar patterns, spelling of common words, punctuation, repeated sentences, weak action verbs, tense consistency, missing contact details, conflicting dates and overall length. Every suggestion shows your original text beside a corrected version, and nothing changes until you tap Apply Fix. It never invents companies, dates, degrees, skills or achievements. Because no external AI service is called, your CV content never leaves your device and there is no per-use cost.</p>
+<p>The review runs locally in your browser: it checks grammar patterns, spelling against a full English dictionary (the free open-source Typo.js/Hunspell dictionary, downloaded from a CDN only when you run a check — your CV text itself is never sent anywhere), punctuation, repeated sentences, weak action verbs, tense consistency, missing contact details, conflicting dates and overall length. Every suggestion shows your original text beside a corrected version, and nothing changes until you tap Apply Fix. It never invents companies, dates, degrees, skills or achievements. Because no external AI service is called, your CV content never leaves your device and there is no per-use cost.</p>
 <h2 style="margin-top:44px">What makes a CV <em>ATS-friendly?</em></h2>
 <ul><li>Single-column layout with standard headings like Work Experience, Education and Skills.</li>
 <li>Selectable text — never a screenshot or scanned image of your CV.</li>
@@ -379,18 +379,8 @@ function fixGrammar(t){var s=" "+t.trim()+" ";
  .replace(/\ba ([aeiou])/gi,"an $1").replace(/\b(\w+) \1\b/gi,"$1")
  .replace(/\bmake design\b/gi,"design").replace(/\bam working on\b/gi,"work on").replace(/\bfor client\b/gi,"for clients")
  .replace(/\bin order to\b/gi,"to").replace(/\ba lot of\b/gi,"many").replace(/\bvery good\b/gi,"strong")
- .replace(/\bteh\b/gi,"the").replace(/\brecieve\b/gi,"receive").replace(/\bseperate\b/gi,"separate").replace(/\boccured\b/gi,"occurred")
- .replace(/\bexperiance\b/gi,"experience").replace(/\bmanagment\b/gi,"management").replace(/\bresponsibilites\b/gi,"responsibilities")
- .replace(/\bacheivement/gi,"achievement").replace(/\bskils\b/gi,"skills")
- .replace(/\badress\b/gi,"address").replace(/\benviroment\b/gi,"environment").replace(/\bgoverment\b/gi,"government")
- .replace(/\bknowlege\b/gi,"knowledge").replace(/\blangauge\b/gi,"language").replace(/\bwritting\b/gi,"writing")
- .replace(/\bdesing\b/gi,"design").replace(/\bdevelopement\b/gi,"development").replace(/\bproffesional\b/gi,"professional")
- .replace(/\bprofesional\b/gi,"professional").replace(/\bacheive\b/gi,"achieve").replace(/\bsuccesful\b/gi,"successful")
- .replace(/\boccassion\b/gi,"occasion").replace(/\bneccessary\b/gi,"necessary").replace(/\bcomming\b/gi,"coming")
- .replace(/\bwebsit\b/gi,"website").replace(/\bwebiste\b/gi,"website").replace(/\bportfoilo\b/gi,"portfolio")
- .replace(/\bcertficate\b/gi,"certificate").replace(/\bqualifcation\b/gi,"qualification");
- var SPELL={yars:"years",yaers:"years",yearss:"years",yeras:"years",accsible:"accessible",accessble:"accessible",acessible:"accessible",accesible:"accessible",accessiblity:"accessibility",accesibility:"accessibility",applicatios:"applications",applicatons:"applications",applicaton:"application",aplications:"applications",aplication:"application",applcations:"applications",experince:"experience",exprience:"experience",experinece:"experience",desiner:"designer",desinger:"designer",desgin:"design",prodcut:"product",prodcuts:"products",moblie:"mobile",bulding:"building",buildng:"building",webiste:"website",websits:"websites",skil:"skill",sklls:"skills",managment:"management",manger:"manager",devloper:"developer",develper:"developer",developr:"developer",enginer:"engineer",enginering:"engineering",softwere:"software",softwear:"software",technolgy:"technology",techology:"technology",busines:"business",bussiness:"business",costumer:"customer",custmer:"customer",clinet:"client",clinets:"clients",projet:"project",projcts:"projects",achivements:"achievements",achivement:"achievement",responsiblity:"responsibility",responsibilty:"responsibility",educaton:"education",univeristy:"university",universtiy:"university",certifcate:"certificate",certificates:"certificates",languges:"languages",languge:"language",communcation:"communication",comunication:"communication",teamwrk:"teamwork",leadreship:"leadership",anlaysis:"analysis",analyis:"analysis",markting:"marketing",marketng:"marketing",digtal:"digital",contnet:"content",creativ:"creative",creatve:"creative",interfce:"interface",inteface:"interface",usablity:"usability",reserch:"research",reseach:"research",testng:"testing",qualty:"quality",performence:"performance",effcient:"efficient",delivry:"delivery",delviery:"delivery",succes:"success",sucessful:"successful",professonal:"professional",proffessional:"professional",carear:"career",carrer:"career",positon:"position",oppertunity:"opportunity",opportunties:"opportunities",knowlege:"knowledge",knowldege:"knowledge",trainning:"training",tranning:"training",workng:"working",wrking:"working",wrok:"work",wrk:"work",designedd:"designed",developped:"developed",improvment:"improvement",improvments:"improvements",increasd:"increased",increas:"increase",reducde:"reduced",managde:"managed",creatde:"created",buidl:"build",biuld:"build",maintainance:"maintenance",supprot:"support",suport:"support",servcies:"services",serivce:"service",solutons:"solutions",soluton:"solution",platfrom:"platform",plataform:"platform",sytem:"system",systm:"system",databse:"database",databese:"database",programing:"programming",programmin:"programming",framwork:"framework",framewrok:"framework",libary:"library",libray:"library",secuirty:"security",securty:"security",netwrok:"network",netowrk:"network",hardwere:"hardware",hardwear:"hardware",interent:"internet",onlnie:"online",onlne:"online",remotley:"remotely",freelancr:"freelancer",freelanse:"freelance"};
- s=s.replace(/\b[A-Za-z]+\b/g,function(w){var r=SPELL[w.toLowerCase()];if(!r)return w;return /^[A-Z]/.test(w)?r.charAt(0).toUpperCase()+r.slice(1):r}).trim();
+;
+ s=s.trim();
  s=s.replace(/^\s*([A-Za-z]+ [A-Za-z]+)(\s+(?:www\.|https?:\/\/))/,function(m,name,url){return titleCase(name)+url});
  s=s.replace(/\b(lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|pakistan|india|dubai|london|riyadh|jeddah|doha|sharjah|abu dhabi)\b/gi,function(m){return titleCase(m)});
  s=s.replace(/([.!?]\s+)([a-z])/g,function(m,p,c){return p+c.toUpperCase()});
@@ -401,14 +391,92 @@ function improveSentence(t){if(!t.trim())return t;var s=fixGrammar(t);
  Object.keys(WEAK).forEach(function(k){var re=new RegExp("^"+k+"\\b","i");if(re.test(s))s=s.replace(re,WEAK[k])});
  s=s.replace(/^I (designed|developed|built|led|managed|created|delivered|improved|designed and developed)\b/i,function(m){return m.replace(/^I /,"")});
  s=s.charAt(0).toUpperCase()+s.slice(1);return s}
+
+/* Real spellchecking: Typo.js + Hunspell en_US dictionary (free, open source).
+   Loaded lazily from jsDelivr only when a check/rewrite is run; the CV text
+   itself never leaves the browser. No hand-maintained misspelling list. */
+var typoPromise=null,typoDict=null,typoFailed=false;
+function loadTypo(){if(typoPromise)return typoPromise;
+ typoPromise=(async function(){
+  if(!window.Typo)await loadScript("https://cdn.jsdelivr.net/npm/typo-js@1.2.0/typo.js");
+  var base="https://cdn.jsdelivr.net/npm/typo-js@1.2.0/dictionaries/en_US/en_US";
+  var r=await Promise.all([fetch(base+".aff"),fetch(base+".dic")]);
+  if(!r[0].ok||!r[1].ok)throw new Error("dictionary download failed");
+  var aff=await r[0].text(),dic=await r[1].text();
+  typoDict=new window.Typo("en_US",aff,dic);typoFailed=false;
+  return typoDict})().catch(function(e){typoPromise=null;typoFailed=true;throw e});
+ return typoPromise}
+function editDist(a,b){var m=a.length,n=b.length;if(Math.abs(m-n)>3)return 99;
+ var d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=0;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,
+  d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+ return d[m][n]}
+var TECH_OK={javascript:1,typescript:1,wordpress:1,shopify:1,figma:1,webflow:1,elementor:1,
+ gohighlevel:1,clickfunnels:1,kajabi:1,kartra:1,hubspot:1,salesforce:1,woocommerce:1,
+ frontend:1,backend:1,fullstack:1,devops:1,seo:1,ui:1,ux:1,ats:1,api:1,apis:1,css:1,
+ html:1,php:1,mysql:1,postgresql:1,mongodb:1,react:1,angular:1,vue:1,node:1,laravel:1,
+ photoshop:1,illustrator:1,canva:1,excel:1,powerpoint:1,linkedin:1,github:1,whatsapp:1,
+ instagram:1,facebook:1,youtube:1,tiktok:1,pinterest:1,toolhubs:1,online:1,website:1,
+ websites:1,ecommerce:1,workflow:1,workflows:1,checklist:1,deadline:1,deadlines:1};
+function userWords(){var set={};
+ try{var parts=[S.personal.name,S.personal.title,S.personal.location,allSkills().join(" ")];
+  S.experience.forEach(function(x){parts.push(x.company,x.title,x.location)});
+  S.education.forEach(function(x){parts.push(x.institution,x.degree,x.field)});
+  parts.join(" ").toLowerCase().split(/[^a-z']+/).forEach(function(w){if(w)set[w]=1})}catch(e){}
+ return set}
+function britishOk(w){var v=[w.replace(/isation/g,"ization"),w.replace(/isations/g,"izations"),
+  w.replace(/ised$/,"ized"),w.replace(/ising$/,"izing"),w.replace(/ise$/,"ize"),
+  w.replace(/our/g,"or"),w.replace(/re$/,"er"),w.replace(/ogue$/,"og"),
+  w.replace(/grammes$/,"grams"),w.replace(/gramme$/,"gram"),w.replace(/lling$/,"ling"),w.replace(/lled$/,"led"),w.replace(/yse$/,"yze")];
+ return v.some(function(x){return x!==w&&typoDict.check(x)})}
+var sugCache={};
+function bestSuggestion(w){if(w in sugCache)return sugCache[w];var sugs=[];try{sugs=typoDict.suggest(w,25)||[]}catch(e){}
+ var best=null,bestScore=1e9;
+ sugs.forEach(function(sg,idx){var c=sg.toLowerCase();if(/[^a-z']/.test(c))return;
+  if(c[0]!==w[0]&&!(c[0]===w[1]&&c[1]===w[0]))return; /* typos almost never change first letter */
+  var d=editDist(w,c);if(d>3)return;
+  var pre=0;while(pre<w.length&&pre<c.length&&w[pre]===c[pre])pre++;
+  var score=d*100-Math.min(pre,6)*4+idx*1.5+Math.abs(w.length-c.length)*2;
+  if(c.length!==w.length)score-=8; /* missing or extra letter is the commonest typo */
+  if(!/[aeiou]/.test(c))score+=30;                       /* abbreviation like "yrs" */
+  if(c[c.length-1]===w[w.length-1])score-=6;             /* same ending, e.g. plural s */
+  if(w.split("").sort().join("")===c.split("").sort().join(""))score-=35; /* transposed letters */
+  if(score<bestScore){bestScore=score;best=c}});
+ if(!best){sugCache[w]=null;return null}
+ var d=editDist(w,best),limit=w.length>=11?3:(w.length>=8?2:1);
+ var out=d<=limit?best:null;sugCache[w]=out;return out}
+function spellFixText(text){if(!typoDict||!text)return text;
+ var mine=userWords();
+ return text.replace(/[A-Za-z][A-Za-z']*/g,function(word,offset,full){
+  var lower=word.toLowerCase().replace(/'s$/,"").replace(/'$/,"");
+  if(lower.length<3||TECH_OK[lower]||mine[lower])return word;
+  if(/^[A-Z]{2,}$/.test(word))return word;                 /* acronym */
+  if(/[a-z][A-Z]|[A-Z][a-z]+[A-Z]/.test(word))return word; /* CamelCase brand */
+  var chunk=(full.slice(0,offset).split(/\s/).pop()||"")+word+(full.slice(offset+word.length).split(/\s/)[0]||"");
+  if(/[@:/]|[a-z]\.[a-z]{2,}/i.test(chunk))return word; /* email/URL */
+  var cap=/^[A-Z]/.test(word);
+  if(cap){var before=full.slice(0,offset).replace(/\s+$/,"");
+   var sentenceStart=!before||/[.!?:;\n]$/.test(before);
+   if(!sentenceStart)return word}                          /* proper noun: name/place/company */
+  if(typoDict.check(lower)||typoDict.check(word)||britishOk(lower))return word;
+  var fix=bestSuggestion(lower);if(!fix)return word;
+  if(/'s$/i.test(word))fix+="'s";
+  return cap?fix.charAt(0).toUpperCase()+fix.slice(1):fix})}
 function rewriteText(t,mode){if(!t.trim()){alert("Write something first, then use the rewrite tools.");return t}
  if(mode==="grammar")return t.split(/(?<=[.!?])\s+/).map(fixGrammar).join(" ");
  if(mode==="shorten"){var s=fixGrammar(t).replace(/\b(very|really|just|actually|basically)\s+/gi,"");var parts=s.split(/(?<=[.!?])\s+/);return parts.slice(0,Math.max(1,Math.ceil(parts.length/2))).join(" ")}
  if(mode==="professional")return t.split(/(?<=[.!?])\s+/).map(function(x){return improveSentence(x.replace(/\bI am\b/g,"Professional").replace(/\bmy\b/gi,"the"))}).join(" ");
  return t.split(/(?<=[.!?])\s+/).map(improveSentence).join(" ")}
-document.querySelectorAll("[data-rewrite]").forEach(function(b){b.addEventListener("click",function(){
- var before=$("summary").value,after=rewriteText(before,b.dataset.rewrite);
- if(after===before){alert("No safe automatic improvement found — your text already reads cleanly. Run Check with AI for detailed suggestions.");return}
+document.querySelectorAll("[data-rewrite]").forEach(function(b){b.addEventListener("click",async function(){
+ var before=$("summary").value;if(!before.trim()){rewriteText(before,b.dataset.rewrite);return}
+ var old=b.textContent;b.disabled=true;b.textContent="Checking spelling…";
+ try{await loadTypo()}catch(e){}
+ b.disabled=false;b.textContent=old;
+ var after=rewriteText(spellFixText(before),b.dataset.rewrite);
+ if(after===before){alert(typoFailed
+   ?"The free spelling dictionary could not be loaded (check your connection), so only grammar patterns were checked and no change was needed there. Try again when online."
+   :"No spelling or grammar mistakes found — your text already reads cleanly. Run Check with AI for detailed suggestions.");return}
  S.summary=after;$("summary").value=after;changed()})});
 $("summary").addEventListener("input",function(){S.summary=this.value;changed()});
 
@@ -419,7 +487,7 @@ function cvText(){return [S.personal.name,S.personal.title,S.summary].concat(S.e
 function analyze(jd){var sugs=[],issues={grammar:0,content:0,format:0,complete:0,read:0};
  function textSugs(get,set,label){var orig=get();if(!orig.trim())return;
   orig.split("\n").forEach(function(line,li){if(!line.trim())return;
-   var fixed=improveSentence(line);
+   var fixed=improveSentence(spellFixText(line));
    if(fixed!==line.trim()){issues.grammar++;sugs.push({label:label,orig:line.trim(),fix:fixed,why:"Grammar, punctuation or stronger professional wording.",
     apply:function(){var lines=get().split("\n");lines[li]=fixed;set(lines.join("\n"))}})}
    if(/\b(responsible for|worked on|helped|did|made|handled)\b/i.test(line)&&fixed===line.trim()){issues.content++;
@@ -466,10 +534,12 @@ function analyze(jd){var sugs=[],issues={grammar:0,content:0,format:0,complete:0
  var vals=Object.keys(cats).map(function(k){return cats[k]}).filter(function(v){return v!==null});
  var overall=Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length);
  return{sugs:sugs,cats:cats,overall:overall,kw:kw,words:words}}
-function runReview(){var jdEl=$("jdText"),jd=jdEl?jdEl.value:"";
+async function runReview(){var jdEl=$("jdText"),jd=jdEl?jdEl.value:"";
+ try{await loadTypo()}catch(e){}
  var r=analyze(jd);lastSugs=r.sugs;
  var h='<h3>✦ AI Resume Review <span style="font-size:13px;color:#55556e">(on-device checks — nothing leaves your browser, no paid AI service)</span></h3>'
  +'<p>Estimated readiness based on the actual issues detected below. This is an estimated resume readiness score. Actual hiring systems and employer requirements may vary. It does not guarantee ATS compatibility, interviews or job selection.</p>'
+ +(typoFailed?'<p class="warn">The free spelling dictionary could not be loaded (check your connection), so spelling was not checked in this run. Grammar and other checks below still ran.</p>':'')
  +'<div class="score"><div><div class="score-num">'+r.overall+'<span style="font-size:18px">/100</span></div><small>Estimated ATS readiness • '+r.words+' words</small></div>'
  +Object.keys(r.cats).map(function(k){return '<span class="cat"><b>'+k+':</b> '+(r.cats[k]===null?"Not assessed":r.cats[k]+"/100")+'</span>'}).join("")+'</div>'
  +'<div class="f"><label>Paste the job description for a more relevant review (optional)</label><textarea id="jdText" rows="4" placeholder="Paste job description here…">'+esc(jd)+'</textarea></div>';
@@ -503,7 +573,9 @@ function runReview(){var jdEl=$("jdText"),jd=jdEl?jdEl.value:"";
 
  panel.querySelectorAll("[data-skip]").forEach(function(b){b.addEventListener("click",function(){$("sug-"+b.dataset.skip).style.display="none"})});
  panel.scrollIntoView({behavior:"smooth",block:"start"})}
-$("aiBtn").addEventListener("click",function(){if(window.innerWidth<1024)setTab("edit");runReview()});
+$("aiBtn").addEventListener("click",async function(){if(window.innerWidth<1024)setTab("edit");
+ var btn=this,old=btn.textContent;btn.disabled=true;btn.textContent="✦ Checking…";
+ try{await runReview()}finally{btn.disabled=false;btn.textContent=old}});
 
 $("addExp").addEventListener("click",function(){S.experience.push({title:"",company:"",type:"",location:"",start:"",end:"",current:false,bullets:""});renderExp();changed()});
 $("addEdu").addEventListener("click",function(){S.education.push({degree:"",institution:"",field:"",location:"",start:"",end:"",current:false,gpa:"",details:""});renderEdu();changed()});
