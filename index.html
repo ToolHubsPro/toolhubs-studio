@@ -244,11 +244,11 @@ try {
       <img class="compare-after" src="/sample-landscape.webp" width="1080" height="720" alt="Same mountain lake photo compressed to WebP" loading="lazy">
       <div class="compare-before"><img src="/sample-landscape.jpg" width="1080" height="720" alt="Sample mountain lake photo, original JPG" loading="lazy"></div>
       <div class="compare-handle sd2-handle" aria-hidden="true"></div>
-      <span class="sd2-badge sd2-badge-before">Original · 117.9 KiB</span>
-      <span class="sd2-badge sd2-badge-after">WebP · 63.1 KiB</span>
+      <span class="sd2-badge sd2-badge-before">Original · <span data-count="117.9" data-decimals="1">117.9</span> KiB</span>
+      <span class="sd2-badge sd2-badge-after">WebP · <span data-count="63.1" data-decimals="1">63.1</span> KiB</span>
       <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare the original JPG with the compressed WebP">
     </div>
-    <div class="sd2-info"><span>JPG to WebP, same 1080 × 720 photo</span><span class="sd2-pill"><span aria-hidden="true">↓</span> 47% smaller</span></div>
+    <div class="sd2-info"><span>JPG to WebP, same 1080 × 720 photo</span><span class="sd2-pill"><span aria-hidden="true">↓</span> <span data-count="47" data-decimals="0">47</span>% smaller</span></div>
   </div>
 </div></section>
 
@@ -592,10 +592,27 @@ document.getElementById('th-cookie-decline').addEventListener('click',function()
 })();
 </script>
 <script>
-/* Compare slider: range drives --pos only. Badge values are the measured
-   file sizes (sample-landscape.jpg 120,701 B = 117.9 KiB,
-   sample-landscape.webp 64,570 B = 63.1 KiB, 47% smaller) and stay fixed
-   at every slider position. */
+/* Compare slider + count-up: badge values are measured file sizes
+   (117.9 KiB, 63.1 KiB, 47% smaller); they count up once when visible
+   and stay fixed at every slider position. */
+(function(){
+  var els=document.querySelectorAll('#compare [data-count]'); if(!els.length)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(){
+    els.forEach(function(el){
+      var target=parseFloat(el.getAttribute('data-count')), dec=parseInt(el.getAttribute('data-decimals')||'0',10);
+      if(reduce){el.textContent=target.toFixed(dec);return;}
+      var start=null, dur=1400;
+      function step(t){ if(!start)start=t; var p=Math.min((t-start)/dur,1); var e=1-Math.pow(1-p,3);
+        el.textContent=(target*e).toFixed(dec); if(p<1)requestAnimationFrame(step); else el.textContent=target.toFixed(dec); }
+      el.textContent=(0).toFixed(dec); requestAnimationFrame(step);
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run();io.disconnect();}});},{threshold:0.35});
+    io.observe(document.getElementById('compare'));
+  } else run();
+})();
 document.querySelectorAll('.compare-slider').forEach(function(s){
   var r=s.querySelector('.compare-range'); if(!r)return;
   var set=function(){var pos=Number(r.value);s.style.setProperty('--pos',pos+'%');
