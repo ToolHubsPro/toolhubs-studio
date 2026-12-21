@@ -31,8 +31,13 @@
       "statusCode": 301
     },
     {
+      "source": "/guides",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
       "source": "/guides/index.html",
-      "destination": "/guides",
+      "destination": "/blogs",
       "statusCode": 301
     },
     {
@@ -47,7 +52,7 @@
     },
     {
       "source": "/guides/",
-      "destination": "/guides",
+      "destination": "/blogs",
       "permanent": true
     },
     {
@@ -320,11 +325,11 @@
       "destination": "/gif-to-png.html"
     },
     {
-      "source": "/guides",
+      "source": "/blogs",
       "destination": "/guides/index.html"
     },
     {
-      "source": "/guides/",
+      "source": "/blogs/",
       "destination": "/guides/index.html"
     },
     {
