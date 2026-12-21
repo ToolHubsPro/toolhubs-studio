@@ -16,7 +16,7 @@ function setFaqSchema(faqs){document.querySelectorAll('script[type="application/
 function render(tool){var d=D[tool]||D.resize;
 $('#edH1').innerHTML=esc(d.h[0])+' <em>'+esc(d.h[1])+'</em>';$('#edDesc').textContent=d.d;$('#edControlsH').textContent=d.c;
 $('#edHowH').innerHTML=esc(d.how[0])+' <em>'+esc(d.how[1])+'</em>';
-$('#edSteps').innerHTML=d.steps.map(function(s,i){return '<li><span class="ed-step-ic">'+svg(tool)+'</span><span class="ed-step-n">STEP 0'+(i+1)+'</span><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>'}).join('');
+var stepImgs=[RELIMG[tool]||'/sample-landscape.webp','/assets/hero/tools-compress.webp','/assets/hero/tools-resize.webp'];if(stepImgs[0]===stepImgs[1])stepImgs[1]='/assets/hero/hero-crop.webp';$('#edSteps').innerHTML=d.steps.map(function(s,i){return '<li><div class="th-how-visual th-how-v'+(i+1)+'" aria-hidden="true">'+(i===0?'<span class="th-how-drop"></span>':'')+'<span class="th-how-photo"><img src="'+stepImgs[i]+'" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge'+(i+1)+'">'+svg(tool)+'</span></div><span class="th-how-num">0'+(i+1)+'</span><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>'}).join('');
 $('#edWhyH').innerHTML=esc(d.why[0])+' <em>'+esc(d.why[1])+'</em>';
 $('#edWhy').innerHTML=d.cards.map(function(c,i){var p=PASTEL[i%4];return '<li><span class="ed-card-ic" style="background:'+p[0]+';color:'+p[1]+'">'+svg(tool)+'</span><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></li>'}).join('');
 $('#edFaqH').innerHTML=esc(d.faq[0])+' <em>'+esc(d.faq[1])+'</em>';
