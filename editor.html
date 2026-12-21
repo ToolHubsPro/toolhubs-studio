@@ -1171,7 +1171,7 @@ async function objMaskUnion(selected){
   ox.putImageData(od,0,0);mx.drawImage(one,0,0);
  }
  /* dilate a little so no edge fringe survives */
- var r=Math.max(2,Math.round(Math.min(W,H)/160)),dil=mk(W,H),dx=dil.getContext('2d');
+ var r=Math.max(1,Math.round(Math.min(W,H)/320)),dil=mk(W,H),dx=dil.getContext('2d');
  for(var oy=-r;oy<=r;oy+=Math.max(1,Math.round(r/2)))
   for(var ox2=-r;ox2<=r;ox2+=Math.max(1,Math.round(r/2)))dx.drawImage(maskC,ox2,oy);
  return dil;
@@ -1217,7 +1217,15 @@ async function objRemoveRun(){
     rd.data[j*4+2]=res[2*fw*fh+j];rd.data[j*4+3]=255}
    rx.putImageData(rd,0,0);
    checkpoint(snap());
-   cv.width=W;cv.height=H;cx.drawImage(rc,0,0,W,H);
+   /* Composite: keep original pixels everywhere except the removed area,
+      so the rest of the photo stays sharp (fill model output is softer). */
+   cv.width=W;cv.height=H;cx.drawImage(objSrc,0,0);
+   var patch=mk(W,H),px=patch.getContext('2d');
+   px.drawImage(rc,0,0,W,H);
+   px.globalCompositeOperation='destination-in';
+   try{px.filter='blur(2px)'}catch(e){}
+   px.drawImage(mask,0,0);
+   cx.drawImage(patch,0,0);
    if(!bgBrushValid())bgSource=snap();
   }
   refresh();detectTransparency();bgBrushUI();
