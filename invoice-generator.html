@@ -128,8 +128,8 @@ details.inv-more .inner{padding-top:14px}
   <a class="nav-cta" href="/editor">Open editor</a>
 </div></header>
 <main id="main"><section class="inv"><div class="inv-wrap">
-<div class="inv-top"><h1>Free Invoice <em>Generator</em></h1><span class="inv-priv">🔒 Private • No signup</span>
-<div class="inv-actions"><button class="inv-btn" id="btnReset" type="button">↺ Reset</button><button class="inv-btn" id="btnPrint" type="button">Print</button><button class="inv-btn primary" id="btnPdf" type="button">⬇ Download PDF</button></div></div>
+<div class="inv-top"><h1>Free Invoice <em>Generator</em></h1><span class="inv-priv">🔒 Private • Free • Optional account to save</span>
+<div class="inv-actions"><button class="inv-btn" id="btnReset" type="button">↺ Reset</button><button class="inv-btn" id="btnPrint" type="button">Print</button><button class="inv-btn primary" id="btnPdf" type="button">⬇ Download PDF</button><button class="inv-btn" id="acctSaveBtn" type="button">💾 Save to account</button></div></div>
 <div class="inv-tabs" role="group" aria-label="Editor or preview"><button type="button" id="tabEdit" aria-pressed="true">Edit</button><button type="button" id="tabPrev" aria-pressed="false">Preview</button></div>
 <div class="inv-work" id="work" data-tab="edit">
 <div class="inv-edit" id="editPanel">
@@ -167,7 +167,7 @@ details.inv-more .inner{padding-top:14px}
 <div class="field"><label for="toCompany">Company</label><input id="toCompany"></div>
 <div class="field"><label for="toPhone">Phone</label><input id="toPhone"></div>
 <div class="field"><label for="toAddr">Billing address</label><textarea id="toAddr"></textarea></div>
-<div class="field"><label for="toTax">Tax registration #</label><input id="toTax"></div></div></details></div>
+<div class="field"><label for="toTax">Tax registration #</label><input id="toTax"></div></div></details><div class="logo-tools"><button class="mini-btn pur" id="acctSaveClient" type="button">💾 Save client to account</button></div></div>
 </div>
 <h2 class="sec"><span class="ic">☰</span> Items</h2>
 <div class="items-head"><span>Description</span><span>Qty</span><span>Rate</span><span style="text-align:right">Amount</span><span></span><span></span></div>
@@ -207,7 +207,7 @@ details.inv-more .inner{padding-top:14px}
 <section class="inv-seo"><div class="wrap">
 <h2>How to create an invoice in 3 steps</h2>
 <div class="inv-steps">
-<div class="inv-step"><div class="th-how-visual th-how-v1" aria-hidden="true"><span class="th-how-drop"></span><span class="th-how-photo"><img src="/assets/hero/hero-pdf-v3.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5"/><path d="M4 20h16"/></svg></span></div><span class="th-how-num">01</span><h3>Add your branding</h3><p>Upload your logo, pick a brand colour and font, and set the logo size. Transparent PNG and SVG logos keep their clean edges on the invoice.</p></div>
+<div class="inv-step"><div class="th-how-visual th-how-v1" aria-hidden="true"><span class="th-how-drop"></span><span class="th-how-photo"><img src="/assets/hero/hero-pdf-v3.webp" width="800" height="533" alt="Free Invoice Generator — example image" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5"/><path d="M4 20h16"/></svg></span></div><span class="th-how-num">01</span><h3>Add your branding</h3><p>Upload your logo, pick a brand colour and font, and set the logo size. Transparent PNG and SVG logos keep their clean edges on the invoice.</p></div>
 <div class="inv-step"><div class="th-how-visual th-how-v2" aria-hidden="true"><span class="th-how-photo"><img src="/assets/hero/hero-convert-v3.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span></div><span class="th-how-num">02</span><h3>Enter client and items</h3><p>Add who the invoice is from and who it is billed to, then list each service or product with quantity and rate. Discounts, tax and part payments calculate instantly.</p></div>
 <div class="inv-step"><div class="th-how-visual th-how-v3" aria-hidden="true"><span class="th-how-photo"><img src="/assets/hero/hero-compress-v3.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span></div><span class="th-how-num">03</span><h3>Download the PDF</h3><p>Check the live preview, choose A4 or US Letter, and download a clean PDF with selectable text — ready to email or print. No signup, and nothing is uploaded.</p></div></div>
 <h2>Customize invoices with your own branding</h2>
@@ -264,7 +264,8 @@ details.inv-more .inner{padding-top:14px}
 </div><div class="ft2-divider" aria-hidden="true"></div>
 <div class="ft2-bottom"><p>© <span class="ft2-year">2026</span> ToolHubs. All rights reserved.</p>
 <button class="ft2-top" type="button">Back to top <span class="ft2-top-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button></div></div>
-<script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
+<script>(function(){var y=document.querySelector('.ft2-year');if(y)y.textContent=new Date().getFullYear();var b=document.querySelector('.ft2-top');if(b)b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script></footer>
+<script src="th-account.js"></script><!-- Cookie banner (ids are wired by the verbatim cookie script; keep them).
      Place just before the closing body tag. Shown only if localStorage has no
      "toolhubs-cookie-choice" entry. -->
 <div class="cookie-banner" id="th-cookie" hidden role="dialog" aria-live="polite" aria-label="Cookie consent">
@@ -444,6 +445,73 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
   if(saved.logo&&saved.logo!=="/logo.png")setLogo(saved.logo);
   $("draftMsg").textContent="Saved draft restored from this device."}
 }catch(e){}
+
+/* --- ToolHubs account: save invoice / client / branding, open saved --- */
+(function(){
+  var params=new URLSearchParams(location.search);
+  var acctDocId=params.get("doc");
+  function applyBranding(b){
+    if(!b)return;
+    var map={fromName:b.name,fromEmail:b.email,fromPhone:b.phone,fromAddr:b.address,fromTax:b.tax,fromWeb:b.website,
+      payInfo:b.payInfo,bank:b.bank,iban:b.iban,thanks:b.thanks};
+    Object.keys(map).forEach(function(id){if(map[id])$(id).value=map[id]});
+    if(b.color)setBrand(b.color);
+    if(b.font)$("fontSel").value=b.font;
+    if(b.logo)setLogo(b.logo);
+  }
+  function applyClient(c){
+    if(!c)return;
+    var map={toName:c.name,toCompany:c.company,toEmail:c.email,toPhone:c.phone,toAddr:c.address,toTax:c.tax};
+    Object.keys(map).forEach(function(id){if(map[id]!=null)$(id).value=map[id]});
+  }
+  if(window.THAccount&&THAccount.currentUser()){
+    var d=THAccount.data();
+    if(acctDocId){
+      var doc=THAccount.getDoc("invoices",acctDocId);
+      if(doc&&doc.payload){
+        var p=doc.payload;
+        state.items=p.items&&p.items.length?p.items:state.items;
+        state.brand=p.brand||state.brand;state.sig=p.sig||null;
+        Object.keys(p.fields||{}).forEach(function(id){var el=$(id);if(!el)return;
+          if(el.type==="checkbox")el.checked=!!p.fields[id];else el.value=p.fields[id]});
+        if(p.tpl)$("tplSel").value=p.tpl;
+        if(p.logo)setLogo(p.logo);
+      }
+    }else{
+      if(params.get("branding")||d.branding)applyBranding(d.branding);
+      if(params.get("client"))applyClient(THAccount.getClient(params.get("client")));
+    }
+    render();
+  }
+  function needAccount(){
+    if(window.THAccount&&THAccount.currentUser())return false;
+    if(confirm("Create a free account to save invoices, clients and branding so you never type them again?"))location.href="account.html";
+    return true;
+  }
+  var sb=$("acctSaveBtn");
+  if(sb)sb.onclick=function(){
+    if(needAccount())return;
+    try{
+      acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),collect(),acctDocId||undefined);
+      THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
+        tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
+        payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
+      sb.textContent="✓ Saved to account";
+      setTimeout(function(){sb.textContent="💾 Save to account"},2200);
+    }catch(e){alert("Could not save — browser storage may be full. Try a smaller logo or export a backup from My Account.");}
+  };
+  var sc=$("acctSaveClient");
+  if(sc)sc.onclick=function(){
+    if(needAccount())return;
+    if(!val("toName")){alert("Enter the client name first.");return}
+    THAccount.saveClient({name:val("toName"),company:val("toCompany"),email:val("toEmail"),
+      phone:val("toPhone"),address:val("toAddr"),tax:val("toTax")});
+    sc.textContent="✓ Client saved";
+    setTimeout(function(){sc.textContent="💾 Save client to account"},2200);
+  };
+  /* branding auto-save alongside invoice save */
+  var origSave=sb&&sb.onclick;
+})();
 var FAQS=[
 ["Can I add my own logo to the invoice?","Yes. Upload a PNG, JPG, WebP or SVG logo in the branding section, or drag and drop it. Transparent logos keep their transparent background, and you can resize the logo from 25% to 175% without stretching it."],
 ["Is the invoice generator really free?","Yes, it is completely free with no signup and no watermark on your invoice. A small toolhubs.pro credit sits at the very bottom of the document."],
