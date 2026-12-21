@@ -34,6 +34,7 @@
 .logo-drop{border:1.5px dashed #B79CED;border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;cursor:pointer;text-align:center;background:#FCFAFF}
 .logo-drop.drag{background:#F0E7FF}
 .logo-drop img{max-width:105px;max-height:72px;object-fit:contain}
+.logo-drop [hidden]{display:none!important}
 .logo-drop .chg{color:var(--pur);font-weight:700;font-size:13px;border-left:1px solid #E5E5ED;padding-left:10px}
 .logo-tools{display:flex;gap:8px;margin-top:8px}
 .mini-btn{border:1px solid #D8D8E4;background:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:13px;color:#14142B}
@@ -133,7 +134,7 @@ details.inv-more .inner{padding-top:14px}
 <div class="inv-edit" id="editPanel">
 <h2 class="sec"><span class="ic">◍</span> Your branding</h2>
 <div class="brand-row">
-<div><div class="logo-drop" id="logoDrop" role="button" tabindex="0" aria-label="Upload your logo"><span id="logoPlaceholder">⬆<br><b>Upload logo</b><br><small>PNG, JPG, WebP, SVG</small></span><img id="logoImg" alt="Your logo" hidden><span class="chg" id="logoChg" hidden>⬆<br>Change<br>logo</span></div>
+<div><div class="logo-drop" id="logoDrop" role="button" tabindex="0" aria-label="Upload your logo"><span id="logoPlaceholder">⬆<br><b>Upload logo</b><br><small>PNG, JPG, WebP, SVG</small></span><img id="logoImg" alt="" hidden><span class="chg" id="logoChg" hidden>⬆<br>Change<br>logo</span></div>
 <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 <div class="logo-tools"><button class="mini-btn" id="logoRemove" type="button" hidden>Remove logo</button></div></div>
 <div><label>Brand colour</label><div class="swatches" id="swatches"></div>
@@ -388,7 +389,7 @@ document.querySelectorAll(".inv-edit input,.inv-edit select,.inv-edit textarea")
 $("tplSel").addEventListener("change",renderDoc);
 $("logoSize").addEventListener("input",function(){$("logoSizeNum").value=this.value;renderDoc()});
 $("logoSizeNum").addEventListener("input",function(){var v=Math.min(175,Math.max(25,Number(this.value)||100));$("logoSize").value=v;renderDoc()});
-function setLogo(src){state.logo=src;$("logoImg").src=src||"";$("logoImg").hidden=!src;$("logoPlaceholder").hidden=!!src;$("logoChg").hidden=!src;$("logoRemove").hidden=!src;renderDoc()}
+function setLogo(src){state.logo=src;if(src)$("logoImg").src=src;else $("logoImg").removeAttribute("src");$("logoImg").hidden=!src;$("logoPlaceholder").hidden=!!src;$("logoChg").hidden=!src;$("logoRemove").hidden=!src;renderDoc()}
 function readLogo(file){
  if(!file)return;
  if(file.size>5*1024*1024){alert("Logo is larger than 5 MB. Please choose a smaller file.");return}
