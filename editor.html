@@ -1200,11 +1200,21 @@ async function objRemoveRun(){
     objStatus(cached?'Fill model ready (cached). Filling…':'Downloading fill model (28 MB, first time only)… '+p+'%')});
    if(imgRev!==rev)return;
    objStatus('Filling the background…');
-   var sc=Math.min(1600/Math.max(W,H),Math.max(1,1024/Math.max(W,H)));
-   var fw=Math.max(1,Math.round(W*sc)),fh=Math.max(1,Math.round(H*sc));
-   var fc=mk(fw,fh),fx=fc.getContext('2d');fx.drawImage(objSrc,0,0,fw,fh);
+   /* Crop around the removed area so the fill model sees it large and
+      with context — much better than shrinking the whole photo. */
+   var mctx=mask.getContext('2d'),mall=mctx.getImageData(0,0,W,H).data;
+   var bx0=W,by0=H,bx1=0,by1=0;
+   for(var yy=0;yy<H;yy+=2)for(var xx=0;xx<W;xx+=2){
+    if(mall[(yy*W+xx)*4+3]>40){if(xx<bx0)bx0=xx;if(xx>bx1)bx1=xx;if(yy<by0)by0=yy;if(yy>by1)by1=yy}}
+   if(bx1<=bx0){bx0=0;by0=0;bx1=W;by1=H}
+   var bw=bx1-bx0,bh=by1-by0,mgx=Math.round(bw*0.6),mgy=Math.round(bh*0.6);
+   var cx0=Math.max(0,bx0-mgx),cy0=Math.max(0,by0-mgy);
+   var cx1=Math.min(W,bx1+mgx),cy1=Math.min(H,by1+mgy);
+   var cw=cx1-cx0,ch=cy1-cy0;
+   var fw=512,fh=512;
+   var fc=mk(fw,fh),fx=fc.getContext('2d');fx.drawImage(objSrc,cx0,cy0,cw,ch,0,0,fw,fh);
    var fd=fx.getImageData(0,0,fw,fh).data;
-   var mc=mk(fw,fh),mcx=mc.getContext('2d');mcx.drawImage(mask,0,0,fw,fh);
+   var mc=mk(fw,fh),mcx=mc.getContext('2d');mcx.drawImage(mask,cx0,cy0,cw,ch,0,0,fw,fh);
    var md=mcx.getImageData(0,0,fw,fh).data;
    var im=new Uint8Array(3*fw*fh),mkArr=new Uint8Array(fw*fh);
    for(var i=0;i<fw*fh;i++){im[i]=fd[i*4];im[fw*fh+i]=fd[i*4+1];im[2*fw*fh+i]=fd[i*4+2];
@@ -1217,11 +1227,9 @@ async function objRemoveRun(){
     rd.data[j*4+2]=res[2*fw*fh+j];rd.data[j*4+3]=255}
    rx.putImageData(rd,0,0);
    checkpoint(snap());
-   /* Composite: keep original pixels everywhere except the removed area,
-      so the rest of the photo stays sharp (fill model output is softer). */
    cv.width=W;cv.height=H;cx.drawImage(objSrc,0,0);
    var patch=mk(W,H),px=patch.getContext('2d');
-   px.drawImage(rc,0,0,W,H);
+   px.drawImage(rc,0,0,fw,fh,cx0,cy0,cw,ch);
    px.globalCompositeOperation='destination-in';
    try{px.filter='blur(2px)'}catch(e){}
    px.drawImage(mask,0,0);
