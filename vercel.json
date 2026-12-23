@@ -168,6 +168,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/portrait-studio","destination":"/portrait-studio.html"},
     {"source":"/new-year-2027","destination":"/new-year-2027.html"},
     {
       "source": "/about",
