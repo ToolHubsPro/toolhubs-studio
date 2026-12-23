@@ -26,6 +26,14 @@ function detect(model,c){
  return P
 }
 function blend(src,S,dst,D){
+ // Match the sampling resolution to the destination before resampling.
+ const size=(P)=>Math.hypot(P[263][0]-P[33][0],P[263][1]-P[33][1]);
+ const scale=Math.min(1,1.65*size(D)/size(S));
+ if(scale<.88){
+  const reduced=can(Math.max(2,Math.round(src.width*scale)),Math.max(2,Math.round(src.height*scale)));
+  const c=ctx(reduced);c.imageSmoothingQuality='high';c.drawImage(src,0,0,reduced.width,reduced.height);
+  S=S.map(([x,y])=>[x*reduced.width/src.width,y*reduced.height/src.height]);src=reduced
+ }
  const out=can(),g=ctx(out);g.drawImage(dst,0,0);
  const tmp=can(),b=ctx(tmp),mask=can(),m=ctx(mask);
  const raw=ctx(src).getImageData(0,0,src.width,src.height).data,base=g.getImageData(0,0,627,627).data,patch=b.createImageData(627,627);
@@ -49,8 +57,33 @@ function blend(src,S,dst,D){
  const xx=Math.min(src.width-2,Math.max(0,sx/w-A*dx0+B*dy0)),yy=Math.min(src.height-2,Math.max(0,sy/w-B*dx0-A*dy0)),p=4*((yy|0)*src.width+(xx|0)),q=4*(y*627+x),dx=xx%1,dy=yy%1;
  for(let k=0;k<3;k++){let j=p+k,z=j+4*src.width;patch.data[q+k]=((1-dx)*raw[j]+dx*raw[j+4])*(1-dy)+((1-dx)*raw[z]+dx*raw[z+4])*dy;avg[k]+=base[q+k]-patch.data[q+k]}patch.data[q+3]=255;count++
  }
- for(let y=u;y<=v;y++)for(let x=l;x<=r;x++){let q=4*(y*627+x);for(let k=0;k<3;k++)patch.data[q+k]+=avg[k]/count*.72}
- b.putImageData(patch,0,0);m.filter='blur('+Math.max(2,(r-l)*.047)+'px)';m.beginPath();for(let k of oval){let [x,y]=D[k];m.lineTo(.94*x+.03*(l+r),.94*y+.03*(u+v))}m.closePath();m.fill();b.globalCompositeOperation='destination-in';b.drawImage(mask,0,0);g.drawImage(tmp,0,0);return out
+ // Transfer broad light and shadow from the scene, keeping source detail.
+ // A normalized blur ignores pixels outside the warped face.
+ const width=r-l+1,height=v-u+1;
+ const inside=new Path2D();
+ for(const k of oval)inside.lineTo(...D[k]);
+ inside.closePath();m.fill(inside);
+ const alpha=m.getImageData(l,u,width,height).data;
+ const stride=width+1,sum=new Float64Array(stride*(height+1)*4);
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const q=((y+u)*627+x+l)*4,weight=alpha[(y*width+x)*4+3]/255,i=((y+1)*stride+x+1)*4;
+  for(let k=0;k<4;k++)sum[i+k]=sum[i+k-4]+sum[i+k-stride*4]-sum[i+k-stride*4-4]+weight*(k===3?1:base[q+k]-patch.data[q+k])
+ }
+ const radius=Math.max(4,Math.round(width*.16));
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const p=(y+u)*627+x+l,q=p*4;
+  const left=Math.max(0,x-radius),right=Math.min(width,x+radius+1),top=Math.max(0,y-radius)*stride,bottom=Math.min(height,y+radius+1)*stride;
+  const integral=k=>sum[(bottom+right)*4+k]-sum[(bottom+left)*4+k]-sum[(top+right)*4+k]+sum[(top+left)*4+k];
+  const area=integral(3);if(area<1)continue;
+  const edge=Math.max(0,Math.min(1,(y/height-.58)*3.1,(y/height)*3));
+  const power=Math.max(edge,Math.max(0,1-y/height*4),Math.abs(x/width-.5)**2*3.8);
+  for(let k=0;k<3;k++){
+   const local=integral(k)/area;
+   patch.data[q+k]+=(.47+.29*power)*local+.37*(1-power)*avg[k]/count
+  }
+ }
+ m.clearRect(0,0,627,627);
+ b.putImageData(patch,0,0);m.filter='blur('+Math.max(2,(r-l)*.058)+'px)';m.beginPath();for(let k of oval){let [x,y]=D[k];m.lineTo(.94*x+.03*(l+r),.90*y+.05*(u+v))}m.closePath();m.fill();b.globalCompositeOperation='destination-in';b.drawImage(mask,0,0);g.drawImage(tmp,0,0);return out
 }
 let points;
 $('file').onchange=async e=>{
