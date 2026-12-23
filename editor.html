@@ -1213,9 +1213,16 @@ async function objRemoveRun(){
    try{
     var keepMask=await objMaskUnion(keep);
     if(imgRev!==rev)return;
+    var _before=mask.getContext('2d').getImageData(0,0,mask.width,mask.height).data,_bc=0;
+    for(var _i=3;_i<_before.length;_i+=16)if(_before[_i]>40)_bc++;
+    var _saved=document.createElement('canvas');_saved.width=mask.width;_saved.height=mask.height;
+    _saved.getContext('2d').drawImage(mask,0,0);
     var kmx=mask.getContext('2d');
     kmx.save();kmx.globalCompositeOperation='destination-out';
     kmx.drawImage(keepMask,0,0);kmx.restore();
+    var _after=kmx.getImageData(0,0,mask.width,mask.height).data,_ac=0;
+    for(var _j=3;_j<_after.length;_j+=16)if(_after[_j]>40)_ac++;
+    if(_bc&&_ac<_bc*0.3){kmx.clearRect(0,0,mask.width,mask.height);kmx.drawImage(_saved,0,0)}
    }catch(e){console.warn('keep-front',e)}
   }
   var W=objSrc.width,H=objSrc.height;
