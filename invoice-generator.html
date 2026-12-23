@@ -201,7 +201,7 @@ details.inv-more .inner{padding-top:14px}
 <div class="inv-prev" id="prevPanel">
 <div class="prev-head"><h2>👁 Live preview</h2>
 <select id="tplSel" aria-label="Invoice template"><option value="modern">Modern</option><option value="minimal">Minimal</option><option value="corporate">Corporate</option><option value="elegant">Elegant</option><option value="creative">Creative</option></select>
-<div class="zoom-row"><button class="mini-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomLbl">100%</span><button class="mini-btn" id="zoomIn" type="button" aria-label="Zoom in">＋</button><button class="mini-btn" id="btnFull" type="button" aria-label="Fullscreen preview">⛶</button></div></div>
+<div class="zoom-row"><button class="mini-btn" id="zoomOut" type="button" aria-label="Zoom out">-</button><span id="zoomLbl">100%</span><button class="mini-btn" id="zoomIn" type="button" aria-label="Zoom in">＋</button><button class="mini-btn" id="btnFull" type="button" aria-label="Fullscreen preview">⛶</button></div></div>
 <div class="doc-scroll"><div class="doc-scale" id="docScale"><div class="doc tpl-modern" id="invDoc"></div></div></div>
 </div>
 </div></div></section>
@@ -358,7 +358,7 @@ function calc(){
  if($("discType").value==="pct"&&dv>100)err="Discount cannot be more than 100%.";
  if(bal<0)err="Amount paid is more than the total — overpayment of "+fmt(-bal)+".";
  $("calcErr").textContent=err;
- return{sub:sub,disc:disc,after:after,tax:tax,extra:extra,grand:grand,paid:paid,bal:bal};
+ var st=$("status").value;if(paid>0&&bal>0)st="Partially paid";else if(paid>0&&bal<=0)st="Paid";return{sub:sub,disc:disc,after:after,tax:tax,extra:extra,grand:grand,paid:paid,bal:bal,status:st};
 }
 function val(id){return $(id).value.trim()}
 function line(label,v){return v?'<div><span class="lbl">'+label+'</span> '+esc(v)+'</div>':""}
@@ -371,16 +371,16 @@ function renderDoc(){
  var logo=state.logo?'<img src="'+state.logo+'" alt="" style="height:'+logoH+'px;max-width:230px">':"";
  var rows=state.items.map(function(it){return "<tr><td>"+esc(it.d||"—")+'</td><td class="num">'+esc(it.q)+'</td><td class="num">'+esc(fmt(it.r))+'</td><td class="num">'+esc(fmt(r2(it.q*it.r)))+"</td></tr>"}).join("");
  var tot='<div class="r"><span>Subtotal</span><span>'+esc(fmt(c.sub))+"</span></div>";
- if(c.disc)tot+='<div class="r"><span>Discount'+($("discType").value==="pct"?" ("+esc($("discVal").value)+"%)":"")+'</span><span>−'+esc(fmt(c.disc))+"</span></div>";
+ if(c.disc)tot+='<div class="r"><span>Discount'+($("discType").value==="pct"?" ("+esc($("discVal").value)+"%)":"")+'</span><span>-'+esc(fmt(c.disc))+"</span></div>";
  if(c.tax)tot+='<div class="r"><span>Tax ('+esc($("taxPct").value)+'%)</span><span>'+esc(fmt(c.tax))+"</span></div>";
  if(c.extra)tot+='<div class="r"><span>Additional charges</span><span>'+esc(fmt(c.extra))+"</span></div>";
  tot+='<div class="r grand"><span>Total due</span><span>'+esc(fmt(c.grand))+"</span></div>";
- if(c.paid)tot+='<div class="r"><span>Amount paid</span><span>−'+esc(fmt(c.paid))+'</span></div><div class="r"><b>Balance due</b><b>'+esc(fmt(Math.max(c.bal,0)))+"</b></div>";
+ if(c.paid)tot+='<div class="r"><span>Amount paid</span><span>-'+esc(fmt(c.paid))+'</span></div><div class="r"><b>Balance due</b><b>'+esc(fmt(Math.max(c.bal,0)))+"</b></div>";
  var pay=[val("payInfo"),val("bank"),val("iban")?"IBAN: "+val("iban"):"",val("payLink")].filter(Boolean);
  doc.innerHTML='<svg class="wave" viewBox="0 0 330 130" aria-hidden="true"><path d="M0 90 C80 20 160 130 240 60 C290 18 320 40 330 30 L330 0 L0 0 Z" fill="'+state.brand+'"/></svg>'
  +'<div class="doc-head"><div class="doc-brand">'+logo+'<div><div class="biz">'+esc(val("fromName")||"Your business")+"</div>"
  +line("",val("fromEmail"))+line("",val("fromPhone"))+line("",val("fromWeb"))+"</div></div>"
- +'<div class="doc-title"><div class="t">INVOICE</div><div>'+esc(val("invNo"))+'</div><span class="status">'+esc($("status").value)+"</span></div></div>"
+ +'<div class="doc-title"><div class="t">INVOICE</div><div>'+esc(val("invNo"))+'</div><span class="status">'+esc(c.status||$("status").value)+"</span></div></div>"
  +'<div class="doc-rule"></div><div class="doc-meta"><div><div class="lbl">Bill to</div><b>'+esc(val("toName")||"Client")+"</b>"
  +(val("toCompany")?"<div>"+esc(val("toCompany"))+"</div>":"")+line("",val("toEmail"))+line("",val("toPhone"))
  +(val("toAddr")?"<div>"+esc(val("toAddr")).replace(/\n/g,"<br>")+"</div>":"")+line("Tax #",val("toTax"))+"</div>"
@@ -642,7 +642,7 @@ btn.onclick=async function(){
   doc.text("INVOICE",W-M,y+9,{align:"right"});
   doc.setFontSize(11);doc.setTextColor(20,20,43);doc.setFont(F,"normal");
   doc.text(I.val("invNo"),W-M,y+16,{align:"right"});
-  doc.text(document.getElementById("status").value,W-M,y+22,{align:"right"});
+  doc.text((I.calc().status||document.getElementById("status").value),W-M,y+22,{align:"right"});
   y+=30;doc.setDrawColor(brand[0],brand[1],brand[2]);doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=8;
   doc.setFontSize(9);doc.setTextColor(110,110,130);doc.text("Bill to",M,y);
   doc.setFontSize(13);doc.setTextColor(20,20,43);doc.setFont(F,"bold");doc.text(I.val("toName")||"Client",M,y+6);
@@ -675,7 +675,7 @@ btn.onclick=async function(){
    y+=rh;doc.setDrawColor(232,232,240);doc.setLineWidth(.25);doc.line(M,y,W-M,y);y+=2;
   });
   var totRows=[["Subtotal",I.fmt(c.sub)]];
-  if(c.disc)totRows.push(["Discount","−"+I.fmt(c.disc)]);
+  if(c.disc)totRows.push(["Discount","-"+I.fmt(c.disc)]);
   if(c.tax)totRows.push(["Tax",I.fmt(c.tax)]);
   if(c.extra)totRows.push(["Additional charges",I.fmt(c.extra)]);
   if(y+totRows.length*6+34>H-20){doc.addPage();y=M}
@@ -686,7 +686,7 @@ btn.onclick=async function(){
   doc.setTextColor(255,255,255);doc.setFont(F,"bold");doc.setFontSize(12.5);
   doc.text("Total due",W-M-64,y+4.5);doc.text(I.fmt(c.grand),W-M-4,y+4.5,{align:"right"});
   y+=14;doc.setTextColor(20,20,43);doc.setFont(F,"normal");doc.setFontSize(10.5);
-  if(c.paid){doc.text("Amount paid",W-M-62,y);doc.text("−"+I.fmt(c.paid),W-M-3,y,{align:"right"});y+=6;
+  if(c.paid){doc.text("Amount paid",W-M-62,y);doc.text("-"+I.fmt(c.paid),W-M-3,y,{align:"right"});y+=6;
    doc.setFont(F,"bold");doc.text("Balance due",W-M-62,y);doc.text(I.fmt(Math.max(c.bal,0)),W-M-3,y,{align:"right"});y+=8;doc.setFont(F,"normal")}
   function block(title,text){if(!text)return;var lines=doc.splitTextToSize(text,W-2*M);
    if(y+lines.length*5+10>H-20){doc.addPage();y=M}

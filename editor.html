@@ -344,7 +344,7 @@ let redoStack=[];
 function checkpoint(c){redoStack=[];hist.push(c);if(hist.length>10)hist.shift()}
 let tool='resize',hist=[],orig=null,origSize=0,fname='image',sel=null,ratio=0,st=null,tm;
 const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
+const fmtB=n=>n>1048576?(n/1048576).toFixed(2)+' MiB':(n/1024).toFixed(1)+' KiB';
 /* ===== REMOVAL FIXES: state, pure helpers, stale-state clearing ===== */
 let imgRev=0,aiJobSeq=0,aiActiveJob=0,ocrJobSeq=0,ocrActiveJob=0,bgSource=null,bgBrushMode='off',hasTransparency=false,encodedCache=null,statSeq=0;
 const AI_READY='First use downloads the model. Your photo stays on this device.';
@@ -1216,6 +1216,19 @@ async function objRemoveRun(){
  try{
   var mask=await objMaskUnion(checked);
   if(imgRev!==rev)return;
+  /* Protect people in front: unselected persons overlapping the removed
+     area keep their original pixels, so they stay in front and only the
+     part behind them is filled. */
+  var keep=objDets.filter(function(o){return checked.indexOf(o)<0&&o.label==='person'});
+  if(keep.length){
+   try{
+    var keepMask=await objMaskUnion(keep);
+    if(imgRev!==rev)return;
+    var kmx=mask.getContext('2d');
+    kmx.save();kmx.globalCompositeOperation='destination-out';
+    kmx.drawImage(keepMask,0,0);kmx.restore();
+   }catch(e){console.warn('keep-front',e)}
+  }
   var W=objSrc.width,H=objSrc.height;
   if(mode==='transparent'){
    objStatus('Removing…');
@@ -1238,7 +1251,7 @@ async function objRemoveRun(){
    if(bx1<=bx0){bx0=0;by0=0;bx1=W;by1=H}
    var bw=bx1-bx0,bh=by1-by0;
    /* Square crop with generous context: no stretching for the model */
-   var side=Math.round(Math.max(bw,bh)*1.35);
+   var side=Math.round(Math.max(bw,bh)*2.1);
    side=Math.min(side,Math.max(W,H));
    var ccx=(bx0+bx1)/2,ccy=(by0+by1)/2;
    var cx0=Math.round(Math.max(0,Math.min(W-side,ccx-side/2)));
@@ -1331,6 +1344,7 @@ function stat(){clearTimeout(tm);const mySeq=++statSeq;tm=setTimeout(()=>{if(myS
   const f=$('#fmt').value,ef=f=='application/pdf'?'image/jpeg':f,key=encodeKey();
   const render=b=>{if(!b||mySeq!==statSeq||key!==encodeKey())return;
     const r=b.size/origSize,d=Math.round((1-r)*100),sm=d>=0,col=sm?'#15803D':'#635685',tx=sm?`${d}% smaller`:`${-d}% larger`;
+    var _dl=$('#dl');if(_dl)_dl.textContent='Download '+$('#fmt').options[$('#fmt').selectedIndex].text+' · '+cv.width+' × '+cv.height;
     $('#stat').innerHTML=`Original: <span class="th-nowrap"><b>${fmtB(origSize)}</b></span> · Output: <span class="th-nowrap"><b>${fmtB(b.size)}</b></span> <span class="th-nowrap">(${tx})</span>`;
     const warn=[];
     if(f=='image/png'&&$('#pngReduce').checked&&+$('#q').value<100)warn.push('PNG colour reduction is lossy — colours are reduced to shrink the file. Untick it for full-colour PNG.');
@@ -1389,7 +1403,7 @@ window.__thRunTarget=runTargetKB;
 
 function downloadPDF(){thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const c=out(),w=c.width,h=c.height,q=+$('#q').value/100,d=c.toDataURL('image/jpeg',q),bin=atob(d.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);const enc=new TextEncoder(),parts=[];let len=0;const off=[0];function add(s){const b=enc.encode(s);parts.push(b);len+=b.length}function addB(b){parts.push(b);len+=b.length}
 add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addB(jpg);add('\nendstream\nendobj\n');const ct='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream\nendobj\n');const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';add(x);const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),download:fname+'-toolhubs.pdf'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-$('#dl').onclick=()=>{if(!orig){file.click();return}const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
+$('#dl').onclick=()=>{if(!orig){file.click();return}if(tool=='resize'){var _w=+$('#w').value,_h=+$('#h').value;if(_w>0&&_h>0&&(_w!==cv.width||_h!==cv.height))applyResize(false)}const f=$('#fmt').value;if(f=='application/pdf')return downloadPDF();thEv('export_click',tool);if(tool=='convert')thEv('tool_success','convert');const ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[f];
   const deliver=b=>{const rext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[b.type]||ext;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:`${fname}-toolhubs.${rext}`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
   const key=encodeKey();
   if(encodedCache&&encodedCache.key===key&&encodedCache.blob){deliver(encodedCache.blob);return}
