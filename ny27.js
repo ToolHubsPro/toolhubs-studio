@@ -59,6 +59,7 @@ function draw(cv,n,thumb=false){
  let height=Math.min(1010-top,figure.height*(right||left?938:1100)/figure.width);
  const factor=(s.z||100)/100, width=height*figure.width/figure.height;
  g.save();g.translate(cx+(s.x||0),top+(s.y||0)+height/2);g.scale(factor,factor);
+ if(s.busy||s.failed)g.globalAlpha=.18;
  g.drawImage(figure,-width/2,-height/2,width,height);g.restore();
  const dark=light?'#fff1dc':tile===13?'#011e1a':tile===17?'#4b0010':'#06030a';
  shade(0,Math.min(640,top+height*.60),0,Math.min(989,top+height-20),dark);
@@ -86,6 +87,10 @@ function draw(cv,n,thumb=false){
  }
  if(note)text(note,500,style===0?974:913,31,800,ink,'Arial')
  }
+ if(!biz&&(s.busy||s.failed)){
+ g.fillStyle='#140d30ee';g.fillRect(0,410,1000,145);
+ text(s.failed?'Background removal failed':'Removing background…',500,485,48,900,'white','Arial')
+ }
  g.translate(976,900);g.rotate(-Math.PI/2);text('toolhubs.pro',0,0,24,240,ink,'Arial','left');g.restore()
 }
 function refresh(){draw(canvas,id);document.querySelectorAll('#cards canvas').forEach(c=>draw(c,+c.dataset.id,true))}
@@ -104,7 +109,8 @@ function gallery(){
 }
 function sync(){
  const s=state();el('adjust').hidden=!s.raw;el('autoLabel').hidden=corp();el('zoom').value=s.z||100;
- el('status').textContent=s.msg||'';el('save').disabled=el('share').disabled=!ready||!!s.busy;el('upload').textContent=corp()?'Upload company logo':s.raw?'Change photo':'Add your photo';refresh()
+ el('retryAI').hidden=!s.failed||!!s.busy;
+ el('status').textContent=s.msg||'';el('save').disabled=el('share').disabled=!ready||!!s.busy||!!s.failed;el('upload').textContent=corp()?'Upload company logo':s.busy?'Processing photo…':s.raw?'Change photo':'Add your photo';refresh()
 }
 function tab(i){
  mode=i;page=0;tabs.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
@@ -120,15 +126,31 @@ el('zoom').oninput=e=>{state().z=+e.target.value;draw(canvas,id)};
 canvas.onpointerdown=e=>{if(!state().raw)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,state().x||0,state().y||0]};
 canvas.onpointermove=e=>{if(!drag)return;let d=1000/canvas.clientWidth;state().x=drag[2]+(e.clientX-drag[0])*d;state().y=drag[3]+(e.clientY-drag[1])*d;draw(canvas,id)};
 canvas.onlostpointercapture=()=>drag=null;
-const cdn='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+const cdn=new URL('/ny-ai-v1/',location.origin).href;
 async function loadAI(){
- if(!window.ort)await new Promise((ok,fail)=>{let script=document.createElement('script');script.src=cdn+'ort.min.js';script.onload=ok;script.onerror=fail;document.head.append(script)});
- ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=cdn;
- return ort.InferenceSession.create('https://huggingface.co/skillsafe-ai/u2netp/resolve/33f0c8b5c2429bcf0cfd62bbf48669eeec80c2a2/u2netp.onnx',{executionProviders:['wasm']})
+ const model=fetch(cdn+'u2netp.onnx').then(async r=>{
+  if(!r.ok)throw Error('model');
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  if(bytes.length!==4574861)throw Error('model size');
+  return bytes
+ });
+ const runtime=new Promise((ok,fail)=>{
+  if(window.ort)return ok();
+  const script=document.createElement('script');script.src=cdn+'ort.wasm.min.js';
+  script.onload=ok;script.onerror=fail;document.head.append(script)
+ }).then(()=>{
+  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=cdn
+ });
+ const [bytes]=await Promise.all([model,runtime]);
+ return ort.InferenceSession.create(bytes,{executionProviders:['wasm']})
+}
+function startAI(){
+ if(!engine)engine=loadAI().catch(err=>{engine=null;throw err});
+ return engine
 }
 function surface(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
 async function segment(raw){
- const sess=await(engine??=loadAI()),mc=surface(320,320),ctx=mc.getContext('2d');ctx.drawImage(raw,0,0,320,320);
+ const sess=await startAI(),mc=surface(320,320),ctx=mc.getContext('2d');ctx.drawImage(raw,0,0,320,320);
  const md=ctx.getImageData(0,0,320,320),f=new Float32Array(307200);
  for(let i=0;i<102400;i++)for(let k=0;k<3;k++)f[k*102400+i]=(md.data[4*i+k]/255-[.485,.456,.406][k])/[.229,.224,.225][k];
  const out=await sess.run({[sess.inputNames[0]]:new ort.Tensor('float32',f,[1,3,320,320])}),m=(out['1959']||out[sess.outputNames[0]]).data;
@@ -144,16 +166,17 @@ async function segment(raw){
  let c=surface(Math.ceil((r-l+9)*sx),Math.ceil((b-t+9)*sy)),g=c.getContext('2d');g.translate((4-l)*sx,(4-t)*sy);g.drawImage(raw,0,0);g.globalCompositeOperation='destination-in';g.imageSmoothingQuality='high';g.drawImage(mc,0,0,raw.width,raw.height);return c
 }
 async function applyAI(s){
- const ver=++s.ver;s.cut=null;s.busy=false;s.msg='Original photo selected.';
+ const ver=++s.ver;s.cut=null;s.failed=false;s.busy=false;s.msg='Original photo selected.';
  if(!el('auto').checked||!s.raw){sync();return}
- s.busy=true;s.msg='Removing background on this device…';sync();
+ s.busy=true;s.msg='Removing background… First use downloads AI files. Keep this tab open.';sync();
  try{const cut=await Promise.race([segment(s.raw),new Promise((_,fail)=>setTimeout(fail,90000))]);if(ver!==s.ver)return;s.cut=cut;s.msg='Background removed. Your photo is ready.'}
- catch(e){if(ver!==s.ver)return;engine=null;s.msg='Could not remove the background. Showing original. Toggle AI to retry.';el('auto').checked=false}
+ catch(e){if(ver!==s.ver)return;engine=null;s.failed=true;s.msg='Background removal failed. Retry or turn off AI to use the original.'}
  finally{if(ver===s.ver){s.busy=false;sync()}}
 }
 el('auto').onchange=()=>applyAI(photos[0]);
 el('clear').onclick=()=>{state().ver++;photos[+corp()]={ver:0};if(!corp())el('auto').checked=true;sync()};
-el('upload').onclick=()=>el('file').click();
+el('retryAI').onclick=()=>applyAI(photos[0]);
+el('upload').onclick=()=>{el('file').click();if(!corp())startAI().catch(()=>{})};
 el('file').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
  const s=state(),logo=corp();s.ver=(s.ver||0)+1;const ver=s.ver;
