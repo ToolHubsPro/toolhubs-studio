@@ -17,7 +17,11 @@ async function boot(){
 }
 const oval=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
 function detect(model,c){
- const pts=model.detect(c).faceLandmarks[0];if(!pts)throw Error('face');return pts.map(p=>[p.x*c.width,p.y*c.height])
+ const pts=model.detect(c).faceLandmarks[0];if(!pts)throw Error('face');const P=pts.map(p=>[p.x*c.width,p.y*c.height]);
+ const a=P[33],b=P[263],nose=P[1],dx=b[0]-a[0],dy=b[1]-a[1],span=Math.hypot(dx,dy);
+ const yaw=((nose[0]-a[0])*dx+(nose[1]-a[1])*dy)/(span*span);
+ if(!Number.isFinite(yaw)||span<22||yaw<.14||yaw>.86||oval.some(k=>P[k][0]<0||P[k][1]<0||P[k][0]>=c.width||P[k][1]>=c.height))throw Error('face');
+ return P
 }
 function blend(src,S,dst,D){
  const out=can(),g=ctx(out);g.drawImage(dst,0,0);
@@ -25,13 +29,22 @@ function blend(src,S,dst,D){
  const raw=ctx(src).getImageData(0,0,src.width,src.height).data,base=g.getImageData(0,0,627,627).data,patch=b.createImageData(627,627);
  const keys=[...oval,33,263,133,362,1,61,291,13,168,105,334];
  const xs=oval.map(k=>D[k][0]),ys=oval.map(k=>D[k][1]),l=Math.floor(Math.min(...xs)),r=Math.ceil(Math.max(...xs)),u=Math.floor(Math.min(...ys)),v=Math.ceil(Math.max(...ys));
- const ratio=(S[263][0]-S[33][0])/(D[263][0]-D[33][0]);
- const anchors=keys.map(k=>[...D[k],S[k][0]-ratio*D[k][0],S[k][1]-ratio*D[k][1]]);
+ // Fit a rotation and uniform scale in each neighborhood. The soft radius
+ // keeps eyes and lips coherent when source and target head angles differ.
+ const anchors=keys.map(k=>[...D[k],...S[k],oval.includes(k)?.38:1]);
+ const radius2=Math.max(4,Math.hypot(D[263][0]-D[33][0],D[263][1]-D[33][1])**2*.042);
  const avg=[0,0,0];let count=0;
  for(let y=u;y<=v;y++)for(let x=l;x<=r;x++){
- let a=0,h=0,total=0;
- for(const [X,Y,U,V] of anchors){const w=1/((x-X)**2+(y-Y)**2+2)**1.28;a+=w*U;h+=w*V;total+=w}
- const xx=Math.min(src.width-2,Math.max(0,x*ratio+a/total)),yy=Math.min(src.height-2,Math.max(0,y*ratio+h/total)),p=4*((yy|0)*src.width+(xx|0)),q=4*(y*627+x),dx=xx%1,dy=yy%1;
+ let w=0,dx0=0,dy0=0,sx=0,sy=0,energy=0,dot=0,cross=0;
+ for(let j=0;j<anchors.length;j++){
+ const pt=anchors[j],X=pt[0]-x,Y=pt[1]-y,U=pt[2],V=pt[3],r2=X*X+Y*Y,wt=pt[4]/((r2+radius2)**2);
+ w+=wt;dx0+=wt*X;dy0+=wt*Y;sx+=wt*U;sy+=wt*V;
+ energy+=wt*r2;dot+=wt*(X*U+Y*V);cross+=wt*(X*V-Y*U)
+ }
+ dx0/=w;dy0/=w;
+ const denom=energy-w*(dx0*dx0+dy0*dy0);
+ const A=(dot-dx0*sx-dy0*sy)/denom,B=(cross-dx0*sy+dy0*sx)/denom;
+ const xx=Math.min(src.width-2,Math.max(0,sx/w-A*dx0+B*dy0)),yy=Math.min(src.height-2,Math.max(0,sy/w-B*dx0-A*dy0)),p=4*((yy|0)*src.width+(xx|0)),q=4*(y*627+x),dx=xx%1,dy=yy%1;
  for(let k=0;k<3;k++){let j=p+k,z=j+4*src.width;patch.data[q+k]=((1-dx)*raw[j]+dx*raw[j+4])*(1-dy)+((1-dx)*raw[z]+dx*raw[z+4])*dy;avg[k]+=base[q+k]-patch.data[q+k]}patch.data[q+3]=255;count++
  }
  for(let y=u;y<=v;y++)for(let x=l;x<=r;x++){let q=4*(y*627+x);for(let k=0;k<3;k++)patch.data[q+k]+=avg[k]/count*.72}
