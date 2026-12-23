@@ -23,7 +23,8 @@ function detect(model,c){
  if(!Number.isFinite(yaw)||span<22||yaw<.14||yaw>.86||oval.some(k=>P[k][0]<0||P[k][1]<0||P[k][0]>=c.width||P[k][1]>=c.height))throw Error('face');
  return P
 }
-function blend(src,S,dst,D){
+const defaults={x:0,y:0,angle:0,size:100,tone:0};
+function blend(src,S,dst,D,opt=defaults){
  // Match the sampling resolution to the destination before resampling.
  const size=(P)=>Math.hypot(P[263][0]-P[33][0],P[263][1]-P[33][1]);
  const scale=Math.min(1,1.65*size(D)/size(S));
@@ -39,9 +40,23 @@ function blend(src,S,dst,D){
  const xs=oval.map(k=>D[k][0]),ys=oval.map(k=>D[k][1]),l=Math.floor(Math.min(...xs)),r=Math.ceil(Math.max(...xs)),u=Math.floor(Math.min(...ys)),v=Math.ceil(Math.max(...ys));
  // Fit a rotation and uniform scale in each neighborhood. The soft radius
  // keeps eyes and lips coherent when source and target head angles differ.
+ // Align the central face with one least-squares similarity transform.
+ // Only the outer seam follows the target's individual jaw landmarks.
+ const core=[33,133,362,263,61,291,13];
+ const center=P=>[0,1].map(j=>core.reduce((a,k)=>a+P[k][j],0)/core.length);
+ const [cx,cy]=center(D),[ux,uy]=center(S);
+ let dot0=0,cross0=0,norm=0;
+ for(const k of core){
+  const x=D[k][0]-cx,y=D[k][1]-cy,a=S[k][0]-ux,b=S[k][1]-uy;
+  dot0+=x*a+y*b;cross0+=x*b-y*a;norm+=x*x+y*y
+ }
+ const theta=-opt.angle*Math.PI/180,cs=Math.cos(theta),sn=Math.sin(theta);
+ const ca=(dot0*cs-cross0*sn)/norm*100/opt.size,cb=(cross0*cs+dot0*sn)/norm*100/opt.size;
+ const span=size(D),moveX=opt.x*span/100,moveY=opt.y*span/100;
  const anchors=keys.map(k=>[...D[k],...S[k],oval.includes(k)?.38:1]);
  const radius2=Math.max(4,Math.hypot(D[263][0]-D[33][0],D[263][1]-D[33][1])**2*.042);
  const avg=[0,0,0];let count=0;
+ const contour=ctx(can(src.width,src.height));contour.filter="blur("+Math.max(1,size(S)*.05)+"px)";contour.beginPath();for(const k of oval)contour.lineTo(...S[k]);contour.closePath();contour.fill();const coverage=contour.getImageData(0,0,src.width,src.height).data;
  for(let y=u;y<=v;y++)for(let x=l;x<=r;x++){
  let w=0,dx0=0,dy0=0,sx=0,sy=0,energy=0,dot=0,cross=0;
  for(let j=0;j<anchors.length;j++){
@@ -52,8 +67,11 @@ function blend(src,S,dst,D){
  dx0/=w;dy0/=w;
  const denom=energy-w*(dx0*dx0+dy0*dy0);
  const A=(dot-dx0*sx-dy0*sy)/denom,B=(cross-dx0*sy+dy0*sx)/denom;
- const xx=Math.min(src.width-2,Math.max(0,sx/w-A*dx0+B*dy0)),yy=Math.min(src.height-2,Math.max(0,sy/w-B*dx0-A*dy0)),p=4*((yy|0)*src.width+(xx|0)),q=4*(y*627+x),dx=xx%1,dy=yy%1;
- for(let k=0;k<3;k++){let j=p+k,z=j+4*src.width;patch.data[q+k]=((1-dx)*raw[j]+dx*raw[j+4])*(1-dy)+((1-dx)*raw[z]+dx*raw[z+4])*dy;avg[k]+=base[q+k]-patch.data[q+k]}patch.data[q+3]=255;count++
+ const X=x-cx-moveX,Y=y-cy-moveY;
+ const mix=Math.max(0,Math.min(1,(Math.hypot(x-cx,(y-cy)*.85)/span-.55)*3.5));
+ const edge=mix*mix*(3-2*mix);
+ const xx=Math.min(src.width-2,Math.max(0,(ux+ca*X-cb*Y)*(1-edge)+(sx/w-A*dx0+B*dy0)*edge)),yy=Math.min(src.height-2,Math.max(0,(uy+cb*X+ca*Y)*(1-edge)+(sy/w-B*dx0-A*dy0)*edge)),p=4*((yy|0)*src.width+(xx|0)),q=4*(y*627+x),dx=xx%1,dy=yy%1;
+ for(let k=0;k<3;k++){let j=p+k,z=j+4*src.width;patch.data[q+k]=((1-dx)*raw[j]+dx*raw[j+4])*(1-dy)+((1-dx)*raw[z]+dx*raw[z+4])*dy;avg[k]+=base[q+k]-patch.data[q+k]}patch.data[q+3]=raw[p+3]*coverage[p+3]/255;count++
  }
  // Transfer broad light and shadow from the scene, keeping source detail.
  // A normalized blur ignores pixels outside the warped face.
@@ -64,7 +82,7 @@ function blend(src,S,dst,D){
  const alpha=m.getImageData(l,u,width,height).data;
  const stride=width+1,sum=new Float64Array(stride*(height+1)*4);
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-  const q=((y+u)*627+x+l)*4,weight=alpha[(y*width+x)*4+3]/255,i=((y+1)*stride+x+1)*4;
+  const q=((y+u)*627+x+l)*4,weight=alpha[(y*width+x)*4+3]*patch.data[q+3]/65025,i=((y+1)*stride+x+1)*4;
   for(let k=0;k<4;k++)sum[i+k]=sum[i+k-4]+sum[i+k-stride*4]-sum[i+k-stride*4-4]+weight*(k===3?1:base[q+k]-patch.data[q+k])
  }
  const radius=Math.max(4,Math.round(width*.16));
@@ -77,7 +95,7 @@ function blend(src,S,dst,D){
   const power=Math.max(edge,Math.max(0,1-y/height*4),Math.abs(x/width-.5)**2*3.8);
   for(let k=0;k<3;k++){
    const local=integral(k)/area;
-   patch.data[q+k]+=(.47+.29*power)*local+.37*(1-power)*avg[k]/count
+   patch.data[q+k]+=(.47+.29*power)*local+.37*(1-power)*avg[k]/count+opt.tone*(1-power)
   }
  }
  m.clearRect(0,0,627,627);
@@ -96,6 +114,13 @@ async function fitFace(s,ver){
  
  const scale=Math.min(1,1000/Math.max(s.raw.width,s.raw.height)),input=can(Math.max(2,Math.round(s.raw.width*scale)),Math.max(2,Math.round(s.raw.height*scale)));ctx(input).drawImage(s.raw,0,0,input.width,input.height);const src=detect(ai,input);
  s.faces=original.map((bg,i)=>blend(input,src,bg,points[i]));
+ s.fit={input,src,settings:{}};restoreGlasses(s);
+ s.msg='Your 12 AI portraits are ready. Choose any template.'
+ }catch(err){if(ver!==s.ver)return;s.failed=true;s.msg=err.message==='face'?'No clear face found. Choose a front-facing portrait.':'Could not load face matching. Please retry.'}
+ finally{if(ver===s.ver){s.busy=false;sync()}}
+}
+
+function restoreGlasses(s){
  const editorial=ctx(s.faces[2]);
  editorial.save();
  editorial.beginPath();oval.forEach(k=>editorial.lineTo(...points[2][k]));editorial.closePath();editorial.clip();
@@ -106,10 +131,32 @@ async function fitFace(s,ver){
  editorial.scale(627/356,627/356);editorial.translate(123,82);editorial.scale(1/3,1/3);
  editorial.clip(new Path2D('M50 238 L90 169 L101 166 Q100 140 196 140 Q211 140 214 153 Q227 143 247 149 Q248 126 333 129 L365 142 L365 156 L359 155 Q366 203 342 207 L287 208 Q258 190 245 163 Q228 151 218 165 Q219 208 203 212 Q173 219 130 219 Q116 219 103 179 L95 181 Z'));
  editorial.setTransform(1,0,0,1,0,0);editorial.drawImage(original[2],0,0);editorial.restore();
- s.msg='Your 12 AI portraits are ready. Choose any template.'
- }catch(err){if(ver!==s.ver)return;s.failed=true;s.msg=err.message==='face'?'No clear face found. Choose a front-facing portrait.':'Could not load face matching. Please retry.'}
- finally{if(ver===s.ver){s.busy=false;sync()}}
+
 }
+const sliders=[...el('fine').querySelectorAll('input')];
+function showFit(){
+ const s=state(),enabled=isPortrait()&&s.fit&&s.faces&&!s.busy&&!s.failed;
+ el('fine').hidden=!enabled;
+ if(!enabled){el('fine').open=false;return}
+ const opt=s.fit.settings[id]||defaults;
+ for(const slider of sliders){
+ slider.value=opt[slider.name];slider.nextElementSibling.value=slider.value;
+ }
+ zoomFace()
+}
+function zoomFace(){
+ const c=el('detail'),[x,y]=points[id][1],w=Math.max(70,(points[id][152][1]-points[id][10][1])*1.6);
+ ctx(c).drawImage(state().faces[id],x-w/2,y-w/2,w,w,0,0,c.width,c.height)
+}
+function tune(opt){
+ const s=state();if(!isPortrait()||!s.fit||!s.faces)return;
+ s.fit.settings[id]=opt;
+ s.faces[id]=blend(s.fit.input,s.fit.src,original[id],points[id],opt);
+ if(id===2)restoreGlasses(s);
+ draw(canvas,id);draw(el('cards').querySelector('canvas[data-id="'+id+'"]'),id,true);showFit()
+}
+for(const slider of sliders)slider.oninput=()=>tune(Object.fromEntries(sliders.map(t=>[t.name,+t.value])));
+el('undoFit').onclick=()=>tune({...defaults});
 function draw(cv,n,thumb=false){
  if(!ready)return;
  const g=cv.getContext('2d'),s=state(),biz=corp(),v=Math.floor(n/12),k=n%12;
@@ -221,6 +268,7 @@ function gallery(){
  el('count').textContent=(page+1)+' / 5';el('prev').disabled=!page;el('next').disabled=page===4;el('filters').value=page;choose(page*12);refresh()
 }
 function sync(){
+ showFit();
  const s=state(),face=isPortrait();
  el('faceInfo').hidden=!face;el('position').hidden=face;el('retryAI').textContent=face?'Retry face matching':'Retry background removal';
  canvas.style.touchAction=face?'auto':'none';canvas.style.cursor=face?'default':'move';
@@ -303,7 +351,7 @@ el('file').onchange=async e=>{
  if(file.size>25000000)throw Error();
  const img=await createImageBitmap(file);if(ver!==s.ver){img.close();return}
  const scale=Math.min(1,2000/Math.max(img.width,img.height)),raw=surface(Math.max(1,Math.round(img.width*scale)),Math.max(1,Math.round(img.height*scale)));
- raw.getContext('2d').drawImage(img,0,0,raw.width,raw.height);img.close();Object.assign(s,{raw,opening:false,faces:null,cut:null,x:0,y:0,z:100,busy:false,msg:'Logo added.'});
+ raw.getContext('2d').drawImage(img,0,0,raw.width,raw.height);img.close();Object.assign(s,{raw,opening:false,fit:null,faces:null,cut:null,x:0,y:0,z:100,busy:false,msg:'Logo added.'});
  if(!logo){el('auto').checked=true;await applyAI(s)}else sync()
  }catch{if(ver===s.ver){s.opening=false;s.busy=false;s.msg='Choose a valid JPG, PNG or WebP up to 25 MB.';sync()}}
 };
