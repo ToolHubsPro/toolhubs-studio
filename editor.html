@@ -1186,7 +1186,11 @@ async function objMaskUnion(selected){
   });
   var lg=out.masks.data,one=mk(W,H),ox=one.getContext('2d'),od=ox.createImageData(W,H);
   for(var p=0;p<W*H;p++)if(lg[p]>0)od.data[p*4+3]=255;
-  ox.putImageData(od,0,0);mx.drawImage(one,0,0);
+  ox.putImageData(od,0,0);
+  var _mc=0;for(var _p=3;_p<od.data.length;_p+=16)if(od.data[_p]>40)_mc++;
+  var _boxArea=Math.max(1,(b[2]-b[0])*(b[3]-b[1])/16);
+  if(_mc<_boxArea*0.08){ox.clearRect(0,0,W,H);ox.fillStyle='#fff';ox.fillRect(b[0],b[1],b[2]-b[0],b[3]-b[1])}
+  mx.drawImage(one,0,0);
  }
  /* dilate a little so no edge fringe survives */
  var r=Math.max(3,Math.round(Math.min(W,H)/80)),dil=mk(W,H),dx=dil.getContext('2d');
