@@ -1512,23 +1512,17 @@ function aeAutoFix(){
     lapSum+=lap;lapSq+=lap*lap;n++}
   var lapMean=lapSum/n,sharpness=lapSq/n-lapMean*lapMean;
   var verdict,strength,sharp;
-  if(sharpness<60){verdict='Very blurry photo detected';strength=75;sharp=95}
-  else if(sharpness<250){verdict='Blurry photo detected';strength=65;sharp=80}
-  else if(sharpness<700){verdict='Slightly soft photo detected';strength=55;sharp=60}
-  else{verdict='Photo already looks sharp';strength=45;sharp=35}
+  if(sharpness<60){verdict='Very blurry photo detected';strength=55;sharp=55}
+  else if(sharpness<250){verdict='Blurry photo detected';strength=50;sharp=45}
+  else if(sharpness<700){verdict='Slightly soft photo detected';strength=45;sharp=35}
+  else{verdict='Photo already looks sharp';strength=35;sharp=25}
   var light=mean<95?' It is also dark, so brightness and colour were lifted.':(mean>175?' It is also bright, so levels were balanced.':'');
   document.getElementById('ae-strength').value=strength;
   document.getElementById('ae-strengthv').textContent=strength;
   document.getElementById('ae-sharp').value=sharp;
   document.getElementById('ae-sharpv').textContent=sharp;
-  document.getElementById('ae-effect').value=sharpness<250?'clarity':'none';
+  document.getElementById('ae-effect').value='none';
   aeEnhance();
-  if(sharpness<250){ /* heavy fix: second clarity+sharpen pass on the result */
-    aeDone=false;
-    document.getElementById('ae-sharp').value=70;
-    document.getElementById('ae-sharpv').textContent=70;
-    aeEnhance();
-  }
   document.getElementById('ae-status').textContent=verdict+' (sharpness score '+Math.round(sharpness)+'). Auto fix applied: strength '+strength+', sharpen '+sharp+(sharpness<250?', clarity on':'')+'.'+light+' Hold Compare to see the original.';
 }
 document.getElementById('ae-auto').addEventListener('click',aeAutoFix);
