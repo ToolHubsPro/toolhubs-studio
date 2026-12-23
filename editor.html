@@ -1222,7 +1222,7 @@ async function objRemoveRun(){
   if(mode==='transparent'){
    objStatus('Removing…');
    checkpoint(snap());
-   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.drawImage(objSrc,0,0)}
+   if(cv.width!==W||cv.height!==H){var _bs=snap();cv.width=W;cv.height=H;cx.drawImage(_bs,0,0,W,H)}
    cx.save();cx.globalCompositeOperation='destination-out';cx.drawImage(mask,0,0);cx.restore();
    hasTransparency=true;defaultPngFmt();
   }else{
@@ -1294,8 +1294,8 @@ async function objRemoveRun(){
     }
    })();
    rx.putImageData(rd,0,0);
-   checkpoint(snap());
-   cv.width=W;cv.height=H;cx.drawImage(objSrc,0,0);
+   var baseSnap=snap();checkpoint(baseSnap);
+   cv.width=W;cv.height=H;cx.drawImage(baseSnap,0,0);
    var patch=mk(W,H),px=patch.getContext('2d');
    px.drawImage(rc,0,0,fw,fh,cx0,cy0,cw,ch);
    px.globalCompositeOperation='destination-in';
