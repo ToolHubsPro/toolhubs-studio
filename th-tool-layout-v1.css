@@ -1,0 +1,71 @@
+/* Individual ToolHubs pages only. Keep print/export and editor canvases independent. */
+@media screen {
+.th-pilot-sec.tl-guide,.wrap.tl-guide,.tl-example{display:grid;grid-template-columns:minmax(0,820fr) minmax(0,500fr);align-items:center;gap:clamp(32px,5vw,80px)}
+.tl-guide .tl-image,.tl-example .tl-image{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:60% center;box-sizing:border-box;border:5px solid #fff;border-radius:24px;box-shadow:0 16px 36px -14px rgba(44,25,94,.32)}
+.tl-guide .th-related{flex-wrap:wrap}
+.tl-guide .th-related a{max-width:100%;height:auto;white-space:normal}
+.tl-guide .th-related svg{flex-shrink:0}
+.tl-example{max-width:1400px;margin:auto;padding:0 20px;box-sizing:border-box}
+.tl-example>div>.w,.tl-example>div>div:first-child:not(.rf-head){padding-inline:0!important}
+.tl-example .tl-image{aspect-ratio:1.3}
+.tl-example .rf-head{margin-bottom:20px}
+.tl-example ul,.tl-test .prose ul,.tl-tips .prose ul,.tl-links .prose ul{display:grid;gap:12px;margin:16px 0 0!important;padding:0!important;list-style:none}
+.tl-example li,.tl-band .prose ul li{list-style:none;margin:0!important;background:white;border:1px solid #e7e3ef;border-radius:16px;padding:16px 18px;line-height:1.55;color:#52556a;font-size:16px}
+.tl-example li b,.tl-band li strong{color:#241652}
+section.rf-sec.tl-band,section.rf-sec.tl-details{padding-block:24px!important}
+.tl-band>.w,.tl-details>.w{width:100%;max-width:1440px;margin-inline:auto;box-sizing:border-box;padding-inline:20px!important}
+.tl-band>.w{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);align-items:start;gap:clamp(28px,4vw,68px)}
+.tl-band .rf-head{margin:0;max-width:none;text-align:left;gap:12px}
+.tl-band .rf-head h2{font:400 clamp(34px,3.2vw,46px)/1.1 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.015em;text-align:left;text-wrap:balance}
+.tl-band .prose{max-width:none;min-width:0;color:#44495d;font:400 17px/1.7 Inter,sans-serif;overflow-wrap:anywhere}
+.tl-band .prose p{font:inherit;color:inherit;margin:0 0 12px}
+.tl-band .prose>:last-child{margin-bottom:0}
+.tl-guide.wrap{padding-block:32px}
+.tl-details summary::marker{color:#7138de}
+.tl-band .prose ul li:before{display:none}
+.tl-details details>summary:focus-visible{outline:2px solid #672bd9}
+.tl-links .prose li>a:only-of-type{overflow-wrap:anywhere}
+.tl-band+.tl-band{border-top:1px solid #ebe8f1}
+.tl-links .rf-head,.tl-test .rf-head{border-radius:24px;padding:clamp(22px,2.5vw,40px);align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 92% 110%,#d9ccff,transparent 63%),linear-gradient(130deg,#f5f2ff,#eeeaff)}
+.tl-links .rf-head:before,.tl-test .rf-head:before{display:block;content:"";background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='%236128eb' stroke-width='2'%3E%3Cpath d='M5 19L19 5M6 5H19V18'/%3E%3C/svg%3E") center no-repeat;height:42px;color:#6128eb;line-height:42px;font-size:24px;width:42px;text-align:center;border-radius:13px;margin-bottom:8px}
+.tl-test .rf-head:before{background:#fff;content:"✓";color:#09835d}
+.tl-links .prose ul,.tl-tips .prose ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+.tl-links .prose ul li{position:relative;padding:20px 48px 20px 20px;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.tl-links .prose li>a:only-of-type{display:block;color:#14152d;text-decoration:none;font-size:17px;line-height:1.35;font-weight:600;margin-bottom:4px}
+.tl-links li>a:only-of-type:after{content:"↗";position:absolute;top:15px;right:13px;width:27px;text-align:center;line-height:27px;color:#6d38e5;border:1px solid #e3dcf7;border-radius:50%}
+.tl-links li>a:only-child:before{content:"";position:absolute;inset:0}
+.tl-links .prose li:hover,.tl-links .prose li:focus-within{border-color:#aa8af5;box-shadow:0 10px 20px #5830ab10}
+.tl-details details{border:1px solid #e5e1ee;background:white;border-radius:18px;padding:0 22px}
+.tl-details summary{cursor:pointer;padding:18px 0;font-size:17px;font-weight:600;color:#371c76}
+.tl-details details>.w{padding:14px 0 24px!important;width:100%}
+.tl-pdf section:is(#tools,#why,#why-2,#faq){padding:60px 0!important;margin:0!important}
+.tl-pdf #tools li>a{border-radius:18px!important;box-shadow:0 6px 18px #2812480a}
+.tl-pdf section.th-why{background:linear-gradient(125deg,#0b0d1b,#282153)!important}
+.tl-pdf section.th-why h2{font-size:clamp(35px,4vw,46px)!important}
+#sizes .th-sizes-wrap{border:1px solid #e4def2;border-radius:20px;background:white;box-shadow:0 10px 30px #25184408;overflow:auto}
+#sizes .th-sizes thead th{background:#f0ebff;color:#342068}
+#sizes .th-sizes tbody tr:hover{background:#faf8ff}
+#ny .workspace>section,.inv-work,.cv .cv-wrap>.cards{border-radius:22px;box-shadow:0 14px 34px -16px #27165e26}
+#ny .workspace .gallery button{border-radius:14px}
+#ny .workspace h2{font-size:clamp(28px,3vw,38px)}
+.inv .inv-top,.cv .cv-top{border-radius:24px;padding:clamp(22px,3vw,40px);background:radial-gradient(ellipse at 95% 0,#483686,transparent 65%),#10112b;color:white;box-sizing:border-box}
+.inv .inv-top h1 em,.cv .cv-top h1 em{color:#d5b6ff}
+.inv .inv-top .inv-priv,.cv .cv-top .cv-priv{color:#f1edff}
+main.tl-studio{background:linear-gradient(135deg,#171936,#272050);border:1px solid #ffffff22;border-radius:26px;padding:clamp(18px,3vw,34px)}
+.tl-studio section{min-width:0}
+.tl-studio h1 i{color:#d5b6ff}
+.tl-studio canvas{max-width:100%;border-radius:20px}
+}
+@media screen and (max-width:767px){
+.th-pilot-sec.tl-guide,.wrap.tl-guide,.tl-example,.tl-band>.w{grid-template-columns:minmax(0,1fr);gap:24px}
+.tl-guide .tl-image,.tl-example .tl-image{border-radius:18px;border-width:4px;aspect-ratio:5/3}
+.tl-band>.w{gap:16px}
+.tl-band .prose{font-size:16px}
+.tl-details details{padding-inline:14px}
+.tl-links .rf-head,.tl-test .rf-head{border-radius:18px}
+.tl-links .prose ul,.tl-tips .prose ul{grid-template-columns:1fr}
+.tl-pdf section:is(#tools,#why,#why-2,#faq){padding:32px 0!important}
+.inv .inv-top,.cv .cv-top{padding:20px;border-radius:18px;gap:12px}
+.inv-top .inv-actions{flex-wrap:wrap}
+main.tl-studio{grid-template-columns:minmax(0,1fr);gap:24px}
+}
