@@ -114,3 +114,5 @@ body .th-step>p,body .rf-steps>li>p,body .step>p,body .inv-step>p{grid-column:2;
 @media(max-width:1030px){body .th-steps,body .steps,body .inv-steps{gap:18px}body .th-step>h3,body .rf-steps>li>h3,body .step>h3,body .inv-step>h3{font-size:20px}}
 @media(max-width:767px){body .th-steps,body .rf-steps,body .steps,body .inv-steps{grid-template-columns:minmax(0,1fr);gap:20px}body .th-steps>.th-step,body .rf-steps>li,body .steps>.step,body .inv-steps>.inv-step{border-radius:20px;padding:12px}body .th-step>b,body .rf-steps .th-how-num,body .step>.th-how-num,body .inv-step>.th-how-num{width:36px;height:36px;font-size:15px}body .th-step>p,body .rf-steps>li>p,body .step>p,body .inv-step>p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){body .th-steps>.th-step,body .rf-steps>li,body .steps>.step,body .inv-steps>.inv-step{transition:none}body .th-steps>.th-step:hover,body .rf-steps>li:hover,body .steps>.step:hover,body .inv-steps>.inv-step:hover{transform:none}}
+
+.rf-rel-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#EFE9FF;color:#6D28D9;margin:10px 0 6px}
