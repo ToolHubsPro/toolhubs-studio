@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id), canvas=el('preview'), tabs=[...el('tabs').children];
 const locale={'English':'Happy New Year','اردو':'نیا سال مبارک','العربية':'سنة جديدة سعيدة','हिन्दी':'नव वर्ष की शुभकामनाएँ','Français':'Bonne année','Español':'Feliz Año Nuevo','Português':'Feliz Ano Novo','Deutsch':'Frohes neues Jahr','Italiano':'Buon anno','Türkçe':'Mutlu yıllar','中文':'新年快乐','日本語':'明けましておめでとう','বাংলা':'শুভ নববর্ষ','Bahasa Indonesia':'Selamat Tahun Baru','한국어':'새해 복 많이 받으세요'};
 for(const [k,v] of Object.entries(locale))el('lang').add(new Option(k,v));
-const art=['/ac1b6b82.webp','/56989312.webp','/ny-corp.webp',...[0,1,2,3,4,5].map(i=>'/figure'+i+'.webp'),'/ny-b2178ebe.webp','/ny-1ecfe768.webp','/ny-demo16.webp','/christmas8.webp','/christmas26-0.webp','/christmas26-1.webp','/noel26.webp'].map(src=>{let a=new Image();a.src=src;return a});
+const art=['/ac1b6b82.webp','/56989312.webp','/ny-corp.webp',...[0,1,2,3,4,5].map(i=>'/figure'+i+'.webp'),'/ny-b2178ebe.webp','/ny-1ecfe768.webp','/ny-demo16.webp','/christmas8.webp','/christmas26-0.webp','/christmas26-1.webp','/noel26.webp','/festive26-0.webp','/festive26-1.webp'].map(src=>{let a=new Image();a.src=src;return a});
 const christmas=()=>mode===3;
 const frame=()=>christmas()&&page<2;
 const position=()=>frame()?(state().frameFit??={}):state();
@@ -15,7 +15,7 @@ const state=()=>photos[+(mode===2)], corp=()=>mode===2;
 const tiles=[[13,3,1,19,6,0,2,5,8,4,10,11],[12,17,18,14,20,21,15,16,22,23,9,7]];const pale=t=>[15,16,18,20,21,23].includes(t);
 
 const isPortrait=(n=id)=>mode===0&&n<16;
-const startOf=j=>christmas()?[0,12,24,36][j]:j*12+(mode===0&&j>0?4:0);
+const startOf=j=>christmas()?[0,12,24,36,44][j]:j*12+(mode===0&&j>0?4:0);
 const design=n=>mode===0&&n>=16?n-4:n;
 const models=[];
 function previewModel(n){
@@ -28,7 +28,7 @@ function previewModel(n){
  g.fillStyle=fade;g.fillRect(0,0,300,300);
  return models[n]=c
 }
-const overlays=[];
+const fronts=[],overlays=[];
 function foreground(index,sheet,region){
  if(overlays[index])return overlays[index];
  const layer=surface(620,620),c=layer.getContext('2d');
@@ -47,7 +47,7 @@ function draw(cv,n,thumb=false){
  const g=cv.getContext('2d'),s=state(),biz=corp(),v=isPortrait(n)?0:Math.floor(design(n)/12),k=design(n)%12;
  g.save();g.scale(cv.width/1000,cv.height/1000);
  const tile=christmas()?0:biz?k:tiles[mode][k],idx=tile%12,bg=art[biz?2:Math.floor(tile/12)],cols=biz?2:3,rows=biz?2:4,w=bg.width/cols,h=bg.height/rows;
- const light=christmas()?(n===26||n===32||n===35):biz?k===2:pale(tile);
+ const light=christmas()?(n===34||n===40||n===43):biz?k===2:pale(tile);
  const ink=light?'#271a29':'#ffffff',gold=thumb?(light?'#6e3920':palettes[v]):el('accent').value;
  function text(t,x,y,size,max,color,font='Georgia',align='center',weight='normal'){
  g.save();g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.font=weight+' '+size+'px '+font;
@@ -85,8 +85,56 @@ function draw(cv,n,thumb=false){
    text(greeting,500,note?676:722,48,510,thumb?'white':gold,'Georgia','center','italic');
    if(note)text(note,500,731,28,509,'white','Arial')
   }
- }else if(christmas()&&n<28){
-  const index=n-24,sheet=art[15],step=sheet.width/2;
+ }else if(christmas()&&n<32){
+  const j=n-24,sheet=art[16+(j>>2)],step=sheet.width/2;
+  const region=[step*(j%2)+3,step*((j>>1)%2)+3,step-6,step-6,0,0,1000,1000];
+  g.drawImage(sheet,...region);
+  const figure=pic||previewModel([6,3,2,7,5,12,1,13][j]);
+  const [cx,top,width,glow]=[
+   [491,166,640,'#bdeaff'],[692,139,616,'#ffa34b'],
+   [313,32,632,'#19ecff'],[646,55,625,'#ffc455'],
+   [243,118,557,'#fe1d28'],[754,98,574,'#ffc078'],
+   [515,65,696,'#fff3da'],[728,65,566,'#ffb252']
+  ][j];
+  const ratio=Math.min((pic?width:Math.max(width+132,955-top))/figure.width,(1020-top)/figure.height)*(s.z||100)/100;
+  const fw=figure.width*ratio,fh=figure.height*ratio;
+  g.save();g.imageSmoothingQuality='high';g.shadowBlur=cv.width*.012;g.shadowColor=glow;g.shadowOffsetX=-cv.width*.005;
+  g.drawImage(figure,cx-fw/2+(s.x||0),Math.min(1020-fh,top+85)+(s.y||0),fw,fh);
+  g.restore();
+  // Separate the foreground wording and decorations from the fixed scenery.
+  const line=[658,870,735,758,670,855,654,743][j];
+  if([0,2,3,6].includes(j)){
+   const fade=g.createLinearGradient(0,line-76,0,line+77);
+   fade.addColorStop(0,'#0000');fade.addColorStop(1,'#000b');g.fillStyle=fade;g.fillRect(0,line-76,1000,1076-line);
+  }
+  if(!fronts[j]){
+   const c=surface(620,620),b=c.getContext('2d');
+   b.drawImage(sheet,...region.slice(0,4),0,0,620,620);
+   const img=b.getImageData(0,0,620,620),px=img.data;
+   for(let p=0;p<px.length;p+=4){
+    const x=p/4%620/.62,y=Math.floor(p/2480)/.62;
+    let alpha=0;
+    if(j===0||j===2||j===3){
+     const lum=j===3?px[p]:j===2?Math.min(px[p],px[p+2]):Math.min(px[p],px[p+1],px[p+2]);
+     alpha=Math.max((lum-115)/90,(y-945)/45);
+     if(j===0)alpha=(y-575)/110;
+    }else if(j===1)alpha=(555-x)/32;
+    else if(j===4)alpha=Math.min((x-479)/25,(Math.min(px[p],px[p+1],px[p+2])-90)/90);
+    else if(j===5)alpha=(500-x)/45;
+    else if(j===6)alpha=Math.max((px[p]-115)/62,(y-790)/45);
+    else alpha=Math.min((x-692)/42,(y-(861-.16*(x-700)))/16);
+    px[p+3]=255*Math.max(0,Math.min(1,alpha,j===0?1:(y-line)/25))
+   }
+   b.putImageData(img,0,0);fronts[j]=c
+  }
+  g.drawImage(fronts[j],0,0,1000,1000);
+  const caption=note||(greeting!=='Merry Christmas'?greeting:'');
+  if(caption){
+   g.fillStyle='#0e081ad9';g.fillRect(0,0,1000,63);
+   text(caption,500,32,36,900,thumb?'white':gold,'Georgia','center','italic')
+  }
+ }else if(christmas()&&n<36){
+  const index=n-32,sheet=art[15],step=sheet.width/2;
   const region=[step*(index%2)+4,step*Math.floor(index/2)+4,step-8,step-8,0,0,1000,1000];
   const subject=pic||previewModel([0,6,1,7][index]);
   const [center,top,width]=[[730,28,578],[472,108,682],[264,161,546],[734,40,590]][index];
@@ -129,7 +177,7 @@ function draw(cv,n,thumb=false){
    text(caption,500,965,40,895,thumb?'white':gold,'Georgia','center','italic')
   }
  }else if(christmas()){
-  n-=28;
+  n-=36;
   const sheet=art[12],tw=sheet.width/4,th=sheet.height/2;
   g.drawImage(sheet,n%4*tw+4,Math.floor(n/4)*th+4,tw-8,th-8,0,0,1000,1000);
   const subject=pic||[previewModel(0),art[5],previewModel(6),previewModel(7),art[7],previewModel(13),art[3],previewModel(12)][n];
@@ -257,12 +305,12 @@ function draw(cv,n,thumb=false){
  g.fillStyle='#140d30ee';g.fillRect(0,410,1000,145);
  text(s.failed?'Background removal failed':'Removing background…',500,485,48,900,'white','Arial')
  }
- g.translate(isPortrait(n)||(christmas()&&[24,26].includes(n))?44:976,900);g.rotate(-Math.PI/2);text('toolhubs.pro',0,0,24,240,isPortrait(n)?'white':ink,'Arial','left');g.restore()
+ g.translate(isPortrait(n)||(christmas()&&[28,32,34].includes(n))?44:976,900);g.rotate(-Math.PI/2);text('toolhubs.pro',0,0,24,240,isPortrait(n)?'white':ink,'Arial','left');g.restore()
 }
 function refresh(){draw(canvas,id);document.querySelectorAll('#cards canvas').forEach(c=>draw(c,+c.dataset.id,true))}
 function choose(n){
  id=n;let light=christmas()?false:corp()?n===2:pale(tiles[mode][design(n)%12]);
- el('accent').value=christmas()?(frame()?"#ffffff":n<28?'#ffffff':holidayColors[n-28]):light?'#6e3920':corp()?['#ffce75','#daebff','#97572c','#ffdfa3'][n]:palettes[page];
+ el('accent').value=christmas()?(frame()?"#ffffff":n<36?'#ffffff':holidayColors[n-36]):light?'#6e3920':corp()?['#ffce75','#daebff','#97572c','#ffdfa3'][n]:palettes[page];
  for(let b of el('cards').children){let on=+b.firstChild.dataset.id===id;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}
  const s=state();
  if(frame()&&s.raw&&!s.opening){if(s.busy)s.ver++;s.busy=s.failed=false;s.msg='Drag or zoom to fit your photo.'}
@@ -270,16 +318,16 @@ function choose(n){
  sync()
 }
 function gallery(){
- el('photoScenes').classList.toggle('active',page===2);el('photoFrames').classList.toggle('active',page!==2);el('cards').replaceChildren();
+ el('photoScenes').classList.toggle('active',page>=2);el('photoFrames').classList.toggle('active',page<2);el('cards').replaceChildren();
  for(let n=startOf(page);n<(christmas()?startOf(page+1):corp()?4:startOf(page+1));n++){
  const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=300;cv.dataset.id=n;b.setAttribute('aria-label',['Men','Women','Company','Christmas'][mode]+' template '+(n+1));b.append(cv);if(isPortrait(n)){b.setAttribute('aria-label',['Midnight Gold','Street Magazine','Neon Tokyo','Dubai Sunset','Fire','Racing','Aurora','Emerald','Yacht','Motorbike','Palace','Basketball','Beach','Campfire','Cosmos','London'][n]+' photo scene')}b.onclick=()=>choose(n);el('cards').append(b)
  }
- el('count').textContent=(page+1)+(christmas()?' / 3':' / 5');el('prev').disabled=!page;el('next').disabled=page===(christmas()?2:4);el('filters').value=page;choose(startOf(page));refresh()
+ el('count').textContent=(page+1)+(christmas()?' / 4':' / 5');el('prev').disabled=!page;el('next').disabled=page===(christmas()?3:4);el('filters').value=page;choose(startOf(page));refresh()
 }
 function sync(){
  const s=state();
  el('faceInfo').hidden=!isPortrait();
- el('fixedTitle').hidden=!(christmas()&&id>=24&&id<28);
+ el('fixedTitle').hidden=!(christmas()&&id>=24&&id<36);
  canvas.style.touchAction=s.raw?'none':'auto';canvas.style.cursor=s.raw?'move':'default';
  el('upload').hidden=false;el('adjust').hidden=!s.raw||el('upload').hidden;el('autoLabel').hidden=corp()||frame();el('zoom').min=frame()?100:15;el('zoom').value=position().z||100;
  el('retryAI').hidden=!s.failed||!!s.busy;
@@ -297,7 +345,7 @@ function tab(i){
  mode=i;page=0;tabs.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
  el('filters').replaceChildren();[mode===0?'Photo scenes':'Featured','Runway','Gallery','Editorial','Spotlight'].forEach((a,j)=>el('filters').add(new Option(a+' · '+(startOf(j)+1)+'–'+startOf(j+1),j)));
  if(christmas()){
- el('filters').replaceChildren(new Option('Christmas 2026 · Frames 1–12',0),new Option('Christmas 2026 · Frames 13–24',1),new Option('Christmas · Photo scenes 1–12',2))
+ el('filters').replaceChildren(new Option('Christmas 2026 · Frames 1–12',0),new Option('Christmas 2026 · Frames 13–24',1),new Option('Christmas · Photo scenes 1–12',2),new Option('Christmas · Photo scenes 13–20',3))
  }
  el('christmasMenu').hidden=!christmas();el('filters').hidden=el('pages').hidden=corp();el('brand').hidden=!corp();el('words').open=corp();gallery();sync()
 }
