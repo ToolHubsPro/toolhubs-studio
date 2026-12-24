@@ -127,7 +127,96 @@ try {
   </ul>
   </div>
 </section>
-<section class="rf-sec"><div class="w"><style>.ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.ms-grid h2{font-family:"Instrument Serif",serif;font-size:56px;font-weight:400}.ms-grid em{color:#7C3AED}.ms-bar{height:10px;border-radius:99px;background:#EDE9FE}.ms-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6D28D9,#A78BFA);width:57.59%}.ms-img{border-radius:28px;width:100%;height:100%;object-fit:cover}.ms-panel{background:#F5F0FF;border:1px solid #DDD6FE;border-radius:24px;padding:32px;display:flex;justify-content:space-between;gap:24px;margin-top:32px;flex-wrap:wrap}.ms-panel a{background:#fff;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:700}@media(max-width:767px){.ms-grid{grid-template-columns:1fr}}</style><div class="ms-grid"><div><p style="color:#7C3AED;font-weight:700">✓ Browser test</p><h2>A real compression,<br><em>measured.</em></h2><p>We converted a 1080 × 720 px JPEG to WebP at quality 80. The file shrank by 50 KB without changing its dimensions.</p><p><strong>Original JPEG</strong> <span style="float:right"><strong>117.9 KB</strong></span></p><div class="ms-bar"><div style="height:100%;background:#C7C2E0;border-radius:99px"></div></div><p><strong>Compressed WebP</strong> <span style="float:right"><strong>67.9 KB</strong></span></p><div class="ms-bar"><div class="ms-fill"></div></div></div><div style="position:relative"><span style="position:absolute;top:20px;left:20px;color:#fff;background:rgba(0,0,0,.4);padding:6px 14px;border-radius:99px">Sample photo</span><img class="ms-img" src="/sample-landscape.webp" alt="Sample photo"><span style="position:absolute;left:24px;bottom:24px;color:#fff;font-family:Instrument Serif,serif;font-size:64px">42% <em style="color:#fff">smaller</em></span></div></div><div class="ms-panel"><div><strong>10 KB target test</strong><br>9.9 KB WebP · 972 × 648 px <span style="color:#059669">✓ Passed</span></div><div><strong>Choose a target size</strong><br><a href="/compress-image-to-10kb">10 KB ↗</a> <a href="/compress-image-to-20kb">20 KB ↗</a> <a href="/compress-image-to-50kb">50 KB ↗</a> <a href="/compress-image-to-100kb">100 KB ↗</a> <a href="/compress-image-to-200kb">200 KB ↗</a></div></div><p>The editor shows the file size before you download, so you can check the result against your upload limit.</p></div></section>
+<section class="rf-sec" id="worked-example" aria-labelledby="example-h"><div class="w th-test">
+<style>.th-test,.th-test *{box-sizing:border-box}
+.th-test{color:#10112d;font:400 16px/1.6 Inter,sans-serif}
+.th-test svg{width:18px;height:18px;flex:none}
+.th-test .tt-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:6%;align-items:stretch}
+.th-test .tt-label,.th-test .tt-target span{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#5e32cf}
+.th-test h2{font:400 clamp(48px,5.35vw,78px)/.98 "Instrument Serif",serif;letter-spacing:-.027em;margin:20px 0}
+.th-test em{color:#642bf4;display:block}
+.th-test p{margin:0;color:#53556d;max-width:54ch}
+.th-test .tt-row{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;margin:22px 0 8px}
+.th-test strong{font-size:18px;letter-spacing:-.04em}
+.th-test .tt-bar{background:#c9c9de;height:10px;border-radius:12px}
+.th-test .tt-small{background:#ece9f5}
+.th-test .tt-small:before{content:"";display:block;width:57.59%;height:100%;border-radius:inherit;background:linear-gradient(110deg,#5721e4,#9760ff)}
+.th-test .tt-photo{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;background:#17182f;color:white;display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:5%}
+.th-test img,.th-test .tt-photo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.th-test .tt-photo:after{content:"";z-index:-1;background:linear-gradient(transparent 45%,#0b0828e8)}
+.th-test .tt-photo span{font-size:12px;background:#12122e99;border:1px solid #ffffff50;border-radius:30px;padding:6px 14px;backdrop-filter:blur(12px)}
+.th-test .tt-photo div{font:italic 400 clamp(36px,4vw,60px)/1 "Instrument Serif",serif;letter-spacing:-.03em}
+.th-test b{font:normal 400 1.76em/1 "Instrument Serif",serif;letter-spacing:-.04em}
+.th-test .tt-extra{margin-top:36px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(110deg,#eeeaff,#f6f4ff);border:1px solid #e4ddfc;border-radius:24px;padding:26px clamp(18px,2.6vw,38px)}
+.th-test .tt-target,.th-test .tt-options>div,.th-test a,.th-test .tt-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.th-test .tt-target{color:#575674;font-size:14px;gap:18px}
+.th-test i{width:54px;height:54px;background:#fff;border-radius:16px;display:grid;place-items:center;color:#6029f6}
+.th-test i svg{width:28px;height:28px}
+.th-test h3{font:600 18px/1.4 Inter,sans-serif;letter-spacing:-.035em;color:#10112d;margin:0 0 5px}
+.th-test .tt-target span{border-radius:30px;padding:5px 10px;color:#03684e;background:#d8f7eb;font-size:13px;gap:5px}
+.th-test .tt-options h3{margin-bottom:10px}
+.th-test a{background:white;text-decoration:none;font-size:14px;font-weight:600;color:#191732;padding:10px 14px;border:1px solid #ded8f7;border-radius:12px;white-space:nowrap}
+.th-test a svg{color:#6430ed;width:15px}
+.th-test a:hover,.th-test a:focus-visible{border-color:#6736e8;outline-offset:3px}
+.th-test .tt-note{max-width:none;margin-top:20px;flex-wrap:nowrap;font-size:14px;gap:9px}
+.th-test .tt-note svg{color:#6232df}
+@media(max-width:767px){
+.th-test .tt-grid{grid-template-columns:1fr;gap:24px}
+.th-test .tt-photo{aspect-ratio:1.5;border-radius:20px}
+.th-test .tt-extra{margin-top:20px;padding:20px 15px;gap:18px}
+.th-test .tt-target{gap:8px;display:grid;grid-template-columns:1fr auto;width:100%;font-size:13px}
+.th-test .tt-target>div{display:contents}
+.th-test .tt-target>div>div{grid-column:1/-1;grid-row:2}
+.th-test .tt-target h3{margin:0;font-size:16px}
+.th-test i{display:none}
+.th-test .tt-options{border-top:1px solid #ddd6f7;padding-top:16px;width:100%}
+.th-test .tt-options>div{gap:6px}
+.th-test a{font-size:13px;padding:11px 9px;gap:5px}
+.th-test .tt-note{align-items:baseline}
+.th-test .tt-note svg{align-self:start;margin-top:3px}
+.th-test h2{font-size:clamp(40px,12.5vw,60px)}
+}
+
+.th-test .tt-photo img{height:100%;width:100%;max-width:none;display:block}
+.th-test .tt-photo em{color:inherit}
+.th-test .tt-bar{transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+ .th-test a,.th-test img{transition:transform .25s,border-color .25s}
+ .th-test a:hover,.th-test a:focus-visible{transform:translateY(-2px)}
+ .th-test .tt-photo:hover img{transform:scale(1.035)}
+ .th-test.tt-seen .tt-bar{animation:th-test-fill .8s ease-out}
+ .th-test.tt-seen .tt-grid{animation:th-test-enter .45s ease-out}
+}
+@keyframes th-test-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes th-test-enter{from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="tt-grid">
+<div><div class="tt-label"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.8 2.8L16 9"/></svg> Browser test</div>
+<h2 id="example-h">A real compression, <em>measured.</em></h2>
+<p>We converted a 1080 × 720 px JPEG to WebP at quality 80. The file shrank by 50 KB without changing its dimensions.</p>
+<div class="tt-row">Original JPEG <strong>117.9 KB</strong></div><div class="tt-bar"></div>
+<div class="tt-row">Compressed WebP <strong>67.9 KB</strong></div><div class="tt-bar tt-small"></div>
+</div>
+<div class="tt-photo"><img src="/sample-landscape.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Illustrative landscape of mountains beside a lake at sunset"><span>Sample photo</span><div><b>42%</b> smaller</div></div>
+</div>
+<div class="tt-extra"><div class="tt-target"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><div><h3>10 KB target test</h3><div>9.9 KB WebP · 972 × 648 px</div></div><span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.8 2.8L16 9"/></svg> Passed</span></div>
+<div class="tt-options"><h3>Choose a target size</h3><div><a href="/compress-image-to-10kb" aria-label="Compress image to 10 KB">10 KB<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/compress-image-to-20kb" aria-label="Compress image to 20 KB">20 KB<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/compress-image-to-50kb" aria-label="Compress image to 50 KB">50 KB<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/compress-image-to-100kb" aria-label="Compress image to 100 KB">100 KB<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/compress-image-to-200kb" aria-label="Compress image to 200 KB">200 KB<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></div>
+<p class="tt-note"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 6m-6 0h6V3m12 0-6 6m6 0h-6V3M3 21l6-6m-6 0h6v6m12 0-6-6m6 0h-6v6"/></svg>The editor shows the file size before you download, so you can check the result against your upload limit.</p>
+</div></section>
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var node=document.querySelector('#worked-example .th-test');
+  if (!node) return;
+  var observer=new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){
+      node.classList.add('tt-seen');
+      observer.disconnect();
+    }
+  });
+  observer.observe(node);
+})();
+</script>
 <section class="rf-sec" id="troubleshooting"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Troubleshooting</span><h2 class="rf-h2" id="trouble-h">If the file is still too big</h2></div>
   <div class="faq-split"><div class="rf-faq-in"><details><summary>Why did the size barely change?</summary><p>The source may already be highly compressed, so there is little left to remove at the same dimensions. Try reducing the width and height first, or export as WebP, which usually beats JPEG at the same visual quality. Screenshots and graphics with flat colours also behave differently from photos, so check the live size preview rather than guessing.</p></details><details><summary>What should I inspect before saving?</summary><p>Check text, faces and fine textures at normal viewing size, not zoomed in. Look for blocky patches in skies and gradients, soft edges around letters, and skin that looks waxy. If you can see those artefacts, raise the quality a few points — a slightly larger file that still looks sharp is the better trade.</p></details>
