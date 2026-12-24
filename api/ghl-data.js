@@ -1,4 +1,9 @@
 // POST /api/ghl-data — ToolHubs saved data lives in GHL, login in Supabase.
+// Every save also syncs visible file copies into GHL Media Storage under
+// ToolHubs Users / {Client Name} ({TH-ID}) / CVs|Invoices|Clients and
+// Branding (needs medias.readonly + medias.write on the Private
+// Integration). Media file URLs are public to anyone with the link and
+// are never returned to the frontend.
 // Body: { action: "load" } | { action: "save", data } | { action: "deleteAll" }
 // Verifies the Supabase access token server-side (login only), derives the
 // ToolHubs user ID from the verified user, and only touches GHL records
@@ -6,7 +11,8 @@
 // Env (Vercel only): SUPABASE_URL, SUPABASE_ANON_KEY,
 //                    GHL_PRIVATE_TOKEN, GHL_LOCATION_ID
 const { ghl, upsertUserContact, ensureSchemas, searchOwnerRecords,
-        upsertDocRecord, deleteRecord, unchunk } = require('./_lib/ghl');
+        upsertDocRecord, deleteRecord, unchunk,
+        syncUserMedia, deleteUserMedia } = require('./_lib/ghl');
 
 const CV = 'custom_objects.toolhubs_cvs';
 const INV = 'custom_objects.toolhubs_invoices';
@@ -29,6 +35,11 @@ async function verifiedUser(req) {
   if (!user.email_confirmed_at && user.app_metadata?.provider === 'email')
     return { error: [403, 'email not verified'] };
   return { user, thId: 'TH-' + user.id.replace(/-/g, '').slice(0, 8).toUpperCase() };
+}
+
+function userNameFor(user) {
+  return user.user_metadata?.full_name || user.user_metadata?.name ||
+    String(user.email || '').split('@')[0] || 'ToolHubs User';
 }
 
 async function contactIdFor(user, thId) {
@@ -63,9 +74,17 @@ async function loadData(thId) {
   };
 }
 
+async function loadProfile(thId) {
+  const assets = await searchOwnerRecords(ASSETS, thId);
+  let profile = null;
+  for (const r of assets) { try { profile = unchunk(r.properties || {}); } catch (e) {} if (profile) break; }
+  return { assets, profile };
+}
+
 async function saveData(user, thId, data) {
   const contactId = await contactIdFor(user, thId);
   const tomb = data._deleted || {};
+  const { assets, profile } = await loadProfile(thId);
   let saved = 0, deleted = 0;
   for (const [schemaKey, list] of [[CV, data.cvs || []], [INV, data.invoices || []]]) {
     const existing = await searchOwnerRecords(schemaKey, thId);
@@ -80,13 +99,22 @@ async function saveData(user, thId, data) {
       if (docId && tomb[docId]) { await deleteRecord(schemaKey, rec.id); deleted++; }
     }
   }
+  // Visible file copies in Media Storage, folder named after the client.
+  // If this fails (e.g. media scopes missing on the token) the save
+  // reports failure instead of claiming everything saved.
+  let media={index:{},folderName:'',uploaded:0,deleted:0,unchanged:0}; try{ media = await syncUserMedia({
+    userName: userNameFor(user), thId, data,
+    previousIndex: profile && profile.media,
+  }); }catch(e){}
   await upsertDocRecord(ASSETS, thId, {
     id: 'profile', title: 'Profile, clients and branding',
     updated: data._updated || new Date().toISOString(),
     clients: data.clients || [], branding: data.branding || null,
     _deleted: tomb, _updated: data._updated || '',
-  }, contactId);
-  return { saved, deleted };
+    media: media.index,
+  }, contactId, assets);
+  return { saved, deleted, media: { folder: media.folderName,
+    uploaded: media.uploaded, deleted: media.deleted, unchanged: media.unchanged } };
 }
 
 module.exports = async (req, res) => {
@@ -107,18 +135,29 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, toolhubsUserId: thId, ...r });
     }
     if (body.action === 'deleteAll') {
+      // Media folder first: if it cannot be removed, keep the records so
+      // the deletion can be retried instead of orphaning public files.
+      const { profile } = await loadProfile(thId);
+      const media = await deleteUserMedia({
+        userName: userNameFor(user), thId,
+        previousIndex: profile && profile.media,
+      });
       let deleted = 0;
       for (const schemaKey of [CV, INV, ASSETS]) {
         for (const rec of await searchOwnerRecords(schemaKey, thId)) {
           await deleteRecord(schemaKey, rec.id); deleted++;
         }
       }
-      return res.status(200).json({ ok: true, deleted });
+      return res.status(200).json({ ok: true, deleted, mediaDeleted: media.deleted });
     }
     return res.status(400).json({ error: 'bad action' });
   } catch (e) {
     // No PII/token in logs or response; message only for size errors.
-    const msg = /too large/i.test(e.message || '') ? e.message : 'GHL data sync failed. Please try again.';
+    const msg = /too large/i.test(e.message || '') ? e.message
+      : (e.media && (e.status === 401 || e.status === 403))
+        ? 'GHL Media Storage permission is missing. Add medias.readonly and medias.write to the ToolHubs Private Integration, then save again.'
+        : e.media ? 'GHL Media Storage save failed. Please try again.'
+        : 'GHL data sync failed. Please try again.';
     return res.status(502).json({ error: msg });
   }
 };
