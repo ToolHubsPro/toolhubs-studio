@@ -69,3 +69,46 @@ main.tl-studio{background:linear-gradient(135deg,#171936,#272050);border:1px sol
 .inv-top .inv-actions{flex-wrap:wrap}
 main.tl-studio{grid-template-columns:minmax(0,1fr);gap:24px}
 }
+/* Match the compression page and keep the upload controls in document flow. */
+@media screen {
+body #main section.hero:not(.hr2),body.tl-pdf .th-hero{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:center;gap:48px!important;padding:80px max(20px,calc((100% - 1400px)/2))!important;min-height:0!important;box-sizing:border-box}
+body #main section.hero>.w,body #main section.hero .hero-inner,body.tl-pdf .th-hero>div{margin:0!important;padding:0!important;width:100%!important;max-width:none!important;min-width:0;order:1;display:block}
+body #main section.hero .hero-copy{display:flex;flex-direction:column;align-items:stretch;max-width:680px;gap:0!important;text-align:left;margin:0;padding:0;min-width:0}
+body #main section.hero>.hero-photo,body.tl-pdf section.th-hero>img.hero-photo{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover;border-radius:24px;order:2;box-shadow:0 24px 60px #0007}
+body #main section.hero .hero-sub{max-width:520px;font:400 18px/1.6 Inter,sans-serif;margin:0 0 24px!important}
+body #main section.hero .th-cat{display:block;margin:0 0 18px!important;font:700 12px/1.6 Inter,sans-serif;letter-spacing:2px}
+body #main section.hero .rf-h1,body.tl-pdf section.th-hero h1{font-size:clamp(48px,4.5vw,64px)!important;line-height:1.05!important;margin:0 0 10px!important;overflow-wrap:anywhere}
+body #main section.hero .th-quick-answer{margin:18px 0!important;line-height:1.6}
+body #main section.hero .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px!important;justify-content:flex-start}
+body #main section.hero .hero-actions :is(.btn,.btn-ghost){min-height:58px;font-size:16px;line-height:1.6;box-sizing:border-box;border-radius:999px}
+body #main section.hero #heroDrop{margin:0 0 30px!important;box-sizing:border-box;max-width:100%}
+body #main section.hero .trust-list{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+body #main section.hero .trust-list li{font:400 14px/1.6 Inter,sans-serif;color:#e6e9f5;padding:8px 15px;border:0;border-radius:99px;background:#ffffff14}
+body #main section.hero .crumbs,body #main section.hero .hero-pill{display:none}
+.tl-context{line-height:1.7;color:#50546a;margin:0 0 24px;max-width:80ch}
+.faq-split .tl-compare{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:repeating-conic-gradient(#e6e2ef 0 25%,#f9f8fc 0 50%) 50%/26px 26px}
+.faq-split .faq-img .tl-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}
+.tl-compare img:first-child{clip-path:inset(0 50% 0 0)}
+.tl-compare img:nth-child(2){clip-path:inset(0 0 0 50%)}
+.tl-compare:after{content:"";position:absolute;inset:0 auto 0 calc(50% - 1px);width:2px;background:white}
+.tl-compare span{position:absolute;top:12px;left:12px;color:white;background:#121129dd;border-radius:99px;padding:5px 12px;font:600 12px/1.5 Inter,sans-serif}
+.tl-compare span:last-child{right:12px;left:auto}
+}
+@media screen and (min-width:768px) and (max-width:1030px){
+body #main section.hero:not(.hr2),body.tl-pdf .th-hero{padding:64px 20px!important;gap:32px!important}
+}
+@media screen and (max-width:767px){
+body #main section.hero:not(.hr2),body.tl-pdf .th-hero{grid-template-columns:minmax(0,1fr)!important;gap:28px!important;padding:30px 20px!important}
+body #main section.hero .hero-sub{font-size:16px}
+body #main section.hero .rf-h1,body.tl-pdf section.th-hero h1{font-size:48px!important;text-align:left}
+}
+@media screen {
+body #main section.hero .hero-actions .btn{background:#d5b6ff!important;color:#090c20!important;padding:15px 26px!important;border:0!important}
+body #main section.hero .hero-actions .btn-ghost{padding:15px 22px!important;border:1px solid #d5b6ff8c!important;color:#faf9f6!important}
+body #main section.hero .hero-actions :is(.btn,.btn-ghost){display:inline-flex;justify-content:center;align-items:center;max-width:100%;white-space:normal;text-decoration:none}
+body #main section.hero .hero-copy>div.hero-note{margin:0 0 20px}
+body #main section.hero .hero-copy .hero-limit{margin:0 0 20px}
+body #main section.hero .th-quick-answer{width:100%;box-sizing:border-box}
+body #main section.hero .hero-copy>.hero-sub,body #main section.hero .th-cat,body #main section.hero .hero-copy>h1{text-align:left}
+}
+
