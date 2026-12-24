@@ -154,20 +154,32 @@ function unchunk(props) {
   for (let i = 0; i < CHUNKS; i++) s += props[i === 0 ? 'data_json' : `data_json_${i + 1}`] || '';
   return s ? JSON.parse(s) : null;
 }
+function normalizeProps(props) {
+  const out = {};
+  for (const [k, v] of Object.entries(props || {})) out[k.split('.').pop()] = v;
+  return out;
+}
 async function searchOwnerRecords(schemaKey, ownerId) {
   const { locationId } = cfg();
-  const out = [];
-  for (let page = 1; page <= 10; page++) {
-    const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: 'v4',
-      body: { locationId, page, pageLimit: 100, query: `owner_id:${ownerId}` } });
-    const recs = r.records || r.data || [];
-    for (const rec of recs) {
-      const p = rec.properties || {};
-      if (p.owner_id === ownerId) out.push(rec); // never trust search alone
+  const collect = async (query) => {
+    const out = [];
+    for (let page = 1; page <= 10; page++) {
+      const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: 'v4',
+        body: { locationId, page, pageLimit: 100, query } });
+      const recs = r.records || r.data || [];
+      for (const rec of recs) {
+        rec.properties = normalizeProps(rec.properties);
+        if (rec.properties.owner_id === ownerId) out.push(rec); // never trust search alone
+      }
+      if (recs.length < 100) break;
     }
-    if (recs.length < 100) break;
-  }
-  return out;
+    return out;
+  };
+  const found = await collect(`owner_id:${ownerId}`);
+  // Searchable-property indexing can lag or reject the field query; fall
+  // back to listing records and filtering by owner so saves update the
+  // existing record instead of creating duplicates.
+  return found.length ? found : collect('');
 }
 async function upsertDocRecord(schemaKey, ownerId, doc, contactId, existing) {
   existing = existing || await searchOwnerRecords(schemaKey, ownerId);
