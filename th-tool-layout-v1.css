@@ -112,3 +112,63 @@ body #main section.hero .th-quick-answer{width:100%;box-sizing:border-box}
 body #main section.hero .hero-copy>.hero-sub,body #main section.hero .th-cat,body #main section.hero .hero-copy>h1{text-align:left}
 }
 
+
+/* Keep the tool sections on the same content grid as the upload area. */
+@media screen {
+#main{--tl-space:80px;--tl-section:40px;--tl-row:32px;--tl-heading:clamp(36px,3.2vw,46px)}
+#main section:is(.rf-sec,.rf-feat-sec,.rf-uses-sec){margin-block:0!important;padding:var(--tl-section) 0!important;box-sizing:border-box}
+#main section:is(.rf-feat-sec,.rf-uses-sec){padding-block:var(--tl-space)!important}
+#main section:is(.rf-sec,.rf-feat-sec,.rf-uses-sec)>.w,
+#main section.rf-sec#related-guides>div:first-child,
+#main .tl-example,body.th-new #main section>.wrap{
+ width:100%!important;max-width:1440px!important;box-sizing:border-box;margin-inline:auto!important;padding-inline:20px!important;min-width:0
+}
+#main section.rf-sec:is(.tl-band,.tl-details){padding-block:var(--tl-row)!important}
+#main section.tl-details .w .w{padding:12px 0 24px!important}
+#main .tl-example>div>.w{max-width:100%!important;margin:0!important;padding-inline:0!important}
+#main section.rf-sec .rf-head:not(.tl-band .rf-head),#main .rf-feat-sec .rf-head,#main .rf-uses-sec .rf-head{margin:0 0 32px;gap:12px;text-align:left}
+#main section.rf-sec .rf-head .sub{margin:0;line-height:1.6}
+#main section.rf-sec#faq .rf-head .rf-h2{margin:0;letter-spacing:-.025em;text-wrap:balance}
+#main section.rf-sec:not(#faq) :is(.rf-h2,.th-h2),#main section:is(.rf-feat-sec,.rf-uses-sec) .rf-h2,body.th-new #main .wrap h2{font-size:var(--tl-heading)!important;line-height:1.1!important;letter-spacing:-.015em;text-align:left}
+#main .rf-rel-thumb img{height:auto;display:block}
+#main .rf-rel a{min-width:0;overflow-wrap:anywhere}
+#main section.tl-links .rf-head{align-items:flex-start;text-align:left}
+#main .tl-band>.w>*{min-width:0}
+#main .rf-sec .faq-split .faq-img{min-width:0}
+#main section.rf-sec .faq-split .rf-faq-in{min-width:0;border-top:0}
+#main .rf-sec#faq .rf-head{max-width:960px}
+#main .rf-sec .rf-faq-in summary{overflow-wrap:anywhere}
+#main .rf-sec .rf-faq-in details[open] summary{color:#5c29cf}
+#main .th-pilot-sec .th-step{min-width:0}
+#main .th-pilot-sec .th-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#main .th-pilot-sec .th-step h3{overflow-wrap:anywhere}
+#main .th-pilot-sec .th-related{row-gap:12px}
+#main .th-pilot-sec .th-lead{overflow-wrap:anywhere}
+#main section.rf-sec .prose:has(table){max-width:100%;overflow-x:auto}
+#main .rf-sec#related-guides>div>div:first-child{margin-bottom:32px!important}
+#main .rf-sec.tl-band .rf-head h2{overflow-wrap:anywhere}
+#main .tl-guide.wrap{padding-block:0}
+body.th-new #main section:has(>.wrap){padding-block:var(--tl-space)}
+}
+@media screen and (min-width:768px) and (max-width:1030px){
+ #main{--tl-space:64px;--tl-section:32px;--tl-row:28px}
+ #main .th-pilot-sec .th-step{padding:16px}
+ #main .th-pilot-sec .th-steps{gap:14px}
+ #main .rf-rel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .faq-split{gap:24px}
+}
+@media screen and (max-width:767px){
+ #main{--tl-space:30px;--tl-section:30px;--tl-row:24px;--tl-heading:34px}
+ #main section.rf-sec .rf-head:not(.tl-band .rf-head),#main .rf-feat-sec .rf-head,#main .rf-uses-sec .rf-head{margin-bottom:22px;gap:10px}
+ #main .th-pilot-sec .th-steps{grid-template-columns:minmax(0,1fr);margin-top:22px}
+ #main .rf-sec#faq .rf-head .rf-h2{font-size:36px;line-height:1.1}
+ #main .faq-split{grid-template-columns:minmax(0,1fr);gap:22px}
+ #main .faq-split .faq-img{padding:16px}
+ #main .rf-sec .rf-faq-in summary{font-size:16px;line-height:1.4}
+ #main .rf-sec .rf-rel{grid-template-columns:minmax(0,1fr);gap:16px}
+ #main .rf-sec .rf-rel-thumb img{aspect-ratio:16/9}
+ #main .tl-band>.w{gap:16px}
+ #main .tl-guide .th-related a{font-size:14px;padding:12px 16px}
+ #main .tl-band .prose ul li{font-size:15px}
+ #main .rf-sec#related-guides>div>div:first-child{margin-bottom:22px!important}
+}
