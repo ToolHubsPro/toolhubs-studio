@@ -165,7 +165,7 @@ async function searchOwnerRecords(schemaKey, ownerId) {
     const out = [];
     for (let page = 1; page <= 10; page++) {
       const r = await ghl(`/objects/${schemaKey}/records/search?locationId=${encodeURIComponent(locationId)}`, { method: 'POST', version: 'v4',
-        body: { locationId, page, pageLimit: 100, query } });
+        body: { page, pageLimit: 100, query } });
       const recs = r.records || r.data || [];
       for (const rec of recs) {
         rec.properties = normalizeProps(rec.properties);
