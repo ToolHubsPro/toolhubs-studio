@@ -171,6 +171,7 @@ async function searchOwnerRecords(schemaKey, ownerId) {
         rec.properties = normalizeProps(rec.properties);
         if (rec.properties.owner_id === ownerId) out.push(rec); // never trust search alone
       }
+      if (!recs.length && page===1) { const e=new Error('search shape'); e.status=599; e.detail='keys='+Object.keys(r||{}).join(',')+' data='+(Array.isArray(r.data)?'array'+r.data.length:typeof r.data)+' q='+query; throw e; }
       if (recs.length < 100) break;
     }
     return out;
