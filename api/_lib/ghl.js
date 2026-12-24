@@ -15,9 +15,9 @@ async function ghl(path, { method='GET', version='2021-07-28', body } = {}) {
     headers: { Authorization: `Bearer ${token}`, Version: version, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (r.status === 429) throw new Error('GHL rate limit');
+  if (r.status === 429) { const e = new Error('GHL rate limit'); e.status = 429; throw e; }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`GHL ${r.status}`); // never log token/body with PII
+  if (!r.ok) { const e = new Error(`GHL ${r.status}`); e.status = r.status; throw e; } // never log token/body with PII
   return data;
 }
 // Ownership: caller MUST pass verified session user; never trust frontend userId.
@@ -40,8 +40,10 @@ async function upsertUserContact({ toolhubsUserId, fullName, email, registration
     ] } });
 }
 async function updateContact(contactId, patch) { return ghl(`/contacts/${contactId}`, { method:'PUT', version:'v3', body: patch }); }
-// Logical folders = custom object records (Profile/CVs/Invoices/Assets) associated to contact.
-// Media Storage folders are NOT guaranteed private (public URLs) — do not store sensitive files there.
+// Custom object records (Profile/CVs/Invoices/Assets) associated to contact
+// are the dashboard source of truth. Media Storage additionally holds a
+// visible file copy per saved document in a per-client folder (see
+// syncUserMedia); Media Storage URLs are public to anyone with the link.
 async function createRecord(schemaKey, properties) {
   const { locationId } = cfg();
   return ghl(`/objects/${schemaKey}/records`, { method:'POST', version:'v3', body:{ locationId, properties } });
@@ -58,8 +60,11 @@ const MAX_JSON = 60000;
 function pack(obj){ const s=JSON.stringify(obj); if(s.length>MAX_JSON) throw new Error('Record too large for GHL field'); return s; }
 async function saveCv(sessionUserId, cv){ return createRecord('custom_objects.toolhubs_cvs', { owner_id: sessionUserId, title: cv.title, data_json: pack(cv.data), template: cv.template, settings_json: pack(cv.settings||{}) }); }
 async function saveInvoice(sessionUserId, inv){ return createRecord('custom_objects.toolhubs_invoices', { owner_id: sessionUserId, invoice_number: inv.number, data_json: pack(inv.data), template: inv.template, branding_json: pack(inv.branding||{}) }); }
-// Upload photo/logo: BLOCKED until private storage verified — see Phase 1 report.
-async function uploadAsset(){ throw new Error('Private asset storage not verified in GHL Media — do not upload sensitive files'); }
+// Media Storage copies are added below (syncUserMedia). Owner decision
+// 2026-12-21: every saved file also goes to Media Storage in a folder named
+// after the client/user, knowing Media Storage file URLs are public to
+// anyone who has the link. Custom-object records stay the dashboard source
+// of truth; media files are the visible per-client file copies.
 // ---- ToolHubs user data storage in GHL custom objects ----
 // Supabase is login ONLY. Saved CVs/invoices/clients/branding live here:
 //   custom_objects.toolhubs_cvs          one record per CV
@@ -177,4 +182,239 @@ async function upsertDocRecord(schemaKey, ownerId, doc, contactId, existing) {
   }
   return id;
 }
-module.exports = { ghl, assertOwner, findContactByEmail, upsertUserContact, updateContact, createRecord, getRecord, updateRecord, deleteRecord, relate, saveCv, saveInvoice, uploadAsset, ensureSchemas, searchOwnerRecords, upsertDocRecord, unchunk, OBJECTS };
+// ---- GHL Media Storage: per-client folders ----
+// Structure created on first save (owner decision 2026-12-21):
+//   ToolHubs Users / {Client Name} ({TH-ID}) / CVs
+//                                            / Invoices
+//                                            / Clients and Branding
+// The TH-ID suffix keeps two clients with the same name in separate
+// folders. Files: one editable .json per CV/invoice, clients.json,
+// branding.json, plus extracted photo/logo/signature image files.
+// Requires medias.readonly + medias.write on the Private Integration.
+// Media Storage file URLs are public to anyone with the link — disclosed
+// in the privacy policy; URLs are never returned to the frontend.
+const crypto = require('crypto');
+function mediaError(e) { e.media = true; return e; }
+async function mediaCall(path, opts) {
+  try { return await ghl(path, opts); } catch (e) { throw mediaError(e); }
+}
+function sanitizeName(s, fallback, max) {
+  const clean = String(s || '').replace(/[\\/:*?\"<>|\u0000-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, max || 100).trim();
+  return clean || fallback;
+}
+function clientFolderName(userName, thId) {
+  return `${sanitizeName(userName, 'ToolHubs User', 80)} (${thId})`;
+}
+function mediaItems(r) {
+  const arr = Array.isArray(r) ? r : (r.files || r.data || r.items || []);
+  return arr.map(x => (typeof x === 'string' ? { _id: x } : x)).filter(Boolean);
+}
+function mediaIdOf(x) { return x && (x._id || x.id || x.fileId) || null; }
+async function listMedia(type, parentId) {
+  const { locationId } = cfg();
+  const out = [];
+  for (let offset = 0; offset < 1000; offset += 100) {
+    const q = new URLSearchParams({ altType: 'location', altId: locationId, type,
+      sortBy: 'createdAt', sortOrder: 'asc', limit: '100', offset: String(offset) });
+    if (parentId) q.set('parentId', parentId);
+    const items = mediaItems(await mediaCall(`/medias/files?${q}`, { version: 'v3' }));
+    out.push(...items);
+    if (items.length < 100) break;
+  }
+  return out;
+}
+async function findOrCreateFolder(name, parentId) {
+  const { locationId } = cfg();
+  const existing = (await listMedia('folder', parentId || null))
+    .find(f => f.name === name && String(f.parentId || '') === String(parentId || ''));
+  if (existing) return mediaIdOf(existing);
+  const body = { altId: locationId, altType: 'location', name };
+  if (parentId) body.parentId = parentId;
+  try {
+    const r = await mediaCall('/medias/folder', { method: 'POST', version: 'v3', body });
+    const id = mediaIdOf(r) || mediaIdOf(r.folder);
+    if (id) return id;
+  } catch (e) {
+    if (e.status !== 400 && e.status !== 409 && e.status !== 422) throw e;
+    // Duplicate-name rejection: another save may have created it first.
+  }
+  const retry = (await listMedia('folder', parentId || null))
+    .find(f => f.name === name && String(f.parentId || '') === String(parentId || ''));
+  if (retry) return mediaIdOf(retry);
+  throw mediaError(new Error('GHL Media folder could not be created'));
+}
+async function renameMedia(id, name) {
+  const { locationId } = cfg();
+  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: 'v3',
+    body: { name, altType: 'location', altId: locationId } });
+}
+async function deleteMedia(id) {
+  const { locationId } = cfg();
+  try {
+    await mediaCall(`/medias/${encodeURIComponent(id)}?altType=location&altId=${encodeURIComponent(locationId)}`,
+      { method: 'DELETE', version: 'v3' });
+  } catch (e) { if (e.status !== 404) throw e; }
+}
+async function uploadMediaFile({ name, parentId, content, contentType }) {
+  const { token, locationId } = cfg();
+  const form = new FormData();
+  form.append('file', new Blob([content], { type: contentType }), name);
+  form.append('name', name);
+  form.append('parentId', parentId);
+  form.append('hosted', 'false');
+  let r;
+  try {
+    r = await fetch(`${BASE}/medias/upload-file?altType=location&altId=${encodeURIComponent(locationId)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, Version: '2021-07-28' },
+      body: form,
+    });
+  } catch (e) { throw mediaError(new Error('GHL Media upload failed')); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(`GHL ${r.status}`); e.status = r.status; throw mediaError(e); }
+  return { fileId: data.fileId || mediaIdOf(data), url: data.url || null };
+}
+const IMAGE_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/svg+xml': 'svg' };
+function dataUrlImage(v) {
+  const m = /^data:(image\/(?:png|jpeg|webp|svg\+xml));base64,([A-Za-z0-9+/=]+)$/.exec(String(v || ''));
+  if (!m) return null;
+  const buf = Buffer.from(m[2], 'base64');
+  if (!buf.length || buf.length > 25 * 1024 * 1024) return null;
+  return { content: buf, contentType: m[1], ext: IMAGE_EXT[m[1]] };
+}
+function jsonFile(obj) { return Buffer.from(JSON.stringify(obj, null, 2), 'utf8'); }
+// Desired media files for one save. Keys are stable per document so an
+// update replaces the same file instead of piling up copies.
+function desiredMediaFiles({ userName, thId, data }) {
+  const files = [];
+  const add = (key, folder, name, content, contentType) =>
+    files.push({ key, folder, name, content, contentType,
+      hash: crypto.createHash('sha256').update(content).digest('hex') });
+  const docFile = (kind, folder, doc, imageFields) => {
+    const base = sanitizeName(doc.title, kind === 'cv' ? 'My CV' : 'Invoice', 110);
+    add(`${kind}:${doc.id}`, folder, `${base} [${doc.id}].json`,
+      jsonFile({ app: 'toolhubs', kind, owner: userName, toolhubsUserId: thId, document: doc }),
+      'application/json');
+    for (const [field, label] of imageFields) {
+      const img = dataUrlImage(doc.payload && doc.payload[field]);
+      if (img) add(`${kind}:${doc.id}:${field}`, folder,
+        `${base} [${doc.id}] ${label}.${img.ext}`, img.content, img.contentType);
+    }
+  };
+  for (const doc of data.cvs || []) if (doc && doc.id) docFile('cv', 'cvs', doc, [['photo', 'photo']]);
+  for (const doc of data.invoices || []) if (doc && doc.id)
+    docFile('invoice', 'invoices', doc, [['logo', 'logo'], ['sig', 'signature']]);
+  add('clients', 'assets', 'clients.json',
+    jsonFile({ app: 'toolhubs', kind: 'clients', owner: userName, toolhubsUserId: thId, clients: data.clients || [] }),
+    'application/json');
+  if (data.branding) {
+    add('branding', 'assets', 'branding.json',
+      jsonFile({ app: 'toolhubs', kind: 'branding', owner: userName, toolhubsUserId: thId, branding: data.branding }),
+      'application/json');
+    const logo = dataUrlImage(data.branding.logo);
+    if (logo) add('branding:logo', 'assets', `branding-logo.${logo.ext}`, logo.content, logo.contentType);
+  }
+  return files;
+}
+// Sync media copies for one user. previousIndex is the index stored in the
+// user's assets record; the returned index must be stored back there.
+// Unchanged files (same hash) are not re-uploaded, so autosave stays cheap.
+// A document missing from this save is NOT deleted (stale tab safety) —
+// only tombstoned documents and assets removed from a present document are.
+async function syncUserMedia({ userName, thId, data, previousIndex }) {
+  const prev = previousIndex || {};
+  const prevFiles = prev.files || {};
+  const folderName = clientFolderName(userName, thId);
+  const folders = Object.assign({}, prev.folders || {});
+  if (!folders.root) folders.root = await findOrCreateFolder('ToolHubs Users', null);
+  if (!folders.client) folders.client = await findOrCreateFolder(folderName, folders.root);
+  else if (prev.folderName && prev.folderName !== folderName) {
+    await renameMedia(folders.client, folderName);
+  }
+  const subNames = { cvs: 'CVs', invoices: 'Invoices', assets: 'Clients and Branding' };
+  for (const k of Object.keys(subNames))
+    if (!folders[k]) folders[k] = await findOrCreateFolder(subNames[k], folders.client);
+
+  const desired = desiredMediaFiles({ userName, thId, data });
+  const desiredKeys = new Set(desired.map(f => f.key));
+  const tomb = data._deleted || {};
+  const presentDocKeys = new Set();
+  for (const d of [...(data.cvs || []), ...(data.invoices || [])])
+    if (d && d.id) presentDocKeys.add(d.id);
+  const index = { folderName, folders, files: {}, updated: new Date().toISOString() };
+  let uploaded = 0, deleted = 0, unchanged = 0;
+
+  for (const f of desired) {
+    const old = prevFiles[f.key];
+    if (old && old.hash === f.hash && old.name === f.name && old.fileId) {
+      index.files[f.key] = old; unchanged++; continue;
+    }
+    const up = await uploadMediaFile({ name: f.name, parentId: folders[f.folder],
+      content: f.content, contentType: f.contentType });
+    uploaded++;
+    // Resolve the catalog id and remove older copies with the same name
+    // (upload always creates a new file; there is no overwrite).
+    let fileId = up.fileId;
+    try {
+      const inFolder = await listMedia('file', folders[f.folder]);
+      const mine = inFolder.filter(x => x.name === f.name);
+      const fresh = mine.find(x => (up.url && x.url === up.url) || mediaIdOf(x) === up.fileId);
+      if (fresh) fileId = mediaIdOf(fresh);
+      for (const x of mine) {
+        const xid = mediaIdOf(x);
+        if (xid && xid !== fileId) { await deleteMedia(xid); deleted++; }
+      }
+    } catch (e) { if (e.status === 401 || e.status === 403) throw e; }
+    if (old && old.fileId && old.fileId !== fileId && old.name !== f.name) {
+      await deleteMedia(old.fileId); deleted++;
+    }
+    index.files[f.key] = { fileId, name: f.name, folder: f.folder, hash: f.hash,
+      updated: index.updated };
+  }
+  // Deletions: tombstoned docs, assets removed from a present doc, and
+  // branding cleared. Anything else missing stays (stale-tab safety).
+  for (const [key, old] of Object.entries(prevFiles)) {
+    if (desiredKeys.has(key) || !old || !old.fileId) continue;
+    const docId = key.split(':')[1];
+    const isDocKey = key.startsWith('cv:') || key.startsWith('invoice:');
+    const shouldDelete = (isDocKey && tomb[docId]) ||
+      (isDocKey && presentDocKeys.has(docId)) ||
+      key.startsWith('branding');
+    if (shouldDelete) { await deleteMedia(old.fileId); deleted++; }
+    else index.files[key] = old;
+  }
+  return { index, folderName, uploaded, deleted, unchanged };
+}
+// Account deletion: remove the client's whole media folder (files first,
+// then subfolders, then the client folder). Root folder stays.
+async function deleteUserMedia({ userName, thId, previousIndex }) {
+  const prev = previousIndex || {};
+  let folders = prev.folders || {};
+  if (!folders.client) {
+    const root = await findOrCreateFolder('ToolHubs Users', null);
+    const found = (await listMedia('folder', root))
+      .find(f => f.name === clientFolderName(userName, thId));
+    if (!found) return { deleted: 0 };
+    folders = { root, client: mediaIdOf(found) };
+    for (const sub of await listMedia('folder', folders.client))
+      folders[sanitizeName(sub.name, 'sub')] = mediaIdOf(sub);
+  }
+  let deleted = 0;
+  const fileIds = new Set(Object.values(prev.files || {}).map(f => f && f.fileId).filter(Boolean));
+  for (const k of ['cvs', 'invoices', 'assets', 'CVs', 'Invoices', 'Clients and Branding']) {
+    if (!folders[k]) continue;
+    for (const x of await listMedia('file', folders[k])) {
+      const xid = mediaIdOf(x);
+      if (xid) fileIds.add(xid);
+    }
+  }
+  for (const id of fileIds) { await deleteMedia(id); deleted++; }
+  for (const k of Object.keys(folders)) {
+    if (k === 'root' || k === 'client' || !folders[k]) continue;
+    await deleteMedia(folders[k]); deleted++;
+  }
+  if (folders.client) { await deleteMedia(folders.client); deleted++; }
+  return { deleted };
+}
+module.exports = { ghl, assertOwner, findContactByEmail, upsertUserContact, updateContact, createRecord, getRecord, updateRecord, deleteRecord, relate, saveCv, saveInvoice, ensureSchemas, searchOwnerRecords, upsertDocRecord, unchunk, OBJECTS, syncUserMedia, deleteUserMedia, clientFolderName, sanitizeName, desiredMediaFiles };
