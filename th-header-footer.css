@@ -76,3 +76,8 @@ section.hero:not(.hr2) .hero-sub,section.th-hero p,.th-guide-hero p{color:#C9CAD
 .td-hero h1{color:#FFF0DF!important}.td-hero h1 em{color:#D2A7FA!important}.td-hero .td-sub,.td-hero .td-trust,.td-hero .td-crumb,.td-hero .td-crumb a{color:#C9CADD!important}
 @media(min-width:768px) and (max-width:1024px){body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2),section.th-hero,.th-guide-hero{padding-top:64px!important;padding-bottom:64px!important}.td-hero{padding-top:64px!important}}
 @media(max-width:767px){body:not(.th-pilot):not(.th-editor-page) section.hero:not(.hr2){grid-template-columns:minmax(0,1fr);gap:28px;padding:30px 20px}section.th-hero,.th-guide-hero{padding:30px 20px!important}.td-hero{padding:30px 20px!important}section.hero:not(.hr2) h1,section.th-hero h1,.th-guide-hero h1{font-size:40px!important;text-align:left}}
+/* Home style everywhere */
+.btn,.th-related a{border-radius:999px!important}
+.rf-rel-icon{margin:12px 0 8px 20px!important;background:#EFE9FF!important;color:#6D28D9!important}
+.th-quick-answer,.th-quick-answer *{color:#23233d!important}
+.td-pills{flex-wrap:wrap!important;overflow:visible!important}
