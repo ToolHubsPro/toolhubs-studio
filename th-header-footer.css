@@ -88,3 +88,9 @@ section.hero:not(.hr2) .hero-sub,section.th-hero p,.th-guide-hero p{color:#C9CAD
 .prose ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none;padding:0}
 .prose ul li{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:20px}
 .rf-sec{padding:40px 0!important}
+section.hero:not(.hr2) h1,section.th-hero h1,.th-guide-hero h1{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;font-size:clamp(48px,4.5vw,64px)!important;line-height:1.05!important;color:#FFF0DF!important;margin:0 0 10px!important}
+.hero-copy{gap:0}
+div#heroDrop{margin-bottom:30px}
+.rf-feat-sec{padding:104px 0;background:#F1EEE7;margin-top:0}
+.rf-uses li{flex:1 1 250px;padding:40px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.rf-uses li{backdrop-filter:blur(8px)}
