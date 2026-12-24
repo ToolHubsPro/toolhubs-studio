@@ -83,3 +83,5 @@ section.hero:not(.hr2) .hero-sub,section.th-hero p,.th-guide-hero p{color:#C9CAD
 .td-pills{flex-wrap:wrap!important;overflow:visible!important}
 #related-guides .rf-rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none;padding:0}
 #related-guides .rf-rel li{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:20px}
+.guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.guide-list a{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:20px;text-decoration:none;font-weight:600}
