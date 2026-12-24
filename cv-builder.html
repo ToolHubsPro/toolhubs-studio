@@ -864,7 +864,7 @@ async function runAcctAutosave(){
     acctStatus(acctDirty?"● Saving to account…":"Saved to account ✓");
   }catch(e){
     acctDirty=true; /* agli edit ya button tap par dobara try hoga */
-    acctStatus("Saved on this device — sync pending");
+    acctStatus("⚠ "+String(e&&e.message?e.message:e).slice(0,140));
   }finally{
     acctSaving=false;
     if(acctDirty&&THAccount.currentUser()){clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500)}
