@@ -100,14 +100,14 @@ async function ensureObject(o) {
   // Folder + fields (duplicates ignored — create is not idempotent in GHL).
   let parentId = null;
   try {
-    const f = await ghl('/custom-fields/folder', { method: 'POST', version: 'v3',
+    const f = await ghl('/custom-fields/folder', { method: 'POST', version: '2021-07-28',
       body: { objectKey: `custom_object.${o.key}`, name: o.plural, locationId } });
     parentId = f.id || f.folder?.id || null;
   } catch (e) { /* folder may already exist */ }
   if (parentId) {
     for (const [fieldKey, name, dataType] of FIELDS) {
       try {
-        await ghl('/custom-fields', { method: 'POST', version: 'v3', body: {
+        await ghl('/custom-fields', { method: 'POST', version: '2021-07-28', body: {
           locationId, name, dataType, showInForms: false, parentId,
           objectKey: `custom_object.${o.key}`,
           fieldKey: `custom_object.${o.key}.${fieldKey}` } });
@@ -123,7 +123,7 @@ async function ensureObject(o) {
   // Association contact <-> object (for the contact record page in GHL).
   if (!assocIds[o.key]) {
     try {
-      const a = await ghl('/associations', { method: 'POST', version: 'v3', body: {
+      const a = await ghl('/associations', { method: 'POST', version: '2021-07-28', body: {
         locationId, key: `toolhubs_contact_${o.key}`,
         firstObjectKey: 'contact', firstObjectLabel: 'ToolHubs User',
         secondObjectKey: schemaKey, secondObjectLabel: o.plural } });
@@ -218,7 +218,7 @@ async function listMedia(type, parentId) {
     const q = new URLSearchParams({ altType: 'location', altId: locationId, type,
       sortBy: 'createdAt', sortOrder: 'asc', limit: '100', offset: String(offset) });
     if (parentId) q.set('parentId', parentId);
-    const items = mediaItems(await mediaCall(`/medias/files?${q}`, { version: 'v3' }));
+    const items = mediaItems(await mediaCall(`/medias/files?${q}`, { version: '2021-07-28' }));
     out.push(...items);
     if (items.length < 100) break;
   }
@@ -232,7 +232,7 @@ async function findOrCreateFolder(name, parentId) {
   const body = { altId: locationId, altType: 'location', name };
   if (parentId) body.parentId = parentId;
   try {
-    const r = await mediaCall('/medias/folder', { method: 'POST', version: 'v3', body });
+    const r = await mediaCall('/medias/folder', { method: 'POST', version: '2021-07-28', body });
     const id = mediaIdOf(r) || mediaIdOf(r.folder);
     if (id) return id;
   } catch (e) {
@@ -246,14 +246,14 @@ async function findOrCreateFolder(name, parentId) {
 }
 async function renameMedia(id, name) {
   const { locationId } = cfg();
-  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: 'v3',
+  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: '2021-07-28',
     body: { name, altType: 'location', altId: locationId } });
 }
 async function deleteMedia(id) {
   const { locationId } = cfg();
   try {
     await mediaCall(`/medias/${encodeURIComponent(id)}?altType=location&altId=${encodeURIComponent(locationId)}`,
-      { method: 'DELETE', version: 'v3' });
+      { method: 'DELETE', version: '2021-07-28' });
   } catch (e) { if (e.status !== 404) throw e; }
 }
 async function uploadMediaFile({ name, parentId, content, contentType }) {
