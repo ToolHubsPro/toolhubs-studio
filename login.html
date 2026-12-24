@@ -78,7 +78,7 @@ THAccount.ready().then(function(u){
  }
  if(u) location.href="/dashboard";
 });
-eye.onclick=()=>pass.type=pass.type=="password"?"text":"password";
+document.getElementById("eye").onclick=function(){var p=document.getElementById("pass");p.type=p.type=="password"?"text":"password";};
 f.onsubmit=e=>{e.preventDefault();
  if(recovery){
   if(!recoveryReady){msg.style.color="#c81e1e";msg.textContent="Please wait a moment, then tap Set new password again.";return}
