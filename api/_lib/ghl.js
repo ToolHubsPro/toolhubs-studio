@@ -46,11 +46,11 @@ async function updateContact(contactId, patch) { return ghl(`/contacts/${contact
 // syncUserMedia); Media Storage URLs are public to anyone with the link.
 async function createRecord(schemaKey, properties) {
   const { locationId } = cfg();
-  return ghl(`/objects/${schemaKey}/records`, { method:'POST', version:'v3', body:{ locationId, properties } });
+  return ghl(`/objects/${schemaKey}/records`, { method:'POST', version:'v4', body:{ locationId, properties } });
 }
-async function getRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { version:'v3' }); }
-async function updateRecord(schemaKey, id, properties) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}`, { method:'PUT', version:'v3', body:{ locationId, properties } }); }
-async function deleteRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { method:'DELETE', version:'v3' }); }
+async function getRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { version:'v4' }); }
+async function updateRecord(schemaKey, id, properties) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}`, { method:'PUT', version:'v4', body:{ locationId, properties } }); }
+async function deleteRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { method:'DELETE', version:'v4' }); }
 async function relate(associationId, contactId, recordId) {
   const { locationId } = cfg();
   return ghl('/associations/relations', { method:'POST', version:'v3', body:{ locationId, associationId, firstRecordId: contactId, secondRecordId: recordId } });
@@ -87,43 +87,46 @@ async function ensureObject(o) {
   const { locationId } = cfg();
   const schemaKey = `custom_objects.${o.key}`;
   let exists = true;
-  try { await ghl(`/objects/${schemaKey}?locationId=${locationId}`, { version: '2021-07-28' }); }
+  try { await ghl(`/objects/${schemaKey}?locationId=${locationId}`, { version: 'v4' }); }
   catch (e) { exists = false; }
   if (!exists) {
-    await ghl('/objects', { method: 'POST', version: '2021-04-15', body: {
+    // Current HighLevel docs: POST /objects, Version v4, sub-account token,
+    // scope objects/schema.write. Key carries the custom_objects. prefix.
+    await ghl('/objects', { method: 'POST', version: 'v4', body: {
       labels: { singular: o.singular, plural: o.plural }, key: schemaKey,
       description: 'ToolHubs saved user data (login via Supabase, data in GHL).',
       locationId,
       primaryDisplayPropertyDetails: { key: `${schemaKey}.${o.primary}`, name: o.primaryName, dataType: 'TEXT', isUnique: false },
     } });
   }
-  // Folder + fields (duplicates ignored — create is not idempotent in GHL).
+  // Folder + fields via Custom Fields v4 (scope locations/customFields.write).
+  // Folder create is idempotent by name in v4, so retries always get an id;
+  // duplicate field creates are ignored.
   let parentId = null;
   try {
-    const f = await ghl('/custom-fields/folder', { method: 'POST', version: '2021-07-28',
-      body: { objectKey: `custom_object.${o.key}`, name: o.plural, locationId } });
-    parentId = f.id || f.folder?.id || null;
-  } catch (e) { /* folder may already exist */ }
+    const f = await ghl('/custom-fields', { method: 'POST', version: 'v4',
+      body: { locationId, objectKey: schemaKey, documentType: 'FOLDER', name: o.plural } });
+    parentId = f.id || f.folder?.id || f.field?.id || null;
+  } catch (e) { /* fields below still attempted only with a folder id */ }
   if (parentId) {
     for (const [fieldKey, name, dataType] of FIELDS) {
       try {
-        await ghl('/custom-fields', { method: 'POST', version: '2021-07-28', body: {
-          locationId, name, dataType, showInForms: false, parentId,
-          objectKey: `custom_object.${o.key}`,
-          fieldKey: `custom_object.${o.key}.${fieldKey}` } });
+        await ghl('/custom-fields', { method: 'POST', version: 'v4', body: {
+          locationId, objectKey: schemaKey, documentType: 'FIELD', name, dataType,
+          showInForms: false, parentId, fieldKey: `${schemaKey}.${fieldKey}` } });
       } catch (e) { /* field may already exist */ }
     }
   }
   // Make owner_id/doc_id searchable so records can be found per user.
   try {
-    await ghl(`/objects/${schemaKey}`, { method: 'PUT', version: '2021-07-28', body: {
+    await ghl(`/objects/${schemaKey}`, { method: 'PUT', version: 'v4', body: {
       locationId, labels: { singular: o.singular, plural: o.plural },
-      searchableProperties: ['owner_id', 'doc_id', o.primary] } });
+      searchableProperties: [`${schemaKey}.owner_id`, `${schemaKey}.doc_id`, `${schemaKey}.${o.primary}`] } });
   } catch (e) { /* search falls back to filtering returned records */ }
   // Association contact <-> object (for the contact record page in GHL).
   if (!assocIds[o.key]) {
     try {
-      const a = await ghl('/associations', { method: 'POST', version: '2021-07-28', body: {
+      const a = await ghl('/associations', { method: 'POST', version: 'v3', body: {
         locationId, key: `toolhubs_contact_${o.key}`,
         firstObjectKey: 'contact', firstObjectLabel: 'ToolHubs User',
         secondObjectKey: schemaKey, secondObjectLabel: o.plural } });
@@ -155,7 +158,7 @@ async function searchOwnerRecords(schemaKey, ownerId) {
   const { locationId } = cfg();
   const out = [];
   for (let page = 1; page <= 10; page++) {
-    const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: '2021-07-28',
+    const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: 'v4',
       body: { locationId, page, pageLimit: 100, query: `owner_id:${ownerId}` } });
     const recs = r.records || r.data || [];
     for (const rec of recs) {
@@ -218,7 +221,7 @@ async function listMedia(type, parentId) {
     const q = new URLSearchParams({ altType: 'location', altId: locationId, type,
       sortBy: 'createdAt', sortOrder: 'asc', limit: '100', offset: String(offset) });
     if (parentId) q.set('parentId', parentId);
-    const items = mediaItems(await mediaCall(`/medias/files?${q}`, { version: '2021-07-28' }));
+    const items = mediaItems(await mediaCall(`/medias/files?${q}`, { version: 'v4' }));
     out.push(...items);
     if (items.length < 100) break;
   }
@@ -232,7 +235,7 @@ async function findOrCreateFolder(name, parentId) {
   const body = { altId: locationId, altType: 'location', name };
   if (parentId) body.parentId = parentId;
   try {
-    const r = await mediaCall('/medias/folder', { method: 'POST', version: '2021-07-28', body });
+    const r = await mediaCall('/medias/folder', { method: 'POST', version: 'v3', body });
     const id = mediaIdOf(r) || mediaIdOf(r.folder);
     if (id) return id;
   } catch (e) {
@@ -246,14 +249,14 @@ async function findOrCreateFolder(name, parentId) {
 }
 async function renameMedia(id, name) {
   const { locationId } = cfg();
-  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: '2021-07-28',
+  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: 'v3',
     body: { name, altType: 'location', altId: locationId } });
 }
 async function deleteMedia(id) {
   const { locationId } = cfg();
   try {
     await mediaCall(`/medias/${encodeURIComponent(id)}?altType=location&altId=${encodeURIComponent(locationId)}`,
-      { method: 'DELETE', version: '2021-07-28' });
+      { method: 'DELETE', version: 'v3' });
   } catch (e) { if (e.status !== 404) throw e; }
 }
 async function uploadMediaFile({ name, parentId, content, contentType }) {
@@ -267,7 +270,7 @@ async function uploadMediaFile({ name, parentId, content, contentType }) {
   try {
     r = await fetch(`${BASE}/medias/upload-file?altType=location&altId=${encodeURIComponent(locationId)}`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, Version: '2021-07-28' },
+      headers: { Authorization: `Bearer ${token}`, Version: '2023-02-21' },
       body: form,
     });
   } catch (e) { throw mediaError(new Error('GHL Media upload failed')); }
