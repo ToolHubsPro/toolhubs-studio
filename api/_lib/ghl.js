@@ -17,7 +17,7 @@ async function ghl(path, { method='GET', version='2021-07-28', body } = {}) {
   });
   if (r.status === 429) { const e = new Error('GHL rate limit'); e.status = 429; throw e; }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(`GHL ${r.status}`); e.status = r.status; e.detail = String(data.message || data.error || '').slice(0,200); throw e; }
+  if (!r.ok) { const e = new Error(`GHL ${r.status}`); e.status = r.status; e.detail = (String(data.message || data.error || '') + ' @ ' + method + ' ' + path.split('?')[0]).slice(0,200); throw e; }
   return data;
 }
 // Ownership: caller MUST pass verified session user; never trust frontend userId.
