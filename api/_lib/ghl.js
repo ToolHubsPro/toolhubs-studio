@@ -166,7 +166,7 @@ async function searchOwnerRecords(schemaKey, ownerId) {
     for (let page = 1; page <= 10; page++) {
       const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: 'v3',
         body: { locationId: String(locationId), page, pageLimit: 100, query } });
-      const recs = r.records || r.data || [];
+      const recs = r.records || r.data?.records || r.results || (Array.isArray(r.data) ? r.data : []);
       for (const rec of recs) {
         rec.properties = normalizeProps(rec.properties);
         if (rec.properties.owner_id === ownerId) out.push(rec); // never trust search alone
