@@ -158,6 +158,6 @@ module.exports = async (req, res) => {
         ? 'GHL Media Storage permission is missing. Add medias.readonly and medias.write to the ToolHubs Private Integration, then save again.'
         : e.media ? 'GHL Media Storage save failed. Please try again.'
         : 'GHL data sync failed. Please try again.';
-    return res.status(502).json({ error: msg+' ('+(e.status||e.message||'')+')' });
+    return res.status(502).json({ error: msg+' ('+(e.status||e.message||'')+(e.detail?': '+e.detail:'')+')' });
   }
 };

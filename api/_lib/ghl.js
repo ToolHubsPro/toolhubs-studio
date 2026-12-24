@@ -17,7 +17,7 @@ async function ghl(path, { method='GET', version='2021-07-28', body } = {}) {
   });
   if (r.status === 429) { const e = new Error('GHL rate limit'); e.status = 429; throw e; }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(`GHL ${r.status}`); e.status = r.status; throw e; } // never log token/body with PII
+  if (!r.ok) { const e = new Error(`GHL ${r.status}`); e.status = r.status; e.detail = String(data.message || data.error || '').slice(0,200); throw e; }
   return data;
 }
 // Ownership: caller MUST pass verified session user; never trust frontend userId.
@@ -87,12 +87,12 @@ async function ensureObject(o) {
   const { locationId } = cfg();
   const schemaKey = `custom_objects.${o.key}`;
   let exists = true;
-  try { await ghl(`/objects/${schemaKey}?locationId=${locationId}`, { version: 'v4' }); }
+  try { await ghl(`/objects/${schemaKey}?locationId=${locationId}`, { version: 'v3' }); }
   catch (e) { exists = false; }
   if (!exists) {
     // Current HighLevel docs: POST /objects, Version v4, sub-account token,
     // scope objects/schema.write. Key carries the custom_objects. prefix.
-    await ghl('/objects', { method: 'POST', version: 'v4', body: {
+    await ghl('/objects', { method: 'POST', version: 'v3', body: {
       labels: { singular: o.singular, plural: o.plural }, key: schemaKey,
       description: 'ToolHubs saved user data (login via Supabase, data in GHL).',
       locationId,
@@ -119,7 +119,7 @@ async function ensureObject(o) {
   }
   // Make owner_id/doc_id searchable so records can be found per user.
   try {
-    await ghl(`/objects/${schemaKey}`, { method: 'PUT', version: 'v4', body: {
+    await ghl(`/objects/${schemaKey}`, { method: 'PUT', version: 'v3', body: {
       locationId, labels: { singular: o.singular, plural: o.plural },
       searchableProperties: [`${schemaKey}.owner_id`, `${schemaKey}.doc_id`, `${schemaKey}.${o.primary}`] } });
   } catch (e) { /* search falls back to filtering returned records */ }
@@ -235,7 +235,7 @@ async function findOrCreateFolder(name, parentId) {
   const body = { altId: locationId, altType: 'location', name };
   if (parentId) body.parentId = parentId;
   try {
-    const r = await mediaCall('/medias/folder', { method: 'POST', version: 'v3', body });
+    const r = await mediaCall('/medias/folder', { method: 'POST', version: 'v4', body });
     const id = mediaIdOf(r) || mediaIdOf(r.folder);
     if (id) return id;
   } catch (e) {
@@ -249,14 +249,14 @@ async function findOrCreateFolder(name, parentId) {
 }
 async function renameMedia(id, name) {
   const { locationId } = cfg();
-  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: 'v3',
+  await mediaCall(`/medias/${encodeURIComponent(id)}`, { method: 'POST', version: 'v4',
     body: { name, altType: 'location', altId: locationId } });
 }
 async function deleteMedia(id) {
   const { locationId } = cfg();
   try {
     await mediaCall(`/medias/${encodeURIComponent(id)}?altType=location&altId=${encodeURIComponent(locationId)}`,
-      { method: 'DELETE', version: 'v3' });
+      { method: 'DELETE', version: 'v4' });
   } catch (e) { if (e.status !== 404) throw e; }
 }
 async function uploadMediaFile({ name, parentId, content, contentType }) {
@@ -270,7 +270,7 @@ async function uploadMediaFile({ name, parentId, content, contentType }) {
   try {
     r = await fetch(`${BASE}/medias/upload-file?altType=location&altId=${encodeURIComponent(locationId)}`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, Version: '2023-02-21' },
+      headers: { Authorization: `Bearer ${token}`, Version: 'v4' },
       body: form,
     });
   } catch (e) { throw mediaError(new Error('GHL Media upload failed')); }
