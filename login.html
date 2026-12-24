@@ -73,7 +73,7 @@ THAccount.ready().then(function(u){
    emailLabel.style.display=""; email.style.display=""; email.required=true;
    rememberRow.style.display=""; passLabel.textContent="Password";
    confirmWrap.style.display="none"; pass2.required=false;
-   submitBtn.textContent="Sign in <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg>"; recovery=false; }
+   submitBtn.textContent="Sign in"; recovery=false; }
   return;
  }
  if(u) location.href="/dashboard";
