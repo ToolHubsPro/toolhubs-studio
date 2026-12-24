@@ -402,6 +402,17 @@ async function syncUserMedia({ userName, thId, data, previousIndex }) {
     if (old && old.hash === f.hash && old.name === f.name && old.fileId) {
       index.files[f.key] = old; unchanged++; continue;
     }
+    // Remove older copies of this same file first (GHL renames duplicates
+    // with " (n)" suffixes, so match those too) — one current file only.
+    try {
+      const baseName = f.name.replace(/\.[^.]+$/, '');
+      const ext = f.name.slice(baseName.length);
+      const esc = baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const dupRe = new RegExp('^' + esc + '( \\(\\d+\\))?' + ext.replace('.', '\\.') + '$');
+      for (const x of await listMedia('file', folders[f.folder])) {
+        if (x.name && dupRe.test(x.name)) { const xid = mediaIdOf(x); if (xid) { await deleteMedia(xid); deleted++; } }
+      }
+    } catch (e) { if (e.status === 401 || e.status === 403) throw e; }
     const up = await uploadMediaFile({ name: f.name, parentId: folders[f.folder],
       content: f.content, contentType: f.contentType });
     uploaded++;
