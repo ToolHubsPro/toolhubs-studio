@@ -40,7 +40,7 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 <script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221h"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
-uname.textContent=u?u.name:""; first.textContent=u?u.name.split(" ")[0]:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
+uname.textContent=u?u.name:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
 var NAV=[["dashboard","⌂ Dashboard"],["cvs","📄 My CVs"],["invoices","🧾 Invoices"],["images","🖼 Saved images"],["fav","♡ Favourites"]];
 nav.innerHTML=NAV.map(n=>`<button data-v="${n[0]}" class="${n[0]=="dashboard"?"on":""}">${n[1]}</button>`).join("");
 menuBtn.onclick=()=>side.classList.toggle("open"); out.onclick=async()=>{out.disabled=true;out.textContent="Signing out…";try{await THAccount.logout()}catch(e){}location.replace("/login")};
