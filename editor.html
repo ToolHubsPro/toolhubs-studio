@@ -262,7 +262,7 @@ function thEv(ev,tool){window.dataLayer=window.dataLayer||[];window.dataLayer.pu
 <p class="ed-eyebrow ed-eyebrow-light">COMMON SIZES</p><h2 class="ed-h2 ed-h2-light" id="edCommonH">One photo, <em>different destinations.</em></h2>
 <div class="ed-size-grid" id="edSizes"></div></div></section>
 <section class="ed-sec ed-related" id="related"><div class="ed-wrap">
-<div class="ed-rel-head"><div><p class="ed-eyebrow">MORE IMAGE TOOLS</p><h2 class="ed-h2">What would you like to do <em>next?</em></h2></div><a class="ed-all" href="/tools">All tools <span aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></div>
+<div class="ed-rel-head"><div><p class="ed-eyebrow">MORE IMAGE TOOLS</p><h2 class="ed-h2">What would you like to do <em>next?</em></h2></div><a class="ed-all" href="/tools">All tools <span aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></div>
 <ul class="ed-rel-grid" id="edRelated"></ul></div></section>
 <section class="ed-sec ed-faq-sec" id="faq"><div class="ed-wrap ed-faq-grid">
 <div><p class="ed-eyebrow">FAQ</p><h2 class="ed-h2" id="edFaqH">Questions about <em>resizing.</em></h2><div class="ed-faq" id="edFaq"></div></div>
@@ -2192,7 +2192,7 @@ new MutationObserver(sync).observe($('#tabs'),{subtree:true,attributes:true,attr
   const paint=()=>el.style.setProperty('--fill',100*(el.value-el.min)/(el.max-el.min)+'%');
   el.addEventListener('input',paint);paint()
  }
- const back=document.createElement('button');back.type='button';back.id='colourRefine';back.textContent='Refine edges <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M6 18L18 6M9 6h9v9"/></svg>';back.onclick=()=>{mode.children[0].click();setBgBrush('restore')};$('#colorBlock').append(back);
+ const back=document.createElement('button');back.type='button';back.id='colourRefine';back.textContent='Refine edges <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg>';back.onclick=()=>{mode.children[0].click();setBgBrush('restore')};$('#colorBlock').append(back);
  new MutationObserver(()=>msg.classList.toggle('issue',/could not|failed/i.test(msg.textContent))).observe(msg,{childList:true});
  sync();
 })();
