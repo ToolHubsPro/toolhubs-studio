@@ -116,3 +116,5 @@ body .th-step>p,body .rf-steps>li>p,body .step>p,body .inv-step>p{grid-column:2;
 @media(prefers-reduced-motion:reduce){body .th-steps>.th-step,body .rf-steps>li,body .steps>.step,body .inv-steps>.inv-step{transition:none}body .th-steps>.th-step:hover,body .rf-steps>li:hover,body .steps>.step:hover,body .inv-steps>.inv-step:hover{transform:none}}
 
 .rf-rel-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#EFE9FF;color:#6D28D9;margin:10px 0 6px}
+.rf-rel-icon{margin-left:20px}
+.td-pills{flex-wrap:wrap!important;overflow:visible!important}
