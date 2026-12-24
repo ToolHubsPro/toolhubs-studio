@@ -543,7 +543,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
       acctStatus(acctDirty?"● Saving to account…":"✓ Auto-saved to account");
     }catch(e){
       acctDirty=true;
-      acctStatus("⚠ Auto-save failed — tap to retry");
+      acctStatus("Saved on this device — sync pending");
     }finally{
       acctSaving=false;
       if(acctDirty&&window.THAccount&&THAccount.currentUser()){clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500)}
