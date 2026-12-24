@@ -86,11 +86,11 @@ f.onsubmit=e=>{e.preventDefault();
   if(pass.value!==pass2.value){msg.style.color="#c81e1e";msg.textContent="Passwords do not match. Please type the same password twice.";return}
   submitBtn.disabled=true; submitBtn.textContent="Saving…";
   THAccount.setPassword(pass.value).then(()=>{msg.style.color="#15803d";msg.textContent="✓ New password set. Taking you to your dashboard…";setTimeout(()=>location.href="/dashboard",800)})
-   .catch(x=>{submitBtn.disabled=false;submitBtn.textContent="Set new password";msg.style.color="#c81e1e";msg.textContent=x.message});
+   .catch(x=>{submitBtn.disabled=false;submitBtn.textContent="Set new password";msg.style.color="#c81e1e";msg.textContent=/invalid/i.test(x.message)?"Email or password is incorrect. Check both and try again, or confirm your email first.":x.message});
   return;
  }
- THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard").catch(x=>{msg.style.color="#c81e1e";msg.textContent=x.message})};
+ THAccount.login(email.value,pass.value).then(()=>location.href="/dashboard").catch(x=>{msg.style.color="#c81e1e";msg.textContent=/invalid/i.test(x.message)?"Email or password is incorrect. Check both and try again, or confirm your email first.":x.message})};
 
-google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=x.message})};
-forgot.onclick=e=>{e.preventDefault();if(!email.value){msg.textContent="Enter your email first, then tap Forgot password.";return}THAccount.resetPassword(email.value).then(()=>{msg.style.color="#15803d";msg.textContent="Password reset email sent. Check your inbox."}).catch(x=>msg.textContent=x.message)};
+google.onclick=()=>{google.disabled=true;msg.style.color="#555";msg.textContent="Redirecting to Google…";THAccount.googleSignIn().catch(x=>{google.disabled=false;msg.style.color="#c81e1e";msg.textContent=/invalid/i.test(x.message)?"Email or password is incorrect. Check both and try again, or confirm your email first.":x.message})};
+forgot.onclick=e=>{e.preventDefault();if(!email.value){msg.textContent="Enter your email first, then tap Forgot password.";return}THAccount.resetPassword(email.value).then(()=>{msg.style.color="#15803d";msg.textContent="Password reset email sent. Check your inbox."}).catch(x=>msg.textContent=/invalid/i.test(x.message)?"Email or password is incorrect. Check both and try again, or confirm your email first.":x.message)};
 </script><script>(function(){var b=document.querySelector('.ham'),n=document.getElementById('mainNav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();</script></body></html>
