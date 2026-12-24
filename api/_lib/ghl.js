@@ -46,10 +46,10 @@ async function updateContact(contactId, patch) { return ghl(`/contacts/${contact
 // syncUserMedia); Media Storage URLs are public to anyone with the link.
 async function createRecord(schemaKey, properties) {
   const { locationId } = cfg();
-  return ghl(`/objects/${schemaKey}/records?locationId=${encodeURIComponent(locationId)}`, { method:'POST', version:'v4', body:{ properties } });
+  return ghl(`/objects/${schemaKey}/records`, { method:'POST', version:'v4', body:{ locationId, properties } });
 }
 async function getRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { version:'v4' }); }
-async function updateRecord(schemaKey, id, properties) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${encodeURIComponent(locationId)}`, { method:'PUT', version:'v4', body:{ properties } }); }
+async function updateRecord(schemaKey, id, properties) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}`, { method:'PUT', version:'v4', body:{ locationId, properties } }); }
 async function deleteRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { method:'DELETE', version:'v4' }); }
 async function relate(associationId, contactId, recordId) {
   const { locationId } = cfg();
@@ -164,8 +164,8 @@ async function searchOwnerRecords(schemaKey, ownerId) {
   const collect = async (query) => {
     const out = [];
     for (let page = 1; page <= 10; page++) {
-      const r = await ghl(`/objects/${schemaKey}/records/search?locationId=${encodeURIComponent(locationId)}`, { method: 'POST', version: 'v4',
-        body: { page, pageLimit: 100, query } });
+      const r = await ghl(`/objects/${schemaKey}/records/search`, { method: 'POST', version: 'v3',
+        body: { locationId: String(locationId), page, pageLimit: 100, query } });
       const recs = r.records || r.data || [];
       for (const rec of recs) {
         rec.properties = normalizeProps(rec.properties);
@@ -179,7 +179,7 @@ async function searchOwnerRecords(schemaKey, ownerId) {
   // Searchable-property indexing can lag or reject the field query; fall
   // back to listing records and filtering by owner so saves update the
   // existing record instead of creating duplicates.
-  return found.length ? found : collect('');
+  return found;
 }
 async function upsertDocRecord(schemaKey, ownerId, doc, contactId, existing) {
   existing = existing || await searchOwnerRecords(schemaKey, ownerId);
