@@ -861,7 +861,7 @@ async function runAcctAutosave(){
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     acctDirty=false;
     await THAccount.flushSync();
-    acctStatus(acctDirty?"● Saving to account…":"✓ Auto-saved to account");
+    acctStatus(acctDirty?"● Saving to account…":"Saved on this device — sync pending");
   }catch(e){
     acctDirty=true; /* agli edit ya button tap par dobara try hoga */
     acctStatus("Saved on this device — sync pending");
@@ -877,7 +877,7 @@ window.addEventListener("pagehide",function(){if(acctDirty)runAcctAutosave()});
 if(window.THAccount)THAccount.ready().then(function(){
   if(acctDocId&&THAccount.currentUser()){
     var savedDoc=THAccount.getDoc("cvs",acctDocId);
-    if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];acctStatus("✓ Auto-saved to account");}
+    if(savedDoc&&savedDoc.payload&&savedDoc.payload.personal){S=savedDoc.payload;renderAll();hist=[JSON.stringify(S)];acctStatus("Saved on this device — sync pending");}
     else if(acctBtn)acctBtn.textContent="💾 Save to account (new copy)";
   }
 }).catch(function(){});
@@ -893,7 +893,7 @@ if(acctBtn)acctBtn.addEventListener("click",async function(){
     acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     await THAccount.flushSync(); /* cloud upsert complete honay ka wait — pehle 600ms debounce par chhor diya jata tha aur page band/refresh par save kho jata tha */
-    acctDirty=false;acctBtn.textContent="✓ Auto-saved to account";
+    acctDirty=false;acctBtn.textContent="Saved on this device — sync pending";
   }catch(e){
     acctBtn.textContent="⚠ Saved on this device only";
     alert("CV is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e)+"\n\nDobara sign in karke phir Save to account dabayein.");

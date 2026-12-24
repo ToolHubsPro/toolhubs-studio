@@ -500,7 +500,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
       await THAccount.flushSync();
-      sb.textContent="✓ Auto-saved to account";
+      sb.textContent="Saved on this device — sync pending";
     }catch(e){sb.textContent="⚠ Saved on this device only";alert("Invoice is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e));}
     sb.disabled=false;
   };
@@ -540,7 +540,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
       if(history.replaceState)history.replaceState(null,"","/invoice-generator?doc="+encodeURIComponent(acctDocId));
       acctDirty=false;
       await THAccount.flushSync();
-      acctStatus(acctDirty?"● Saving to account…":"✓ Auto-saved to account");
+      acctStatus(acctDirty?"● Saving to account…":"Saved on this device — sync pending");
     }catch(e){
       acctDirty=true;
       acctStatus("Saved on this device — sync pending");
@@ -567,7 +567,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&acctDirty)runAcctAutosave()});
   window.addEventListener("pagehide",function(){if(acctDirty)runAcctAutosave()});
   if(window.THAccount)THAccount.ready().then(function(){
-    if(acctDocId&&THAccount.currentUser()&&THAccount.getDoc("invoices",acctDocId))acctStatus("✓ Auto-saved to account");
+    if(acctDocId&&THAccount.currentUser()&&THAccount.getDoc("invoices",acctDocId))acctStatus("Saved on this device — sync pending");
   }).catch(function(){});
 })();
 var FAQS=[
