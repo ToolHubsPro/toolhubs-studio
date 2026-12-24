@@ -64,7 +64,7 @@ try {
 </script>
 <link rel="stylesheet" href="/th-sections.css?v=20261221how1">
 <link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
-<link rel="stylesheet" href="/th-header-footer.css?v=20261224guides3">
+<link rel="stylesheet" href="/th-header-footer.css?v=20261224guides4">
 </head>
 <body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
@@ -127,18 +127,7 @@ try {
   </ul>
   </div>
 </section>
-<section class="rf-sec" id="worked-example"><div class="w">
-  <div class="rf-head"><span class="rf-eyebrow">Tested</span><h2 class="rf-h2" id="example-h">A real compression, measured</h2></div>
-  <div>
-    <p style="margin:0 0 16px;font-size:17px;line-height:1.75;color:#5B6270">Measured in the live browser. A 1080 × 720 px JPEG photo (117.9 KB) exported as WebP at quality 80 came out at 67.9 KB — 42% smaller. The editor shows the real output size before you download, so you can stop at the smallest file that still looks good to you.</p>
-    <ul style="margin:0 0 16px;padding-left:22px;font-size:17px;line-height:1.75;color:#5B6270">
-      <li style="margin-bottom:8px"><b>Input:</b> a 1080 × 720 px JPEG photo, 117.9 KB.</li>
-      <li style="margin-bottom:8px"><b>Output:</b> 67.9 KB WebP at quality 80 — 42% smaller.</li>
-      <li style="margin-bottom:8px"><b>Target size:</b> the same kind of photo compressed to a 10 KB target came out at 9.9 KB WebP (972 × 648 px) — the tool finds the highest quality that fits, and reports pass or fail.</li>
-    </ul>
-    <p style="margin:0 0 16px;font-size:17px;line-height:1.75;color:#5B6270">Need an exact size? <a href="/compress-image-to-10kb">Compress to 10 KB</a>, <a href="/compress-image-to-20kb">20 KB</a>, <a href="/compress-image-to-50kb">50 KB</a>, <a href="/compress-image-to-100kb">100 KB</a> or <a href="/compress-image-to-200kb">200 KB</a> — each page has the target already filled in.</p>
-  </div>
-</div></section>
+<section class="rf-sec"><div class="w"><style>.ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.ms-grid h2{font-family:"Instrument Serif",serif;font-size:56px;font-weight:400}.ms-grid em{color:#7C3AED}.ms-bar{height:10px;border-radius:99px;background:#EDE9FE}.ms-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6D28D9,#A78BFA);width:57.59%}.ms-img{border-radius:28px;width:100%;height:100%;object-fit:cover}.ms-panel{background:#F5F0FF;border:1px solid #DDD6FE;border-radius:24px;padding:32px;display:flex;justify-content:space-between;gap:24px;margin-top:32px;flex-wrap:wrap}.ms-panel a{background:#fff;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:700}@media(max-width:767px){.ms-grid{grid-template-columns:1fr}}</style><div class="ms-grid"><div><p style="color:#7C3AED;font-weight:700">✓ Browser test</p><h2>A real compression,<br><em>measured.</em></h2><p>We converted a 1080 × 720 px JPEG to WebP at quality 80. The file shrank by 50 KB without changing its dimensions.</p><p><strong>Original JPEG</strong> <span style="float:right"><strong>117.9 KB</strong></span></p><div class="ms-bar"><div style="height:100%;background:#C7C2E0;border-radius:99px"></div></div><p><strong>Compressed WebP</strong> <span style="float:right"><strong>67.9 KB</strong></span></p><div class="ms-bar"><div class="ms-fill"></div></div></div><div style="position:relative"><img class="ms-img" src="/sample-landscape.webp" alt="Sample photo"><span style="position:absolute;left:24px;bottom:24px;color:#fff;font-family:Instrument Serif,serif;font-size:64px">42% <em style="color:#fff">smaller</em></span></div></div><div class="ms-panel"><div><strong>10 KB target test</strong><br>9.9 KB WebP · 972 × 648 px <span style="color:#059669">✓ Passed</span></div><div><strong>Choose a target size</strong><br><a href="/compress-image-to-10kb">10 KB ↗</a> <a href="/compress-image-to-20kb">20 KB ↗</a> <a href="/compress-image-to-50kb">50 KB ↗</a> <a href="/compress-image-to-100kb">100 KB ↗</a> <a href="/compress-image-to-200kb">200 KB ↗</a></div></div><p>The editor shows the file size before you download, so you can check the result against your upload limit.</p></div></section>
 <section class="rf-sec" id="troubleshooting"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">Troubleshooting</span><h2 class="rf-h2" id="trouble-h">If the file is still too big</h2></div>
   <div class="faq-split"><div class="rf-faq-in"><details><summary>Why did the size barely change?</summary><p>The source may already be highly compressed, so there is little left to remove at the same dimensions. Try reducing the width and height first, or export as WebP, which usually beats JPEG at the same visual quality. Screenshots and graphics with flat colours also behave differently from photos, so check the live size preview rather than guessing.</p></details><details><summary>What should I inspect before saving?</summary><p>Check text, faces and fine textures at normal viewing size, not zoomed in. Look for blocky patches in skies and gradients, soft edges around letters, and skin that looks waxy. If you can see those artefacts, raise the quality a few points — a slightly larger file that still looks sharp is the better trade.</p></details>
