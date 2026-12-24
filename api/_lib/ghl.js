@@ -298,6 +298,43 @@ function dataUrlImage(v) {
   if (!buf.length || buf.length > 25 * 1024 * 1024) return null;
   return { content: buf, contentType: m[1], ext: IMAGE_EXT[m[1]] };
 }
+
+// Minimal dependency-free PDF writer: all document data as readable text,
+// so the visible GHL Media copy is a PDF the owner can open anywhere.
+function pdfEscape(t){return String(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'?');}
+function flattenData(v, prefix, lines){
+  if(v===null||v===undefined||v==='') return;
+  if(typeof v==='string' && v.startsWith('data:')){ lines.push(prefix+': [image saved as separate file]'); return; }
+  if(Array.isArray(v)){ v.forEach((x,i)=>flattenData(x, prefix+' '+(i+1), lines)); return; }
+  if(typeof v==='object'){ for(const [k,val] of Object.entries(v)) flattenData(val, prefix?prefix+' / '+k:k, lines); return; }
+  lines.push(prefix+': '+String(v));
+}
+function makePdf(title, obj){
+  const raw=[title,'ToolHubs - saved from toolhubs.pro',''];
+  flattenData(obj,'',raw);
+  const lines=[];
+  for(const r of raw){ let t=String(r); while(t.length>95){ lines.push(t.slice(0,95)); t='  '+t.slice(95);} lines.push(t); }
+  const perPage=48, pages=[];
+  for(let i=0;i<lines.length;i+=perPage) pages.push(lines.slice(i,i+perPage));
+  if(!pages.length) pages.push([title]);
+  const objs=[]; const add=c=>{objs.push(c);return objs.length;};
+  const fontId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  const pageIds=[];
+  for(const pg of pages){
+    const content='BT /F1 11 Tf 50 800 Td 14 TL '+pg.map(l=>'('+pdfEscape(l)+') Tj T*').join(' ')+' ET';
+    const cid=add('<< /Length '+Buffer.byteLength(content)+' >>\nstream\n'+content+'\nendstream');
+    pageIds.push(add('<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 595 842] /Contents '+cid+' 0 R /Resources << /Font << /F1 '+fontId+' 0 R >> >> >>'));
+  }
+  const pagesId=add('<< /Type /Pages /Kids ['+pageIds.map(i=>i+' 0 R').join(' ')+'] /Count '+pageIds.length+' >>');
+  const catalogId=add('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+  let out='%PDF-1.4\n'; const offsets=[0];
+  objs.forEach((c,i)=>{ offsets.push(Buffer.byteLength(out)); out+=(i+1)+' 0 obj\n'+c.replace('PAGES_ID',pagesId)+'\nendobj\n'; });
+  const xref=Buffer.byteLength(out);
+  out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  for(let i=1;i<=objs.length;i++) out+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalogId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return Buffer.from(out,'utf8');
+}
 function jsonFile(obj) { return Buffer.from(JSON.stringify(obj, null, 2), 'utf8'); }
 // Desired media files for one save. Keys are stable per document so an
 // update replaces the same file instead of piling up copies.
@@ -308,9 +345,9 @@ function desiredMediaFiles({ userName, thId, data }) {
       hash: crypto.createHash('sha256').update(content).digest('hex') });
   const docFile = (kind, folder, doc, imageFields) => {
     const base = sanitizeName(doc.title, kind === 'cv' ? 'My CV' : 'Invoice', 110);
-    add(`${kind}:${doc.id}`, folder, `${base} [${doc.id}].json`,
-      jsonFile({ app: 'toolhubs', kind, owner: userName, toolhubsUserId: thId, document: doc }),
-      'application/json');
+    add(`${kind}:${doc.id}`, folder, `${base}.pdf`,
+      makePdf(base, doc.payload || doc),
+      'application/pdf');
     for (const [field, label] of imageFields) {
       const img = dataUrlImage(doc.payload && doc.payload[field]);
       if (img) add(`${kind}:${doc.id}:${field}`, folder,
@@ -320,13 +357,13 @@ function desiredMediaFiles({ userName, thId, data }) {
   for (const doc of data.cvs || []) if (doc && doc.id) docFile('cv', 'cvs', doc, [['photo', 'photo']]);
   for (const doc of data.invoices || []) if (doc && doc.id)
     docFile('invoice', 'invoices', doc, [['logo', 'logo'], ['sig', 'signature']]);
-  add('clients', 'assets', 'clients.json',
-    jsonFile({ app: 'toolhubs', kind: 'clients', owner: userName, toolhubsUserId: thId, clients: data.clients || [] }),
-    'application/json');
+  add('clients', 'assets', 'Clients.pdf',
+    makePdf('Clients', data.clients || []),
+    'application/pdf');
   if (data.branding) {
-    add('branding', 'assets', 'branding.json',
-      jsonFile({ app: 'toolhubs', kind: 'branding', owner: userName, toolhubsUserId: thId, branding: data.branding }),
-      'application/json');
+    add('branding', 'assets', 'Branding.pdf',
+      makePdf('Branding', data.branding),
+      'application/pdf');
     const logo = dataUrlImage(data.branding.logo);
     if (logo) add('branding:logo', 'assets', `branding-logo.${logo.ext}`, logo.content, logo.contentType);
   }

@@ -84,8 +84,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
 .cv-app[data-tab=edit] .cv-pv,.cv-app[data-tab=preview] .cv-ed{display:none}.cards{grid-template-columns:1fr}.rel{grid-template-columns:1fr 1fr}.seo{padding:30px 20px}}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}.cv{padding:18px 20px 44px}.cv-ed,.cv-pv{padding:18px 16px}.rel{grid-template-columns:1fr}.photo{flex-wrap:wrap}.photo .btn{margin-left:0}}
 @media print{body>*{display:none!important}body>.print-doc{display:block!important}.print-doc{font-family:Arial,sans-serif;color:#111;padding:10mm}}
-</style><link rel="stylesheet" href="/th-header-footer.css?v=20261224guides4"><link rel="stylesheet" href="/th-tool-layout-v1.css">
-</head>
+</style><link rel="stylesheet" href="/th-header-footer.css?v=20261224guides4"></head>
 <body><a href="#main" class="skip">Skip to main content</a><header class="site-header"><div class="w">
   <a href="/" class="logo"><img src="/logo.png" alt="ToolHubs home" width="190" height="46"></a>
   <button class="ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -209,7 +208,7 @@ input[type=range]{accent-color:var(--pur);width:150px}
 
 <h2 style="margin-top:54px">Related <em>free tools</em></h2>
 <div class="rel">
-<a href="/passport-photo"><img width="1600" height="900" src="/assets/hero/hero-passport-v2.webp" alt="Passport photo maker" loading="lazy"><div><b>Passport Photo Maker</b><span>Exact-size ID and form photos.</span></div></a>
+<a href="/passport-photo"><img width="1600" height="900" src="/assets/hero/hero-passport-v3.webp" alt="Passport photo maker" loading="lazy"><div><b>Passport Photo Maker</b><span>Exact-size ID and form photos.</span></div></a>
 <a href="/compress-pdf"><img width="1600" height="900" src="/assets/hero/hero-pdf-v3.webp" alt="Compress PDF" loading="lazy"><div><b>Compress PDF</b><span>Shrink your CV PDF for upload limits.</span></div></a>
 <a href="/invoice-generator"><img width="1600" height="900" src="/assets/hero/hero-convert-v3.webp" alt="Invoice generator" loading="lazy"><div><b>Invoice Generator</b><span>Professional invoices with your logo.</span></div></a>
 <a href="/remove-background"><img width="1600" height="900" src="/assets/hero/hero-background-v3.webp" alt="Remove background" loading="lazy"><div><b>Remove Background</b><span>Clean profile photos in seconds.</span></div></a>
@@ -862,7 +861,7 @@ async function runAcctAutosave(){
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     acctDirty=false;
     await THAccount.flushSync();
-    acctStatus(acctDirty?"● Saving to account…":"Saved on this device — sync pending");
+    acctStatus(acctDirty?"● Saving to account…":"Saved to account ✓");
   }catch(e){
     acctDirty=true; /* agli edit ya button tap par dobara try hoga */
     acctStatus("Saved on this device — sync pending");
@@ -894,7 +893,7 @@ if(acctBtn)acctBtn.addEventListener("click",async function(){
     acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     await THAccount.flushSync(); /* cloud upsert complete honay ka wait — pehle 600ms debounce par chhor diya jata tha aur page band/refresh par save kho jata tha */
-    acctDirty=false;acctBtn.textContent="Saved on this device — sync pending";
+    acctDirty=false;acctBtn.textContent="Saved to account ✓";
   }catch(e){
     acctBtn.textContent="⚠ Saved on this device only";
     alert("CV is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e)+"\n\nDobara sign in karke phir Save to account dabayein.");
