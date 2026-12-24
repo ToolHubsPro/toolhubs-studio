@@ -149,7 +149,7 @@
   function setCloudSession(user){
     cloudUser=user||null;
     if (!cloudUser) return Promise.resolve(null);
-    return pullCloud().then(function(){ ghlSync(); return cloudPublic(cloudUser); });
+    return pullCloud().catch(function(){ if(!(load().data||{})[cloudUser.id]){var db=load();db.data[cloudUser.id]=blankData();save(db);} }).then(function(){ ghlSync(); return cloudPublic(cloudUser); });
   }
   function ready(){
     if (!supabaseConfigured()) return Promise.resolve(currentUser());
