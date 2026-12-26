@@ -11,6 +11,7 @@ function cfg() {
 async function ghl(path, { method='GET', version='2021-07-28', body } = {}) {
   const { token } = cfg();
   const r = await fetch(BASE + path, {
+    signal: AbortSignal.timeout(20000),
     method,
     headers: { Authorization: `Bearer ${token}`, Version: version, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,

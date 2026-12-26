@@ -27,6 +27,7 @@ async function verifiedUser(req) {
   if (!process.env.GHL_PRIVATE_TOKEN || !process.env.GHL_LOCATION_ID)
     return { error: [503, 'ghl env missing'] };
   const ur = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    signal: AbortSignal.timeout(10000),
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
   });
   if (!ur.ok) return { error: [401, 'invalid session'] };
@@ -117,7 +118,17 @@ async function saveData(user, thId, data) {
     uploaded: media.uploaded, deleted: media.deleted, unchanged: media.unchanged } };
 }
 
+const _hits = new Map();
+function rateLimit(req, res) {
+  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  const now = Date.now(); const arr = (_hits.get(ip) || []).filter(t => now - t < 60000);
+  arr.push(now); _hits.set(ip, arr);
+  if (arr.length > 60) { res.status(429).json({ error: 'Too many requests, please wait a minute.' }); return false; }
+  return true;
+}
 module.exports = async (req, res) => {
+  if (!rateLimit(req, res)) return;
+  console.log(JSON.stringify({ t: new Date().toISOString(), api: 'ghl-data', method: req.method }));
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   try {
     const { user, thId, error } = await verifiedUser(req);
