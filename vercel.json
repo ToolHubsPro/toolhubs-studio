@@ -703,6 +703,10 @@
     {
       "source": "/guides/send-photos-on-whatsapp-without-losing-quality",
       "destination": "/guides/send-photos-on-whatsapp-without-losing-quality.html"
+    },
+    {
+      "source": "/guides/reduce-pdf-file-size",
+      "destination": "/guides/reduce-pdf-file-size.html"
     }
   ],
   "headers": [
