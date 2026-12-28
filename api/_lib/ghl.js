@@ -57,7 +57,7 @@ async function relate(associationId, contactId, recordId) {
   return ghl('/associations/relations', { method:'POST', version:'v3', body:{ locationId, associationId, firstRecordId: contactId, secondRecordId: recordId } });
 }
 // Save helpers verify owner before update/delete; JSON size guard (rich text ~65k chars reported)
-const MAX_JSON = 60000;
+const MAX_JSON = 9000;
 function pack(obj){ const s=JSON.stringify(obj); if(s.length>MAX_JSON) throw new Error('Record too large for GHL field'); return s; }
 async function saveCv(sessionUserId, cv){ return createRecord('custom_objects.toolhubs_cvs', { owner_id: sessionUserId, title: cv.title, data_json: pack(cv.data), template: cv.template, settings_json: pack(cv.settings||{}) }); }
 async function saveInvoice(sessionUserId, inv){ return createRecord('custom_objects.toolhubs_invoices', { owner_id: sessionUserId, invoice_number: inv.number, data_json: pack(inv.data), template: inv.template, branding_json: pack(inv.branding||{}) }); }
@@ -78,7 +78,7 @@ const OBJECTS = [
   { key: 'toolhubs_invoices', singular: 'ToolHubs Invoice', plural: 'ToolHubs Invoices', primary: 'title', primaryName: 'Title' },
   { key: 'toolhubs_user_assets', singular: 'ToolHubs User Asset', plural: 'ToolHubs User Assets', primary: 'title', primaryName: 'Title' },
 ];
-const CHUNKS = 10; // data_json .. data_json_10, each <=60k chars (~600k total)
+const CHUNKS = 30; // data_json .. data_json_30, each <=9k chars (GHL field limit)
 const FIELDS = [
   ['owner_id', 'Owner ID', 'TEXT'], ['doc_id', 'Document ID', 'TEXT'],
   ['updated_at', 'Updated At', 'TEXT'], ['data_json', 'Data JSON', 'LARGE_TEXT'],

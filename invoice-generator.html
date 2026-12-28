@@ -498,7 +498,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
      par default invoice ka doc nahi banta — pehli asal edit par banta
      hai. Guest ke liye kuch save nahi hota. Client auto-save nahi hota
      (duplicate clients bante); us ke liye "Save client" button hai. --- */
-  var acctAutoTimer=null,acctDirty=false,acctSaving=false;
+  var acctAutoTimer=null,acctDirty=false,acctSaving=false,acctRetry=0;
   function acctStatus(t){if(sb&&!sb.disabled)sb.textContent=t}
   function queueAcctAutosave(){
     if(!window.THAccount)return;
@@ -520,13 +520,13 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
       if(history.replaceState)history.replaceState(null,"","/invoice-generator?doc="+encodeURIComponent(acctDocId));
       acctDirty=false;
       await THAccount.flushSync();
-      acctStatus(acctDirty?"● Saving to account…":"Saved to account ✓");
+      acctRetry=0;acctStatus(acctDirty?"● Saving to account…":"Saved to account ✓");
     }catch(e){
       acctDirty=true;
       acctStatus("Saved on this device — sync pending");
     }finally{
       acctSaving=false;
-      if(acctDirty&&window.THAccount&&THAccount.currentUser()){clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,1500)}
+      if(acctDirty&&window.THAccount&&THAccount.currentUser()&&acctRetry<3){acctRetry++;clearTimeout(acctAutoTimer);acctAutoTimer=setTimeout(runAcctAutosave,30000)}
     }
   }
   /* Asal edit signals: fields/items/template/logo/signature (input+change),
