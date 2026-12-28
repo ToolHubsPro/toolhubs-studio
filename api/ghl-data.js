@@ -106,7 +106,7 @@ async function saveData(user, thId, data) {
   let media={index:{},folderName:'',uploaded:0,deleted:0,unchanged:0}; try{ media = await syncUserMedia({
     userName: userNameFor(user), thId, data,
     previousIndex: profile && profile.media,
-  }); }catch(e){}
+  }); }catch(e){e.media=true;throw e}
   await upsertDocRecord(ASSETS, thId, {
     id: 'profile', title: 'Profile, clients and branding',
     updated: data._updated || new Date().toISOString(),
