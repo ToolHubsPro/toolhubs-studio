@@ -684,7 +684,7 @@ window.__buildInvoicePdf=async function(download){
   if(download)doc.save(fname);
   btn.disabled=false;btn.textContent=old;
   return doc.output("datauristring");
- }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF could not be generated. Please try Print instead.");return null;}
+ }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF error: "+(e&&e.message||e));return null;}
 };
 btn.onclick=function(){window.__buildInvoicePdf(true)};
 })();
