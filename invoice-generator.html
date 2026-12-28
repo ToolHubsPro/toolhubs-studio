@@ -601,7 +601,7 @@ window.__buildInvoicePdf=async function(download){
   var doc=new window.jspdf.jsPDF({unit:"mm",format:paper});
   var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=16;
   var fontName=document.getElementById("fontSel").value;
-  var embedded=await embedFont(doc,fontName);
+  var embedded=await Promise.race([embedFont(doc,fontName),new Promise(function(r){setTimeout(function(){r(null)},3000)})]);
   var F=embedded||(fontName==="Playfair Display"?"times":"helvetica");
   var brand=hexRgb(I.state.brand),c=I.calc();
   var logo=await imgToPng(I.state.logo,600),sig=await imgToPng(I.state.sig,500);
