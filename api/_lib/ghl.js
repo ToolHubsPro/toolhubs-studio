@@ -397,7 +397,7 @@ function makeCvPdf(doc){
   if(per.summary)sec('Summary',[per.summary]);
   sec('Experience',(p.experience||[]).map(e=>[e.role,e.company,e.dates].filter(Boolean).join(' - ')+(e.desc?' — '+e.desc:'')));
   sec('Education',(p.education||[]).map(e=>[e.degree,e.school,e.dates].filter(Boolean).join(' - ')));
-  sec('Skills',[(p.skills||[]).join(', ')].filter(Boolean));
+  sec('Skills',[Array.isArray(p.skills)?p.skills.join(', '):String(p.skills||'')].filter(Boolean));
   for(const [kind,l] of lines){
     if(kind==='h'){y-=8;c+=txt(50,y,l.toUpperCase(),12,true,[0.43,0.24,0.85]);y-=20;continue;}
     let t=String(l);while(t.length>92){c+=txt(50,y,t.slice(0,92),11,false);y-=15;t=t.slice(92);}
