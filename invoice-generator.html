@@ -604,7 +604,7 @@ window.__buildInvoicePdf=async function(download){
   var embedded=await Promise.race([embedFont(doc,fontName),new Promise(function(r){setTimeout(function(){r(null)},3000)})]);
   var F=embedded||(fontName==="Playfair Display"?"times":"helvetica");
   var brand=hexRgb(I.state.brand),c=I.calc();
-  var logo=await imgToPng(I.state.logo,600),sig=await imgToPng(I.state.sig,500);
+  var logo=await Promise.race([imgToPng(I.state.logo,600),new Promise(function(r){setTimeout(function(){r(null)},3000)})]),sig=await Promise.race([imgToPng(I.state.sig,500),new Promise(function(r){setTimeout(function(){r(null)},3000)})]);
   var y=M;
   function footer(page,total){doc.setFont(F,"normal");doc.setFontSize(8);doc.setTextColor(150,150,165);
    doc.textWithLink("toolhubs.pro",W/2,H-10,{align:"center",url:"https://toolhubs.pro/"});
