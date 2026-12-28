@@ -123,7 +123,7 @@ function rateLimit(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
   const now = Date.now(); const arr = (_hits.get(ip) || []).filter(t => now - t < 60000);
   arr.push(now); _hits.set(ip, arr);
-  if (arr.length > 60) { res.status(429).json({ error: 'Too many requests, please wait a minute.' }); return false; }
+  if (arr.length > 300) { res.status(429).json({ error: 'Too many requests, please wait a minute.' }); return false; }
   return true;
 }
 module.exports = async (req, res) => {
