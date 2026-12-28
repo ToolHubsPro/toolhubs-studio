@@ -449,13 +449,10 @@ function desiredMediaFiles({ userName, thId, data }) {
 async function syncUserMedia({ userName, thId, data, previousIndex }) {
   const prev = previousIndex || {};
   const prevFiles = prev.files || {};
-  const folderName = clientFolderName(userName, thId);
-  const folders = Object.assign({}, prev.folders || {});
-  if (!folders.root) folders.root = await findOrCreateFolder('ToolHubs Users', null);
-  if (!folders.client) folders.client = await findOrCreateFolder(folderName, folders.root);
-  else if (prev.folderName && prev.folderName !== folderName) {
-    await renameMedia(folders.client, folderName);
-  }
+  const folderName = 'ToolHubs';
+  const folders = {};
+  folders.root = await findOrCreateFolder('ToolHubs', null);
+  folders.client = folders.root;
   const subNames = { cvs: 'CVs', invoices: 'Invoices', assets: 'Clients and Branding' };
   for (const k of Object.keys(subNames))
     if (!folders[k]) folders[k] = await findOrCreateFolder(subNames[k], folders.client);
