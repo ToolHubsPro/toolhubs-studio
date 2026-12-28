@@ -144,7 +144,7 @@ function ensureSchemas() {
   return schemaPromise;
 }
 function chunkJson(obj) {
-  const s = JSON.stringify(obj).replace(/data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]{20000,}/g,'');
+  const s = JSON.stringify(obj).replace(/data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]{5000,}/g,'');
   const props = {};
   for (let i = 0; i < CHUNKS; i++) props[i === 0 ? 'data_json' : `data_json_${i + 1}`] = s.slice(i * MAX_JSON, (i + 1) * MAX_JSON);
   if (s.length > CHUNKS * MAX_JSON) throw new Error('Document too large to save. Remove a large photo/logo and try again.');
