@@ -78,7 +78,7 @@ const OBJECTS = [
   { key: 'toolhubs_invoices', singular: 'ToolHubs Invoice', plural: 'ToolHubs Invoices', primary: 'title', primaryName: 'Title' },
   { key: 'toolhubs_user_assets', singular: 'ToolHubs User Asset', plural: 'ToolHubs User Assets', primary: 'title', primaryName: 'Title' },
 ];
-const CHUNKS = 30; // data_json .. data_json_30, each <=9k chars (GHL field limit)
+const CHUNKS = 10; // data_json .. data_json_10, each <=9k chars (GHL field limit)
 const FIELDS = [
   ['owner_id', 'Owner ID', 'TEXT'], ['doc_id', 'Document ID', 'TEXT'],
   ['updated_at', 'Updated At', 'TEXT'], ['data_json', 'Data JSON', 'LARGE_TEXT'],
@@ -144,7 +144,7 @@ function ensureSchemas() {
   return schemaPromise;
 }
 function chunkJson(obj) {
-  const s = JSON.stringify(obj);
+  const s = JSON.stringify(obj).replace(/data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]{20000,}/g,'');
   const props = {};
   for (let i = 0; i < CHUNKS; i++) props[i === 0 ? 'data_json' : `data_json_${i + 1}`] = s.slice(i * MAX_JSON, (i + 1) * MAX_JSON);
   if (s.length > CHUNKS * MAX_JSON) throw new Error('Document too large to save. Remove a large photo/logo and try again.');
