@@ -336,6 +336,77 @@ function makePdf(title, obj){
   out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalogId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
   return Buffer.from(out,'utf8');
 }
+function hexRgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||''));if(!m)return[0.06,0.05,0.11];const n=parseInt(m[1],16);return[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];}
+function pdfDoc(pagesContent){
+  const objs=[];const add=c=>{objs.push(c);return objs.length;};
+  const f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  const f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+  const pageIds=[];
+  for(const content of pagesContent){
+    const cid=add('<< /Length '+Buffer.byteLength(content)+' >>\nstream\n'+content+'\nendstream');
+    pageIds.push(add('<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 595 842] /Contents '+cid+' 0 R /Resources << /Font << /F1 '+f1+' 0 R /F2 '+f2+' 0 R >> >> >>'));
+  }
+  const pagesId=add('<< /Type /Pages /Kids ['+pageIds.map(i=>i+' 0 R').join(' ')+'] /Count '+pageIds.length+' >>');
+  const catalogId=add('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+  let out='%PDF-1.4\n';const offsets=[0];
+  objs.forEach((c,i)=>{offsets.push(Buffer.byteLength(out));out+=(i+1)+' 0 obj\n'+c.replace('PAGES_ID',pagesId)+'\nendobj\n';});
+  const xref=Buffer.byteLength(out);
+  out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  for(let i=1;i<=objs.length;i++)out+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalogId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return Buffer.from(out,'utf8');
+}
+function txt(x,y,s,size,bold,color){const c=color||[0.1,0.1,0.14];return c.map(v=>v.toFixed(3)).join(' ')+' rg BT /'+(bold?'F2':'F1')+' '+size+' Tf '+x+' '+y+' Td ('+pdfEscape(s)+') Tj ET\n';}
+function rect(x,y,w,h,color){return color.map(v=>v.toFixed(3)).join(' ')+' rg '+x+' '+y+' '+w+' '+h+' re f\n';}
+function money(n,cur){return (cur?cur+' ':'')+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function makeInvoicePdf(doc){
+  const p=doc.payload||{};const f=p.fields||{};const brand=hexRgb(p.brand||f.brandCustom);
+  const cur=f.currency||'';let sub=0;const items=(p.items||[]).map(it=>{const amt=(+it.q||0)*(+it.r||0);sub+=amt;return{d:it.d||'',q:it.q,r:it.r,amt};});
+  const disc=f.discType==='amt'?(+f.discVal||0):sub*(+f.discVal||0)/100;
+  const tax=(sub-disc)*(+f.taxPct||0)/100;const total=sub-disc+tax+(+f.charges||0);const bal=total-(+f.paid||0);
+  let c=rect(0,742,595,100,brand);
+  c+=txt(50,800,f.fromName||'Invoice',22,true,[1,1,1]);
+  c+=txt(50,778,[f.fromEmail,f.fromPhone,f.fromWeb].filter(Boolean).join('  |  '),10,false,[1,1,1]);
+  c+=txt(430,800,'INVOICE',20,true,[1,1,1]);
+  c+=txt(430,778,(f.invNo||''),11,false,[1,1,1]);
+  let y=710;
+  c+=txt(50,y,'Bill to',10,true,brand);c+=txt(350,y,'Details',10,true,brand);y-=18;
+  for(const l of [f.toName,f.toCompany,f.toEmail,f.toAddr].filter(Boolean)){c+=txt(50,y,l,11,false);y-=15;}
+  let y2=692;
+  for(const l of ['Issued: '+(f.issueDate||''),'Due: '+(f.dueDate||''),'Status: '+(f.status||'Unpaid')]){c+=txt(350,y2,l,11,false);y2-=15;}
+  y=Math.min(y,y2)-20;
+  c+=rect(50,y-6,495,24,brand);
+  c+=txt(58,y,'Description',10,true,[1,1,1])+txt(350,y,'Qty',10,true,[1,1,1])+txt(400,y,'Rate',10,true,[1,1,1])+txt(480,y,'Amount',10,true,[1,1,1]);
+  y-=28;
+  for(const it of items){c+=txt(58,y,String(it.d).slice(0,48),11,false)+txt(350,y,String(it.q),11,false)+txt(400,y,money(it.r),11,false)+txt(480,y,money(it.amt),11,false);y-=20;c+=rect(50,y+14,495,0.6,[0.88,0.88,0.9]);}
+  y-=14;
+  const rows=[['Subtotal',sub]];if(disc)rows.push(['Discount',-disc]);if(tax)rows.push(['Tax',tax]);if(+f.charges)rows.push(['Charges',+f.charges]);rows.push(['Total',total]);if(+f.paid)rows.push(['Paid',+f.paid]);rows.push(['Balance due',bal]);
+  for(const [l,v] of rows){const bold=l==='Total'||l==='Balance due';c+=txt(380,y,l,11,bold,bold?brand:null)+txt(480,y,money(v,cur),11,bold,bold?brand:null);y-=18;}
+  y-=16;
+  for(const l of [f.payInfo,f.bank,f.iban,f.notes,f.terms,f.thanks].filter(Boolean)){c+=txt(50,y,String(l).slice(0,90),10,false,[0.35,0.35,0.4]);y-=15;}
+  c+=txt(50,36,'toolhubs.pro',9,false,[0.6,0.6,0.65]);
+  return pdfDoc([c]);
+}
+function makeCvPdf(doc){
+  const p=doc.payload||{};const per=p.personal||{};
+  let c=rect(0,742,595,100,[0.06,0.05,0.11]);
+  c+=txt(50,800,per.name||doc.title||'CV',24,true,[1,1,1]);
+  c+=txt(50,776,[per.title,per.email,per.phone,per.location].filter(Boolean).join('  |  '),10,false,[1,1,1]);
+  let y=706;const lines=[];
+  const sec=(t,arr)=>{if(arr&&arr.length){lines.push(['h',t]);arr.forEach(l=>lines.push(['',l]));}};
+  if(per.summary)sec('Summary',[per.summary]);
+  sec('Experience',(p.experience||[]).map(e=>[e.role,e.company,e.dates].filter(Boolean).join(' - ')+(e.desc?' — '+e.desc:'')));
+  sec('Education',(p.education||[]).map(e=>[e.degree,e.school,e.dates].filter(Boolean).join(' - ')));
+  sec('Skills',[(p.skills||[]).join(', ')].filter(Boolean));
+  for(const [kind,l] of lines){
+    if(kind==='h'){y-=8;c+=txt(50,y,l.toUpperCase(),12,true,[0.43,0.24,0.85]);y-=20;continue;}
+    let t=String(l);while(t.length>92){c+=txt(50,y,t.slice(0,92),11,false);y-=15;t=t.slice(92);}
+    c+=txt(50,y,t,11,false);y-=17;
+    if(y<60)break;
+  }
+  c+=txt(50,36,'toolhubs.pro',9,false,[0.6,0.6,0.65]);
+  return pdfDoc([c]);
+}
 function jsonFile(obj) { return Buffer.from(JSON.stringify(obj, null, 2), 'utf8'); }
 // Desired media files for one save. Keys are stable per document so an
 // update replaces the same file instead of piling up copies.
@@ -347,7 +418,7 @@ function desiredMediaFiles({ userName, thId, data }) {
   const docFile = (kind, folder, doc, imageFields) => {
     const base = sanitizeName(doc.title, kind === 'cv' ? 'My CV' : 'Invoice', 110);
     add(`${kind}:${doc.id}`, folder, `${base}.pdf`,
-      makePdf(base, doc.payload || doc),
+      kind==='invoice'?makeInvoicePdf(doc):kind==='cv'?makeCvPdf(doc):makePdf(base, doc.payload || doc),
       'application/pdf');
     for (const [field, label] of imageFields) {
       const img = dataUrlImage(doc.payload && doc.payload[field]);
