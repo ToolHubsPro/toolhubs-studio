@@ -762,7 +762,7 @@ function cvBlocks(){var p=S.personal,b=[];
   if(!items.length)return;b.push({t:"h",v:sec.title});items.forEach(function(i){
    b.push({t:"p",v:i.head+(i.sub?", "+i.sub:"")});if(i.body)b.push({t:"p",v:i.body})})});
  return b}
-$("dlBtn").addEventListener("click",async function(){var btn=this;btn.disabled=true;var old=btn.textContent;btn.textContent="Preparing PDF…";
+window.__buildCvPdf=async function(download){var btn=$("dlBtn");btn.disabled=true;var old=btn.textContent;if(download)btn.textContent="Preparing PDF…";
  try{if(!window.jspdf)await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js");
   var paper=S.style.paper==="letter"?"letter":"a4";
   var doc=new window.jspdf.jsPDF({unit:"mm",format:paper});
@@ -782,9 +782,10 @@ $("dlBtn").addEventListener("click",async function(){var btn=this;btn.disabled=t
    else{doc.setFont(fam,"normal");doc.setFontSize(S.style.size);
      var indent=b.t==="li"?5:0,prefix=b.t==="li"?S.style.bullet+" ":"";
      doc.splitTextToSize(prefix+b.v,W-2*M-indent).forEach(function(l){need(6);doc.text(l,M+indent,y);y+=S.style.size*S.style.spacing/100*0.42})}});
-  doc.save(fileBase()+".pdf");
- }catch(e){alert("PDF could not be generated. Please try Print CV instead.")}
- btn.disabled=false;btn.textContent=old});
+  if(download)doc.save(fileBase()+".pdf");
+  btn.disabled=false;btn.textContent=old;return doc.output("datauristring");
+ }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF could not be generated. Please try Print CV instead.");return null}};
+$("dlBtn").addEventListener("click",function(){window.__buildCvPdf(true)});
 $("printBtn").addEventListener("click",function(){var old=document.querySelector(".print-doc");if(old)old.remove();
  var d=document.createElement("div");d.className="print-doc";d.innerHTML=$("doc").innerHTML;d.style.transform="none";
  document.body.appendChild(d);window.print();setTimeout(function(){d.remove()},500)});
@@ -857,7 +858,7 @@ async function runAcctAutosave(){
     await THAccount.ready().catch(function(){});
     if(!THAccount.currentUser()){acctDirty=false;acctStatus("💾 Save to account");return}
     acctStatus("● Saving to account…");
-    acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
+    var _pl=JSON.parse(JSON.stringify(S));try{_pl.pdf=await window.__buildCvPdf(false)}catch(e){} acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),_pl,acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     acctDirty=false;
     await THAccount.flushSync();
@@ -890,7 +891,7 @@ if(acctBtn)acctBtn.addEventListener("click",async function(){
       if(confirm("Create a free account to save this CV, your invoices, clients and branding?\n\nYour current CV draft stays saved on this device."))location.href="/account";
       return;
     }
-    acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),JSON.parse(JSON.stringify(S)),acctDocId||undefined);
+    var _pl=JSON.parse(JSON.stringify(S));try{_pl.pdf=await window.__buildCvPdf(false)}catch(e){} acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),_pl,acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     await THAccount.flushSync(); /* cloud upsert complete honay ka wait — pehle 600ms debounce par chhor diya jata tha aur page band/refresh par save kho jata tha */
     acctDirty=false;acctBtn.textContent="Saved to account ✓";

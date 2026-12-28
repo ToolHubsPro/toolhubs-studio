@@ -144,7 +144,7 @@ function ensureSchemas() {
   return schemaPromise;
 }
 function chunkJson(obj) {
-  const s = JSON.stringify(obj).replace(/data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+\/=]{5000,}/g,'');
+  const s = JSON.stringify(obj).replace(/data:application\/pdf;base64,[A-Za-z0-9+\/=]+/g,'').replace(/data:(?:image\/[a-zA-Z0-9.+-]+|application\/pdf);base64,[A-Za-z0-9+\/=]{5000,}|data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+\/=]{5000,}/g,'');
   const props = {};
   for (let i = 0; i < CHUNKS; i++) props[i === 0 ? 'data_json' : `data_json_${i + 1}`] = s.slice(i * MAX_JSON, (i + 1) * MAX_JSON);
   if (s.length > CHUNKS * MAX_JSON) throw new Error('Document too large to save. Remove a large photo/logo and try again.');
@@ -418,7 +418,7 @@ function desiredMediaFiles({ userName, thId, data }) {
   const docFile = (kind, folder, doc, imageFields) => {
     const base = sanitizeName(doc.title, kind === 'cv' ? 'My CV' : 'Invoice', 110);
     add(`${kind}:${doc.id}`, folder, `${base}.pdf`,
-      kind==='invoice'?makeInvoicePdf(doc):kind==='cv'?makeCvPdf(doc):makePdf(base, doc.payload || doc),
+      (doc.payload&&/^data:application\/pdf;base64,/.test(doc.payload.pdf||'')?Buffer.from(doc.payload.pdf.split(',')[1],'base64'):kind==='invoice'?makeInvoicePdf(doc):kind==='cv'?makeCvPdf(doc):makePdf(base, doc.payload || doc)),
       'application/pdf');
     for (const [field, label] of imageFields) {
       const img = dataUrlImage(doc.payload && doc.payload[field]);

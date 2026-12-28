@@ -475,7 +475,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
     if(needAccount())return;
     sb.disabled=true;sb.textContent="Saving…";
     try{
-      acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),collect(),acctDocId||undefined);
+      var _pl=collect();try{_pl.pdf=await window.__buildInvoicePdf(false)}catch(e){} acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),_pl,acctDocId||undefined);
       THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
@@ -513,7 +513,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
       await THAccount.ready().catch(function(){});
       if(!THAccount.currentUser()){acctDirty=false;acctStatus("💾 Save to account");return}
       acctStatus("● Saving to account…");
-      acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),collect(),acctDocId||undefined);
+      var _pl=collect();try{_pl.pdf=await window.__buildInvoicePdf(false)}catch(e){} acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),_pl,acctDocId||undefined);
       THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
@@ -592,9 +592,9 @@ async function embedFont(doc,name){
   return name;
  }catch(e){return null}
 }
-btn.onclick=async function(){
- var I=window.__inv;if(!I)return;
- btn.disabled=true;var old=btn.textContent;btn.textContent="Preparing PDF…";
+window.__buildInvoicePdf=async function(download){
+ var I=window.__inv;if(!I)return null;
+ btn.disabled=true;var old=btn.textContent;if(download)btn.textContent="Preparing PDF…";
  try{
   if(!window.jspdf)await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js");
   var paper=document.getElementById("paperSel").value;
@@ -681,10 +681,12 @@ btn.onclick=async function(){
   var total=doc.getNumberOfPages();
   for(var p=1;p<=total;p++){doc.setPage(p);footer(p,total)}
   var fname=("Invoice-"+(I.val("invNo")||"INV")+"-"+(I.val("fromName")||"ToolHubs")).replace(/[^A-Za-z0-9-]+/g,"-")+".pdf";
-  doc.save(fname);
- }catch(e){alert("PDF could not be generated. Please try Print instead.");}
- btn.disabled=false;btn.textContent=old;
+  if(download)doc.save(fname);
+  btn.disabled=false;btn.textContent=old;
+  return doc.output("datauristring");
+ }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF could not be generated. Please try Print instead.");return null;}
 };
+btn.onclick=function(){window.__buildInvoicePdf(true)};
 })();
 </script>
 </body></html>
