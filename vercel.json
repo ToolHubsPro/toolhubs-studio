@@ -707,6 +707,10 @@
     {
       "source": "/guides/reduce-pdf-file-size",
       "destination": "/guides/reduce-pdf-file-size.html"
+    },
+    {
+      "source": "/new-year-2027",
+      "destination": "/new-year-2027.html"
     }
   ],
   "headers": [
