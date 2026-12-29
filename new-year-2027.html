@@ -79,12 +79,12 @@ try {
 <h1>New Year 2027 Photo Maker</h1>
 <p>Add a Happy New Year 2027 frame to your photo, free in your browser. No upload, no signup.</p>
 <input type="file" id="f" accept="image/*"><br><br>
-<canvas id="c" width="1080" height="1080" style="max-width:100%;border:1px solid #ddd"></canvas><br><br>
+<img src="/sample-landscape.jpg" alt="New Year 2027 photo example" style="max-width:320px;border-radius:12px"><br><br><canvas id="c" width="1080" height="1080" style="max-width:100%;border:1px solid #ddd"></canvas><br><br>
 <button id="d">Download PNG</button></main>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');
 function draw(img){x.fillStyle='#0B0D1B';x.fillRect(0,0,1080,1080);if(img){const s=Math.max(1080/img.width,1080/img.height);x.drawImage(img,(1080-img.width*s)/2,(1080-img.height*s)/2,img.width*s,img.height*s);}x.fillStyle='rgba(11,13,27,.55)';x.fillRect(0,880,1080,200);x.fillStyle='#fff';x.textAlign='center';x.font='bold 72px Georgia';x.fillText('Happy New Year 2027',540,975);}
-draw(null);
+const di=new Image();di.onload=()=>draw(di);di.src='/sample-landscape.jpg';
 document.getElementById('f').onchange=e=>{const i=new Image();i.onload=()=>draw(i);i.src=URL.createObjectURL(e.target.files[0]);};
 document.getElementById('d').onclick=()=>{const a=document.createElement('a');a.download='new-year-2027.png';a.href=c.toDataURL('image/png');a.click();};
 </script></body></html>
