@@ -354,7 +354,7 @@ function renderDoc(){
  if(c.disc)tot+='<div class="r"><span>Discount'+($("discType").value==="pct"?" ("+esc($("discVal").value)+"%)":"")+'</span><span>-'+esc(fmt(c.disc))+"</span></div>";
  if(c.tax)tot+='<div class="r"><span>Tax ('+esc($("taxPct").value)+'%)</span><span>'+esc(fmt(c.tax))+"</span></div>";
  if(c.extra)tot+='<div class="r"><span>Additional charges</span><span>'+esc(fmt(c.extra))+"</span></div>";
- tot+='<div class="r grand"><span>Total due</span><span>'+esc(fmt(c.grand))+"</span></div>";
+ tot+='<div class="r grand"><span>'+(c.paid?'Balance due':'Total due')+'</span><span>'+esc(fmt(c.paid?Math.max(c.bal,0):c.grand))+"</span></div>";
  if(c.paid)tot+='<div class="r"><span>Amount paid</span><span>-'+esc(fmt(c.paid))+'</span></div><div class="r"><b>Balance due</b><b>'+esc(fmt(Math.max(c.bal,0)))+"</b></div>";
  var pay=[val("payInfo"),val("bank"),val("iban")?"IBAN: "+val("iban"):"",val("payLink")].filter(Boolean);
  doc.innerHTML='<svg class="wave" viewBox="0 0 330 130" aria-hidden="true"><path d="M0 90 C80 20 160 130 240 60 C290 18 320 40 330 30 L330 0 L0 0 Z" fill="'+state.brand+'"/></svg>'
