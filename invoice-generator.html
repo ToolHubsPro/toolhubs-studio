@@ -686,7 +686,7 @@ window.__buildInvoicePdf=async function(download){
   return doc.output("datauristring");
  }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF error: "+(e&&e.message||e));return null;}
 };
-btn.onclick=function(){window.__buildInvoicePdf(true)};
+btn.onclick=async function(){var r=await window.__buildInvoicePdf(true);if(!r)window.print()};
 })();
 </script>
 </body></html>
