@@ -686,7 +686,14 @@ window.__buildInvoicePdf=async function(download){
   return doc.output("datauristring");
  }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF error: "+(e&&e.message||e));return null;}
 };
-btn.onclick=async function(){var r=await window.__buildInvoicePdf(true);if(!r)window.print()};
+btn.onclick=async function(){try{btn.disabled=true;btn.textContent="Preparing PDF…";
+ if(!window.html2canvas){await new Promise(function(res,rej){var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+ if(!window.jspdf){await new Promise(function(res,rej){var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+ var el=document.querySelector(".doc");var canvas=await window.html2canvas(el,{scale:2,useCORS:true,backgroundColor:"#ffffff"});
+ var img=canvas.toDataURL("image/png");var doc=new window.jspdf.jsPDF({unit:"mm",format:document.getElementById("paperSel").value});
+ var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();var h=W*canvas.height/canvas.width;
+ if(h<=H){doc.addImage(img,"PNG",0,0,W,h)}else{var y=0;while(y<h){doc.addImage(img,"PNG",0,-y,W,h);y+=H;if(y<h)doc.addPage()}}
+ doc.save("Invoice.pdf");}catch(e){window.print()}btn.disabled=false;btn.textContent="⬇ Download PDF"};
 })();
 </script>
 </body></html>
