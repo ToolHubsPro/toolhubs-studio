@@ -181,7 +181,7 @@
     try { var d = JSON.parse(localStorage.getItem(DB_KEY) || "null"); if (d && d.users && d.data) return d; } catch (e) {}
     return { users: [], data: {} };
   }
-  function save(db) { try { var c=JSON.parse(JSON.stringify(db)); Object.values(c.data||{}).forEach(function(d){["cvs","invoices"].forEach(function(k){(d[k]||[]).forEach(function(x){delete x.pdf; if(x.photo&&x.photo.length>200000)x.photo=""})})}); localStorage.setItem(DB_KEY, JSON.stringify(c)); } catch(e){ throw new Error("This device storage is full, so the save could not be kept. Remove a large photo/logo and try again."); } }
+  function save(db) { try { var c=JSON.parse(JSON.stringify(db)); Object.values(c.data||{}).forEach(function(d){["cvs","invoices"].forEach(function(k){d[k]=(d[k]||[]).slice(0,20);(d[k]||[]).forEach(function(x){delete x.pdf; if(x.payload){delete x.payload.pdf; if(x.payload.photo&&x.payload.photo.length>50000)x.payload.photo=""}})})}); localStorage.setItem(DB_KEY, JSON.stringify(c)); } catch(e){ throw new Error("This device storage is full, so the save could not be kept. Remove a large photo/logo and try again."); } }
   function blankData() { return { cvs: [], invoices: [], clients: [], branding: null }; }
   function normEmail(e) { return String(e || "").trim().toLowerCase(); }
 
