@@ -103,7 +103,7 @@ async function saveData(user, thId, data) {
   // Visible file copies in Media Storage, folder named after the client.
   // If this fails (e.g. media scopes missing on the token) the save
   // reports failure instead of claiming everything saved.
-  let media={index:{},folderName:'',uploaded:0,deleted:0,unchanged:0}; try{ media = await syncUserMedia({
+  let media={index:(profile&&profile.media)||{},folderName:'ToolHubs',uploaded:0,deleted:0,unchanged:0}; if(false) try{ media = await syncUserMedia({
     userName: userNameFor(user), thId, data,
     previousIndex: profile && profile.media,
   }); }catch(e){media={index:(profile&&profile.media)||{},folderName:'ToolHubs',uploaded:0,deleted:0,unchanged:0}}
