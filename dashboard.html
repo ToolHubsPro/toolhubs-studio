@@ -22,34 +22,64 @@ input,select{height:44px;border:1px solid #d9d9e6;border-radius:10px;padding:0 1
 .empty{background:#fff;border:1px dashed #c9c2e8;border-radius:16px;padding:48px;text-align:left;margin-top:18px}
 #menuBtn{display:none}@media(max-width:860px){.layout{grid-template-columns:1fr}aside{display:none}aside.open{display:block;position:fixed;z-index:5;height:100%;width:250px}
 .top nav{display:none}#uname{display:none}#menuBtn{display:block;background:none;border:0;color:#fff;font-size:24px}.quick{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.banner{padding:30px 20px}.banner h1{font-size:40px}main{text-align:left}}
+.th-i{width:20px;height:20px;flex:none;display:block;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+aside button,.quick a,.edit{align-items:center;color:#15142a}aside button .th-i{color:#615d79}aside button.on .th-i,aside button:hover .th-i{color:#6225f5}
+.quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quick a{padding:14px;gap:10px;justify-content:flex-start}.quick a:hover{border-color:#bda6ff}.quick a>span:last-child{margin-left:auto;color:#6225f5}
+.tile,.star,.modes button{display:grid;place-items:center}.tile{width:38px;height:38px;flex:none;border-radius:11px;background:#efe9ff;color:#6225f5}.tile.invoices{background:#e1f7ec;color:#087857}.tile.images{background:#e5efff;color:#215edb}.tile.pdf{background:#ffe9e7;color:#cf3636}
+.search{position:relative;min-width:0}.search .th-i{position:absolute;left:12px;top:13px;width:18px;height:18px;color:#64617c}#q{width:196px;max-width:100%;padding-left:38px}
+.modes{display:flex;padding:3px;background:white;border:1px solid #d9d9e6;border-radius:10px}.modes button{background:none;color:#54516b;border:0;border-radius:7px;width:37px;height:36px;cursor:pointer}.modes [aria-pressed=true]{background:#efe9ff;color:#6225f5}
+.thumb>.th-i{width:76px;height:76px;padding:15px;color:#6225f5;background:#ffffffed;border-radius:18px;box-shadow:0 8px 24px #18074b14;stroke-width:1.5}.thumb>.i-invoices{color:#087857}
+.star{color:#615d79}.star[aria-pressed=true] .th-i{color:#6225f5;fill:currentColor}.edit{display:inline-flex;gap:6px}.edit .th-i{width:16px;height:16px}.iconbtn{color:#504c68}.iconbtn[data-del]:hover{background:#fff1ef;border-color:#ffcccc;color:#bf2828}
+main,.layout,.file{min-width:0}.meta{overflow-wrap:anywhere}
+@media(max-width:1100px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick a{flex-direction:column;align-items:flex-start;font-size:14px;position:relative;padding:12px}.quick a>span:last-child{position:absolute;right:12px;top:14px}.tabs{display:flex;flex-wrap:wrap}.tabs button{padding:10px 6px;font-size:14px}.search,#q{width:100%}aside.open{top:72px;bottom:0;height:auto;overflow:auto}}
 </style></head><body>
-<header class="top"><button id="menuBtn">☰</button><a href="/"><img src="/logo.webp" alt="ToolHubs"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="th-dashboard" d="M3 10l9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/>
+<path id="th-cvs" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8M8 17h5"/>
+<path id="th-invoices" d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z M9 7h6M9 11h6M9 15h4"/>
+<path id="th-images" d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z M3 18l5-5 3 3 6-7 4 5 M10 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/>
+<path id="th-fav" d="M12 21 4 13C-3 6 6-1 12 6c6-7 15 0 8 7z"/>
+<path id="th-grid" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
+<path id="th-trash" d="M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7m4-7v7"/>
+<path id="th-settings" d="M10 2h4l.6 2.5 2 .9 2.4-1 2 3.5-1.9 1.8v4.6l1.9 1.8-2 3.5-2.4-1-2 .9L14 22h-4l-.6-2.5-2-.9-2.4 1-2-3.5 1.9-1.8V9.7L3 7.9l2-3.5 2.4 1 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/>
+<path id="th-out" d="M10 3H4v18h6 M10 12h11l-5-5m5 5-5 5"/>
+<path id="th-menu" d="M3 6h18M3 12h18M3 18h18"/>
+<path id="th-list" d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>
+<path id="th-search" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/>
+<path id="th-edit" d="M3 21l4.5-1 13-13q1-1 0-2L19 3.5q-1-1-2 0l-13 13z M14.5 6l3.5 3.5"/>
+<path id="th-star" d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/>
+<path id="th-pdf" d="M5 10V2h10l5 5v3 M15 2v5h5 M3 21v-7h2a2 2 0 0 1 0 4H3 M10 14h1.5c4 0 4 7 0 7H10z M18 21v-7h4m-4 3.5h3"/>
+</defs></svg>
+<header class="top"><button id="menuBtn" aria-label="Workspace menu" aria-controls="side" aria-expanded="false"><svg class="th-i i-menu" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-menu"/></svg></button><a href="/"><img src="/logo.webp" alt="ToolHubs"></a>
 <nav><a href="/tools">Image tools</a><a href="/pdf-tools">PDF tools</a><a href="/tools">All tools</a></nav><div class="sp"></div>
 <span class="avatar" id="av">?</span><b id="uname"></b></header>
 <div class="layout"><aside id="side"><small>WORKSPACE</small><div id="nav"></div><hr>
-<button data-v="templates">▦ Templates</button><button data-v="trash">🗑 Trash</button><hr>
-<button data-v="settings">⚙ Settings</button><button id="out">↪ Sign out</button></aside>
+<button data-v="templates"><svg class="th-i i-grid" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-grid"/></svg> Templates</button><button data-v="trash"><svg class="th-i i-trash" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-trash"/></svg> Trash</button><hr>
+<button data-v="settings"><svg class="th-i i-settings" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-settings"/></svg> Settings</button><button id="out"><svg class="th-i i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-out"/></svg> Sign out</button></aside>
 <main><section class="banner"><h1>Welcome back</h1><p>Pick up where you left off or start something new.</p></section>
-<div class="quick"><a href="/cv-builder">📄 Create CV <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a><a href="/invoice-generator">🧾 New invoice <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-<a href="/editor">🖼 Edit image <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a><a href="/pdf-tools">▦ PDF tools <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></div>
-<div class="row"><h2 id="title">Recent files</h2><div class="sp"></div><input id="q" placeholder="🔍 Search files">
+<div class="quick"><a href="/cv-builder"><span class="tile cvs"><svg class="th-i i-cvs" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-cvs"/></svg></span>Create CV <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a><a href="/invoice-generator"><span class="tile invoices"><svg class="th-i i-invoices" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-invoices"/></svg></span>New invoice <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
+<a href="/editor"><span class="tile images"><svg class="th-i i-images" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-images"/></svg></span>Edit image <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a><a href="/pdf-tools"><span class="tile pdf"><svg class="th-i i-pdf" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-pdf"/></svg></span>PDF tools <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></div>
+<div class="row"><h2 id="title">Recent files</h2><div class="sp"></div><label class="search"><svg class="th-i i-search" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-search"/></svg><input id="q" aria-label="Search files" placeholder="Search files"></label>
 <select id="sort"><option value="date">Sort: Date</option><option value="name">Sort: Name</option></select>
-<button id="gridBtn">▦</button><button id="listBtn">☰</button></div>
+<div class="modes"><button id="gridBtn" aria-label="grid view" aria-pressed="true"><svg class="th-i i-grid" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-grid"/></svg></button><button id="listBtn" aria-label="list view" aria-pressed="false"><svg class="th-i i-list" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-list"/></svg></button></div></div>
 <div class="tabs" id="tabs"><button data-f="all" class="on">All files</button><button data-f="cvs">CVs</button><button data-f="invoices">Invoices</button><button data-f="images">Images</button></div>
 <div id="pwBanner"></div><div id="files"></div><div id="panel"></div></main></div>
 <script src="/th-auth-config.js"></script><script src="/th-account.js?v=20261221h"></script><script>
 var u=null; THAccount.ready().then(function(){u=THAccount.currentUser(); if(!u){location.replace("/login");return} init()}); function init(){
 var view="dashboard",filter="all";
 uname.textContent=u?u.name:""; av.textContent=u?u.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase():"?";
-var NAV=[["dashboard","⌂ Dashboard"],["cvs","📄 My CVs"],["invoices","🧾 Invoices"],["images","🖼 Saved images"],["fav","♡ Favourites"]];
-nav.innerHTML=NAV.map(n=>`<button data-v="${n[0]}" class="${n[0]=="dashboard"?"on":""}">${n[1]}</button>`).join("");
-menuBtn.onclick=()=>side.classList.toggle("open"); out.onclick=async()=>{out.disabled=true;out.textContent="Signing out…";try{await THAccount.logout()}catch(e){}location.replace("/login")};
-document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));render()});
+var NAV=[["dashboard","Dashboard"],["cvs","My CVs"],["invoices","Invoices"],["images","Saved images"],["fav","Favourites"]];
+nav.innerHTML=NAV.map(n=>`<button data-v="${n[0]}" class="${n[0]=="dashboard"?"on":""}"><svg class="th-i i-${n[0]}" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-${n[0]}"/></svg>${n[1]}</button>`).join("");
+menuBtn.onclick=()=>menuBtn.setAttribute("aria-expanded",side.classList.toggle("open")); out.onclick=async()=>{out.disabled=true;out.textContent="Signing out…";try{await THAccount.logout()}catch(e){}location.replace("/login")};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));side.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");render()});
 tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render()});
-q.oninput=render; sort.onchange=render; gridBtn.onclick=()=>files.firstChild&&files.firstChild.classList.remove("list");
-listBtn.onclick=()=>files.firstChild&&files.firstChild.classList.add("list");
+q.oninput=render; sort.onchange=render; var listMode=false;
+function mode(list){listMode=list;gridBtn.setAttribute("aria-pressed",!list);listBtn.setAttribute("aria-pressed",list);var grid=files.querySelector(".grid");if(grid)grid.classList.toggle("list",list)}
+gridBtn.onclick=()=>mode(false); listBtn.onclick=()=>mode(true);
 function docs(){var d=THAccount.data(),all=[];
- d.cvs.forEach(x=>all.push({...x,type:"cvs",icon:"📄"})); d.invoices.forEach(x=>all.push({...x,type:"invoices",icon:"🧾"}));
+ d.cvs.forEach(x=>all.push({...x,type:"cvs",icon:`<svg class="th-i i-cvs" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-cvs"/></svg>`})); d.invoices.forEach(x=>all.push({...x,type:"invoices",icon:`<svg class="th-i i-invoices" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-invoices"/></svg>`}));
  if(view=="cvs")all=all.filter(x=>x.type=="cvs"); if(view=="invoices")all=all.filter(x=>x.type=="invoices");
  if(view=="fav")all=all.filter(x=>x.fav&&!x.trash); if(view=="trash")all=all.filter(x=>x.trash); else if(view!="trash")all=all.filter(x=>!x.trash);
  if(filter!="all")all=all.filter(x=>x.type==filter);
@@ -66,11 +96,11 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
   del.onclick=async()=>{if(confirm("Delete account and all saved data?")){try{await THAccount.deleteAccount()}catch(e){}location.replace("/")}};return}
  var all=docs();
  if(!all.length){var q=(document.getElementById('q')||{}).value;files.innerHTML=q?'<div class="empty"><h3>No results</h3><p>Try another search.</p></div>':'<div class="empty"><h3>No files yet</h3><p>Create your first CV or invoice and save it to your dashboard.</p><a href="/cv-builder">Create CV <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></a></div>';return}
- files.innerHTML='<div class="grid">'+all.map(x=>`<article class="file"><div class="thumb">${x.icon}<button class="star" data-star="${x.type}:${x.id}">${x.fav?"★":"☆"}</button></div>
+ files.innerHTML='<div class="grid'+(listMode?' list':'')+'">'+all.map(x=>`<article class="file"><div class="thumb">${x.icon}<button class="star" data-star="${x.type}:${x.id}" aria-label="Favourite" aria-pressed="${!!x.fav}"><svg class="th-i i-star" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-star"/></svg></button></div>
  <div class="meta"><b>${x.title.replace(/</g,"&lt;")}</b><br><small>Edited ${new Date(x.updated).toLocaleDateString()}</small>
- <div class="row" style="margin-top:10px"><a href="${x.type=="cvs"?"/cv-builder":"/invoice-generator"}?doc=${x.id}"><button class="edit">✎ Edit</button></a>
+ <div class="row" style="margin-top:10px"><a href="${x.type=="cvs"?"/cv-builder":"/invoice-generator"}?doc=${x.id}"><button class="edit"><svg class="th-i i-edit" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-edit"/></svg> Edit</button></a>
  ${view=="trash"?"":`<button class="iconbtn" data-dup="${x.type}:${x.id}" title="Duplicate" aria-label="Duplicate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`}
- <button class="iconbtn" data-del="${x.type}:${x.id}" title="Delete" aria-label="Delete">🗑</button></div></div></article>`).join("")+"</div>";
+ <button class="iconbtn" data-del="${x.type}:${x.id}" title="Delete" aria-label="Delete"><svg class="th-i i-trash" aria-hidden="true" viewBox="0 0 24 24"><use href="#th-trash"/></svg></button></div></div></article>`).join("")+"</div>";
  files.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.star.split(":");THAccount.setDocFlag(t,id,"fav");render()});
  files.querySelectorAll("[data-dup]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.dup.split(":");THAccount.duplicateDoc(t,id);render()});
  files.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.del.split(":");if(view=="trash"){if(confirm("Delete permanently?"))THAccount.deleteDoc(t,id)}else THAccount.setDocFlag(t,id,"trash",true);render()});}
