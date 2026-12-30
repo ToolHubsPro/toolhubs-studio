@@ -481,7 +481,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
       await THAccount.flushSync();
       sb.textContent="Saved to account ✓";
-    }catch(e){sb.textContent="⚠ Saved on this device only";alert("Invoice is device par save ho gaya hai, lekin account/cloud par save nahi hua: "+(e&&e.message?e.message:e));}
+    }catch(e){sb.textContent="⚠ Saved on this device only";alert("Could not save to your account. Please try again.");}
     sb.disabled=false;
   };
   var sc=$("acctSaveClient");
