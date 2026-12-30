@@ -772,29 +772,6 @@ window.__buildCvPdf=async function(download){var btn=$("dlBtn");btn.disabled=tru
   if(download)doc.save(fileBase()+".pdf");
   btn.disabled=false;btn.textContent=old;return doc.output("datauristring");
  }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF could not be generated. Please try again.");return null}};
-$("dlBtn");btn.disabled=true;var old=btn.textContent;if(download)btn.textContent="Preparing PDF…";
- try{if(!window.jspdf)await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js");
-  var paper=S.style.paper==="letter"?"letter":"a4";
-  var doc=new window.jspdf.jsPDF({unit:"mm",format:paper});
-  var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=S.style.margin/4,y=M;
-  var fam=/Times|Georgia/.test(S.style.font)?"times":"helvetica";
-  var acc=S.style.accent.match(/\w\w/g).map(function(h){return parseInt(h,16)});
-  function need(h){if(y+h>H-M){doc.addPage();y=M}}
-  if(S.photo){try{var sz=S.photoSize/4;doc.addImage(S.photo,S.photo.indexOf("png")>-1?"PNG":"JPEG",W-M-sz,M,sz,sz)}catch(e){}}
-  cvBlocks().forEach(function(b){doc.setTextColor(17,17,17);
-   if(b.t==="name"){doc.setFont(fam,"bold");doc.setFontSize(S.style.name*0.85);need(12);doc.text(b.v,M,y);y+=11}
-   else if(b.t==="role"){doc.setFont(fam,"normal");doc.setFontSize(13);doc.text(b.v,M,y);y+=7}
-   else if(b.t==="contact"){doc.setFont(fam,"normal");doc.setFontSize(10.5);doc.text(b.v,M,y);y+=5.5}
-   else if(b.t==="h"){need(14);y+=4;doc.setFont(fam,"bold");doc.setFontSize(S.style.head*0.8);
-     if(S.style.tpl!=="classic"&&S.style.tpl!=="minimal")doc.setTextColor(acc[0],acc[1],acc[2]);
-     doc.text(b.v,M,y);y+=2;doc.setDrawColor(17,17,17);doc.line(M,y,W-M,y);y+=6}
-   else if(b.t==="job"){need(9);doc.setFont(fam,"bold");doc.setFontSize(S.style.size+0.5);doc.text(b.v,M,y);y+=6}
-   else{doc.setFont(fam,"normal");doc.setFontSize(S.style.size);
-     var indent=b.t==="li"?5:0,prefix=b.t==="li"?S.style.bullet+" ":"";
-     doc.splitTextToSize(prefix+b.v,W-2*M-indent).forEach(function(l){need(6);doc.text(l,M+indent,y);y+=S.style.size*S.style.spacing/100*0.42})}});
-  if(download)doc.save(fileBase()+".pdf");
-  btn.disabled=false;btn.textContent=old;return doc.output("datauristring");
- }catch(e){btn.disabled=false;btn.textContent=old;if(download)alert("PDF could not be generated. Please try Print CV instead.");return null}};
 $("dlBtn").addEventListener("click",function(){window.__buildCvPdf(true)});
 $("printBtn").addEventListener("click",function(){var old=document.querySelector(".print-doc");if(old)old.remove();
  var d=document.createElement("div");d.className="print-doc";d.innerHTML=$("doc").innerHTML;d.style.transform="none";
