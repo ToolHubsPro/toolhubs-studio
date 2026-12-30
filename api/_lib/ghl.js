@@ -51,7 +51,7 @@ async function createRecord(schemaKey, properties) {
 }
 async function getRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { version:'v4' }); }
 async function updateRecord(schemaKey, id, properties) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${encodeURIComponent(locationId)}`, { method:'PUT', version:'v4', body:{ properties } }); }
-async function deleteRecord(schemaKey, id) { const {locationId}=cfg(); return ghl(`/objects/${schemaKey}/records/${id}?locationId=${locationId}`, { method:'DELETE', version:'v4' }); }
+async function deleteRecord(schemaKey, id) { return ghl(`/objects/${schemaKey}/records/${id}`, { method:'DELETE', version:'v4' }); }
 async function relate(associationId, contactId, recordId) {
   const { locationId } = cfg();
   return ghl('/associations/relations', { method:'POST', version:'v3', body:{ locationId, associationId, firstRecordId: contactId, secondRecordId: recordId } });
