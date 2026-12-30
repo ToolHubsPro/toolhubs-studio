@@ -845,7 +845,7 @@ async function runAcctAutosave(){
     await THAccount.ready().catch(function(){});
     if(!THAccount.currentUser()){acctDirty=false;acctStatus("💾 Save to account");return}
     acctStatus("● Saving to account…");
-    var _pl=JSON.parse(JSON.stringify(S));try{_pl.pdf=await window.__buildCvPdf(false)}catch(e){} acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),_pl,acctDocId||undefined);
+    var _pl=JSON.parse(JSON.stringify(S)); acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),_pl,acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     acctDirty=false;
     await THAccount.flushSync();
@@ -878,7 +878,7 @@ if(acctBtn)acctBtn.addEventListener("click",async function(){
       if(confirm("Create a free account to save this CV, your invoices, clients and branding?\n\nYour current CV draft stays saved on this device."))location.href="/account";
       return;
     }
-    var _pl=JSON.parse(JSON.stringify(S));try{_pl.pdf=await window.__buildCvPdf(false)}catch(e){} acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),_pl,acctDocId||undefined);
+    var _pl=JSON.parse(JSON.stringify(S)); acctDocId=THAccount.saveDoc("cvs",(S.personal.name||"My CV")+" — "+(S.personal.title||"CV"),_pl,acctDocId||undefined);
     if(history.replaceState)history.replaceState(null,"","/cv-builder?doc="+encodeURIComponent(acctDocId));
     await THAccount.flushSync(); /* cloud upsert complete honay ka wait — pehle 600ms debounce par chhor diya jata tha aur page band/refresh par save kho jata tha */
     acctDirty=false;acctBtn.textContent="Saved to account ✓";

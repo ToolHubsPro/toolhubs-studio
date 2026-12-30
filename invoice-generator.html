@@ -475,7 +475,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
     if(needAccount())return;
     sb.disabled=true;sb.textContent="Saving…";
     try{
-      var _pl=collect();try{_pl.pdf=await window.__buildInvoicePdf(false)}catch(e){} acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),_pl,acctDocId||undefined);
+      var _pl=collect(); acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),_pl,acctDocId||undefined);
       THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
@@ -513,7 +513,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
       await THAccount.ready().catch(function(){});
       if(!THAccount.currentUser()){acctDirty=false;acctStatus("💾 Save to account");return}
       acctStatus("● Saving to account…");
-      var _pl=collect();try{_pl.pdf=await window.__buildInvoicePdf(false)}catch(e){} acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),_pl,acctDocId||undefined);
+      var _pl=collect(); acctDocId=THAccount.saveDoc("invoices","Invoice "+(val("invNo")||"")+" — "+(val("toName")||"Client"),_pl,acctDocId||undefined);
       THAccount.saveBranding({name:val("fromName"),email:val("fromEmail"),phone:val("fromPhone"),address:val("fromAddr"),
         tax:val("fromTax"),website:val("fromWeb"),color:state.brand,font:$("fontSel").value,logo:state.logo,
         payInfo:val("payInfo"),bank:val("bank"),iban:val("iban"),thanks:val("thanks")});
