@@ -4,8 +4,64 @@ const locale={'English':'Happy New Year','اردو':'نیا سال مبارک','
 for(const [k,v] of Object.entries(locale))el('lang').add(new Option(k,v));
 const art=['/ac1b6b82.webp','/56989312.webp','/ny-corp.webp',...[0,1,2,3,4,5].map(i=>'/figure'+i+'.webp'),'/ny-b2178ebe.webp','/ny-1ecfe768.webp','/ny-demo16.webp','/christmas8.webp','/christmas26-0.webp','/christmas26-1.webp','/noel26.webp','/festive26-0.webp','/festive26-1.webp'].map(src=>{let a=new Image();a.src=src;return a});
 const christmas=()=>mode===3;
-const frame=()=>christmas()&&page<2;
-const position=()=>frame()?(state().frameFit??={}):state();
+const newFrames=()=>mode===4;
+const frameArt=['/ny27-gold.webp','/ny27-blue.webp'].map(src=>({src,img:new Image()}));
+function loadFrames(){
+ for(const item of frameArt){
+  if(item.loaded||item.loading)continue;
+  item.loading=true;item.error=false;
+  item.img.onload=()=>{item.loaded=true;item.loading=false;if(newFrames())sync()};
+  item.img.onerror=()=>{item.error=true;item.loading=false;if(newFrames())sync()};
+  item.img.src=item.src;
+ }
+}
+function drawNewFrame(cv,n,thumb){
+ const blue=n===1, W=blue?1152:740,H=blue?2048:555;
+ const width=thumb?(blue?270:480):(blue?1152:1480),height=thumb?(blue?480:360):(blue?2048:1110);
+ if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height}
+ const g=cv.getContext('2d'),a=frameArt[n],photo=state().raw;
+ g.save();g.scale(width/W,height/H);g.fillStyle=blue?'#071932':'#050302';g.fillRect(0,0,W,H);
+ if(!a.loaded){g.restore();return}
+ const [x,y,w,h,r]=blue?[184,803,784,840,129]:[416,188,292,329,25];
+ const round=(pad)=>{g.beginPath();g.roundRect(x-pad,y-pad,w+2*pad,h+2*pad,r+pad)};
+ const label=(t,xx,yy,size,color,font='Georgia')=>{
+  g.fillStyle=color;g.font=size+'px '+font;g.textAlign='center';g.textBaseline='middle';g.fillText(t,xx,yy,w-20)
+ };
+ g.drawImage(a.img,0,0);
+ if(!blue){
+  const fade=g.createLinearGradient(397,0,425,0);
+  fade.addColorStop(0,'transparent');fade.addColorStop(1,'#040302');
+  g.fillStyle=fade;g.fillRect(397,0,343,555);
+  g.drawImage(a.img,424,200,284,151,420,14,284,151);
+  const edge=g.createLinearGradient(420,0,450,0);
+  edge.addColorStop(0,'#040302');edge.addColorStop(1,'transparent');
+  g.fillStyle=edge;g.fillRect(420,14,30,151);
+  const top=g.createLinearGradient(0,14,0,30);
+  top.addColorStop(0,'#040302');top.addColorStop(1,'transparent');
+  g.fillStyle=top;g.fillRect(420,14,284,16);
+  const foil=g.createLinearGradient(x,y,x+w,y+h);
+  ['#b87918','#ffefab','#bd7617','#fff1bd','#edb23c'].forEach((c,i)=>foil.addColorStop(i/4,c));
+  g.strokeStyle=foil;g.lineWidth=2;round(7);g.stroke();g.lineWidth=1;round(2);g.stroke();
+  if(!photo){
+   const glow=g.createRadialGradient(562,352,2,562,352,215);
+   glow.addColorStop(0,'#432905');glow.addColorStop(1,'#100a02');
+   round(0);g.fillStyle=glow;g.fill();
+   label('+',562,327,36,'#f9dc90');label('ADD YOUR PHOTO',562,364,17,'#ffe39d','Arial');label('Tap to upload',562,391,13,'#e3c594','Arial');
+  }
+ }
+ if(photo){
+  const p=state().fits?.[n]||{},scale=Math.max(w/photo.width,h/photo.height)*(p.z||100)/100;
+  const pw=photo.width*scale,ph=photo.height*scale;
+  const limit=(v,b)=>Math.max(-b,Math.min(b,v||0));
+  const dx=limit(p.x,(pw-w)/2),dy=limit(p.y,(ph-h)/2);
+  if(!thumb){p.x=dx;p.y=dy}
+  g.save();round(0);g.clip();g.fillStyle=blue?"#122641":"#0f0a05";g.fillRect(x,y,w,h);g.drawImage(photo,x+(w-pw)/2+dx,y+(h-ph)/2+dy,pw,ph);g.restore();
+ }
+ g.translate(W-(blue?34:14),H*.79);g.rotate(-Math.PI/2);
+ label('toolhubs.pro',0,0,blue?22:10,'#fff2cb','Arial');g.restore();
+}
+const frame=()=>newFrames()||(christmas()&&page<2);
+const position=()=>newFrames()?((state().fits??={})[id]??={}):frame()?(state().frameFit??={}):state();
 const holidayColors=['#ffdf92','#fff2cf','#ffffff','#ffdf98','#792541','#fff3d1','#fffaff','#982823'];
 const holidayGreetings=['Merry Christmas','کرسمس مبارک','ميلاد مجيد','क्रिसमस मुबारक','Joyeux Noël','Feliz Navidad','Feliz Natal','Frohe Weihnachten','Buon Natale','Mutlu Noeller','圣诞快乐','メリークリスマス','শুভ বড়দিন','Selamat Natal','메리 크리스마스'];
 const cardText=[['Happy New Year',''],['Merry Christmas','']];
@@ -43,6 +99,7 @@ function foreground(index,sheet,region){
  c.putImageData(img,0,0);return overlays[index]=layer
 }
 function draw(cv,n,thumb=false){
+ if(newFrames())return drawNewFrame(cv,n,thumb);
  if(!ready)return;
  const g=cv.getContext('2d'),s=state(),biz=corp(),v=isPortrait(n)?0:Math.floor(design(n)/12),k=design(n)%12;
  g.save();g.scale(cv.width/1000,cv.height/1000);
@@ -309,7 +366,7 @@ function draw(cv,n,thumb=false){
 }
 function refresh(){draw(canvas,id);document.querySelectorAll('#cards canvas').forEach(c=>draw(c,+c.dataset.id,true))}
 function choose(n){
- id=n;let light=christmas()?false:corp()?n===2:pale(tiles[mode][design(n)%12]);
+ id=n;let light=newFrames()||christmas()?false:corp()?n===2:pale(tiles[mode][design(n)%12]);
  el('accent').value=christmas()?(frame()?"#ffffff":n<36?'#ffffff':holidayColors[n-36]):light?'#6e3920':corp()?['#ffce75','#daebff','#97572c','#ffdfa3'][n]:palettes[page];
  for(let b of el('cards').children){let on=+b.firstChild.dataset.id===id;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}
  const s=state();
@@ -318,20 +375,25 @@ function choose(n){
  sync()
 }
 function gallery(){
+ el('cards').classList.toggle('frames27',newFrames());
+ if(newFrames())loadFrames();
  el('photoScenes').classList.toggle('active',page>=2);el('photoFrames').classList.toggle('active',page<2);el('cards').replaceChildren();
- for(let n=startOf(page);n<(christmas()?startOf(page+1):corp()?4:startOf(page+1));n++){
- const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=300;cv.dataset.id=n;b.setAttribute('aria-label',['Men','Women','Company','Christmas'][mode]+' template '+(n+1));b.append(cv);if(isPortrait(n)){b.setAttribute('aria-label',['Midnight Gold','Street Magazine','Neon Tokyo','Dubai Sunset','Fire','Racing','Aurora','Emerald','Yacht','Motorbike','Palace','Basketball','Beach','Campfire','Cosmos','London'][n]+' photo scene')}b.onclick=()=>choose(n);el('cards').append(b)
+ for(let n=startOf(page);n<(newFrames()?2:christmas()?startOf(page+1):corp()?4:startOf(page+1));n++){
+ const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=300;cv.dataset.id=n;b.setAttribute('aria-label',['Men','Women','Company','Christmas'][mode]+' template '+(n+1));b.append(cv);if(newFrames()){const title=n?'Midnight Fireworks · 9:16':'Golden Balloons · 4:3';b.setAttribute('aria-label',title);b.append(title)}if(isPortrait(n)){b.setAttribute('aria-label',['Midnight Gold','Street Magazine','Neon Tokyo','Dubai Sunset','Fire','Racing','Aurora','Emerald','Yacht','Motorbike','Palace','Basketball','Beach','Campfire','Cosmos','London'][n]+' photo scene')}b.onclick=()=>choose(n);el('cards').append(b)
  }
  el('count').textContent=(page+1)+(christmas()?' / 4':' / 5');el('prev').disabled=!page;el('next').disabled=page===(christmas()?3:4);el('filters').value=page;choose(startOf(page));refresh()
 }
 function sync(){
  const s=state();
+ canvas.classList.toggle('story27',newFrames()&&id===1);
+ canvas.classList.toggle('gold27',newFrames()&&id===0);
+ el('exportSize').textContent=newFrames()?(id?'1152 × 2048':'1480 × 1110'):'1440 × 1440';
  el('faceInfo').hidden=!isPortrait();
  el('fixedTitle').hidden=!(christmas()&&id>=24&&id<36);
- canvas.style.touchAction=s.raw?'none':'auto';canvas.style.cursor=s.raw?'move':'default';
+ canvas.style.touchAction=s.raw?'none':'auto';canvas.style.cursor=s.raw?'move':newFrames()?'pointer':'default';
  el('upload').hidden=false;el('adjust').hidden=!s.raw||el('upload').hidden;el('autoLabel').hidden=corp()||frame();el('zoom').min=frame()?100:15;el('zoom').value=position().z||100;
  el('retryAI').hidden=!s.failed||!!s.busy;
- el('status').textContent=s.msg||'';el('save').disabled=el('share').disabled=!ready||((isPortrait()||christmas())&&!s.raw)||!!s.busy||!!s.failed;el('upload').textContent=corp()?'Upload company logo':s.busy?'Processing photo…':s.raw?'Change photo':'Add your photo';refresh()
+ el('status').textContent=newFrames()&&!frameArt[id].loaded?(frameArt[id].error?'Frame unavailable. Select the Frames tab to retry.':'Loading frame…'):newFrames()&&!s.raw&&!s.msg?'Tap the preview or choose Add your photo.':s.msg||'';el('save').disabled=el('share').disabled=(newFrames()?!frameArt[id].loaded:!ready)||((newFrames()||isPortrait()||christmas())&&!s.raw)||!!s.busy||!!s.failed;el('upload').textContent=corp()?'Upload company logo':s.busy?'Processing photo…':s.raw?'Change photo':'Add your photo';refresh()
 }
 function tab(i){
  if(christmas()!==(i===3)){
@@ -342,12 +404,14 @@ function tab(i){
   el('greet').value=target[0];el('note').value=target[1];
   el('lang').selectedIndex=Math.max(0,words.indexOf(target[0]));
  }
- mode=i;page=0;tabs.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+ if(newFrames()&&i!==4){canvas.width=canvas.height=1440}
+ mode=i;page=0;
+ for(const key of ['words','lang','edit'])el(key).hidden=newFrames();tabs.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
  el('filters').replaceChildren();[mode===0?'Photo scenes':'Featured','Runway','Gallery','Editorial','Spotlight'].forEach((a,j)=>el('filters').add(new Option(a+' · '+(startOf(j)+1)+'–'+startOf(j+1),j)));
  if(christmas()){
  el('filters').replaceChildren(new Option('Christmas 2026 · Frames 1–12',0),new Option('Christmas 2026 · Frames 13–24',1),new Option('Christmas · Photo scenes 1–12',2),new Option('Christmas · Photo scenes 13–20',3))
  }
- el('christmasMenu').hidden=!christmas();el('filters').hidden=el('pages').hidden=corp();el('brand').hidden=!corp();el('words').open=corp();gallery();sync()
+ el('christmasMenu').hidden=!christmas();el('filters').hidden=el('pages').hidden=corp()||newFrames();el('brand').hidden=!corp();el('words').open=corp();gallery();sync()
 }
 tabs.forEach((b,i)=>b.onclick=()=>tab(i));el('prev').onclick=()=>{page--;gallery()};el('next').onclick=()=>{page++;gallery()};el('filters').onchange=e=>{page=+e.target.value;gallery()};
 el('lang').onchange=e=>{if(frame())state().frameCaption=true;else if(!christmas())state().caption=true;el('greet').value=christmas()?holidayGreetings[e.target.selectedIndex]:e.target.value;refresh()};
@@ -355,8 +419,9 @@ el('edit').onclick=()=>{el('words').open=true;el('greet').focus()};
 for(const a of ['company','web','note','greet','accent'])el(a).oninput=()=>{if(frame())state().frameCaption=true;if(!christmas()&&(a==='greet'||a==='accent'))state().caption=true;refresh()};
 el('reset').onclick=()=>{Object.assign(position(),{x:0,y:0,z:100});sync()};
 el('zoom').oninput=e=>{position().z=+e.target.value;draw(canvas,id)};
+canvas.onclick=()=>{if(newFrames()&&!state().raw)el('file').click()};
 canvas.onpointerdown=e=>{if(!state().raw)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,position().x||0,position().y||0]};
-canvas.onpointermove=e=>{if(!drag)return;let d=1000/canvas.clientWidth;position().x=drag[2]+(e.clientX-drag[0])*d;position().y=drag[3]+(e.clientY-drag[1])*d;draw(canvas,id)};
+canvas.onpointermove=e=>{if(!drag)return;let d=(newFrames()?(id?1152:740):1000)/canvas.clientWidth;position().x=drag[2]+(e.clientX-drag[0])*d;position().y=drag[3]+(e.clientY-drag[1])*d;draw(canvas,id)};
 canvas.onlostpointercapture=()=>{drag=null;refresh()};
 el('zoom').onchange=refresh;
 const cdn=new URL('/ny-ai-v1/',location.origin).href;
@@ -419,10 +484,10 @@ el('file').onchange=async e=>{
  const img=await createImageBitmap(file);if(ver!==s.ver){img.close();return}
  const scale=Math.min(1,2000/Math.max(img.width,img.height)),raw=surface(Math.max(1,Math.round(img.width*scale)),Math.max(1,Math.round(img.height*scale)));
  raw.getContext('2d').drawImage(img,0,0,raw.width,raw.height);img.close();Object.assign(s,{raw,opening:false,cut:null,x:0,y:0,z:100,busy:false,msg:'Logo added.'});
- s.failed=false;s.frameFit={};if(frame()&&!logo){s.msg='Drag or zoom to fit your photo.';el('auto').checked=true;sync();return}if(!logo){el('auto').checked=true;await applyAI(s)}else sync()
+ s.failed=false;s.frameFit={};s.fits={};if(frame()&&!logo){s.msg='Drag or zoom to fit your photo.';el('auto').checked=true;sync();return}if(!logo){el('auto').checked=true;await applyAI(s)}else sync()
  }catch{if(ver===s.ver){s.opening=false;s.busy=false;s.msg='Choose a valid JPG, PNG or WebP up to 25 MB.';sync()}}
 };
-function save(blob){const a=document.createElement('a');a.download=(christmas()?'ToolHubs-Christmas-2026':'ToolHubs-2027-'+['men','women','company'][mode])+'-'+(id+1)+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function save(blob){const a=document.createElement('a');a.download=(christmas()?'ToolHubs-Christmas-2026':'ToolHubs-2027-'+['men','women','company','christmas','frame'][mode])+'-'+(id+1)+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 el('save').onclick=()=>canvas.toBlob(save);
 el('share').onclick=()=>canvas.toBlob(async blob=>{
  const files=[new File([blob],christmas()?'Christmas.png':'New-Year-2027.png',{type:'image/png'})];
@@ -430,5 +495,5 @@ el('share').onclick=()=>canvas.toBlob(async blob=>{
  save(blob);el('status').textContent='Share is unavailable here. PNG downloaded instead.'
 });
 el('photoFrames').onclick=()=>{page=0;gallery()};el('photoScenes').onclick=()=>{page=2;gallery()};
-const collection=new URLSearchParams(location.search).get('collection');tab(['christmas','christmas-photos'].includes(collection)?3:0);if(collection==='christmas-photos'){page=2;gallery()}el('status').textContent='Loading designs…';
-Promise.all(art.map(a=>a.decode())).then(()=>{ready=true;sync()}).catch(()=>{el('status').textContent='Designs could not load. Please refresh.'});
+const collection=new URLSearchParams(location.search).get('collection');tab(collection==='frames'?4:['christmas','christmas-photos'].includes(collection)?3:0);if(collection==='christmas-photos'){page=2;gallery()}if(!newFrames())el('status').textContent='Loading designs…';
+Promise.all(art.map(a=>a.decode())).then(()=>{ready=true;sync()}).catch(()=>{if(!newFrames())el('status').textContent='Designs could not load. Please refresh.'});
