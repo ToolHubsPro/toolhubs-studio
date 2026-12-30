@@ -4,10 +4,101 @@ const locale={'English':'Happy New Year','اردو':'نیا سال مبارک','
 for(const [k,v] of Object.entries(locale))el('lang').add(new Option(k,v));
 const art=['/ac1b6b82.webp','/56989312.webp','/ny-corp.webp',...[0,1,2,3,4,5].map(i=>'/figure'+i+'.webp'),'/ny-b2178ebe.webp','/ny-1ecfe768.webp','/ny-demo16.webp','/christmas8.webp','/christmas26-0.webp','/christmas26-1.webp','/noel26.webp','/festive26-0.webp','/festive26-1.webp'].map(src=>{let a=new Image();a.src=src;return a});
 const christmas=()=>mode===3;
-const newFrames=()=>mode===4;
-const frameArt=['/ny27-gold.webp','/ny27-blue.webp'].map(src=>({src,img:new Image()}));
+const specials=()=>mode===5;
+const posters=[
+ ['New Journey',1080,1920,2,0,0],
+ ['Leap into 2027',1080,1620,3,0,4],
+ ['New Beginnings',1080,1350,4,0,2],
+ ['Walk with Purpose',1080,1350,4,1,3],
+ ['Golden Premiere',1080,1920,5,0,1],
+ ['Emerald Calendar',1440,2560,5,1,3],
+ ['Crimson 2027',1080,1620,3,1,1]
+];
+const activeArt=()=>frameArt[specials()?posters[id][3]:id];
+const softEdges=new WeakMap();
+function softenPortrait(pic){
+ if(softEdges.has(pic))return softEdges.get(pic);
+ const w=pic.width,h=pic.height,layer=surface(w,h),c=layer.getContext('2d');
+ c.drawImage(pic,0,0);c.globalCompositeOperation='destination-in';
+ const fade=c.createLinearGradient(0,.76*h,0,h);
+ fade.addColorStop(0,'black');fade.addColorStop(.98,'transparent');
+ c.fillStyle=fade;c.fillRect(0,0,w,h);softEdges.set(pic,layer);return layer
+}
+function renderPoster(cv,n,thumb){
+ const [title,W,H,source,half,model]=posters[n],a=frameArt[source];
+ const width=thumb?270:W,height=width*H/W;
+ if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height}
+ const g=cv.getContext('2d'),s=state(),p=s.posterFit?.[n]||{};
+ const h=1000*H/W;
+ const pic=s.raw?(el('auto').checked?s.cut:s.raw):art[3+model];
+ g.save();g.scale(width/1000,width/1000);
+ g.fillStyle='#09101a';g.fillRect(0,0,1000,h);
+ if(!a.loaded){g.restore();return}
+ const img=a.img,sw=img.width/2;
+ function plate(y=0,ht=h,src=0,frac=1){
+  g.drawImage(img,half*sw+3,img.height*src,sw-6,img.height*frac,0,y,1000,ht);
+ }
+ function foil(y,d){
+  const gr=g.createLinearGradient(0,y,0,y+d);
+  ['#b47b26','#fff8c9','#ebbc68','#fff3b2','#a5691d'].forEach((v,i)=>gr.addColorStop(i/4,v));return gr;
+ }
+ function type(t,x,y,size,max,color,font='Georgia'){
+  g.save();g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.font=size+'px '+font;g.fillText(t,x,y,max);g.restore()
+ }
+ function subject(x,base,w,ht,fade=0){
+  if(!pic?.naturalWidth&&!pic?.width)return;
+  const z=Math.min(w/pic.width,ht/pic.height)*(p.z||100)/100;
+  const dw=pic.width*z,dh=pic.height*z,xx=x+(p.x||0)-dw/2,yy=base+(p.y||0)-dh;
+  g.save();g.shadowColor=n===6?'#ff49228a':'#0005';g.shadowBlur=width*.014;
+  const blend=[0,1,2,6].includes(n)&&pic.height/pic.width<2;
+  g.drawImage(blend?softenPortrait(pic):pic,xx,yy,dw,dh);g.restore();
+  if(fade){let f=g.createLinearGradient(0,base-fade,0,base+3);f.addColorStop(0,'transparent');f.addColorStop(1,'#080b12');g.fillStyle=f;g.fillRect(0,base-fade,1000,fade+4)}
+ }
+ if(n===0){
+  g.drawImage(img,0,0,1000,h);
+  g.save();g.translate(511,741);g.rotate(.05);g.beginPath();g.roundRect(-132,0,264,398,29);g.clip();
+  subject(0,369,344,349);g.restore();
+  g.drawImage(img,327,539,93,23,444,733,126,31);
+ }else if(n===4){
+  plate(0,1325);
+  g.save();g.beginPath();g.rect(0,0,1000,1240);g.clip();subject(500,1228,900,880,190);g.restore();
+  g.fillStyle='#080b12';g.fillRect(0,1228,1000,h-1228);
+  plate(1380,h-1380,.804,.196);
+  let f=g.createLinearGradient(0,1380,0,1510);f.addColorStop(0,'#080b12');f.addColorStop(1,'transparent');g.fillStyle=f;g.fillRect(0,1380,1000,130);
+  type('H A P P Y   N E W   Y E A R',500,1188,37,830,'#ffeabc');
+  type('2027',500,1365,319,880,foil(1220,276));
+ }else if(n===5){
+  plate(0,910);
+  g.save();g.beginPath();g.rect(0,0,1000,913);g.clip();subject(655,935,820,902);g.restore();
+  type('2027',231,118,174,417,foil(30,161));
+  type('MY YEAR  •  MY STORY',229,218,29,409,'#ffe5a2');
+  g.fillStyle='#052319';g.fillRect(0,907,1000,h-907);
+  g.strokeStyle=foil(905,855);g.lineWidth=4;g.beginPath();g.roundRect(14,910,972,h-926,24);g.stroke();
+  for(let m=0;m<12;m++){
+   const x=183+317*(m%3),y=940+201*Math.floor(m/3);
+   const first=new Date(Date.UTC(2027,m,1)).getUTCDay(),days=new Date(Date.UTC(2027,m+1,0)).getUTCDate();
+   type(['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'][m],x,y,25,290,'#fed586');
+   for(let i=0;i<7;i++)type('SMTWTFS'[i],x+(i-3)*40,y+28,16,33,'#ddbe84','Arial');
+   for(let d=1;d<=days;d++){
+    const i=first+d-1;type(d,x+(i%7-3)*40,y+53+Math.floor(i/7)*23,20,36,'#fff9e9','Arial')
+   }
+   g.fillStyle='#cbaa6b80';g.fillRect(x-142,y+181,284,1.5)
+  }
+ }else{
+  plate();
+  if(n===1)subject(486,787,335,349);
+  if(n===2)subject(521,535,180,210);
+  if(n===3)subject(429,625,151,355);
+  if(n===6)subject(500,1380,758,1010);
+ }
+ g.translate(978,h*.85);g.rotate(-Math.PI/2);
+ type('toolhubs.pro',0,0,20,170,n===3?'#135678':'#fff','Arial');g.restore()
+}
+
+const newFrames=()=>mode===4||specials();
+const frameArt=['/ny27-gold.webp','/ny27-blue.webp','/ny27-journey.webp','/ny27-set-e.webp','/ny27-set-1.webp','/ny27-set-7.webp'].map(src=>({src,img:new Image()}));
 function loadFrames(){
- for(const item of frameArt){
+ for(const item of specials()?frameArt.slice(2):frameArt.slice(0,2)){
   if(item.loaded||item.loading)continue;
   item.loading=true;item.error=false;
   item.img.onload=()=>{item.loaded=true;item.loading=false;if(newFrames())sync()};
@@ -60,8 +151,8 @@ function drawNewFrame(cv,n,thumb){
  g.translate(W-(blue?34:14),H*.79);g.rotate(-Math.PI/2);
  label('toolhubs.pro',0,0,blue?22:10,'#fff2cb','Arial');g.restore();
 }
-const frame=()=>newFrames()||(christmas()&&page<2);
-const position=()=>newFrames()?((state().fits??={})[id]??={}):frame()?(state().frameFit??={}):state();
+const frame=()=>mode===4||(christmas()&&page<2);
+const position=()=>specials()?((state().posterFit??={})[id]??={}):newFrames()?((state().fits??={})[id]??={}):frame()?(state().frameFit??={}):state();
 const holidayColors=['#ffdf92','#fff2cf','#ffffff','#ffdf98','#792541','#fff3d1','#fffaff','#982823'];
 const holidayGreetings=['Merry Christmas','کرسمس مبارک','ميلاد مجيد','क्रिसमस मुबारक','Joyeux Noël','Feliz Navidad','Feliz Natal','Frohe Weihnachten','Buon Natale','Mutlu Noeller','圣诞快乐','メリークリスマス','শুভ বড়দিন','Selamat Natal','메리 크리스마스'];
 const cardText=[['Happy New Year',''],['Merry Christmas','']];
@@ -99,6 +190,7 @@ function foreground(index,sheet,region){
  c.putImageData(img,0,0);return overlays[index]=layer
 }
 function draw(cv,n,thumb=false){
+ if(specials())return renderPoster(cv,n,thumb);
  if(newFrames())return drawNewFrame(cv,n,thumb);
  if(!ready)return;
  const g=cv.getContext('2d'),s=state(),biz=corp(),v=isPortrait(n)?0:Math.floor(design(n)/12),k=design(n)%12;
@@ -375,25 +467,25 @@ function choose(n){
  sync()
 }
 function gallery(){
- el('cards').classList.toggle('frames27',newFrames());
+ el('cards').classList.toggle('frames27',newFrames());el('cards').classList.toggle('specials',specials());
  if(newFrames())loadFrames();
  el('photoScenes').classList.toggle('active',page>=2);el('photoFrames').classList.toggle('active',page<2);el('cards').replaceChildren();
- for(let n=startOf(page);n<(newFrames()?2:christmas()?startOf(page+1):corp()?4:startOf(page+1));n++){
- const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=300;cv.dataset.id=n;b.setAttribute('aria-label',['Men','Women','Company','Christmas'][mode]+' template '+(n+1));b.append(cv);if(newFrames()){const title=n?'Midnight Fireworks · 9:16':'Golden Balloons · 4:3';b.setAttribute('aria-label',title);b.append(title)}if(isPortrait(n)){b.setAttribute('aria-label',['Midnight Gold','Street Magazine','Neon Tokyo','Dubai Sunset','Fire','Racing','Aurora','Emerald','Yacht','Motorbike','Palace','Basketball','Beach','Campfire','Cosmos','London'][n]+' photo scene')}b.onclick=()=>choose(n);el('cards').append(b)
+ for(let n=startOf(page);n<(specials()?posters.length:newFrames()?2:christmas()?startOf(page+1):corp()?4:startOf(page+1));n++){
+ const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=300;cv.dataset.id=n;b.setAttribute('aria-label',['Men','Women','Company','Christmas'][mode]+' template '+(n+1));b.append(cv);if(newFrames()){const title=specials()?posters[n][0]:n?'Midnight Fireworks · 9:16':'Golden Balloons · 4:3';b.setAttribute('aria-label',title);b.append(title)}if(isPortrait(n)){b.setAttribute('aria-label',['Midnight Gold','Street Magazine','Neon Tokyo','Dubai Sunset','Fire','Racing','Aurora','Emerald','Yacht','Motorbike','Palace','Basketball','Beach','Campfire','Cosmos','London'][n]+' photo scene')}b.onclick=()=>choose(n);el('cards').append(b)
  }
  el('count').textContent=(page+1)+(christmas()?' / 4':' / 5');el('prev').disabled=!page;el('next').disabled=page===(christmas()?3:4);el('filters').value=page;choose(startOf(page));refresh()
 }
 function sync(){
  const s=state();
- canvas.classList.toggle('story27',newFrames()&&id===1);
- canvas.classList.toggle('gold27',newFrames()&&id===0);
- el('exportSize').textContent=newFrames()?(id?'1152 × 2048':'1480 × 1110'):'1440 × 1440';
+ canvas.classList.toggle('story27',specials()||mode===4&&id===1);
+ canvas.classList.toggle('gold27',mode===4&&id===0);
+ el('exportSize').textContent=specials()?posters[id].slice(1,3).join(' × '):newFrames()?(id?'1152 × 2048':'1480 × 1110'):'1440 × 1440';
  el('faceInfo').hidden=!isPortrait();
  el('fixedTitle').hidden=!(christmas()&&id>=24&&id<36);
  canvas.style.touchAction=s.raw?'none':'auto';canvas.style.cursor=s.raw?'move':newFrames()?'pointer':'default';
- el('upload').hidden=false;el('adjust').hidden=!s.raw||el('upload').hidden;el('autoLabel').hidden=corp()||frame();el('zoom').min=frame()?100:15;el('zoom').value=position().z||100;
+ el('upload').hidden=false;el('adjust').hidden=!s.raw||el('upload').hidden;el('autoLabel').hidden=corp()||frame();el('zoom').min=frame()?100:15;el('zoom').max=specials()?400:250;el('zoom').value=position().z||100;
  el('retryAI').hidden=!s.failed||!!s.busy;
- el('status').textContent=newFrames()&&!frameArt[id].loaded?(frameArt[id].error?'Frame unavailable. Select the Frames tab to retry.':'Loading frame…'):newFrames()&&!s.raw&&!s.msg?'Tap the preview or choose Add your photo.':s.msg||'';el('save').disabled=el('share').disabled=(newFrames()?!frameArt[id].loaded:!ready)||((newFrames()||isPortrait()||christmas())&&!s.raw)||!!s.busy||!!s.failed;el('upload').textContent=corp()?'Upload company logo':s.busy?'Processing photo…':s.raw?'Change photo':'Add your photo';refresh()
+ el('status').textContent=newFrames()&&!activeArt().loaded?(activeArt().error?'Frame unavailable. Select the Frames tab to retry.':'Loading frame…'):newFrames()&&!s.raw&&!s.msg?'Tap the preview or choose Add your photo.':s.msg||'';el('save').disabled=el('share').disabled=(newFrames()?!activeArt().loaded:!ready)||((newFrames()||isPortrait()||christmas())&&!s.raw)||!!s.busy||!!s.failed;el('upload').textContent=corp()?'Upload company logo':s.busy?'Processing photo…':s.raw?'Change photo':'Add your photo';refresh()
 }
 function tab(i){
  if(christmas()!==(i===3)){
@@ -404,7 +496,7 @@ function tab(i){
   el('greet').value=target[0];el('note').value=target[1];
   el('lang').selectedIndex=Math.max(0,words.indexOf(target[0]));
  }
- if(newFrames()&&i!==4){canvas.width=canvas.height=1440}
+ if(newFrames()&&i!==4&&i!==5){canvas.width=canvas.height=1440}
  mode=i;page=0;
  for(const key of ['words','lang','edit'])el(key).hidden=newFrames();tabs.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
  el('filters').replaceChildren();[mode===0?'Photo scenes':'Featured','Runway','Gallery','Editorial','Spotlight'].forEach((a,j)=>el('filters').add(new Option(a+' · '+(startOf(j)+1)+'–'+startOf(j+1),j)));
@@ -421,7 +513,7 @@ el('reset').onclick=()=>{Object.assign(position(),{x:0,y:0,z:100});sync()};
 el('zoom').oninput=e=>{position().z=+e.target.value;draw(canvas,id)};
 canvas.onclick=()=>{if(newFrames()&&!state().raw)el('file').click()};
 canvas.onpointerdown=e=>{if(!state().raw)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,position().x||0,position().y||0]};
-canvas.onpointermove=e=>{if(!drag)return;let d=(newFrames()?(id?1152:740):1000)/canvas.clientWidth;position().x=drag[2]+(e.clientX-drag[0])*d;position().y=drag[3]+(e.clientY-drag[1])*d;draw(canvas,id)};
+canvas.onpointermove=e=>{if(!drag)return;let d=(specials()?1000:newFrames()?(id?1152:740):1000)/canvas.clientWidth;position().x=drag[2]+(e.clientX-drag[0])*d;position().y=drag[3]+(e.clientY-drag[1])*d;draw(canvas,id)};
 canvas.onlostpointercapture=()=>{drag=null;refresh()};
 el('zoom').onchange=refresh;
 const cdn=new URL('/ny-ai-v1/',location.origin).href;
@@ -484,10 +576,10 @@ el('file').onchange=async e=>{
  const img=await createImageBitmap(file);if(ver!==s.ver){img.close();return}
  const scale=Math.min(1,2000/Math.max(img.width,img.height)),raw=surface(Math.max(1,Math.round(img.width*scale)),Math.max(1,Math.round(img.height*scale)));
  raw.getContext('2d').drawImage(img,0,0,raw.width,raw.height);img.close();Object.assign(s,{raw,opening:false,cut:null,x:0,y:0,z:100,busy:false,msg:'Logo added.'});
- s.failed=false;s.frameFit={};s.fits={};if(frame()&&!logo){s.msg='Drag or zoom to fit your photo.';el('auto').checked=true;sync();return}if(!logo){el('auto').checked=true;await applyAI(s)}else sync()
+ s.failed=false;s.frameFit={};s.fits={};s.posterFit={};if(frame()&&!logo){s.msg='Drag or zoom to fit your photo.';el('auto').checked=true;sync();return}if(!logo){el('auto').checked=true;await applyAI(s)}else sync()
  }catch{if(ver===s.ver){s.opening=false;s.busy=false;s.msg='Choose a valid JPG, PNG or WebP up to 25 MB.';sync()}}
 };
-function save(blob){const a=document.createElement('a');a.download=(christmas()?'ToolHubs-Christmas-2026':'ToolHubs-2027-'+['men','women','company','christmas','frame'][mode])+'-'+(id+1)+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function save(blob){const a=document.createElement('a');a.download=(christmas()?'ToolHubs-Christmas-2026':'ToolHubs-2027-'+['men','women','company','christmas','frame','special'][mode])+'-'+(id+1)+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 el('save').onclick=()=>canvas.toBlob(save);
 el('share').onclick=()=>canvas.toBlob(async blob=>{
  const files=[new File([blob],christmas()?'Christmas.png':'New-Year-2027.png',{type:'image/png'})];
@@ -495,5 +587,5 @@ el('share').onclick=()=>canvas.toBlob(async blob=>{
  save(blob);el('status').textContent='Share is unavailable here. PNG downloaded instead.'
 });
 el('photoFrames').onclick=()=>{page=0;gallery()};el('photoScenes').onclick=()=>{page=2;gallery()};
-const collection=new URLSearchParams(location.search).get('collection');tab(collection==='frames'?4:['christmas','christmas-photos'].includes(collection)?3:0);if(collection==='christmas-photos'){page=2;gallery()}if(!newFrames())el('status').textContent='Loading designs…';
+const collection=new URLSearchParams(location.search).get('collection');tab(collection==='specials'?5:collection==='frames'?4:['christmas','christmas-photos'].includes(collection)?3:0);if(collection==='christmas-photos'){page=2;gallery()}if(!newFrames())el('status').textContent='Loading designs…';
 Promise.all(art.map(a=>a.decode())).then(()=>{ready=true;sync()}).catch(()=>{if(!newFrames())el('status').textContent='Designs could not load. Please refresh.'});
