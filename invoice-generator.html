@@ -612,7 +612,7 @@ window.__buildInvoicePdf=async function(download){
   function newPage(){doc.addPage();y=M;tableHead()}
   if(logo){var lh=15*(Number(document.getElementById("logoSize").value)||100)/100;
    var lw=Math.min(60,lh*logo.w/logo.h);lh=lw*logo.h/logo.w;
-   doc.addImage(logo.data,"PNG",M,y,lw,lh)}
+   doc.addImage(logo.data,"JPEG",M,y,lw,lh)}
   doc.setTextColor(20,20,43);doc.setFont(F,"bold");doc.setFontSize(19);
   doc.text(I.val("fromName")||"Your business",M+(logo?Math.min(60,15*(Number(document.getElementById("logoSize").value)||100)/100*logo.w/logo.h)+5:0),y+8);
   doc.setFontSize(10);doc.setFont(F,"normal");doc.setTextColor(90,90,110);
@@ -675,7 +675,7 @@ window.__buildInvoicePdf=async function(download){
   block("Payment",[I.val("payInfo"),I.val("bank"),I.val("iban")?"IBAN: "+I.val("iban"):"",I.val("payLink")].filter(Boolean).join("\n"));
   block("Notes",I.val("notes"));block("Terms",I.val("terms"));
   if(sig){if(y+24>H-20){doc.addPage();y=M}var sw2=Math.min(52,18*sig.w/sig.h);
-   doc.addImage(sig.data,"PNG",M,y,sw2,sw2*sig.h/sig.w);y+=sw2*sig.h/sig.w+6}
+   doc.addImage(sig.data,"JPEG",M,y,sw2,sw2*sig.h/sig.w);y+=sw2*sig.h/sig.w+6}
   if(I.val("thanks")){if(y+12>H-20){doc.addPage();y=M}
    doc.setFont(F,"normal");doc.setFontSize(12);doc.text(I.val("thanks"),W/2,y+6,{align:"center"})}
   var total=doc.getNumberOfPages();
@@ -690,9 +690,9 @@ btn.onclick=async function(){try{btn.disabled=true;btn.textContent="Preparing PD
  if(!window.html2canvas){await new Promise(function(res,rej){var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
  if(!window.jspdf){await new Promise(function(res,rej){var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
  var el=document.querySelector(".doc");var canvas=await window.html2canvas(el,{scale:2,useCORS:true,backgroundColor:"#ffffff"});
- var img=canvas.toDataURL("image/png");var doc=new window.jspdf.jsPDF({unit:"mm",format:document.getElementById("paperSel").value});
+ var img=canvas.toDataURL("image/jpeg",0.85);var doc=new window.jspdf.jsPDF({unit:"mm",format:document.getElementById("paperSel").value});
  var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();var h=W*canvas.height/canvas.width;
- var sc=Math.min(W/canvas.width*25.4/96*2,H/(canvas.height*25.4/96/2));var w2=W,h2=h;if(h2>H){h2=H;w2=W*H/h}doc.addImage(img,"PNG",(W-w2)/2,0,w2,h2)
+ var sc=Math.min(W/canvas.width*25.4/96*2,H/(canvas.height*25.4/96/2));var w2=W,h2=h;if(h2>H){h2=H;w2=W*H/h}doc.addImage(img,"JPEG",(W-w2)/2,0,w2,h2)
  doc.save("Invoice.pdf");}catch(e){alert("PDF error: "+(e&&e.message||e))}btn.disabled=false;btn.textContent="⬇ Download PDF"};
 })();
 </script>
