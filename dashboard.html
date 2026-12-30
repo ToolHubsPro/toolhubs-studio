@@ -70,14 +70,10 @@ function render(){panel.innerHTML="";title.textContent={dashboard:"Recent files"
  <div class="meta"><b>${x.title.replace(/</g,"&lt;")}</b><br><small>Edited ${new Date(x.updated).toLocaleDateString()}</small>
  <div class="row" style="margin-top:10px"><a href="${x.type=="cvs"?"/cv-builder":"/invoice-generator"}?doc=${x.id}"><button class="edit">✎ Edit</button></a>
  ${view=="trash"?"":`<button class="iconbtn" data-dup="${x.type}:${x.id}" title="Duplicate" aria-label="Duplicate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`}
- <button class="iconbtn" data-menu="${x.type}:${x.id}" title="More options" aria-label="More options">•••</button></div></div></article>`).join("")+"</div>";
+ <button class="iconbtn" data-del="${x.type}:${x.id}" title="Delete" aria-label="Delete">🗑</button></div></div></article>`).join("")+"</div>";
  files.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.star.split(":");THAccount.setDocFlag(t,id,"fav");render()});
  files.querySelectorAll("[data-dup]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.dup.split(":");THAccount.duplicateDoc(t,id);render()});
- files.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.menu.split(":");
-  var a=prompt(view=="trash"?"Type: restore / delete":"Type: rename / duplicate / trash");
-  if(a=="rename"){var n=prompt("New name");if(n)THAccount.renameDoc(t,id,n)}
-  if(a=="duplicate")THAccount.duplicateDoc(t,id); if(a=="trash")THAccount.setDocFlag(t,id,"trash",true);
-  if(a=="restore")THAccount.setDocFlag(t,id,"trash",false); if(a=="delete"&&confirm("Delete permanently?"))THAccount.deleteDoc(t,id); render()});}
+ files.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{var[t,id]=b.dataset.del.split(":");if(view=="trash"){if(confirm("Delete permanently?"))THAccount.deleteDoc(t,id)}else THAccount.setDocFlag(t,id,"trash",true);render()});}
 if(u.provider=="google"&&!u.hasPassword&&!localStorage.getItem("th-pw-banner-off")){
  pwBanner.innerHTML='<div class="empty" style="margin:0 0 18px"><h3>Set a password (optional)</h3><p>You signed in with Google. Set a password too, then you can also sign in with your email.</p><div class="row"><input id="pw1" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="edit" id="pwSet">Set password</button><button class="edit" id="pwSkip">Not now</button></div><p id="pwMsg"></p></div>';
  pwSkip.onclick=()=>{localStorage.setItem("th-pw-banner-off","1");pwBanner.innerHTML=""};
