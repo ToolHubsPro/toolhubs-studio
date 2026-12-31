@@ -1017,8 +1017,11 @@ function reset(keepCustom=false){
 }
 function recordAction(event){
  try{
-  if(window.__thAnalyticsLoaded && localStorage.getItem('toolhubs-cookie-choice')==='accepted')
-   window.dataLayer.push({event,tool_name:'youtube_tag_generator'});
+  if(window.__thAnalyticsLoaded && localStorage.getItem('toolhubs-cookie-choice')==='accepted'){
+   // The container handles shared tool_* events only. Route these five
+   // generator-specific actions to the existing Tool Hubs GA4 destination.
+   gtag('event',event,{send_to:'G-PXGCDKQ4SZ',tool:'youtube-tag-generator',tool_name:'youtube_tag_generator'});
+  }
  }catch{}
 }
 function withinBudget(candidates,limit){
