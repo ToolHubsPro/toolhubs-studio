@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- ===== SEO ===== -->
-<title>Word to PDF Converter Online Free | ToolHubs</title>
-<meta name="description" content="Check your document preview and save it through the print dialog. Check the saved result before sharing — free, no upload, no signup.">
+<title>Word to PDF Converter – Free DOCX Preview | ToolHubs</title>
+<meta name="description" content="Open a DOCX in your browser, check headings and tables, then use Save as PDF in the print dialog. Try a sample Word document without signing up.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://toolhubs.pro/word-to-pdf">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Word to PDF Converter Online Free | ToolHubs">
-<meta property="og:description" content="Turn a .docx into a PDF in your browser. Check the preview, press Download PDF (via print) and choose Save as PDF. Free, no upload, no signup.">
+<meta property="og:title" content="Word to PDF Converter – Free DOCX Preview | ToolHubs">
+<meta property="og:description" content="Open a DOCX in your browser, check headings and tables, then use Save as PDF in the print dialog. Try a sample Word document without signing up.">
 <meta property="og:url" content="https://toolhubs.pro/word-to-pdf">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@toolhubspro">
@@ -21,8 +21,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ToolHubs &ndash; Free Online Image Tools">
 <meta name="twitter:image" content="https://toolhubs.pro/og-image.png">
-<meta name="twitter:title" content="Word to PDF Converter Online Free | ToolHubs">
-<meta name="twitter:description" content="Turn a .docx into a PDF in your browser. Check the preview, press Download PDF (via print) and choose Save as PDF. Free, no upload, no signup.">
+<meta name="twitter:title" content="Word to PDF Converter – Free DOCX Preview | ToolHubs">
+<meta name="twitter:description" content="Open a DOCX in your browser, check headings and tables, then use Save as PDF in the print dialog. Try a sample Word document without signing up.">
 <!-- ===== FAVICON ===== -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -54,7 +54,7 @@
     
     {
       "@type": "FAQPage",
-      "mainEntity": [{"@type": "Question", "name": "Where is the Word PDF saved?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a destination when the browser opens the save dialog. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},{"@type": "Question", "name": "Why did my r\u00e9sum\u00e9 move to a third page?", "acceptedAnswer": {"@type": "Answer", "text": "Check font substitution, margins and paper size. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right \u2014 your original file stays untouched on your device."}},
+      "mainEntity": [{"@type": "Question", "name": "Where is the Word PDF saved?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a destination when the browser opens the save dialog."}},{"@type": "Question", "name": "Why did my r\u00e9sum\u00e9 move to a third page?", "acceptedAnswer": {"@type": "Answer", "text": "Check font substitution, margins and paper size."}},
         {
           "@type": "Question",
           "name": "Is there a one-click Word to PDF tool on ToolHubs?",
@@ -132,6 +132,16 @@ try {
 <link rel="stylesheet" href="/th-pilot.css?v=20261217pilot">
 <link rel="stylesheet" href="/th-header-footer.css?v=20261224guides4">
 <link rel="stylesheet" href="/th-tool-layout-v1.css">
+<style>
+#tool,#wordcontrols{scroll-margin-top:90px}
+#docPreview{overflow-wrap:anywhere}
+#docPreview img,#wordresult img{max-width:100%;height:auto}
+#wordresult{margin-top:16px;max-height:70vh;overflow:auto;background:#fff;border:1px solid #d8d5e8;border-radius:10px}
+#wordresult img{display:block;margin:auto}
+#wordinfo{font-size:15px;font-weight:600;line-height:1.6;margin-top:12px}
+#wordinfo:empty{display:none}
+#wordsample{cursor:pointer;font:inherit;font-weight:600}
+</style>
 </head>
 <body class="th-pilot">
 <a href="#main" class="skip">Skip to main content</a>
@@ -155,21 +165,17 @@ try {
   <div class="w hero-inner">
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">All tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Word to PDF Converter</span></nav>
-      <span class="th-cat">Documents</span><h1 class="rf-h1">Save a Word document as <em>PDF</em></h1>
-      <div class="hero-note"><b>.docx only — old .doc files are not supported.</b> The PDF is made by your browser&rsquo;s Print to PDF, so exact Word layout, headers and footers, footnotes and text boxes may shift or drop out. Check the preview before you print.</div>
-      <p class="hero-sub">Check your document preview and save it through the print dialog. Free in your browser — no upload, no signup.</p><div class="th-quick-answer" style="max-width:760px;margin:18px 0;padding:16px 18px;border:1px solid #E7E2D9;border-radius:14px;background:#fff;color:#23233d!important"><strong style="color:#23233d!important">Quick answer:</strong> <span style="color:#23233d!important">Review the page breaks and choose Save as PDF in the print dialog. Check the final page count before sending.</span></div>
+      <span class="th-cat">Documents</span><h1 class="rf-h1">Word to PDF <em>Converter</em></h1>
+      <p class="hero-sub">Open a DOCX file in your browser and save it as a PDF using Print. Check the layout first, especially headers, footers and text boxes. For older .doc files, save a .docx copy first.</p><div class="th-quick-answer" style="max-width:760px;margin:18px 0;padding:16px 18px;border:1px solid #E7E2D9;border-radius:14px;background:#fff;color:#23233d!important"><strong style="color:#23233d!important">Quick answer:</strong> <span style="color:#23233d!important">Review the page breaks and choose Save as PDF in the print dialog. Check the final page count before sending.</span></div>
       <div class="hero-actions">
-        <a class="btn" href="#tool">Choose a document</a>
-        <a class="btn-ghost" href="/tools">All tools</a>
+        <button class="btn" id="wordchoose" type="button">Choose a DOCX</button>
+        <button class="btn-ghost" id="wordsample" type="button">Try a sample</button>
       </div>
       <ul class="trust-list"><li>Files stay on your device</li><li>Free, no signup</li><li>Works on phone and desktop</li></ul>
     </div>
     
   </div>
 </section>
-<section class="th-pilot-sec"><p class="th-pilot-eyebrow">How it works</p><h2>Three steps, <em>start to finish</em></h2><div class="th-steps"><div class="th-step"><div class="th-how-visual th-how-v1" aria-hidden="true"><span class="th-how-drop"></span><span class="th-how-photo"><img src="/assets/hero/hero-documents-v2.webp" width="800" height="533" alt="Save a Word document as PDF — example image" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5"/><path d="M4 20h16"/></svg></span></div><b>01</b><h3>Choose a DOCX</h3><p>Start with your original file. It stays on your device while you work — nothing is uploaded to a server.</p></div><div class="th-step"><div class="th-how-visual th-how-v2" aria-hidden="true"><span class="th-how-photo"><img src="/assets/hero/hero-pdf-v2.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span></div><b>02</b><h3>Open print preview</h3><p>Use the controls on this page to set things up, then check the preview before you commit to the result.</p></div><div class="th-step"><div class="th-how-visual th-how-v3" aria-hidden="true"><span class="th-how-photo"><img src="/assets/hero/hero-convert-v3.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="th-how-badge th-how-badge3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span></div><b>03</b><h3>Choose Save as PDF</h3><p>Download the finished file and check it once at normal size before you share or upload it anywhere.</p></div></div></section>
-<section class="th-pilot-sec th-guide tl-guide"><div><p class="th-pilot-eyebrow">Documents</p><h2>Check page breaks in print <em>preview</em></h2><p class="th-lead">Open a DOCX file and compare headings, margins and line breaks. Select Save as PDF in the browser print dialog and inspect the result. Everything runs locally in your browser, so you can try again with different settings as often as you like — the original file is never changed.</p><div class="th-related"><a href="/word-to-jpg">Word To JPG <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></a><a href="/merge-pdf">Merge PDF <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></a></div></div><img class="tl-image" src="/assets/hero/hero-pdf-v3.webp" loading="lazy" decoding="async" width="1600" height="900" alt=""></section>
-
 <section class="rf-sec" id="tool"><div class="w"><div class="card tool-panel">
         <h2>Convert Word to PDF now</h2>
         <p class="sub">Your .docx never leaves your device — it is read and previewed right here in your browser.</p>
@@ -189,6 +195,9 @@ try {
     <p class="sub tool-note">The PDF is made by your browser&rsquo;s Print to PDF — choose &ldquo;Save as PDF&rdquo; in the print dialog. Formatting is kept simple: headings, bold, lists, links, tables and pictures come through; exact Word layout, headers and footers, footnotes and text boxes may shift or drop out. Check the preview before you print.</p>
   
       </div></div></section>
+<section class="th-pilot-sec th-guide tl-guide"><div><p class="th-pilot-eyebrow">Documents</p><h2>Check page breaks in print <em>preview</em></h2><p class="th-lead">Try the workshop sample and look for all three activities in the timetable. In print preview, check the last row and bottom margin before you choose Save as PDF. If your original uses headers or text boxes, compare them with the preview.</p><div class="th-related"><a href="/word-to-jpg">Word To JPG <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></a><a href="/merge-pdf">Merge PDF <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><path d="M6 18L18 6M9 6h9v9"/></svg></a></div></div><img class="tl-image" src="/assets/hero/hero-pdf-v3.webp" loading="lazy" decoding="async" width="1600" height="900" alt=""></section>
+
+
 <section class="rf-sec tl-details" id="how-it-works"><div class="w"><details><summary>Detailed instructions</summary><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">How it works</span><h2 class="rf-h2" id="how-h">How to convert Word to PDF</h2></div>
   <ol class="rf-steps">
@@ -269,8 +278,8 @@ try {
 <section class="rf-sec" data-seo-p1="1"><div class="w"><div style="max-width:820px"><h2>Need an image instead?</h2><p>If you only need to share the document as a picture, you can <a href="/word-to-jpg">save Word pages as JPG</a> — the whole document becomes one tall image, free in your browser.</p></div></div></section><section class="rf-sec" id="faq"><div class="w">
   <div class="rf-head"><span class="rf-eyebrow">FAQ</span><h2 class="rf-h2" id="faq-h">Word to PDF: frequently asked questions</h2></div>
   <div class="faq-split"><div class="rf-faq-in">
-<details><summary>Why did my résumé move to a third page?</summary><p>Check font substitution, margins and paper size. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
-<details><summary>Where is the Word PDF saved?</summary><p>Choose a destination when the browser opens the save dialog. Take a moment to check the result at normal viewing size before saving, and use Undo or start again if it is not right — your original file stays untouched on your device.</p></details>
+<details><summary>Why did my résumé move to a third page?</summary><p>Check font substitution, margins and paper size.</p></details>
+<details><summary>Where is the Word PDF saved?</summary><p>Choose a destination when the browser opens the save dialog.</p></details>
 
     <details><summary>Is there a one-click Word to PDF tool on ToolHubs?</summary><p>Yes — upload a .docx file, check the preview, then press Download PDF (via print) and choose Save as PDF in the print dialog. The file never leaves your device.</p></details>
     <details><summary>Is converting Word to PDF free?</summary><p>Yes. The tool is free, with no signup and no account — the PDF is made by your own browser.</p></details>
@@ -347,11 +356,52 @@ function printPopup(title,bodyHtml,statusFn){var w=window.open('','_blank');if(!
 (function(){var $=function(s){return document.querySelector(s)},name='document',loading=false;
 function status(t){$('#wordstatus').textContent=t}
 function loadLib(){return loadScript('https://cdn.jsdelivr.net/npm/mammoth@1.11.0/mammoth.browser.min.js','mammoth');}
-async function openDoc(f){if(!f)return;if(!/\.docx$/i.test(f.name)){status('That does not look like a .docx file. Old .doc files are not supported — save the file as .docx in Word first.');return;}if(loading)return;loading=true;thEv('tool_start','word-to-pdf');status('Loading the Word reader…');try{await loadLib();status('Reading '+f.name+'…');var buf=await f.arrayBuffer();var r=await window.mammoth.convertToHtml({arrayBuffer:buf});name=f.name.replace(/\.docx$/i,'');var pv=$('#docPreview');pv.innerHTML=r.value||'<p>(This document has no readable text.)</p>';pv.style.display='block';$('#wordcontrols').style.display='flex';var msgs=(r.messages||[]).map(function(m){return m.message;}).filter(Boolean);status('Preview ready — '+name+'.'+(msgs.length?' Note: '+msgs.slice(0,2).join('; '):''));thEv('tool_success','word-to-pdf');}catch(e){status('Could not read that file. Make sure it is a valid .docx file and try again.');thEv('tool_error','word-to-pdf');}loading=false;}
+function showDocument(html){
+  // Only bring document formatting and embedded pictures into the page.
+  var inert=document.createElement('template');
+  inert.innerHTML=html;
+  var allowed='p h1 h2 h3 h4 h5 h6 strong b em i u s sub sup ol ul li dl dt dd table thead tbody tfoot tr td th br hr pre code blockquote div span img a'.split(' ');
+  function copy(node,parent){
+    if(node.nodeType===3){parent.appendChild(document.createTextNode(node.data));return}
+    if(node.nodeType!==1)return;
+    var tag=node.localName;
+    if(allowed.indexOf(tag)<0){Array.from(node.childNodes).forEach(function(c){copy(c,parent)});return}
+    var el=document.createElement(tag);
+    if(tag==='img'){
+      var src=node.getAttribute('src')||'';
+      if(!/^data:image\/(?:png|jpeg|gif|webp|bmp);base64,/i.test(src)){parent.appendChild(document.createTextNode('[Picture unavailable]'));return}
+      el.src=src;el.alt=node.getAttribute('alt')||'';
+    }
+    if(tag==='a'&&/^https?:\/\//i.test(node.getAttribute('href')||'')){el.href=node.getAttribute('href');el.rel='noopener noreferrer';el.target='_blank'}
+    if(tag==='td'||tag==='th'){el.colSpan=node.colSpan;el.rowSpan=node.rowSpan}
+    Array.from(node.childNodes).forEach(function(c){copy(c,el)});
+    parent.appendChild(el);
+  }
+  var doc=document.createDocumentFragment();
+  Array.from(inert.content.childNodes).forEach(function(child){copy(child,doc)});
+  if(!doc.textContent.trim()&&!doc.querySelector('img'))throw new Error('empty-doc');
+  $('#docPreview').replaceChildren(doc);
+}
+function clearPreview(){
+  $('#docPreview').replaceChildren();
+  $('#docPreview').style.display='none';
+  $('#wordcontrols').style.display='none';
+  if($('#wordresult'))clearImage();
+}
+function goToReader(){
+  $('#tool').scrollIntoView({block:'start'});
+}
+$('#wordchoose').addEventListener('click',function(){$('#wordfile').click()});
+$('#wordsample').addEventListener('click',function(){
+  if(loading)return;
+  var bytes=Uint8Array.from(atob('UEsDBBQAAAAIAGu7n110JJxTuwAAAD4BAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbJWQuQ7CMAyGX6XKiqgRAwNquwArMPACVuq2EbkUuxxvT8o1sDHa//FZrk73SFzcnPVcq0EkrgFYD+SQyxDJZ6ULyaHkMfUQUZ+xJ1guFivQwQt5mcvUoZpqSx2OVordLa/ZBF+rRJZVsXkZJ1atMEZrNErW4eLbH8r8TShz8unhwUSeZYOCpjpcKCXTUnHEJHt0uQ6uIbXQBj26jCgn41+80HVG0zc/tcUUNDEb3ztbfhWHxn/ugOfbmgdQSwMEFAAAAAgAa7ufXWF7L0OJAAAA8gAAAAsAAABfcmVscy8ucmVsc43POw4CIRAG4KsQDrCzWlgYoLLZ1ngBAsMjLo8MGPX2UlisxsJy5p98f0accdU9ltxCrI090pqb5KH3egRoJmDSbSoV80hcoaT7GMlD1eaqPcJ+ng9AW4MrsTXZYiWnxe44uzwr/mMX56LBUzG3hLn/qPi6GLImj13yeyEL9r2eBstBCfh4Ub0AUEsDBBQAAAAIAGu7n13AbloFMwEAAKIDAAARAAAAd29yZC9kb2N1bWVudC54bWylU9tOwzAM/RWrHzB3Q0KsGpUGD3uaNAl+IE1CGzWXKnEp/XvSlg0miti0Fzt2knOOE3vTZcLx1khL8GG0DVn3mFRETYYYeCUNCwvXSBv33pw3jGLoS+ycF413XIagbGk0rtL0Hg1TNsk3XVY40Q++GYwfzWF0BeYbPEWUvzBqvWA9ME8QQetQuWY4QdO50TbnUJTvpSRgBFRJiMI9s1wCuTEegAK1QrnFLA4V+svtvBLDsoz+2WnohtKX6zRN8Ff67mFK49lNmvTwi0p9VUbOKMIjwIUwW07qXVH/NxSehM3Ko3wN2/01SuI31ZJ4BR3T9Q28y+XVxAevLBlWxya7gXgFhyt5d0xr6fvYVK3/lxhPXfUT4ilKL4FBGN+ucK4GZkVMxGniSs91Jx4nB7+nMv8EUEsBAhQDFAAAAAgAa7ufXXQknFO7AAAAPgEAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACABru59dYXsvQ4kAAADyAAAACwAAAAAAAAAAAAAAgAHsAAAAX3JlbHMvLnJlbHNQSwECFAMUAAAACABru59dwG5aBTMBAACiAwAAEQAAAAAAAAAAAAAAgAGeAQAAd29yZC9kb2N1bWVudC54bWxQSwUGAAAAAAMAAwC5AAAAAAMAAAAA'),function(c){return c.charCodeAt(0)});
+  openDoc(new File([bytes],'Workshop.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),true);
+});
+async function openDoc(f,sample){if(!f||loading)return;clearPreview();goToReader();if(!/\.docx$/i.test(f.name)){status('That does not look like a .docx file. Old .doc files are not supported — save the file as .docx in Word first.');return;}loading=true;if(!sample)thEv('tool_start','word-to-pdf');status('Loading the Word reader…');try{await loadLib();status('Reading '+f.name+'…');var buf=await f.arrayBuffer();var r=await window.mammoth.convertToHtml({arrayBuffer:buf});name=f.name.replace(/\.docx$/i,'');var pv=$('#docPreview');showDocument(r.value||'');pv.style.display='block';$('#wordcontrols').style.display='flex';var msgs=(r.messages||[]).map(function(m){return m.message;}).filter(Boolean);status('Preview ready — '+name+'.'+(msgs.length?' Note: '+msgs.slice(0,2).join('; '):''));if(!sample)thEv('tool_success','word-to-pdf');}catch(e){status(e.message==='empty-doc'?'No readable text or embedded pictures found. Choose another DOCX.':'Could not read the DOCX. Check your connection and make sure the file opens in Word.');thEv('tool_error','word-to-pdf');}loading=false;}
 var dz=$('#worddrop');dz.addEventListener('click',function(){$('#wordfile').click();});dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#wordfile').click();}});dz.addEventListener('dragover',function(e){e.preventDefault();});dz.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length)openDoc(e.dataTransfer.files[0]);});
 $('#wordfile').addEventListener('change',function(){openDoc(this.files[0]);this.value='';});
 $('#worddl').addEventListener('click',function(){var pv=$('#docPreview');if(!pv.innerHTML){status('Upload a .docx file first.');return;}thEv('export_click','word-to-pdf');printPopup(name+'.pdf',pv.innerHTML,status);});
-$('#wordnew').addEventListener('click',function(){$('#docPreview').innerHTML='';$('#docPreview').style.display='none';$('#wordcontrols').style.display='none';status('Choose a .docx file to start.');});
+$('#wordnew').addEventListener('click',function(){clearPreview();goToReader();status('Choose a .docx file to start.');});
 })();
 
 </script>
