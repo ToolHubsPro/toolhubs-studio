@@ -4,7 +4,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Free Invoice Generator with Logo | ToolHubs"><meta property="og:description" content="Create professional invoices online with your own logo, brand colours, taxes and discounts. Preview and download PDF invoices for free. No signup required."><meta property="og:url" content="https://toolhubs.pro/invoice-generator"><meta property="og:image" content="https://toolhubs.pro/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@toolhubspro">
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolhubs.pro/"},{"@type":"ListItem","position":2,"name":"All tools","item":"https://toolhubs.pro/tools"},{"@type":"ListItem","position":3,"name":"Invoice Generator","item":"https://toolhubs.pro/invoice-generator"}]}</script>
-<script type="application/ld+json" id="faqSchema"></script>
+<script type="application/ld+json" id="faqSchema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add my own logo to the invoice?","acceptedAnswer":{"@type":"Answer","text":"Choose a logo in the branding section. Use the Logo size slider to adjust it from 25% to 175% and check the preview."}},{"@type":"Question","name":"Is the invoice generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can enter line items, check the balance and download a PDF without creating an account."}},{"@type":"Question","name":"Which currencies can I invoice in?","acceptedAnswer":{"@type":"Answer","text":"Choose from 20 currencies, including Pakistani rupees (PKR), Indian rupees (INR), US dollars (USD) and UAE dirhams (AED). Enter each rate in your chosen currency."}},{"@type":"Question","name":"How do discounts and tax work?","acceptedAnswer":{"@type":"Answer","text":"Discount can be a percentage or a fixed amount and is applied first. Tax percentage is then calculated on the discounted subtotal, additional charges are added, and any amount already paid is deducted to show the balance due."}},{"@type":"Question","name":"How can I save an invoice for later?","acceptedAnswer":{"@type":"Answer","text":"Download a PDF before closing the tab. To keep an editable invoice in your ToolHubs account, sign in and check the save status before leaving."}},{"@type":"Question","name":"Can I download or print the invoice as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose A4 or US Letter and select Download PDF to save the preview as a single image-based page. For a long invoice, check the text size before sharing. You can also use Print."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500;700&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
 <link rel="stylesheet" href="/style.css?v=20261217-footer"><link rel="stylesheet" href="/style-overrides.css"><link rel="stylesheet" href="/th-sections.css?v=20261221how1">
@@ -205,6 +205,14 @@ details.inv-more .inner{padding-top:14px}
 <div class="doc-scroll"><div class="doc-scale" id="docScale"><div class="doc tpl-modern" id="invDoc"></div></div></div>
 </div>
 </div></div></section>
+<section class="inv-seo" aria-labelledby="invoice-questions"><div class="wrap" style="max-width:960px"><h2 id="invoice-questions">Invoice questions</h2>
+<details class="inv-more" style="background:#fff"><summary>Can I add my own logo to the invoice?</summary><div class="inner"><p style="margin:0">Choose a logo in the branding section. Use the Logo size slider to adjust it from 25% to 175% and check the preview.</p></div></details>
+<details class="inv-more" style="background:#fff"><summary>Is the invoice generator really free?</summary><div class="inner"><p style="margin:0">Yes. You can enter line items, check the balance and download a PDF without creating an account.</p></div></details>
+<details class="inv-more" style="background:#fff"><summary>Which currencies can I invoice in?</summary><div class="inner"><p style="margin:0">Choose from 20 currencies, including Pakistani rupees (PKR), Indian rupees (INR), US dollars (USD) and UAE dirhams (AED). Enter each rate in your chosen currency.</p></div></details>
+<details class="inv-more" style="background:#fff"><summary>How do discounts and tax work?</summary><div class="inner"><p style="margin:0">Discount can be a percentage or a fixed amount and is applied first. Tax percentage is then calculated on the discounted subtotal, additional charges are added, and any amount already paid is deducted to show the balance due.</p></div></details>
+<details class="inv-more" style="background:#fff"><summary>How can I save an invoice for later?</summary><div class="inner"><p style="margin:0">Download a PDF before closing the tab. To keep an editable invoice in your ToolHubs account, sign in and check the save status before leaving.</p></div></details>
+<details class="inv-more" style="background:#fff"><summary>Can I download or print the invoice as a PDF?</summary><div class="inner"><p style="margin:0">Choose A4 or US Letter and select Download PDF to save the preview as a single image-based page. For a long invoice, check the text size before sharing. You can also use Print.</p></div></details>
+</div></section>
 </main>
 <section class="th-cta" id="start">
   <div class="th-cta-grid">
@@ -550,15 +558,7 @@ try{var saved=JSON.parse(localStorage.getItem(DKEY)||"null");
     if(acctDocId&&THAccount.currentUser()&&THAccount.getDoc("invoices",acctDocId))acctStatus("Saved on this device — sync pending");
   }).catch(function(){});
 })();
-var FAQS=[
-["Can I add my own logo to the invoice?","Yes. Upload a PNG, JPG, WebP or SVG logo in the branding section, or drag and drop it. Transparent logos keep their transparent background, and you can resize the logo from 25% to 175% without stretching it."],
-["Is the invoice generator really free?","Yes, it is completely free with no signup and no watermark on your invoice. A small toolhubs.pro credit sits at the very bottom of the document."],
-["Which currencies can I invoice in?","PKR, USD, GBP, EUR, AED, SAR, INR, CAD, AUD and more. Amounts are formatted for the currency you choose, and the same formatting is used in the downloaded PDF."],
-["How do discounts and tax work?","Discount can be a percentage or a fixed amount and is applied first. Tax percentage is then calculated on the discounted subtotal, additional charges are added, and any amount already paid is deducted to show the balance due."],
-["Is my invoice data private?","Yes. Everything runs inside your browser. Without an account, your logo, client details and amounts are never uploaded to a server, and drafts stay only on your own device. If you sign in, your invoice and branding auto-save to your account as you edit so you can open them on another device."],
-["Can I download or print the invoice as a PDF?","Yes. Download a high-quality A4 or US Letter PDF with selectable text, or use Print. Long invoices flow onto extra pages automatically with the table header repeated."]];
-$("faqList").innerHTML=FAQS.map(function(f){return'<details class="inv-more" style="background:#fff"><summary>'+esc(f[0])+'</summary><div class="inner"><p style="margin:0">'+esc(f[1])+"</p></div></details>"}).join("");
-$("faqSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQS.map(function(f){return{"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}})});
+
 render();
 window.__inv={state:state,calc:calc,fmt:fmt,val:val,fmtDate:fmtDate,r2:r2,esc:esc};
 })();
