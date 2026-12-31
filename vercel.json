@@ -673,6 +673,10 @@
       "destination": "/dp-maker.html"
     },
     {
+      "source": "/youtube-tag-generator",
+      "destination": "/youtube-tag-generator.html"
+    },
+    {
       "source": "/invoice-generator",
       "destination": "/invoice-generator.html"
     },
