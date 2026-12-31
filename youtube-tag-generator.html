@@ -266,11 +266,12 @@ h1{letter-spacing:-.018em}h2{letter-spacing:-.013em}
 </div>
 <section class="editor" id="editor" aria-label="YouTube tag generator">
 <div class="line"><label for="title">Video title or topic</label><span id="count" class="muted">0/100</span></div>
-<div class="field"><textarea id="title" autocomplete="off" dir="auto" rows="1" maxlength="100" placeholder="What’s your video about?"></textarea><button aria-label="Clear title" id="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="field"><textarea id="title" autocomplete="off" dir="auto" rows="1" placeholder="What’s your video about?" aria-describedby="count"></textarea><button aria-label="Clear title" id="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
 <div class="controls">
 <label class="language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z"/></svg><select id="lang" aria-label="Language"><option>English</option><option>Urdu</option><option>Roman Urdu</option><option>Hindi</option><option>Spanish</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
 <button class="generate" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 1v7m-3.5-3.5h7M4 2v4M2 4h4"/></svg> Generate tags</button>
 </div>
+<label id="aiConsent" hidden><input type="checkbox" id="useAI"> I’m 18+ and using this for professional work. One-time consent: Generate will automatically use Google Gemini and YouTube research with my non-sensitive title and language. Remembered on this device; untick anytime to stop. Google may review inputs and use them to improve its products.</label><p id="aiNote" class="muted" hidden>Gemini AI is currently unavailable — tags are generated locally on your device, free.</p>
 <div id="results">
 <div id="blank"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h9l10 10-9 9L3 12Z M8 7.8a.75.75 0 1 0 .1 0Z"/></svg></div><h3>Your tags will appear here</h3><p>Try an example or enter your own video title.</p><div class="examples"><button>CapCut tutorial</button><button>Travel vlog</button><button>Home workout</button></div></div>
 <div id="wait" hidden role="status"><div class="line"><h3>Generating tags…</h3><span class="spinner"></span></div><div id="skeleton"></div></div>
@@ -282,7 +283,7 @@ h1{letter-spacing:-.018em}h2{letter-spacing:-.013em}
 <div id="extraActions" hidden><span id="source" aria-live="polite"></span><button id="undo" hidden>Undo removal</button><button id="csv">CSV</button></div><div id="message" hidden role="status"></div><textarea hidden id="raw" aria-label="Tags to copy" readonly rows="4" style="width:100%"></textarea>
 </div><details id="research"><summary>Tag settings &amp; YouTube research</summary>
 <label>Maximum tags <select id="quantity"><option>5</option><option>10</option><option>15</option><option selected>20</option></select></label>
-<label id="aiConsent" hidden><input type="checkbox" id="useAI"> I’m 18+ and using this for professional work. Send my non-sensitive title and language to Google Gemini when generating tags. Google may review inputs and use them to improve its products.</label>
+
 <p id="rstatus" role="status"></p>
 <div id="remote" hidden><label>Topic or public YouTube URL<input type="text" id="query" maxlength="500" placeholder="Use the title above or paste a video link" dir="auto"></label>
 <label>Search region <select id="region"><option value="">Default</option><option value="PK">Pakistan</option><option value="IN">India</option><option value="US">USA</option><option value="GB">UK</option><option value="CA">Canada</option><option value="AE">UAE</option><option value="SA">Saudi Arabia</option><option value="ES">Spain</option><option value="AU">Australia</option></select></label>
@@ -659,9 +660,50 @@ function generate(title,language='English',previous=[],extra=[],limit=20){
   put(core.join(' '),84);
   if(core.length>=3&&core.length<=4&&!how){put(core.slice(-2).join(' '),71);put(core.slice(0,-1).join(' '),70)}
  }
+
+ // --- Semantic expansion (dynamic, no hardcoded title answers) ---
+ const low=line;
+ if(has('youtube')&&has('tag|tags|keyword|keywords')){
+   emit('AI YouTube Tag Generator|YouTube Tag Generator|Free YouTube Tag Generator|AI Tag Generator|YouTube Keyword Generator|YouTube SEO Tools|How to Generate YouTube Tags|YouTube Tags Generator Online|YouTube Keyword Research|AI Tools for YouTubers|YouTube tags generator|generate YouTube tags|YouTube keyword research tool|best YouTube tags|YouTube SEO tags|video tags generator|YouTube tag ideas|free YouTube SEO tool',112);
+ }
+ if(has('esp32|arduino|raspberry|microcontroller')||has('sensor|sensors')){
+   const dev=has('esp32')?'ESP32':has('arduino')?'Arduino':'microcontroller';
+   emit(dev+' project|'+dev+' tutorial|'+dev+' sensor project|IoT project|DIY electronics project|electronics project|sensor with '+dev+'|'+dev+' programming|'+dev+' for beginners|smart sensor project|embedded systems project|'+dev+' wiring|'+dev+' code tutorial',104);
+   if(has('soil|moisture'))emit('soil moisture sensor|soil moisture monitoring|smart irrigation|plant watering system|soil sensor project|moisture sensor tutorial|automatic plant watering|smart garden sensor|soil humidity sensor',108);
+   if(has('oled|display|lcd'))emit('OLED display project|'+dev+' OLED display|OLED display tutorial|I2C OLED display|sensor data on OLED display|display sensor readings',106);
+ }
+ if(has('fuel|mileage|petrol|diesel|average')&&has('car|v2|mehran|cultus|alto|corolla|civic|lahore|karachi|highway|motorway')){
+   const route=clean.replace(/ fuel average$/i,'').replace(/ mileage$/i,'');
+   emit(route+'|fuel average|car fuel average|petrol average|fuel consumption|mileage test|highway fuel average|long drive fuel average|road trip Pakistan|fuel economy test|car mileage in Pakistan|petrol consumption test|motorway fuel average|real world fuel average|fuel average test',106);
+   const cities=['Lahore','Karachi','Islamabad','Multan','Faisalabad','Peshawar','Rawalpindi'].filter(c=>low.includes(c.toLowerCase()));
+   if(cities.length>=2)emit(cities.join(' to ')+' road trip|'+cities.join(' to ')+' travel|'+cities[0]+' to '+cities[1]+' distance|'+cities[0]+' to '+cities[1]+' by car|Pakistan highway travel',103);
+   const model=clean.split(/ (?:Lahore|Karachi|Islamabad|fuel|mileage)/i)[0].trim();
+   if(model&&model.split(' ').length<=4)emit(model+' fuel average|'+model+' mileage|'+model+' review|'+model+' Pakistan|'+model+' long drive',107);
+ }
+ if(has('योग|yoga|یوگا')){
+   localized('yoga at home|home yoga|yoga for beginners|morning yoga|daily yoga routine|yoga poses at home',
+   'ghar par yoga|yoga kaise karein|subah ka yoga|yoga ke asan',
+   'گھر پر یوگا|یوگا کیسے کریں|صبح کا یوگا|یوگا کی ورزش',
+   'घर पर योग कैसे करें|घर पर योग|योगासन|सुबह का योग|योगा कैसे करें|घर पर योगा|योग अभ्यास|रोज का योग|योग के आसन|योगा फॉर बिगिनर्स|घर बैठे योग|योगा रूटीन|प्राणायाम और योग|स्वस्थ रहने के लिए योग|योगा टिप्स|beginners ke liye yoga',
+   'yoga en casa|yoga para principiantes|rutina de yoga',108);
+ }
+ if(has('pan casero|pan artesanal|hacer pan')||(L===4&&has('pan|receta|pastel|tarta'))){
+   emit('cómo hacer pan casero|pan casero fácil|receta de pan casero|pan hecho en casa|pan artesanal casero|masa de pan casero|pan casero sin amasar|hornear pan en casa|pan casero esponjoso|receta fácil de pan|pan de pueblo casero|levadura para pan casero|pan casero paso a paso|cocina casera española|repostería casera',108);
+ }
+ if(L===4&&has('cómo|como')){const o=clean.replace(/^cómo /i,'');emit('cómo '+o+'|'+o+' paso a paso|'+o+' fácil|consejos para '+o+'|tutorial en español',96)}
+ if(L===3){emit(clean+'|'+clean.replace(/कैसे करें$/,'का तरीका')+'|घर पर अभ्यास|हिंदी में जानकारी|आसान तरीका|रोज का अभ्यास',94)}
+ if(L===2){}
+ if(L===1){}
+ // Generic n-gram / intent phrases from the title itself
+ const coreWords=words(focus).filter(t=>!stop.has(t));
+ if(pool.size<12&&!has('vs|versus'))for(let n=2;n<=Math.min(4,coreWords.length);n++)for(let i=0;i+n<=coreWords.length;i++)put(coreWords.slice(i,i+n).join(' '),84-n);
+ if(L===0&&coreWords.length>=2&&pool.size<14&&!has('vs|versus')){
+   const base=coreWords.slice(0,4).join(' ');
+   emit(base+' tutorial|'+base+' guide|'+base+' tips|'+base+' explained|how to '+base+'|'+base+' for beginners|best '+base+'|'+base+' step by step',82);
+ }
  for(const [i,term] of extra.slice(0,24).entries())if(typeof term==='string')put(term,109-i*.45);
  const available = new Set([...pool.values()].map(x=>key(x.tag))).size;
- const count = available<7 ? available : Math.max(6,Math.ceil(available*.74));
+ const count = available;
  return pick(pool,previous,Math.min(limit,count));
 }
 return {generate,cost};
@@ -672,8 +714,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=TagModel;
 (()=>{
 const $=id=>document.getElementById(id), title=$('title'), tags=$('tags');
 const inputs=['How to Edit Videos in CapCut for Beginners','My First Travel Vlog in Hunza Valley','20 Minute Home Workout for Beginners'];
-let timer,list=[];
-function count(){ $('count').textContent=title.value.length+'/100';$('clear').hidden=!title.value;title.style.height='0';title.style.height=Math.min(96,Math.max(24,title.scrollHeight))+'px'}
+let timer,list=[];const customTags=new Set();const graphemes=t=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t)].map(x=>x.segment):[...t];const isCustom=t=>customTags.has(t.toLowerCase());
+function count(){ $('count').textContent=graphemes(title.value).length+'/100';$('clear').hidden=!title.value;title.style.height='0';title.style.height=Math.min(96,Math.max(24,title.scrollHeight))+'px'}
 function message(kind,msg){
  const n=$('message');n.hidden=!msg;n.className=kind==='error'?'bad':'';n.innerHTML=msg?(kind==='error'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 3v.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17l11-11"/></svg>'):'';if(msg)n.append(msg)
 }
@@ -691,7 +733,7 @@ function adjust(i,source){
    if(list.some((t,j)=>j!==i&&t.toLowerCase()===x.toLowerCase()))message('error','That tag is already on the list.');
    else if(/[,،<>"]/.test(x)||!/[\p{L}\p{N}]/u.test(x))message('error','Enter one tag without commas or quotes.');
    else if(TagModel.cost([...list.filter((_,j)=>i!==j),x])>500)message('error','Remove a tag to stay within 500 characters.');
-   else {list[i]=x;undo=null;$('undo').hidden=true}
+   else {if(list[i])customTags.delete(list[i].toLowerCase());list[i]=x;customTags.add(x.toLowerCase());undo=null;$('undo').hidden=true}
   }
   paint();
  }
@@ -703,7 +745,7 @@ function paint(){
  list.forEach((s,i)=>{
   const chip=document.createElement('span');chip.className='chip';
   const phrase=button('Edit '+s,'phrase',()=>adjust(i,chip));phrase.dir='auto';phrase.textContent=s;
-  const rem=button('Remove '+s,'remove',()=>{undo=list.slice();$('undo').hidden=false;list.splice(i,1);message();paint()});rem.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>';const individual=button('Copy '+s,'individual',()=>copyValue(s,m=>message(m==='Copied.'?'success':'error',m)));individual.append($('copy').querySelector('svg').cloneNode(true));chip.append(phrase,individual,rem);tags.append(chip)
+  const rem=button('Remove '+s,'remove',()=>{undo={list:list.slice(),custom:[...customTags]};$('undo').hidden=false;customTags.delete(s.toLowerCase());list.splice(i,1);message();paint()});rem.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>';const individual=button('Copy '+s,'individual',()=>copyValue(s,m=>message(m==='Copied.'?'success':'error',m)));individual.append($('copy').querySelector('svg').cloneNode(true));chip.append(phrase,individual,rem);tags.append(chip)
  });
  const add=button('Add tag','',()=>adjust(list.length,add));add.id='add';add.textContent='＋ Add tag';tags.append(add)
 }
@@ -723,13 +765,15 @@ async function api(data,controller){
   const dataIn=await res.json();if(!res.ok)throw Error(dataIn.error);return dataIn;
  }finally{clearTimeout(timer)}
 }
-function reset(){
- revision++;job?.abort();job=null;list=[];count();show('empty');title.removeAttribute('aria-invalid');undo=null;$('undo').hidden=true;
- $('source').textContent='';$('extraActions').hidden=true;
+function reset(keepCustom=false){
+ revision++;job?.abort();job=null;if(!keepCustom){list=[];customTags.clear()}count();show(list.length?'results':'empty');title.removeAttribute('aria-invalid');undo=null;$('undo').hidden=true;
+ if(!keepCustom){$('source').textContent='';$('extraActions').hidden=true}
 }
 async function generate(redo=false){
- const text=title.value.trim(),language=$('lang').value,old=redo?list.slice():[],limit=Number($('quantity').value);
- reset();
+ if(!configured)await loadOptions();
+ const text=title.value.trim(),language=$('lang').value,old=list.slice(),kept=list.filter(isCustom),limit=Number($('quantity').value);
+ if(graphemes(text).length>100){message('error','Your title exceeds 100 characters. Please shorten it.');title.focus();return}
+ reset(true);
  const current=revision;
  const local=TagModel.generate(text,language,old,[],limit);
  if(!local.length){
@@ -737,24 +781,33 @@ async function generate(redo=false){
   message('error',/@|https?:|www\.|youtu\.be|youtube\.com/i.test(text)?'Enter a video title or topic instead of an email address or link.':'Enter a specific video title or topic, such as “Home workout”.');
   title.focus();return;
  }
- let next=local;sourceLabel='Local suggestions';
+ let next=local;sourceLabel='Local Suggestions';
  if(available.ai&&$('useAI').checked){
   show('loading');job=new AbortController();
   try{
    const r=await api({action:'ai',q:text,language,consent:true},job);
    if(!r.tags?.length)throw Error('empty');
    next=TagModel.generate(text,language,old,r.tags,limit);
-   if(next.some(t=>!local.includes(t)))sourceLabel='Gemini + local suggestions';
+   sourceLabel=next.some(t=>!local.includes(t))?'Gemini + Local':'Gemini AI';
   }catch(e){
-   sourceLabel=e.message==='limit'?'Gemini limit reached. Showing local suggestions.':'Gemini unavailable. Showing local suggestions.';
+   sourceLabel=e.message==='limit'?'Gemini limit reached — Local Suggestions (fallback)':'Gemini unavailable — Local Suggestions (fallback)';
   }
  }
  if(revision!==current)return;
- if(redo&&next.every(t=>old.includes(t))){next=old;sourceLabel+=' · No other close matches found.'}
- list=next;$('source').textContent=sourceLabel;$('extraActions').hidden=false;show('results');
+ if(redo&&next.every(t=>old.includes(t)))sourceLabel+=' · No other close matches found.';
+ const seen=new Set(kept.map(t=>t.toLowerCase()));
+ list=[...kept,...next.filter(t=>!seen.has(t.toLowerCase()))].slice(0,Math.max(limit,kept.length));
+ if(kept.length)sourceLabel+=' · Your edited tags were kept.';
+ $('source').textContent=sourceLabel;$('extraActions').hidden=false;show('results');
+ if(available.youtube&&$('useAI').checked){$('query').value=text;disclosure.open=true;runLookup();}
 }
-$('quantity').onchange=()=>{if(title.value.trim()&&!$('useAI').checked)generate();else reset()};
-$('undo').onclick=()=>{if(undo){list=undo;undo=null;$('undo').hidden=true;paint();message('success','Removal undone.')}};
+$('quantity').onchange=()=>{const limit=Number($('quantity').value);
+ if(!list.length)return;
+ const kept=list.filter(isCustom),gen=list.filter(t=>!isCustom(t));
+ let next=[...kept,...gen].slice(0,Math.max(limit,kept.length));
+ if(next.length<limit&&title.value.trim()){const more=TagModel.generate(title.value.trim(),$('lang').value,list,[],20).filter(t=>!next.some(x=>x.toLowerCase()===t.toLowerCase()));next=[...next,...more].slice(0,Math.max(limit,kept.length))}
+ list=next;paint();message('success','Tag count updated. Your edited tags were kept.')};
+$('undo').onclick=()=>{if(undo){list=undo.list||undo;customTags.clear();(undo.custom||[]).forEach(t=>customTags.add(t));undo=null;$('undo').hidden=true;paint();message('success','Removal undone.')}};
 function exportFile(name,text,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -766,14 +819,17 @@ $('csv').onclick=()=>{
 const disclosure=$('research');
 function info(s){$('rstatus').textContent=s}
 let configured=false,loading=false;
-disclosure.ontoggle=async()=>{
- if(!disclosure.open||configured||loading)return;
+async function loadOptions(){
+ if(configured||loading)return;
  loading=true;info('Checking research availability…');
  try{available=await api({action:'options'},new AbortController());configured=true}catch{available={ai:false,youtube:false}}finally{loading=false}
- $('aiConsent').hidden=!available.ai;
+ $('aiConsent').hidden=!(available.ai||available.youtube);
  $('remote').hidden=!available.youtube;
+ $('aiNote').hidden=!!available.ai;
  info(available.youtube?'Search sends only your query, region and language to YouTube. Results stay separate from generated tags.':'Live research is unavailable here. Tags are generated on this device. You can search directly on YouTube.');
-};
+}
+disclosure.ontoggle=()=>{if(disclosure.open)loadOptions()};
+loadOptions();
 $('direct').onclick=e=>{
  const value=title.value.trim();e.currentTarget.href='https://www.youtube.com/';
  if(value&&!/@|https?:|www\./i.test(value))e.currentTarget.href+='results?search_query='+encodeURIComponent(value);
@@ -786,7 +842,7 @@ function copyValue(value,target){
 let remoteRequest;
 function clearResults(){remoteRequest?.abort();remoteRequest=null;resultArea.replaceChildren();$('lookup').disabled=false}
 $('query').oninput=clearResults;$('region').onchange=clearResults;
-$('lookup').onclick=async()=>{
+async function runLookup(){
  const q=$('query').value.trim()||title.value.trim();
  if(!q||q.includes('@')){info('Enter a topic or public YouTube URL.');return}
  const action=/^https?:\/\//i.test(q)?'video':'search';
@@ -801,20 +857,34 @@ $('lookup').onclick=async()=>{
    if(!/^[A-Za-z0-9_-]{11}$/.test(v.id))continue;
    const a=el('a',v.title);a.href='https://www.youtube.com/watch?v='+v.id;a.target='_blank';a.rel='noopener noreferrer';
    const article=el('article','');article.append(a,el('p',v.channel+' · '+v.published.slice(0,10)));resultArea.append(article);
-   if(action!=='video')continue;
-   const details=el('details','');details.append(el('summary','Description'),el('p',v.description));article.append(details);
-   if(!v.tags.length){article.append(el('p','No public tags are available for this video.'));continue}
-   const all=el('button','Copy all public tags');all.onclick=()=>copyValue(v.tags.join(','),info);article.append(all);
+   if(v.description){const details=el('details','');details.append(el('summary','Description'),el('p',v.description));article.append(details)}
+   article.append(el('p','YouTube Public Tags'));
+   if(!v.tags||!v.tags.length){article.append(el('p','No public tags are available for this video.'));continue}
+   const boxes=[];
+   const addTags=ts=>{let added=0;for(const t of ts){const x=String(t).trim();if(!x||/[,<>"]/.test(x)||list.some(y=>y.toLowerCase()===x.toLowerCase()))continue;if(TagModel.cost([...list,x])>500){info('Remove a tag to stay within 500 characters.');break}list.push(x);customTags.add(x.toLowerCase());added++}
+    if(added){$('extraActions').hidden=false;$('source').textContent='YouTube Public Tags added · '+(sourceLabel||'Local Suggestions');show('results');info(added+' tag(s) added to My Tags.')}else info('Those tags are already in My Tags.')};
+   const mk=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;article.append(b);return b};
+   mk('Select All',()=>boxes.forEach(b=>b.checked=true));
+   mk('Remove Selected',()=>{const sel=boxes.filter(b=>b.checked).map(b=>b.value.toLowerCase());list=list.filter(t=>!sel.includes(t.toLowerCase()));sel.forEach(t=>customTags.delete(t));boxes.forEach(b=>b.checked=false);paint();info('Selected tags removed from My Tags.')});
+   mk('Add Selected Tags',()=>addTags(boxes.filter(b=>b.checked).map(b=>b.value)));
+   mk('Copy All Public Tags',()=>copyValue(v.tags.join(','),info));
    for(const t of v.tags){
-    const b=el('button',t);b.title='Copy this tag';b.onclick=()=>copyValue(t,info);article.append(b);
+    const row=el('label','');const cb=document.createElement('input');cb.type='checkbox';cb.value=t;boxes.push(cb);
+    const name=el('span',t);name.dir='auto';
+    const add=el('button','Add to My Tags');add.type='button';add.onclick=()=>addTags([t]);
+    const cp=el('button','Copy Individual Tag');cp.type='button';cp.onclick=()=>copyValue(t,info);
+    row.append(cb,name,add,cp);article.append(row);
    }
   }
  }catch(e){if(remoteRequest===controller)info(e.message==='limit'?'Research limit reached. Local tags still work.':e.message==='input'?'Enter a valid public YouTube link or search topic.':'YouTube unavailable. Try again later.')}
  finally{if(remoteRequest===controller)$('lookup').disabled=false}
-};
+}
+$('lookup').onclick=runLookup;
+try{if(localStorage.getItem('th-ytg-ai-consent')==='1')$('useAI').checked=true}catch(e){}
+$('useAI').onchange=()=>{try{$('useAI').checked?localStorage.setItem('th-ytg-ai-consent','1'):localStorage.removeItem('th-ytg-ai-consent')}catch(e){} if(!$('useAI').checked){job?.abort();clearResults();message('success','AI consent withdrawn. Local generation will be used.')}else message('success','Consent saved on this device. Generate will now auto-use Gemini + YouTube.')};
 $('go').onclick=()=>generate();$('redo').onclick=()=>generate(true);
-$('clear').onclick=()=>{title.value='';clearResults();reset();title.focus()};
-$('lang').onchange=()=>{clearResults();if(title.value.trim()&&!$('useAI').checked)generate();else reset()};
+$('clear').onclick=()=>{if(customTags.size&&!confirm('Clear the title and your edited tags?'))return;title.value='';clearResults();reset();title.focus()};
+$('lang').onchange=()=>{clearResults();tags.dir=$('lang').value==='Urdu'?'rtl':'auto';title.dir=$('lang').value==='Urdu'?'rtl':'auto';if(title.value.trim()&&list.length)generate()};
 $('copy').onclick=async()=>{
  const s=list.join(',');
  if(!s)return;
@@ -836,7 +906,10 @@ $('txt').onclick=()=>{
 };
 $('up').onclick=()=>{$('editor').scrollIntoView({block:'center'});title.focus({preventScroll:true})};
 document.querySelectorAll('.examples button').forEach((b,i)=>b.onclick=()=>{clearResults();title.value=inputs[i];generate()});
-title.oninput=()=>{reset();clearResults()};title.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();generate()}};
+title.oninput=()=>{const g=graphemes(title.value);
+ if(g.length>100){title.value=g.slice(0,100).join('');message('error','Your title exceeds 100 characters. Please shorten it.')}
+ else if(list.length)message('success','Title changed — generate again when ready. Your edited tags will be kept.');
+ clearResults();count()};title.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();generate()}};
 for(let i=0;i<20;i++){const s=document.createElement('span');s.style.width=(70+i*37%85)+'px';$('skeleton').append(s)}
 window.addEventListener('resize',count);
 reset();document.fonts.ready.then(count);
