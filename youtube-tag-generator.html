@@ -122,7 +122,7 @@ h3,.line label{font-weight:700;font-size:18px;line-height:1.4;letter-spacing:-.0
 textarea{width:100%;border:0;background:none;resize:none;overflow:auto;outline:0;line-height:1.5;font-size:16px;min-height:24px;max-height:96px}
 #clear{height:44px;width:44px;flex:none;color:#767582}
 .field:focus-within,.language:focus-within{border-color:#8463ee;box-shadow:0 0 0 3px #6225f516}
-.controls{display:grid;grid-template-columns:36fr 64fr;gap:12px}
+.controls{margin-bottom:20px!important;display:grid;grid-template-columns:36fr 64fr;gap:12px}
 .language,.controls button,.commands button{border-radius:12px;min-height:53px}
 .language{display:flex;align-items:center;position:relative;border:1px solid #dedde5}
 .language svg{position:absolute;pointer-events:none;left:16px}.language svg:last-child{left:auto;right:14px;width:15px!important}
@@ -271,7 +271,7 @@ h1{letter-spacing:-.018em}h2{letter-spacing:-.013em}
 <label class="language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z"/></svg><select id="lang" aria-label="Language"><option>English</option><option>Urdu</option><option>Roman Urdu</option><option>Hindi</option><option>Spanish</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
 <button class="generate" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 1v7m-3.5-3.5h7M4 2v4M2 4h4"/></svg> Generate tags</button>
 </div>
-<label id="aiConsent" hidden><input type="checkbox" id="useAI"> I’m 18+ and using this for professional work. One-time consent: Generate will automatically use Google Gemini and YouTube research with my non-sensitive title and language. Remembered on this device; untick anytime to stop. Google may review inputs and use them to improve its products.</label><p id="aiNote" class="muted" hidden>Gemini AI is currently unavailable — tags are generated locally on your device, free.</p>
+<label id="aiConsent" hidden style="font-size:12px;line-height:1.4"><input type="checkbox" id="useAI"> I’m 18+ and using this for professional work. One-time consent: Generate will automatically use Google Gemini and YouTube research with my non-sensitive title and language. Remembered on this device; untick anytime to stop. Google may review inputs and use them to improve its products.</label><p id="aiNote" class="muted" hidden>Gemini AI is currently unavailable — tags are generated locally on your device, free.</p>
 <div id="results">
 <div id="blank"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h9l10 10-9 9L3 12Z M8 7.8a.75.75 0 1 0 .1 0Z"/></svg></div><h3>Your tags will appear here</h3><p>Try an example or enter your own video title.</p><div class="examples"><button>CapCut tutorial</button><button>Travel vlog</button><button>Home workout</button></div></div>
 <div id="wait" hidden role="status"><div class="line"><h3>Generating tags…</h3><span class="spinner"></span></div><div id="skeleton"></div></div>
