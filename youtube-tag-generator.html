@@ -523,6 +523,9 @@ function generate(title,language='English',previous=[],extra=[],limit=20){
   t=t.normalize('NFKC').trim().replace(/\s+/g,' ').replace(/^#+/,'');
   if(t.length<2||t.length>50||!/[\p{L}]/u.test(t)||/[<>@,،"\n]|https?:|www\./i.test(t)||generic.test(t)||stop.has(normal(t)))return;
   if(!/[\p{Lu}]/u.test(t.slice(1)))t=t.toLowerCase();
+  const _w=normal(t).split(' '),_dang=new Set(['ke','ki','ka','par','mein','se','aur','ko','के','की','का','पर','में','से','اور','کے','کی','کا','پر','میں','سے','کو','the','a','an','of','to','for','with','and']);
+  if(_w.length>1&&(_dang.has(_w[0])||_dang.has(_w[_w.length-1])))return;
+  if(/(?:^| )(?:banaye|banayen|karein|karen)$/.test(normal(t))&&!/kaise|kaisay|kese/.test(normal(t)))return;
   const k=normal(t);
   if(!pool.has(k)||pool.get(k).score<score)pool.set(k,{tag:t,score});
  }
@@ -701,7 +704,42 @@ function generate(title,language='English',previous=[],extra=[],limit=20){
    const base=coreWords.slice(0,4).join(' ');
    emit(base+' tutorial|'+base+' guide|'+base+' tips|'+base+' explained|how to '+base+'|'+base+' for beginners|best '+base+'|'+base+' step by step',82);
  }
- for(const [i,term] of extra.slice(0,24).entries())if(typeof term==='string')put(term,109-i*.45);
+
+ // --- Context intent disambiguation (generic categories, negative signals) ---
+ const intentRules=[
+  {id:'plumbing',pos:'tap|faucet|leaking|leak|dripping|plumbing|plumber|washer|drain|pipe|pipes|sink|shower|toilet|نل|نلکا|ٹونٹی|पाइप|नल',neg:'recipe|cooking|chicken|food',tags:'DIY plumbing|plumbing repair at home|home plumbing tips|plumbing maintenance|fix plumbing problem|household plumbing',ban:'homemade food|home cooking|recipe ideas|food recipes|cooking tips|cook at home|kitchen tips|food lovers|cooking video|home chef|meal ideas|recipe video'},
+  {id:'homeinstall',pos:'cabinet installation|installing cabinets|wardrobe installation|door installation|flooring installation|tile installation',neg:'recipe|cooking',tags:'cabinet installation guide|how to install cabinets|DIY cabinet installation|kitchen cabinet fitting|home improvement|carpentry tips|cabinet installation steps|fitted kitchen cabinets',ban:'homemade food|home cooking|recipe ideas|food recipes|cooking tips|cook at home|food lovers|cooking video|home chef|meal ideas|recipe video'},
+  {id:'techrepair',pos:'iphone|android phone|smartphone|laptop|battery replacement|screen replacement|charging port',neg:'pie|recipe|fruit',tags:'phone repair|battery replacement guide|smartphone repair|DIY phone repair|mobile repair tips|device repair tutorial',ban:'homemade food|recipe ideas|food recipes|cooking tips|home chef|meal ideas'},
+  {id:'wildlife',pos:'snake|documentary|wildlife|animal|insect|species|habitat|lifecycle|life cycle',neg:'programming|coding|tutorial for beginners',tags:'wildlife documentary|animal documentary|nature documentary|wildlife facts|animal behaviour|species documentary|nature wildlife',ban:'python code|python language|python developer|python scripts|learn to code|coding tutorial|software development|programming|coding skills|computer science|coding for beginners|cricket match|cricket video|cricket fans|world cricket|cricket teams|cricket players|cricket game|cricket action|cricket lovers|sports video'},
+  {id:'coffee',pos:'coffee|espresso|brewing|barista|latte|cappuccino',neg:'programming|tutorial java|java code',tags:'coffee brewing guide|how to brew coffee|coffee at home|barista tips|espresso brewing|coffee making tutorial|brewing methods',ban:'software engineering|learn to code|coding tutorial|developer tips|code examples|programming basics|software developer|coding skills|source code'},
+  {id:'sports',pos:'match|highlights|wicket|batting|bowling|innings|tournament|football match|cricket match',neg:'insect|lifecycle',tags:'match highlights|sports highlights|game highlights|best moments|match recap|sports video',ban:''},
+  {id:'pest',pos:'infestation|pest control|rodent|mice problem|rat problem',neg:'settings|computer',tags:'pest control tips|how to get rid of mice|rodent control|home pest control|mouse infestation solution',ban:'computer settings|mouse settings'},
+  {id:'computer',pos:'mouse settings|keyboard settings|windows settings|pc settings',neg:'infestation|pest',tags:'computer settings|mouse settings guide|PC tips|Windows settings|computer tutorial',ban:'pest control'}
+ ];
+ const banned=new Set();
+ for(const r of intentRules){ if(has(r.pos)&&!has(r.neg)){ emit(r.tags,110); r.ban.split('|').forEach(t=>t&&banned.add(normal(t))); } }
+ // Generic repair/install/clean action-object expansion for unseen topics
+ if(L===0){const m=line.match(/^(?:how to )?(repair|fix|install|replace|clean|remove|build|make|create|learn|use) (?:an? |the )?(.+)$/);
+  if(m){const v=m[1],o=m[2].replace(/^(?:a|an|the) /,'');emit(o+' '+({repair:'repair',fix:'repair',install:'installation',replace:'replacement',clean:'cleaning',remove:'removal',build:'build',make:'tutorial',create:'tutorial',learn:'tutorial',use:'guide'}[v])+'|how to '+v+' '+o+'|DIY '+o+'|'+o+' guide|'+o+' tips|'+o+' step by step|'+v+'ing '+o+' at home',104)}}
+ // Urdu generic complete phrases
+ if(L===2){const c=clean;emit(c+' اردو میں|'+c+' کا طریقہ|'+c+' کی معلومات',100);
+   if(has('پراٹھے|پراٹھا|بریانی|کھانا|ریسپی|چکن|روٹی|سالن'))emit(c+' بنانے کا طریقہ|'+c+' کی ترکیب|گھر میں '+c+'|پاکستانی کھانا|دیسی کھانا|ناشتہ کی ترکیب',108);
+   if(has('تاریخ'))emit('تاریخ '+c.replace(/ کی تاریخ$/,'')+'|'+c.replace(/ کی تاریخ$/,'')+' کا تاریخی پس منظر|'+c+' اردو میں|تاریخی معلومات',108);
+   if(has('مرمت|فون|موبائل'))emit('موبائل مرمت|فون مرمت کا طریقہ|موبائل فون ٹھیک کرنا|موبائل ریپئرنگ|فون کی خرابی',108);}
+ // Roman Urdu generic
+ if(L===1){const m=line.match(/^(.+?) (?:kaise|kaisay|kese) (banaye|banayen|karein|karen|kamaye)$/);
+   if(m){const o=m[1].replace(/^ghar mein /,'').replace(/^pakistan mein /,'');emit(m[2]==='kamaye'?o+' kaise kamaye|'+o+' kamane ka tarika|ghar baithe '+o+' kamana|'+o+' kamaye Urdu mein':o+' kaise '+m[2]+'|'+o+' banane ka tarika|naya '+o+' banana|'+o+' setup in Urdu|'+o+' kaise banaye Urdu mein|mobile se '+o+' kaise banaye',108)}
+   if(has('pizza'))emit('ghar mein pizza banana|pizza recipe Urdu mein|homemade pizza recipe|pizza banane ka tarika|ghar ka pizza',104);}
+ // Spanish place travel generic
+ if(L===4&&has('viaje|viajar|turismo')){const pl=clean.replace(/^viaje a /i,'');emit('viaje a '+pl+'|qué ver en '+pl+'|turismo en '+pl+'|guía de viaje '+pl+'|lugares para visitar en '+pl+'|consejos para viajar a '+pl+'|vlog de viaje '+pl,108)}
+ if(has('tap|faucet|نل|ٹونٹی'))emit('kitchen tap repair|how to fix a leaking tap|leaking faucet repair|kitchen faucet repair|dripping tap solution|tap washer replacement|kitchen sink maintenance|fix leaking faucet|leaking tap repair',112);
+ for(const k of [...pool.keys()])if(banned.has(k))pool.delete(k);
+ for(const [i,term] of extra.slice(0,24).entries()){if(typeof term!=='string')continue;
+   const brand=/^[A-Z][A-Za-z0-9+#]*(?: [A-Z][A-Za-z0-9+#]*)*$/.test(term.trim())||/iPhone|YouTube|ESP32|WordPress|CapCut|AI|SEO|4K|3D|C\+\+|C#/.test(term);
+   if(L===3&&!brand&&!/[ऀ-ॿ]/.test(term))continue;
+   if(L===2&&!brand&&!/[؀-ۿ]/.test(term))continue;
+   if(L===1&&/[ऀ-ॿ؀-ۿ]/.test(term))continue;
+   put(term,109-i*.45);}
  const available = new Set([...pool.values()].map(x=>key(x.tag))).size;
  const count = available;
  return pick(pool,previous,Math.min(limit,count));
@@ -840,18 +878,18 @@ function copyValue(value,target){
  navigator.clipboard.writeText(value).then(()=>target('Copied.')).catch(()=>target('Could not copy. Select the text and copy manually.'));
 }
 let remoteRequest;
-function clearResults(){remoteRequest?.abort();remoteRequest=null;resultArea.replaceChildren();$('lookup').disabled=false}
+let researchSeq=0;function clearResults(){researchSeq++;remoteRequest?.abort();remoteRequest=null;resultArea.replaceChildren();$('lookup').disabled=false;info('Search sends only your query, region and language to YouTube. Results stay separate from generated tags.')}
 $('query').oninput=clearResults;$('region').onchange=clearResults;
 async function runLookup(){
  const q=$('query').value.trim()||title.value.trim();
  if(!q||q.includes('@')){info('Enter a topic or public YouTube URL.');return}
  const action=/^https?:\/\//i.test(q)?'video':'search';
  if(action==='search'&&(q.length>100||/www\.|youtube\.com|youtu\.be/i.test(q))){info('Use a topic of up to 100 characters or a full YouTube URL.');return}
- clearResults();const controller=new AbortController();remoteRequest=controller;$('lookup').disabled=true;
+ clearResults();const seq=++researchSeq;const controller=new AbortController();remoteRequest=controller;$('lookup').disabled=true;
  info('Checking YouTube…');
  try{
   const {videos}=await api({action,q,language:$('lang').value,region:$('region').value},controller);
-  if(remoteRequest!==controller)return;
+  if(remoteRequest!==controller||seq!==researchSeq)return;
   info(videos.length?'Public results from YouTube':action==='video'?'This video is private or unavailable.':'No public videos found.');
   for(const v of videos){
    if(!/^[A-Za-z0-9_-]{11}$/.test(v.id))continue;
@@ -876,8 +914,8 @@ async function runLookup(){
     row.append(cb,name,add,cp);article.append(row);
    }
   }
- }catch(e){if(remoteRequest===controller)info(e.message==='limit'?'Research limit reached. Local tags still work.':e.message==='input'?'Enter a valid public YouTube link or search topic.':'YouTube unavailable. Try again later.')}
- finally{if(remoteRequest===controller)$('lookup').disabled=false}
+ }catch(e){if(remoteRequest===controller&&seq===researchSeq)info(e.message==='limit'?'Research limit reached. Local tags still work.':e.message==='input'?'Enter a valid public YouTube link or search topic.':'YouTube unavailable. Try again later.')}
+ finally{if(remoteRequest===controller&&seq===researchSeq){$('lookup').disabled=false;remoteRequest=null}}
 }
 $('lookup').onclick=runLookup;
 try{if(localStorage.getItem('th-ytg-ai-consent')==='1')$('useAI').checked=true}catch(e){}
