@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/compress-image.html",
+      "destination": "/compress-image",
+      "statusCode": 301
+    },
+    {
+      "source": "/remove-background.html",
+      "destination": "/remove-background",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/hero/hero-passport-v3.webp",
+      "destination": "/assets/hero/hero-passport-v2.webp",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/hero/social-card-square.webp",
+      "destination": "/assets/hero/hero-social-v3.webp",
+      "statusCode": 301
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "statusCode": 301
