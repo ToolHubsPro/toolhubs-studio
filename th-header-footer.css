@@ -94,3 +94,11 @@ div#heroDrop{margin-bottom:30px}
 .rf-feat-sec{padding:104px 0;background:#F1EEE7;margin-top:0}
 .rf-uses li{flex:1 1 250px;padding:40px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
 .rf-uses li{backdrop-filter:blur(8px)}
+
+@media (max-width: 385px) {
+  .site-header .w { padding: 0 12px !important; gap: 8px !important; }
+  .site-header .logo { min-width: 0; flex: 0 1 150px; }
+  .site-header .logo img { width: 100% !important; }
+  .site-header .nav-cta { padding: 0 10px !important; }
+  .site-header .ham { flex: none; }
+}
