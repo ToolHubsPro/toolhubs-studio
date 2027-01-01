@@ -176,6 +176,61 @@
       "permanent": true
     },
     {
+      "source": "/:slug(about|add-text-to-image|add-watermark-to-image|ai-enhance|ai-eraser|avif-to-jpg|avif-to-png|blogs|blur-face|blur-image|bmp-to-jpg|compress-image-to-100kb|compress-image-to-10kb|compress-image-to-150kb|compress-image-to-1mb|compress-image-to-200kb|compress-image-to-20kb|compress-image-to-2mb|compress-image-to-300kb|compress-image-to-30kb|compress-image-to-500kb|compress-image-to-50kb|compress-jpeg|compress-pdf|compress-png|contact|convert-image-format|cookie-policy|credits|crop-image)/",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(crop-image-circle|crop-image-to-square|cv-builder|disclaimer|dp-maker|editor|excel-to-jpg|excel-to-pdf|favicon-generator|gif-to-jpg|gif-to-png|heic-to-jpg|heic-to-png|image-filters|image-to-pdf|image-to-text|invoice-generator|jpg-to-jpeg|jpg-to-pdf|jpg-to-png|jpg-to-webp|merge-pdf|new-year-2027|passport-photo|pdf-to-jpg|pdf-to-png|pdf-to-word|pdf-tools|photo-collage-maker|pixelate-image)/",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(png-to-ico|png-to-jpg|png-to-webp|privacy-how-it-works|privacy-policy|qr-code-generator|remove-background|remove-background-for-logo|remove-background-product-photo|remove-background-transparent-png|remove-exif-data|remove-white-background|resize-image|resize-image-for-facebook-cover|resize-image-for-instagram|resize-image-for-linkedin-banner|resize-image-for-pinterest-pin|resize-image-for-tiktok|resize-image-for-whatsapp-dp|resize-image-for-x-header|resize-image-for-youtube-thumbnail|resize-image-in-cm|resize-image-to-1080x1080|resize-photo-for-form|resize-photo-for-fpsc|resize-photo-for-ibps-sbi|resize-photo-for-nadra|resize-photo-for-ppsc|resize-photo-for-ssc|resize-photo-for-upsc)/",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(resize-signature|rotate-flip-image|social-media-image-sizes|split-pdf|svg-to-png|terms|tiff-to-jpg|tools|webp-to-gif|webp-to-jpg|webp-to-png|word-to-jpg|word-to-pdf|youtube-tag-generator)/",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(about|add-text-to-image|add-watermark-to-image|ai-enhance|ai-eraser|avif-to-jpg|avif-to-png|blogs|blur-face|blur-image|bmp-to-jpg|compress-image-to-100kb|compress-image-to-10kb|compress-image-to-150kb|compress-image-to-1mb|compress-image-to-200kb|compress-image-to-20kb|compress-image-to-2mb|compress-image-to-300kb|compress-image-to-30kb|compress-image-to-500kb|compress-image-to-50kb|compress-jpeg|compress-pdf|compress-png|contact|convert-image-format|cookie-policy|credits|crop-image).html",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(crop-image-circle|crop-image-to-square|cv-builder|disclaimer|dp-maker|excel-to-jpg|excel-to-pdf|favicon-generator|gif-to-jpg|gif-to-png|heic-to-jpg|heic-to-png|image-filters|image-to-pdf|image-to-text|invoice-generator|jpg-to-jpeg|jpg-to-pdf|jpg-to-png|jpg-to-webp|merge-pdf|new-year-2027|passport-photo|pdf-to-jpg|pdf-to-png|pdf-to-word|pdf-tools|photo-collage-maker|pixelate-image|png-to-ico).html",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(png-to-jpg|png-to-webp|privacy-how-it-works|privacy-policy|qr-code-generator|remove-background-for-logo|remove-background-product-photo|remove-background-transparent-png|remove-exif-data|remove-white-background|resize-image|resize-image-for-facebook-cover|resize-image-for-instagram|resize-image-for-linkedin-banner|resize-image-for-pinterest-pin|resize-image-for-tiktok|resize-image-for-whatsapp-dp|resize-image-for-x-header|resize-image-for-youtube-thumbnail|resize-image-in-cm|resize-image-to-1080x1080|resize-photo-for-form|resize-photo-for-fpsc|resize-photo-for-ibps-sbi|resize-photo-for-nadra|resize-photo-for-ppsc|resize-photo-for-ssc|resize-photo-for-upsc|resize-signature|rotate-flip-image).html",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(social-media-image-sizes|split-pdf|svg-to-png|terms|tiff-to-jpg|tools|webp-to-gif|webp-to-jpg|webp-to-png|word-to-jpg|word-to-pdf|youtube-tag-generator).html",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug(add-watermark-to-image|compress-image|convert-image-format|crop-image|image-filters|remove-background|resize-image|rotate-flip-image|tools)--index.html",
+      "destination": "/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/:slug(are-online-image-editors-safe|avif-vs-webp|best-image-size-for-website|check-if-website-uploads-your-photos|compress-image-without-losing-quality|convert-png-to-webp|convert-webp-to-jpg|crop-image-square-profile-pictures|email-attachment-size-limits|image-compression-seo-core-web-vitals|image-optimization-checklist-bloggers-wordpress|jpg-vs-jpeg|make-background-transparent|passport-photo-size-chart|product-photo-white-background|reduce-image-size-to-100kb|reduce-pdf-file-size|remove-background-from-image-free|resize-photo-for-passport|resize-vs-crop-vs-compress|rotate-flip-images-correctly|send-photos-on-whatsapp-without-losing-quality|social-media-image-sizes|transparent-png-logos-product-photos|watermark-photos-protect-work|webp-vs-jpeg-vs-png)/",
+      "destination": "/guides/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/:slug(are-online-image-editors-safe|avif-vs-webp|best-image-size-for-website|check-if-website-uploads-your-photos|compress-image-without-losing-quality|convert-png-to-webp|convert-webp-to-jpg|crop-image-square-profile-pictures|email-attachment-size-limits|image-compression-seo-core-web-vitals|image-optimization-checklist-bloggers-wordpress|jpg-vs-jpeg|make-background-transparent|passport-photo-size-chart|powerpoint-to-pdf|product-photo-white-background|reduce-image-size-to-100kb|reduce-pdf-file-size|remove-background-from-image-free|resize-photo-for-passport|resize-vs-crop-vs-compress|rotate-flip-images-correctly|send-photos-on-whatsapp-without-losing-quality|social-media-image-sizes|transparent-png-logos-product-photos|watermark-photos-protect-work|webp-vs-jpeg-vs-png).html",
+      "destination": "/guides/:slug",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -346,10 +401,6 @@
     },
     {
       "source": "/blogs",
-      "destination": "/guides/index.html"
-    },
-    {
-      "source": "/blogs/",
       "destination": "/guides/index.html"
     },
     {
